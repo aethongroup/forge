@@ -336,5 +336,19 @@
  "The shop section and the cart are on the site.": "Chikamu chechitoro nengoro zviri panzvimbo.",
  "Total": "Total",
  "What they ordered": "Zvavakaraira",
- "What this project is": "Chii chiri chirongwa ichi"
+ "What this project is": "Chii chiri chirongwa ichi",
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Yakagadzira {s} app. Zvinyorwa zvaro zviri muChirungu in basic mode; shandisa Mafaira, ipapo Mitauro, ine AI pa, kuwedzera mimwe mitauro. Unogona kushandura zita, ruvara, chiedza kana rima muChat, kana kugadzirisa kodhi muFiles.",
+ "Course": "Kosi",
+ "A course": "Kosi",
+ "The course section and its lessons are on the site.": "Chikamu chekosi nezvidzidzo zvacho zviri pasaiti.",
+ "Logo image link (optional)": "Link yemufananidzo welogo (zvokusarudza)",
+ "The course": "Kosi",
+ "Price (0 = free)": "Mutengo (0 = mahara)",
+ "Lessons": "Zvidzidzo",
+ "No lessons yet.": "Hapana zvidzidzo parizvino.",
+ "Free": "Mahara",
+ "Paid": "Inobhadharwa",
+ "Add a lesson": "Wedzera chidzidzo",
+ "Length (optional)": "Kureba (zvokusarudza)",
+ "Free lesson": "Chidzidzo chemahara"
 }

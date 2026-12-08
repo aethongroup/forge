@@ -13,6 +13,10 @@ STAMP_B=/tmp/forge/gate-b
 STAMP_RED=/tmp/forge/gate-red
 # ALLOW_RED names gates that may be red for THIS ship without blocking it (space separated), for a known,
 # named, reported gap: the gate still runs and still prints GATE RED, and the stamp records what was allowed.
+# Why one gate is escapable and another is not: ALLOW_RED exists for ONE known gap (machine-translated
+# strings) that is reported when it fires. tests/check-app-triggers.js is deliberately NOT escapable: a
+# trigger that builds the wrong app is a silent wrong answer the user cannot see, so the only way past it
+# is a code change to the line below, reviewed on purpose. Do not "fix" the asymmetry.
 ALLOW_RED=${ALLOW_RED:-}
 # The cache-version bump changes sw.js on every deploy, so that one line is normalised out of the hash.
 tree_hash(){ { find public functions -type f ! -name sw.js ! -name index.html -print0 2>/dev/null | sort -z | xargs -0 sha256sum;
@@ -45,6 +49,8 @@ if [ "${1:-}" = "--gates-b" ]; then
   BASE=http://127.0.0.1:8099/ node tests/check-course.js || { echo "GATE FAILED: course"; FAILED=1; }
   BASE=http://127.0.0.1:8099/ node tests/check-glass.js || { echo "GATE FAILED: glass surfaces"; FAILED=1; }
   BASE=http://127.0.0.1:8099/ node tests/check-fitrow.js || { echo "GATE FAILED: toolbar buttons off screen"; FAILED=1; }
+  BASE=http://127.0.0.1:8099/ node tests/check-app-i18n.js || { echo "GATE FAILED: an app template has no real name and description in every dictionary"; FAILED=1; }
+  BASE=http://127.0.0.1:8099/ node tests/check-app-triggers.js || { echo "GATE FAILED: an app trigger builds a template it does not name"; FAILED=1; }
   node tests/check-ai-diff.js || { echo "GATE FAILED: ai diff"; FAILED=1; }
   kill $(cat /tmp/ship-srv.pid) 2>/dev/null || true
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a server gate failed."; exit 1; fi
