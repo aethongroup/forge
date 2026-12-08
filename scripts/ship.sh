@@ -23,7 +23,15 @@ tree_hash(){ { find public functions -type f ! -name sw.js ! -name index.html -p
   sed "s/forge-v[0-9]*/forge-vX/g" public/sw.js | sha256sum
   sed "s/forge-v[0-9]*/forge-vX/g" public/index.html | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
 allowed(){ [ -n "$ALLOW_RED" ] || return 1; for a in $ALLOW_RED; do case "$*" in *"$a"*) return 0;; esac; done; return 1; }
-run(){ echo "---- $*"; "$@" || { if allowed "$*"; then echo "GATE RED, ALLOWED BY ALLOW_RED: $*"; RED_NOTE="${RED_NOTE:-}$* ;"; else echo "GATE FAILED: $*"; FAILED=1; fi; }; }
+# Every gate gets its own budget. A gate that runs out of time is neither red nor green: it is TIMED OUT,
+# which is its own result and blocks the ship, so no verdict depends on anyone remembering how long a gate
+# takes. Raise GATE_TIMEOUT for a whole run, or GATE_SLOW for the gates that are known to need more.
+GATE_TIMEOUT=${GATE_TIMEOUT:-180}
+GATE_SLOW=${GATE_SLOW:-240}
+gate_budget(){ case "$*" in *check-fitrow*|*check-scroll*|*check-app-triggers*|*check-perms-real*) echo "$GATE_SLOW";; *) echo "$GATE_TIMEOUT";; esac; }
+run(){ local secs; secs=$(gate_budget "$*"); echo "---- $* (budget ${secs}s)"; timeout "$secs" "$@"; local rc=$?
+  if [ "$rc" = "124" ] || [ "$rc" = "137" ]; then echo "GATE TIMED OUT: $* (budget ${secs}s) - not red, not green: give it its own call or raise GATE_TIMEOUT"; FAILED=1; return; fi
+  if [ "$rc" != "0" ]; then if allowed "$*"; then echo "GATE RED, ALLOWED BY ALLOW_RED: $*"; RED_NOTE="${RED_NOTE:-}$* ;"; else echo "GATE FAILED: $*"; FAILED=1; fi; fi; }
 if [ "${1:-}" = "--gates-a" ]; then
   run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-lang-detect.js
   run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-open-mark.js
@@ -35,26 +43,26 @@ fi
 if [ "${1:-}" = "--gates-b" ]; then
   (cd public && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/ship-srv.log 2>&1 & echo $! > /tmp/ship-srv.pid)
   sleep 1
-  BASE=http://127.0.0.1:8099/ node tests/check-theme-flash.js || { echo "GATE FAILED: theme flash"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-lsw.js || { echo "GATE FAILED: language switcher"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-open-layer.js || { echo "GATE FAILED: opening layer mark is promoted or the app never filled under it"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-open-rafstarve.js || { echo "GATE FAILED: the cover cannot leave when no frame is delivered"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-backup.js || { echo "GATE FAILED: backup/restore"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-projects.js || { echo "GATE FAILED: projects manager"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-singlefile.js || { echo "GATE FAILED: single-file export"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-qr.js || { echo "GATE FAILED: QR code"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-wab.js || { echo "GATE FAILED: floating WhatsApp"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-shop.js || { echo "GATE FAILED: store on the site"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-store-ui.js || { echo "GATE FAILED: store dashboard"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-course.js || { echo "GATE FAILED: course"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-glass.js || { echo "GATE FAILED: glass surfaces"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-fitrow.js || { echo "GATE FAILED: toolbar buttons off screen"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-app-row-rtl.js || { echo "GATE FAILED: the app row under the greeting is clipped, overlapping, unreadable or not in Arabic"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-app-i18n.js || { echo "GATE FAILED: an app template has no real name and description in every dictionary"; FAILED=1; }
+  run env BASE=http://127.0.0.1:8099/ node tests/check-theme-flash.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-lsw.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-open-layer.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-open-rafstarve.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-backup.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-projects.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-singlefile.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-qr.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-wab.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-shop.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-store-ui.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-course.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-glass.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-fitrow.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-app-row-rtl.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-app-i18n.js
   # Chunked on purpose: 36 fixtures in one browser exhausted this box and the tail came back "Connection
   # closed", and a call that is killed reports nothing at all. Each chunk is its own browser and its own call.
   for grp in "todo notes calc timer money habit" "book invoice cards stock attendance grades" "counter contacts bmi installment pomodoro water" "unit sales order team places video"; do
-    ONLY="$grp" BASE=http://127.0.0.1:8099/ node tests/check-app-triggers.js || { echo "GATE FAILED: app triggers in chunk [$grp]"; FAILED=1; }
+    ONLY="$grp" run env BASE=http://127.0.0.1:8099/ node tests/check-app-triggers.js
   done
   # One phase per process, already supported by the gate; the parent process used to spawn all five in one call.
   for ph in nochange change remove quota fail; do
@@ -88,8 +96,8 @@ if [ "$SKIP_GATES" != "1" ]; then
   run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js
   (cd public && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/ship-srv.log 2>&1 & echo $! > /tmp/ship-srv.pid)
   sleep 1
-  BASE=http://127.0.0.1:8099/ node tests/check-theme-flash.js || { echo "GATE FAILED: theme flash"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-lsw.js || { echo "GATE FAILED: language switcher"; FAILED=1; }
+  run env BASE=http://127.0.0.1:8099/ node tests/check-theme-flash.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-lsw.js
   kill $(cat /tmp/ship-srv.pid) 2>/dev/null || true
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed. Nothing was deployed."; exit 1; fi
 else
