@@ -1447,10 +1447,8 @@ function appChat(msg){
 var _cs0=chatSend;
 chatSend=function(msg){if(site&&site.kind==="app")return appChat(msg);return _cs0(msg)};
 /* app picker in intro */
-(function(){var h=$("chatstart");if(!h||$("apps"))return;var box=document.createElement("div");box.id="apps";box.className="box";box.style.marginTop="14px";
- box.innerHTML="<h3>Or start a working app</h3><p class='note' style='margin-top:0'>Real apps with logic that run in the preview and export as an installable project (PWA). Pick one, then change it by chat or in the code.</p><div id='apb' style='display:flex;gap:6px;flex-wrap:wrap'></div>";
- h.parentNode.insertBefore(box,h.nextSibling);
- Object.keys(APPS).forEach(function(k){var b=document.createElement("button");b.className="chip";b.textContent=APPS[k].n;b.onclick=function(){startApp(k)};$("apb").appendChild(b)})})();
+/* The app picker is in the shipped chat shell now (#cxapps, end of document). This copy sat inside
+   #form, which the chat shell never shows, and its labels were English in every language. */
 /* ===== AI mode is opt-in, labelled, with a privacy note ===== */
 var AIC=false; /* set from consent at init: AI is the default, the question is asked once, where it is needed */
 var AINOTE_KEY="Privacy: Files stay on your device. With Forge AI on, what you type and attached text files (never images) are sent to the cloud AI services DATUM connects Forge to and processed under their own terms. Optional DATUM sign-in sends only the sign-in code and your token to DATUM's own site (datumhq.pages.dev). Do not send private data or secrets."; function AINOTE(){return T2(AINOTE_KEY)}
@@ -3752,4 +3750,44 @@ window.__forgeStore={open:draw,products:prods,orders:orders};
 })();
 </script>
 
+<style id="cxappsCSS">
+/* the app row under the greeting: wraps instead of scrolling sideways, and a long name wraps inside its
+   own chip instead of being clipped with an ellipsis (the .chip rule sets max-width:170px + nowrap). */
+#cxapps{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 6px;max-width:100%}
+/* the .chip rule colours text for a lime background; the row sits on the chat log instead, so take the
+   log's own ink and no fill, otherwise the label is dark-on-dark and the pill looks empty. */
+#cxapps .chip{flex:0 1 auto;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;
+  text-align:start;font-size:12.5px;line-height:1.35;height:auto;min-height:32px;padding:6px 10px;
+  overflow-wrap:anywhere;background:transparent!important;color:inherit!important;border:1px solid currentColor}
+</style>
+<script id="cxappsRow">(function(){
+ /* One picker, in the shell people actually get: under the greeting, on an empty project, with the
+    localized names (appND) rather than the English APPS[k].n the hidden one used. */
+ function lang(){try{return (typeof S!=="undefined"&&S.lang)||document.documentElement.lang||"en"}catch(e){return "en"}}
+ function build(){
+  var log=document.getElementById("cxlog");if(!log)return;
+  var old=document.getElementById("cxapps");if(old&&old.parentNode)old.parentNode.removeChild(old);
+  try{if(typeof site!=="undefined"&&site)return}catch(e){}
+  var reg=window.APPS||{};var keys=Object.keys(reg);if(!keys.length)return;
+  var row=document.createElement("div");row.id="cxapps";row.setAttribute("role","group");
+  var L=lang();
+  /* the names for languages other than English live in the app packs, which load on demand: ask for the
+     pack and draw the row again when it lands, otherwise the first paint shows English names. */
+  try{if(L!=="en"&&(!window.APPD_TL||window.APPD_TL[L]===undefined)&&typeof loadAppPack==="function"){
+    loadAppPack(L).then(function(){setTimeout(build,40)},function(){});
+  }}catch(e){}
+  keys.forEach(function(k){
+   var nm;try{var T=reg[k]||{};nm=(L==="ar"&&T.ar&&T.ar.n)||appND(k,L).n||T.n||k}catch(e){nm=(reg[k]&&reg[k].n)||k}
+   var b=document.createElement("button");b.type="button";b.className="chip sm";b.textContent=nm;
+   b.setAttribute("data-app",k);
+   b.onclick=function(){try{startApp(k,"",lang())}catch(e){}};
+   row.appendChild(b);
+  });
+  log.appendChild(row);
+ }
+ window.__forgeAppRow=build;
+ var prev=window.drawChat;
+ if(typeof prev==="function")window.drawChat=function(){var r=prev.apply(this,arguments);try{build()}catch(e){}return r};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(build,260)});else setTimeout(build,260);
+})();</script>
 </body></html>
