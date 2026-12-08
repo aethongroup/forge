@@ -146,6 +146,11 @@ sed -i "s/$CUR/$NEW/" public/sw.js || { echo "could not bump $CUR"; exit 1; }
 # the build stamp is written from the build id, never typed: one source, the same one the cache name uses
 sed -i "s|<meta name=\"build\" content=\"[^\"]*\">|<meta name=\"build\" content=\"$NEW\">|" public/index.html || { echo "could not write the build stamp"; exit 1; }
 grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build stamp not written"; exit 1; }
+# /version.json is the build id in the one shape a drift job can read: the page carries it in a meta tag, and
+# asking another product's job to scrape HTML is how the Android package fell 17 builds behind unnoticed.
+# Written from the same $NEW as the cache name and the stamp, so there is still one source.
+printf '{"build":"%s","product":"FORGE"}\n' "$NEW" > public/version.json || { echo "could not write version.json"; exit 1; }
+python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
 grep -q "$NEW" public/sw.js || { echo "sw bump not applied"; exit 1; }
 STAGE=/tmp/forge/live-deploy
 rm -rf "$STAGE" && mkdir -p "$STAGE" || exit 1
