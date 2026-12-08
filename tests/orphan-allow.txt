@@ -1,0 +1,31 @@
+# Class selectors that the offline gate harness cannot reach, one per line: name  reason
+# A name listed here is still checked: if it starts matching in any state, the entry goes stale and the gate fails.
+# Anything NOT listed here must match a real element, or the ship fails. That is what catches a selector nobody carries.
+# States the harness cannot reach: the frame before the app boots, and a completed AI build (the build API is stubbed 503 offline).
+preboot  html class before the app boots
+light  light-theme wrapper emitted only by the built app shell
+built  body class set when an AI build completes
+ai  message bubble from Forge inside a built conversation
+me  message bubble from the user inside a built conversation
+msg  message row inside a built conversation
+out  outgoing message variant
+hint  hint line inside a built message
+gh  ghost button inside a built message
+fn  footnote line inside a built message
+fb  feedback row inside a built message
+sec  section wrapper inside a built message
+sb  subtle variant inside a built message
+danger  destructive action styling, needs a failing action to appear
+open  open-state variant on a built row
+logo  logo block inside a built message
+cxhide  hides the composer while a build streams
+f  generic flag class toggled by the built app
+fdmk  DATUM mark inside the launch film credit
+# attribute selectors: conditional on an attribute the harness does not see set (one setAttribute("data-style") call exists in the shipped JS)
+data-style  attribute written by app JS in a state the harness does not reach
+data-style=a  variant of the above
+data-style=b  variant of the above
+data-style=c  variant of the above
+data-s=on  attribute written by app JS, not reached offline
+data-s=blocked  attribute written by app JS, not reached offline
+data-i18n=wait  transient boot guard: hides the app for the one paint before the dictionary arrives, removed on load, so it never appears in a built state

@@ -1,0 +1,4 @@
+# Strings a native reader must check before anyone edits them. The English-leak gate keeps
+# flagging them on purpose: a confident wrong fix is worse than a flagged line.
+# format: locale <TAB> English key <TAB> what to look at
+sq	A website with pages, no shop.	The gate flags the word "the" in the value "Nuk u the hyrja në DATUM (rrjeti)" for a different key; that string reads wrong ("could not open" is not built on "the") but needs an Albanian reader before any edit.

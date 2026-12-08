@@ -1,0 +1,20 @@
+name = "forge-publish"
+main = "publish-worker.js"
+compatibility_date = "2024-11-01"
+
+# Storage is a SQLite Durable Object (free plan). No KV namespace and no ids to paste.
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "Store"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Store"]
+
+[vars]
+# Origins of Forge that may publish (comma separated). Native shells are always allowed. "" = anyone.
+ALLOWED_ORIGINS = "https://aethonforge.pages.dev,https://*.aethonforge.pages.dev"
+# Publishes per IP per hour (0 = no limit)
+RL_LIMIT = "30"
+# Max size of one published site in bytes
+MAX_BYTES = "4000000"

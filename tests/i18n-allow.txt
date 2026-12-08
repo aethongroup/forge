@@ -1,0 +1,5 @@
+# Locales that may be short of the asked keys, one per line: code  reason
+# An entry is not a mute button: the gate still measures the locale, prints the code and the
+# reason it is excused, and fails if an excused locale stops being short (a stale entry is a lie).
+# Anything not listed here must carry every asked key or the release fails.
+sn  13 course strings left in English on purpose: Shona is not to be hand-written, it goes through the worker at the next quota window

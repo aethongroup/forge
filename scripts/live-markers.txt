@@ -1,0 +1,14 @@
+# Live-page markers. Every ship checks these against the served HTML, twice, so a stale edge copy is
+# told apart from a real failure. "+" means the served page must contain it, "-" means it must not.
++ id="bootbg"
++ name="google" content="notranslate"
++ window.__lang0
++ datumhq.pages.dev
++ https://datum-legal.pages.dev/forge/terms
++ S.th==="dark"?"light":"dark"
++ id='forgeglass'
+- aethongroup.pages.dev
+- nat:1
+- translate_a/element.js
+- goog-te-combo
+- aethongroup.pages.dev/

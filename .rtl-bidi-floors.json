@@ -1,0 +1,5 @@
+{
+  "values_with_tokens": 100,
+  "locale_files": 90,
+  "note": "Forge corpus taken 2026-12-06: 112 values carrying protocol or numeric tokens across 96 locale files (96 dictionaries, one token string each, plus numeric cases). These floors go up when the corpus grows and are never lowered to make a run pass."
+}

@@ -1,0 +1,54 @@
+/* Language switcher gate: 98 languages, no control over app content, real translation, honest fallback.
+   Floors are numbers; a missing element fails the gate rather than passing an empty set. */
+const p=require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
+const BASE=process.env.BASE||'http://127.0.0.1:8097/';
+let fails=0; const ok=(c,m)=>{console.log((c?'PASS':'FAIL')+' '+m); if(!c)fails++};
+(async()=>{
+ const b=await p.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage'],headless:'new'});
+ const pg=await b.newPage(); await pg.setViewport({width:390,height:844});
+ const errs=[]; pg.on('pageerror',e=>errs.push(e.message));
+ await pg.goto(BASE,{waitUntil:'domcontentloaded'});
+ await new Promise(r=>setTimeout(r,1700));
+ await pg.evaluate(()=>{const i=document.getElementById('cxin');i.value='a booking app for my barber shop';document.getElementById('cxsend').click()});
+ await new Promise(r=>setTimeout(r,7000));
+ await pg.evaluate(()=>{const i=document.getElementById('cxin');i.value='add a language list to the app';document.getElementById('cxsend').click()});
+ await new Promise(r=>setTimeout(r,4000));
+ const base=await pg.evaluate(()=>{const d=document.getElementById('pv').contentDocument;const h1=d.querySelector('h1');const sel=d.getElementById('forge-lsw-sel');
+   return {opts:sel?sel.options.length:0,h1:h1&&h1.textContent.trim(),btn:(d.querySelector('main button')||{}).textContent}});
+ ok(base.opts>=98,'selector offers at least 98 languages (got '+base.opts+')');
+ ok(!!base.h1&&base.h1.length>0,'app renders a title ('+base.h1+')');
+ const ov=await pg.evaluate(()=>{const d=document.getElementById('pv').contentDocument;
+   const ctrls=Array.from(d.querySelectorAll('#forge-lsw, #forge-lsw *')).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
+   const cont=Array.from(d.querySelectorAll('main, main *, form, input, textarea, button')).filter(e=>!e.closest('#forge-lsw')&&e.id!=='lk').map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
+   return cont.filter(r=>ctrls.some(c=>!(r.right<=c.left||r.left>=c.right||r.bottom<=c.top||r.top>=c.bottom))).length});
+ ok(ov===0,'no switcher control overlaps app content (overlaps: '+ov+')');
+ const pick=async c=>{await pg.evaluate(x=>{const d=document.getElementById('pv').contentDocument;const s=d.getElementById('forge-lsw-sel');
+   if(!Array.from(s.options).some(o=>o.value===x)){const o=document.createElement('option');o.value=x;o.textContent=x;s.appendChild(o)}
+   s.value=x;s.dispatchEvent(new Event('change'))},c); await new Promise(r=>setTimeout(r,2600));
+   return await pg.evaluate(()=>{const d=document.getElementById('pv').contentDocument;const h1=d.querySelector('h1');const btn=d.querySelector('main button');
+     return {h1:h1&&h1.textContent.trim(),btn:btn&&btn.textContent.trim(),dir:d.documentElement.dir}})};
+ const dEn=await pg.evaluate(()=>{const d=document.getElementById('pv').contentDocument;const i=d.getElementById('d');return i?{t:i.type,ph:i.placeholder}:null});
+ ok(dEn&&dEn.t==='date','English keeps the native date picker ('+JSON.stringify(dEn)+')');
+ const es=await pick('es');
+ ok(es.h1&&es.h1!==base.h1,'Spanish changes the app title ('+base.h1+' -> '+es.h1+')');
+ ok(es.btn&&es.btn!==(base.btn||'').trim(),'Spanish changes a button label');
+ const ar=await pick('ar');
+ ok(ar.dir==='rtl','Arabic flips the page direction (dir='+ar.dir+')');
+ ok(ar.h1&&/[\u0600-\u06FF]/.test(ar.h1),'Arabic title is written in Arabic ('+ar.h1+')');
+ await pick('ar');
+ const dAr=await pg.evaluate(()=>{const d=document.getElementById('pv').contentDocument;const i=d.getElementById('d');const h=d.getElementById('h');return i?{t:i.type,ph:i.placeholder,tt:h?h.type:null,tph:h?h.placeholder:null,dir:d.documentElement.dir}:null});
+ ok(dAr&&dAr.t==='text','Arabic date field is a text field, not a month-first native one ('+JSON.stringify(dAr)+')');
+ ok(dAr&&/\d{2}\/\d{2}\/\d{4}|يوم/.test(dAr.ph||''),'Arabic date placeholder states the day-first format ('+(dAr&&dAr.ph)+')');
+ ok(dAr&&dAr.tt==='text','Arabic time field is a text field, not a 12-hour native one');
+ const labAr=await pg.evaluate(()=>{const d=document.getElementById('pv').contentDocument;const l=d.querySelector('#forge-lsw label');return l?l.textContent.trim():null});
+ ok(labAr&&/[؀-ۿ]/.test(labAr),'the switcher label is in the app language, not English ('+labAr+')');
+ const zz=await pick('zz');
+ ok(zz.h1&&zz.h1===base.h1,'a language with no dictionary falls back to English, never blanks ('+zz.h1+')');
+ const blanks=await pg.evaluate(()=>{const d=document.getElementById('pv').contentDocument;
+   return Array.from(d.querySelectorAll('main h1, main p, main button')).filter(e=>!e.textContent.trim()).length});
+ ok(blanks===0,'no visible app text is left empty after the fallback ('+blanks+')');
+ ok(errs.length===0,'no JS errors ('+errs.slice(0,2).join(' | ')+')');
+ await b.close();
+ console.log(fails?('LANGUAGE CHECK FAILED: '+fails+' failing'):'LANGUAGE CHECK PASSED');
+ process.exit(fails?1:0);
+})().catch(e=>{console.log('LANGUAGE CHECK ERRORED: '+e.message);process.exit(1)});
