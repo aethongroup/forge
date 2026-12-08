@@ -30,3 +30,11 @@ Never ship without the gates. `verify-build.sh` is the check that the deploy is 
 - An emoji inside a control that carries meaning is drawn as inline SVG with `currentColor`, never typed.
 - The English-leak baseline may only shrink on its own; growing it needs `--update`, which prints every entry it adds.
 - No throwaway publishes.
+
+## Push (update the durable copy)
+A bundle is a whole repository in one file, so pushing is: re-bundle, then overwrite the Drive file.
+
+    git bundle create /tmp/forge-src.bundle --all
+    # then: google-drive update --file-id <the forge-src.bundle id> --file-path /tmp/forge-src.bundle
+
+Keep the same file id so the link never changes. `git bundle verify` on the downloaded file proves it is a complete history.
