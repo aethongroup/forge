@@ -49,6 +49,7 @@ if [ "${1:-}" = "--gates-b" ]; then
   BASE=http://127.0.0.1:8099/ node tests/check-course.js || { echo "GATE FAILED: course"; FAILED=1; }
   BASE=http://127.0.0.1:8099/ node tests/check-glass.js || { echo "GATE FAILED: glass surfaces"; FAILED=1; }
   BASE=http://127.0.0.1:8099/ node tests/check-fitrow.js || { echo "GATE FAILED: toolbar buttons off screen"; FAILED=1; }
+  BASE=http://127.0.0.1:8099/ node tests/check-app-row-rtl.js || { echo "GATE FAILED: the app row under the greeting is clipped, overlapping, unreadable or not in Arabic"; FAILED=1; }
   BASE=http://127.0.0.1:8099/ node tests/check-app-i18n.js || { echo "GATE FAILED: an app template has no real name and description in every dictionary"; FAILED=1; }
   # Chunked on purpose: 36 fixtures in one browser exhausted this box and the tail came back "Connection
   # closed", and a call that is killed reports nothing at all. Each chunk is its own browser and its own call.
