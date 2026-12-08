@@ -14,6 +14,17 @@ const U = process.argv[2] || process.env.BASE || 'https://aethonforge.pages.dev/
   await cdp.send('Network.setUserAgentOverride', { userAgent: await p.browser().userAgent(), acceptLanguage: 'ar-EG,ar;q=0.9,en;q=0.8' }).catch(() => {});
   /* no stored choice: the device's language decides, which is the packaged-app case */
   await p.goto(U, { waitUntil: 'domcontentloaded' });
+  /* The page registers its worker only on https, because that is where a real user meets it. This harness
+     serves http, so register the same /sw.js here: the subject of this gate is the worker's precache and
+     offline behaviour, not the one-line protocol guard. Without this the gate renders the browser's own
+     error page and reports a dictionary failure that never happened. */
+  if (new URL(U).protocol !== 'https:') {
+    const reg = await p.evaluate(async () => {
+      try { await navigator.serviceWorker.register('/sw.js', { scope: '/' }); await navigator.serviceWorker.ready; return 'ok'; }
+      catch (e) { return 'FAILED: ' + String(e && e.message || e); }
+    });
+    console.log('local harness: registered /sw.js explicitly -> ' + reg);
+  }
   /* the worker installs and claims the client, which replaces the execution context; poll defensively */
   let cached = [];
   for (let i = 0; i < 25; i++) {
