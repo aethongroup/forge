@@ -54,6 +54,9 @@ const srv=http.createServer((req,res)=>{
             if(out!==c)files.push({path:'index.html',content:out})}});
         if(!files.length)files=[{path:'app.js',content:'/* touched */'}];
       }
+      /* No "unapplied" mode on purpose: with the apply step as it stands every file the AI returns lands
+         in site.raw, including a new path, so the lost-edit case is not reachable from here. The message
+         for a genuine no-op now names the files the AI sent (see the afterS===beforeS branch in the page). */
       if(mode==='change'){
         (body.files||[]).forEach(f=>{const c=String(f.content||'');
           if(f.path==='index.html'&&c.indexOf('</body>')>=0)files.push({path:'index.html',content:c.replace('</body>','<label>Payment note<input name="pnote" placeholder="Payment note"></label>\n</body>')})});
