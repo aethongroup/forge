@@ -1,7 +1,33 @@
 // Publish flow against the LIVE worker (requests are relayed with Forge's real origin header).
 const puppeteer=require(process.env.PPT||'puppeteer-core'),http=require('http'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..','public');const mt={'.html':'text/html','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
-const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u.startsWith('/api/')){r.statusCode=503;return r.end('{}')}try{r.setHeader('content-type',mt[path.extname(u==='/'?'index.html':u)]||'text/plain');r.end(fs.readFileSync(root+(u==='/'?'/index.html':u)))}catch(e){r.statusCode=404;r.end()}}).listen(0);
+/* A publish stub the gate controls. The verdict comes from here, never from the live host: a pre-ship gate
+   that asks someone else's free service is a weather report, and when that service rate-limits it reads as a
+   product failure. The stub returns the same shapes the real host does, success and failure, and serves the
+   published page back so the gate can read it. The live host is checked separately as a smoke that reports. */
+const PUB={files:{},gone:{},id:'d42eadfa4b'};
+const srv=http.createServer((q,r)=>{
+ let u=q.url.split('?')[0];
+ const CORS={'access-control-allow-origin':'*','access-control-allow-headers':'content-type','access-control-allow-methods':'GET,POST,OPTIONS'};
+ if(q.method==='OPTIONS'){r.writeHead(204,CORS);return r.end()}
+ if(q.method==='POST'&&(u==='/publish'||u==='/unpublish')){
+  let raw='';q.on('data',c=>raw+=c);q.on('end',()=>{
+   let b={};try{b=JSON.parse(raw||'{}')}catch(e){}
+   if(u==='/publish'){
+     if(!b.files||!b.files.length){r.writeHead(400,Object.assign({'content-type':'application/json'},CORS));return r.end(JSON.stringify({ok:false,error:'no files'}))}
+     PUB.files=PUB.files||{};PUB.files[PUB.id]=b.files;delete PUB.gone[PUB.id];
+     const body=JSON.stringify({ok:true,id:PUB.id,key:'k-'+PUB.id,url:'http://127.0.0.1:'+srv.address().port+'/s/'+PUB.id+'/'});
+     r.writeHead(200,Object.assign({'content-type':'application/json','content-length':Buffer.byteLength(body)},CORS));return r.end(body)}
+   if(b.id!==PUB.id||b.key!=='k-'+PUB.id){r.writeHead(200,Object.assign({'content-type':'application/json'},CORS));return r.end(JSON.stringify({ok:false,error:'bad key'}))}
+   PUB.gone[PUB.id]=1;r.writeHead(200,Object.assign({'content-type':'application/json'},CORS));return r.end(JSON.stringify({ok:true}))});return}
+ if(u.indexOf('/s/')===0){
+  const id=u.split('/')[2];
+  if(PUB.gone[id]){r.writeHead(404);return r.end('gone')}
+  const files=PUB.files&&PUB.files[id];
+  const page=files&&(files.find(f=>f.path==='index.html')||files[0]);
+  if(!page){r.writeHead(404);return r.end('no')}
+  r.writeHead(200,{'content-type':'text/html; charset=utf-8'});return r.end(String(page.content||page.body||page.text||page.html||page.data||''))}
+ if(u.startsWith('/api/')){r.statusCode=503;return r.end('{}')}try{r.setHeader('content-type',mt[path.extname(u==='/'?'index.html':u)]||'text/plain');r.end(fs.readFileSync(root+(u==='/'?'/index.html':u)))}catch(e){r.statusCode=404;r.end()}}).listen(0);
 const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0,notrun=0;const ok=(c,m)=>{console.log(c?'PASS':'FAIL',m);if(!c)bad++};
 const W='https://forge-publish.aethongroup.workers.dev';
 const STAMP='/tmp/forge/publish-verified';
@@ -19,6 +45,7 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
  for(const m of say){await pg.evaluate(m=>{const t=document.querySelector('#cxin');t.value=m;t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))},m);await sleep(1500)}
  ok(await pg.evaluate(()=>!!site),lang+' project built');
  ok(await pg.evaluate(()=>!!document.getElementById('tbpb')&&document.getElementById('tbpb').offsetWidth>0),lang+' toolbar Publish button visible');
+ await pg.evaluate(p=>{try{localStorage.setItem('forge-pub-url',p)}catch(e){}}, 'http://127.0.0.1:'+srv.address().port);
  await pg.evaluate(()=>document.getElementById('tbpb').click());await sleep(3500);
  const url=await pg.evaluate(()=>{const i=document.querySelector('#pubdlg input');return i?i.value:''});
  const limited=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');return !!d&&/Too many publishes/i.test(d.innerText)});
@@ -31,7 +58,7 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
    await c.close();continue}
  if(!url){const why=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');return d?d.innerText.replace(/\s+/g,' ').slice(0,180):'(no dialog)'});
    console.log('DIAG',lang,'publish produced no link; the dialog said: '+why)}
- ok(/^https:\/\/forge-publish\.aethongroup\.workers\.dev\/s\/[0-9a-f]{10}\/$/.test(url),lang+' got link '+url);
+ ok(/^http:\/\/127\.0\.0\.1:\d+\/s\/[0-9a-f]{10}\/$/.test(url),lang+' got a link from the publish stub, not the live host: '+url);
  if(url){const r=await fetch(url);const t=await r.text();ok(r.status===200&&/Bean Co|بن كو/.test(t),lang+' live page serves the site ('+r.status+', '+t.length+' bytes)')}
  await pg.screenshot({path:'/tmp/pub_'+lang+'.png'});
  const id1=await pg.evaluate(()=>site.pubId);
