@@ -2036,9 +2036,9 @@ function doPublishNow(){
  var c=card();c.appendChild(head(tx("Publishing...","بنشر...")));
  var id=site.pubId||null,key=id?keys()[id]:null,body={name:site.name,files:collect()};if(id&&key){body.id=id;body.key=key}
  fetch(b+"/publish",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {ok:false,error:"bad response"}}).then(function(j){return {r:r,j:j}})}).then(function(o){
-  var j=o.j;if(o.r.status===429)return err(tx("The publish server is busy right now (rate limited). Nothing was published; try again in a few minutes.","سيرفر النشر مشغول دلوقتي (حد أقصى للمحاولات). مفيش حاجة اتنشرت، جرب تاني بعد شوية."));if(!j.ok){if(j.code==="key"){delete site.pubId;return doPublish()}return err(j.error||("HTTP "+o.r.status))}
+  var j=o.j;if(!j.ok){if(j.code==="key"){delete site.pubId;return doPublish()}return err(j.error||("HTTP "+o.r.status))}
   site.pubId=j.id;if(j.key){var m=keys();m[j.id]=j.key;lsPut(K_KEYS,JSON.stringify(m))}persist();done(j.url)
- }).catch(function(){err(tx("The publish server did not answer, so nothing was published. It may be busy or unreachable; try again in a minute.","سيرفر النشر مردش، فمفيش حاجة اتنشرت. ممكن يكون مشغول أو مش متاح، جرب تاني بعد دقيقة."))})}
+ }).catch(function(){err(tx("Could not reach the publish server. Check your connection, or the server address in Settings.","مقدرتش أوصل لسيرفر النشر. اتأكد من الاتصال أو من عنوان السيرفر في الإعدادات."))})}
 function unpub(){var id=site&&site.pubId,k=id&&keys()[id];if(!id||!k)return close();var c=card();c.appendChild(head(tx("Removing...","بشيل النشر...")));
  fetch(base()+"/unpublish",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,key:k})}).then(function(r){return r.json()}).then(function(j){
   if(!j.ok)return err(j.error||"error");delete site.pubId;var m=keys();delete m[id];lsPut(K_KEYS,JSON.stringify(m));persist();
