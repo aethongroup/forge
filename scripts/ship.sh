@@ -31,6 +31,9 @@ GATE_SLOW=${GATE_SLOW:-240}
 gate_budget(){ case "$*" in *check-fitrow*|*check-scroll*|*check-app-triggers*|*check-perms-real*) echo "$GATE_SLOW";; *) echo "$GATE_TIMEOUT";; esac; }
 run(){ local secs; secs=$(gate_budget "$*"); echo "---- $* (budget ${secs}s)"; timeout "$secs" "$@"; local rc=$?
   if [ "$rc" = "124" ] || [ "$rc" = "137" ]; then echo "GATE TIMED OUT: $* (budget ${secs}s) - not red, not green: give it its own call or raise GATE_TIMEOUT"; FAILED=1; return; fi
+  # 78 is "this gate did not run" (a rate-limited service it depends on). It is neither red nor green and it
+  # blocks the ship, and it is written down so no later reader takes tonight's build for fully gated.
+  if [ "$rc" = "78" ]; then echo "GATE NOT RUN: $* - the gate did not exercise its subject; the ship is blocked and this build is not fully gated"; echo "$*" >> /tmp/forge/gate-notrun; FAILED=1; return; fi
   if [ "$rc" != "0" ]; then if allowed "$*"; then echo "GATE RED, ALLOWED BY ALLOW_RED: $*"; RED_NOTE="${RED_NOTE:-}$* ;"; else echo "GATE FAILED: $*"; FAILED=1; fi; fi; }
 if [ "${1:-}" = "--gates-a" ]; then
   run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-lang-detect.js

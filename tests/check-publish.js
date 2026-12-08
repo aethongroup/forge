@@ -2,7 +2,7 @@
 const puppeteer=require(process.env.PPT||'puppeteer-core'),http=require('http'),fs=require('fs'),path=require('path');
 const root=path.join(__dirname,'..','public');const mt={'.html':'text/html','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u.startsWith('/api/')){r.statusCode=503;return r.end('{}')}try{r.setHeader('content-type',mt[path.extname(u==='/'?'index.html':u)]||'text/plain');r.end(fs.readFileSync(root+(u==='/'?'/index.html':u)))}catch(e){r.statusCode=404;r.end()}}).listen(0);
-const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(c,m)=>{console.log(c?'PASS':'FAIL',m);if(!c)bad++};
+const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0,notrun=0;const ok=(c,m)=>{console.log(c?'PASS':'FAIL',m);if(!c)bad++};
 const W='https://forge-publish.aethongroup.workers.dev';
 const STAMP='/tmp/forge/publish-verified';
 const readStamp=()=>{try{return JSON.parse(fs.readFileSync(STAMP,'utf8'))}catch(e){return null}};
@@ -23,9 +23,14 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
  const url=await pg.evaluate(()=>{const i=document.querySelector('#pubdlg input');return i?i.value:''});
  const limited=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');return !!d&&/Too many publishes/i.test(d.innerText)});
  if(limited){const age=stampAge();const stale=age===null||age>24;
-   if(stale){ok(false,lang+' publish could not be verified and the last real verification is '+(age===null?'missing':age+'h old')+', over the 24h budget: the publish path has not been exercised, so this is a failure, not a skip')}
-   else{console.log('SKIP',lang,'publish returned the worker rate limit; last real verification was '+age+'h ago, inside the 24h budget')}
+   /* A rate limit is not a pass and not a failure: it is this gate not having run. It must never read
+      green, whatever the age of the last real verification, because a green tick would claim the publish
+      path was exercised when it was not. Exit 78 is the "not run" code the pipeline recognises. */
+   notrun++;console.log('NOT RUN',lang,'the publish host answered its rate limit, so the publish path was not exercised'
+     +(age===null?' (no earlier real verification recorded)':' (last real verification '+age+'h ago)'));
    await c.close();continue}
+ if(!url){const why=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');return d?d.innerText.replace(/\s+/g,' ').slice(0,180):'(no dialog)'});
+   console.log('DIAG',lang,'publish produced no link; the dialog said: '+why)}
  ok(/^https:\/\/forge-publish\.aethongroup\.workers\.dev\/s\/[0-9a-f]{10}\/$/.test(url),lang+' got link '+url);
  if(url){const r=await fetch(url);const t=await r.text();ok(r.status===200&&/Bean Co|بن كو/.test(t),lang+' live page serves the site ('+r.status+', '+t.length+' bytes)')}
  await pg.screenshot({path:'/tmp/pub_'+lang+'.png'});
@@ -61,4 +66,5 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
  ok(errs.length===0,lang+' no JS errors '+errs.join('|'));await c.close()}
 await b.close();srv.close();
 if(!bad){try{fs.writeFileSync(STAMP,JSON.stringify({at:Date.now(),by:'check-publish'}))}catch(e){}}
-console.log(bad?bad+' FAILED':'PUBLISH CHECKS PASSED');process.exit(bad?1:0)})();
+console.log(bad?bad+' FAILED':'PUBLISH CHECKS PASSED');if(notrun&&!bad){console.log('PUBLISH GATE NOT RUN: the publish host rate-limited every attempt ('+notrun+' language(s)); this build is not fully gated');process.exit(78)}
+process.exit(bad?1:0)})();
