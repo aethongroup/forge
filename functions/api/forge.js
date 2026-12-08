@@ -1,4 +1,5 @@
 import {H,limit,llmP,parseJSON} from "../_llm.js";
+import {formsWithoutHandoff} from "./_forms.js";
 // Forge main brain: free-form request (Arabic or English) -> complete static project (multi-page site or working app).
 const SYS=`You are Forge, the builder inside DATUM Forge. You turn what the user writes into a real, complete, working static website or web app. You think like a senior front-end developer and a careful product designer.
 
@@ -23,7 +24,7 @@ OUTPUT QUALITY
 - Data features (no server exists, say so honestly): keep data in localStorage, and for any app that stores user data add Export and Import buttons (JSON file download via Blob and a file input read with FileReader) and CSV export where tabular. Add a Print button with @media print styles when useful. Never claim accounts, sync or a real database.
 - When editing an existing project, keep the same design language, ids and storage keys so saved data keeps working, and fix bugs you notice in the touched files.
 - Use only semantic HTML, CSS and vanilla JS. NO external resources of any kind: no CDNs, web fonts, remote images, remote scripts, analytics, iframes, fetch/XMLHttpRequest/WebSocket calls. For visuals use CSS gradients, inline SVG and emoji. If the user attached images they are listed under ASSETS with their paths (for example assets/photo.jpg): use them with exactly that path when the user asks, or when they clearly fit (logo, hero, gallery).
-- A contact form must not pretend to send anything: make it open the visitor's mail app with a mailto: link or show the phone/WhatsApp link, using only contact details the user gave.
+- Every form that collects a person's details - contact, order, booking, enrollment, seat reservation - must end in a handoff the visitor can complete: a mailto: draft, or a wa.me link that carries what they typed. Never show a thank-you, a "we will contact you", or a "saved" line when nothing actually left the page; the success line says the message is ready to send, not sent. If the user gave a phone or WhatsApp number, the link opens that number's chat (https://wa.me/<digits>?text=...); with no number the link is https://wa.me/?text=... which opens a contact picker, so the page must not promise a reply.
 
 HONESTY (strict)
 - Never invent facts about the user's business: no made-up phone numbers, emails, addresses, opening hours, prices, years in business, customer counts, awards, testimonials, team names or reviews. Writing a good headline, descriptions and generic section text from what the user said is fine.
@@ -92,9 +93,21 @@ export async function onRequestPost({request,env,waitUntil}){
       out.push({path:f.path,content:c});
     });
     const del=o.del.filter(p=>OK_PATH.test(p)).slice(0,12);
+    // Enforced, not just asked for: a form with no handoff is a message the visitor thinks they sent.
+    let badForms=formsWithoutHandoff(out);
+    if(badForms.length){
+      const fix="FIX REQUIRED: these files collect a person's details in a form but nothing they type can leave the page: "+badForms.join(", ")+". Rewrite each of those files complete, so every form ends in a handoff the visitor can complete (a mailto: draft or a wa.me link carrying what they typed), and remove any thank-you or \"we will contact you\" line that appears when nothing was sent.";
+      try{
+        const r2=await llmP(env,SYS,user+"\n\n"+fix,{maxTokens:24000,tmo:100000,think:"low"},b.provider==="muse"?"muse":"gemini");
+        const o2=parseOut(r2.text),fixed={};
+        o2.files.forEach(f=>{if(!OK_PATH.test(f.path))return;const c=clean(f);if(c==null||c==="unsafe")return;fixed[f.path]=c});
+        out.forEach(f=>{if(fixed[f.path])f.content=fixed[f.path]});
+        badForms=formsWithoutHandoff(out);
+      }catch(e){}
+    }
     if(!out.length&&!del.length)return (JSON.stringify({error:"empty",reply:o.reply.slice(0,400)}));
     const arr=a=>a.map(x=>String(x).slice(0,200)).slice(0,8);
-    return (JSON.stringify({title:o.title.slice(0,60),reply:o.reply.slice(0,500),assumptions:arr(o.assume),missing:arr(o.missing),files:out,delete:del,dropped,via:r.via}));
+    return (JSON.stringify({title:o.title.slice(0,60),reply:o.reply.slice(0,500),assumptions:arr(o.assume),missing:arr(o.missing),files:out,delete:del,dropped,unfixedForms:badForms,via:r.via}));
   }catch(e){return '{"error":"fail"}'}};
   const ts=new TransformStream(),w=ts.writable.getWriter(),enc=new TextEncoder();
   const hb=setInterval(()=>{w.write(enc.encode(" ")).catch(()=>{})},4000);
