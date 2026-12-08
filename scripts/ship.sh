@@ -174,8 +174,10 @@ fi
 echo "staged tree matches the gated tree: $STAGED_HASH"
 echo "cache version: $NEW (staged)"
 cd "$STAGE" || exit 1
-CLOUDFLARE_API_TOKEN=$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password) \
-CLOUDFLARE_ACCOUNT_ID=958e5017e0e74e6858938ea978382ae9 \
+# On a runner the token comes from the workflow's secret; on the sandbox it comes from the vault. Never typed,
+# never in the repo, and the same line works in both places.
+CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password 2>/dev/null)} \
+CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-958e5017e0e74e6858938ea978382ae9} \
 npx wrangler pages deploy public --project-name aethonforge --commit-dirty=true || { echo "DEPLOY FAILED"; exit 1; }
 sleep 6
 LIVE=$(curl -s "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9]*' | head -1)

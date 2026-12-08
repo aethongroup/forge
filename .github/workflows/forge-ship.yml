@@ -1,0 +1,75 @@
+name: FORGE ship
+
+# The ship used to run as a detached process in a sandbox, and a sandbox restart killed it mid-chain three
+# times in one night. The runner is not the sandbox: one job runs the gates, the hash probe, the staging and
+# the deploy, so nothing outside the job can cut the chain in half and leave a half-gated build behind.
+#
+# The three invocations are the script's own design, not a split invented here: --gates-a and --gates-b each
+# stamp the tree they gated, and the last one refuses to deploy unless both stamps match the tree it is about
+# to stage. Run them in one job so the stamps and the deploy are on the same tree and the same runner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Deploy after the gates pass. Unchecked runs the gates only.'
+        type: boolean
+        default: false
+
+concurrency:
+  group: forge-ship
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PPT: ${{ github.workspace }}/node_modules/puppeteer-core
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Chrome and the driver the gates launch
+        run: |
+          set -eu
+          node -v
+          if [ -x /usr/bin/google-chrome ]; then echo "chrome: $(/usr/bin/google-chrome --version)"; else echo "NO CHROME at /usr/bin/google-chrome - the browser gates hardcode that path"; fi
+          npm install --no-audit --no-fund --no-save puppeteer-core@23
+          test -d "$PPT" || { echo "puppeteer-core did not install where the gates look for it"; exit 1; }
+
+      - name: Ship
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+          # the gates load the app from this server; half A needs it and does not start one, half B starts
+          # its own and will find the port taken, which is the same thing that happens on the sandbox
+          ( cd public && python3 -m http.server 8099 --bind 127.0.0.1 > /tmp/srv.log 2>&1 & )
+          sleep 2
+          curl -sf -o /dev/null http://127.0.0.1:8099/ || { echo "the local server did not come up"; exit 1; }
+          # post-deploy checks run from a checkout and write a zip to /downloads; on a runner both have to exist
+          mkdir -p /downloads /tmp/forge
+          cp -r "$GITHUB_WORKSPACE" /tmp/forge/site-preview
+          bash scripts/ship.sh --gates-a 2>&1 | tee -a /tmp/ship.log
+          bash scripts/ship.sh --gates-b 2>&1 | tee -a /tmp/ship.log
+          if [ "${{ inputs.deploy }}" = "true" ]; then
+            bash scripts/ship.sh 2>&1 | tee -a /tmp/ship.log
+          else
+            echo "gates only: deploy was not requested, so nothing was staged or uploaded"
+          fi
+
+      - name: Ship log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ship-log
+          path: /tmp/ship.log
+          if-no-files-found: warn
