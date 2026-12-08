@@ -109,7 +109,23 @@ echo "both gate halves passed on this exact tree: $NOW_HASH"
 if [ -f "$STAMP_RED" ] && [ "$(cut -d" " -f1 "$STAMP_RED")" = "$NOW_HASH" ]; then
   echo "SHIPPING WITH AN ALLOWED RED GATE: $(cut -d" " -f2- "$STAMP_RED")"
 fi
-CUR=$(grep -o 'forge-v[0-9]*' public/sw.js | head -1); N=$(( ${CUR#forge-v} + 1 )); NEW="forge-v$N"
+CUR=$(grep -o 'forge-v[0-9]*' public/sw.js | head -1); CUR_N=${CUR#forge-v}
+# The cache counter has to move forward, and this is checked against live rather than trusted. It was silently
+# ten builds behind once (tree at v121, live at v132), so the bump produced v122 and the build id stopped meaning
+# "which build is live" - the same class as a splash hold nobody can see. Refuse, and print both numbers.
+LIVE_ID=$(curl -sf --max-time 10 "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9]*' | head -1 || true)
+if [ -z "$LIVE_ID" ]; then
+  echo "WARNING: could not read the live build id, so the cache counter was not checked against it."
+else
+  LIVE_N=${LIVE_ID#forge-v}
+  if [ "$CUR_N" -lt "$LIVE_N" ]; then
+    echo "SHIP BLOCKED: the tree's cache counter is $CUR but live is $LIVE_ID."
+    echo "A counter below live makes the next build id a number that no longer means newer. Set public/sw.js to $LIVE_ID (and the build meta to match), then ship."
+    exit 1
+  fi
+  echo "cache counter: tree $CUR vs live $LIVE_ID, so the bump moves forward"
+fi
+N=$(( CUR_N + 1 )); NEW="forge-v$N"
 sed -i "s/$CUR/$NEW/" public/sw.js || { echo "could not bump $CUR"; exit 1; }
 # the build stamp is written from the build id, never typed: one source, the same one the cache name uses
 sed -i "s|<meta name=\"build\" content=\"[^\"]*\">|<meta name=\"build\" content=\"$NEW\">|" public/index.html || { echo "could not write the build stamp"; exit 1; }
