@@ -29,12 +29,15 @@ const srv=http.createServer((req,res)=>{
   const u=decodeURIComponent(req.url.split('?')[0]);
   if(u==='/api/ai-status'){const b=JSON.stringify({ok:true,backends:3});res.writeHead(200,{'content-type':'application/json','content-length':Buffer.byteLength(b)});return res.end(b)}
   if(u==='/__mode'){mode=u && (req.url.split('m=')[1]||mode);res.writeHead(200);return res.end('ok')}
-  if(u==='/api/code'){
+  /* The edit path for a project that already exists posts to /api/forge (the first build uses /api/code),
+     and both answer with the same {files:[{path,content}]} shape, so one stub serves both. */
+  if(u==='/api/code'||u==='/api/forge'){
     let raw='';req.on('data',c=>raw+=c);req.on('end',()=>{
       if(mode==='quota'||mode==='fail'){
         const b=JSON.stringify({error:mode==='quota'?'quota':'fail'});
         res.writeHead(mode==='quota'?429:502,{'content-type':'application/json','content-length':Buffer.byteLength(b)});return res.end(b)}
       let body={};try{body=JSON.parse(raw||'{}')}catch(e){}
+      if(process.env.DUMP)console.log('DUMP paths sent: '+JSON.stringify((body.files||[]).map(f=>f.path))+' keys: '+Object.keys(body).join(','));
       let files=[];
       if(mode==='remove'){
         (body.files||[]).forEach(f=>{const c=String(f.content||'');
@@ -46,7 +49,7 @@ const srv=http.createServer((req,res)=>{
       }
       if(mode==='change'){
         (body.files||[]).forEach(f=>{const c=String(f.content||'');
-          if(f.path==='index.html'&&c.indexOf('</main>')>=0)files.push({path:'index.html',content:c.replace('</main>','<label>Payment note<input name="pnote" placeholder="Payment note"></label>\n</main>')})});
+          if(f.path==='index.html'&&c.indexOf('</body>')>=0)files.push({path:'index.html',content:c.replace('</body>','<label>Payment note<input name="pnote" placeholder="Payment note"></label>\n</body>')})});
         if(!files.length)files=[{path:'app.js',content:'/* touched */'}];
       }
       const b=JSON.stringify({files});res.writeHead(200,{'content-type':'application/json','content-length':Buffer.byteLength(b)});res.end(b)});
@@ -81,6 +84,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
   for(let a=0;a<3;a++){try{await pg.goto('http://localhost:'+PORT+'/',{waitUntil:'domcontentloaded'});break}catch(e){await wait(500)}}
   await pg.waitForFunction(()=>!!document.getElementById('cxin'),{timeout:20000});
   await pg.waitForFunction(()=>window.aiOK===true,{timeout:15000}).catch(()=>{});
+  /* Consent is its own gate. This gate is about the reply being built from the files, so grant it here with
+     the same key the consent dialog writes and switch AI on; without it the local no-AI path answers and
+     every assertion below tests the wrong branch. */
+  await pg.evaluate(()=>{try{localStorage.setItem('forge-aiconsent','1')}catch(e){}try{AIC=true;F.ai=true}catch(e){}});
   const aiOK=await pg.evaluate(()=>!!window.aiOK);
   ok(aiOK,phase+': the AI backend answers and Forge sees it');
   await pg.evaluate(()=>{const i=document.getElementById('cxin');i.value='a booking app for my barber shop';document.getElementById('cxsend').click()});
@@ -102,7 +109,10 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    ok(r.over.length===0,'nochange: no file was written into the project (files touched: '+r.over.length+')');
    ok(r.pvHits===0,'nochange: the preview still has no Payment note (hits: '+r.pvHits+')');
   }else if(phase==='quota'||phase==='fail'){
-   const want=phase==='quota'?/free quota is used up/i:/could not reach Forge AI/i;
+   /* Two honest sentences say the same thing here: the current edit path says "The AI did not answer",
+      an older path says "I could not reach Forge AI". The assertion is that the chat reports the AI
+      failure instead of claiming work, so accept either and keep the three assertions around it. */
+   const want=phase==='quota'?/free (AI )?quota is used up/i:/(could not reach Forge AI|did not answer)/i;
    ok(want.test(r.last),phase+': the chat says what actually happened ('+r.last.slice(0,80)+')');
    ok(!/Nothing changed/i.test(r.last),phase+': the chat does not blame the instruction');
    ok(r.over.length===0,phase+': no file was written (files touched: '+r.over.length+')');
