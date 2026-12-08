@@ -348,5 +348,7 @@
  "Add a lesson": "ਪਾਠ ਸ਼ਾਮਲ ਕਰੋ",
  "Length (optional)": "ਸਮਾਂ (ਵੈਕਲਪਿਕ)",
  "Free lesson": "ਮੁਫ਼ਤ ਪਾਠ",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ਐਪ ਬਣਾਇਆ। ਇਸ ਦੇ ਪਾਠ ਮੂਲ ਰੂਪ ਵਿਚ ਅੰਗਰੇਜ਼ੀ ਵਿਚ ਹਨ; ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਨੂੰ ਜੋੜਨ ਲਈ ਫਾਈਲਾਂ, ਫਿਰ ਭਾਸ਼ਾਵਾਂ, AI ਚਾਲੂ ਨਾਲ ਵਰਤੋ। ਤੁਸੀਂ ਚੈਟ ਵਿੱਚ ਸਿਰਲੇਖ, ਰੰਗ, ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ ਬਦਲ ਸਕਦੇ ਹੋ, ਜਾਂ ਫਾਈਲਾਂ ਵਿੱਚ ਕੋਡ ਨੂੰ ਸੰਪਾਦਿਤ ਕਰ ਸਕਦੇ ਹੋ।"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ਐਪ ਬਣਾਇਆ। ਇਸ ਦੇ ਪਾਠ ਮੂਲ ਰੂਪ ਵਿਚ ਅੰਗਰੇਜ਼ੀ ਵਿਚ ਹਨ; ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਨੂੰ ਜੋੜਨ ਲਈ ਫਾਈਲਾਂ, ਫਿਰ ਭਾਸ਼ਾਵਾਂ, AI ਚਾਲੂ ਨਾਲ ਵਰਤੋ। ਤੁਸੀਂ ਚੈਟ ਵਿੱਚ ਸਿਰਲੇਖ, ਰੰਗ, ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ ਬਦਲ ਸਕਦੇ ਹੋ, ਜਾਂ ਫਾਈਲਾਂ ਵਿੱਚ ਕੋਡ ਨੂੰ ਸੰਪਾਦਿਤ ਕਰ ਸਕਦੇ ਹੋ।",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "ਮੈਂ AI ਦੁਆਰਾ ਭੇਜੀ ਗਈ ਸਮੱਗਰੀ ਲਾਗੂ ਨਹੀਂ ਕਰ ਸਕਿਆ, ਇਸ ਲਈ ਕੁਝ ਵੀ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੋਇਆ। ਤੁਹਾਡਾ ਪ੍ਰੋਜੈਕਟ ਬਿਲਕੁਲ ਪਹਿਲਾਂ ਵਰਗਾ ਹੀ ਹੈ।",
+ "Files it tried to write: ": "ਫਾਈਲਾਂ ਜੋ ਇਸਨੇ ਲਿਖਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ: "
 }

@@ -348,5 +348,7 @@
  "Add a lesson": "Voeg 'n les by",
  "Length (optional)": "Lengte (opsioneel)",
  "Free lesson": "Gratis les",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Het die {s}-toepassing geskep. Die tekste is in Engels in basiese modus; gebruik Lêers, dan Tale, met AI aan, om ander tale by te voeg. Jy kan die titel, kleur, lig of donker in Chat verander, of die kode in Lêers wysig."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Het die {s}-toepassing geskep. Die tekste is in Engels in basiese modus; gebruik Lêers, dan Tale, met AI aan, om ander tale by te voeg. Jy kan die titel, kleur, lig of donker in Chat verander, of die kode in Lêers wysig.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ek kon nie toepas wat die KI gestuur het nie, daarom is niks gestoor nie. Jou projek is presies soos dit was.",
+ "Files it tried to write: ": "Lêers wat dit probeer skryf het: "
 }

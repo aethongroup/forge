@@ -348,5 +348,7 @@
  "Add a lesson": "Dodaj lekciju",
  "Length (optional)": "Trajanje (opcionalno)",
  "Free lesson": "Besplatna lekcija",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Kreirao aplikaciju {s}. Njegovi tekstovi su na engleskom u osnovnom modu; koristite Files, a zatim Languages, sa uključenom AI, da dodate druge jezike. Možete promijeniti naslov, boju, svijetlo ili tamno u Chatu ili urediti kod u Datotekama."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Kreirao aplikaciju {s}. Njegovi tekstovi su na engleskom u osnovnom modu; koristite Files, a zatim Languages, sa uključenom AI, da dodate druge jezike. Možete promijeniti naslov, boju, svijetlo ili tamno u Chatu ili urediti kod u Datotekama.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Nisam mogao primijeniti ono što je AI poslao, pa ništa nije sačuvano. Vaš projekat je tačno onakav kakav je bio.",
+ "Files it tried to write: ": "Datoteke koje je pokušao zapisati: "
 }

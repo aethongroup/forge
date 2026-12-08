@@ -348,5 +348,7 @@
  "Add a lesson": "Ajoute yon leson",
  "Length (optional)": "Dire (opsyonèl)",
  "Free lesson": "Leson gratis",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Kreye aplikasyon {s} la. Tèks li yo an angle nan mòd debaz; itilize Files, Lè sa a, Lang, ak AI sou, pou ajoute lòt lang. Ou ka chanje tit la, koulè, limyè oswa nwa nan Chat, oswa modifye kòd la nan Files."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Kreye aplikasyon {s} la. Tèks li yo an angle nan mòd debaz; itilize Files, Lè sa a, Lang, ak AI sou, pou ajoute lòt lang. Ou ka chanje tit la, koulè, limyè oswa nwa nan Chat, oswa modifye kòd la nan Files.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Mwen pa t ka aplike sa AI a te voye a, sa fè anyen pa te anregistre. Pwojè ou a rete egzakteman jan l te ye a.",
+ "Files it tried to write: ": "Fichye li te eseye ekri yo: "
 }

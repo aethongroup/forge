@@ -348,5 +348,7 @@
  "Add a lesson": "Shto një mësim",
  "Length (optional)": "Kohëzgjatja (opsionale)",
  "Free lesson": "Mësim falas",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Krijoi aplikacionin {s}. Tekstet e tij janë në gjuhën angleze në modalitetin bazë; përdorni Files, pastaj Languages, me AI të aktivizuar, për të shtuar gjuhë të tjera. Mund të ndryshoni titullin, ngjyrën, dritën ose errësirën në Chat, ose modifikoni kodin në Files."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Krijoi aplikacionin {s}. Tekstet e tij janë në gjuhën angleze në modalitetin bazë; përdorni Files, pastaj Languages, me AI të aktivizuar, për të shtuar gjuhë të tjera. Mund të ndryshoni titullin, ngjyrën, dritën ose errësirën në Chat, ose modifikoni kodin në Files.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Nuk munda të zbatoja atë që dërgoi AI, kështu që asgjë nuk u ruajt. Projekti juaj është saktësisht siç ishte.",
+ "Files it tried to write: ": "Skedarët që u përpoq të shkruante: "
 }

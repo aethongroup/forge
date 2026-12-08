@@ -348,5 +348,7 @@
  "Add a lesson": "გაკვეთილის დამატება",
  "Length (optional)": "ხანგრძლივობა (არასავალდებულო)",
  "Free lesson": "უფასო გაკვეთილი",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "შექმნა {s} აპი. მისი ტექსტები არის ინგლისურ ენაზე საბაზისო რეჟიმში; გამოიყენეთ ფაილები, შემდეგ ენები, AI ჩართულით, სხვა ენების დასამატებლად. შეგიძლიათ შეცვალოთ სათაური, ფერი, ღია ან მუქი ჩატში, ან შეცვალოთ კოდი ფაილებში."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "შექმნა {s} აპი. მისი ტექსტები არის ინგლისურ ენაზე საბაზისო რეჟიმში; გამოიყენეთ ფაილები, შემდეგ ენები, AI ჩართულით, სხვა ენების დასამატებლად. შეგიძლიათ შეცვალოთ სათაური, ფერი, ღია ან მუქი ჩატში, ან შეცვალოთ კოდი ფაილებში.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI-ის მიერ გამოგზავნილის გამოყენება ვერ მოხერხდა, ამიტომ არაფერი შენახულა. თქვენი პროექტი უცვლელია.",
+ "Files it tried to write: ": "ფაილები, რომელთა ჩაწერაც სცადა: "
 }

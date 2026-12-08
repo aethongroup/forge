@@ -348,5 +348,7 @@
  "Add a lesson": "Pievienot nodarbību",
  "Length (optional)": "Ilgums (neobligāts)",
  "Free lesson": "Bezmaksas nodarbība",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Izveidoja lietotni {s}. Tās teksti ir angļu valodā pamata režīmā; izmantojiet Faili, pēc tam Valodas ar ieslēgtu AI, lai pievienotu citas valodas. Varat mainīt nosaukumu, krāsu, gaišo vai tumšo tērzēšanā vai rediģēt kodu programmā Faili."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Izveidoja lietotni {s}. Tās teksti ir angļu valodā pamata režīmā; izmantojiet Faili, pēc tam Valodas ar ieslēgtu AI, lai pievienotu citas valodas. Varat mainīt nosaukumu, krāsu, gaišo vai tumšo tērzēšanā vai rediģēt kodu programmā Faili.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Neizdevās lietot MI nosūtīto, tāpēc nekas netika saglabāts. Jūsu projekts ir palicis nemainīgs.",
+ "Files it tried to write: ": "Faili, kurus tas mēģināja ierakstīt: "
 }

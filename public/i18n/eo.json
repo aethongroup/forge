@@ -348,5 +348,7 @@
  "Add a lesson": "Aldoni lecionon",
  "Length (optional)": "Daŭro (laŭvola)",
  "Free lesson": "Senpaga leciono",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Kreis la apon {s}. Ĝiaj tekstoj estas en la angla en baza reĝimo; uzu Dosieroj, tiam Lingvoj, kun AI aktiva, por aldoni aliajn lingvojn. Vi povas ŝanĝi la titolon, koloron, lumon aŭ mallumon en Babilejo, aŭ redakti la kodon en Dosieroj."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Kreis la apon {s}. Ĝiaj tekstoj estas en la angla en baza reĝimo; uzu Dosieroj, tiam Lingvoj, kun AI aktiva, por aldoni aliajn lingvojn. Vi povas ŝanĝi la titolon, koloron, lumon aŭ mallumon en Babilejo, aŭ redakti la kodon en Dosieroj.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ne eblis apliki tion, kion la AI sendis, do nenio konserviĝis. Via projekto restas ĝuste kia ĝi estis.",
+ "Files it tried to write: ": "Dosieroj, kiujn ĝi provis skribi: "
 }

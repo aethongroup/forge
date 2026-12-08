@@ -348,5 +348,7 @@
  "Add a lesson": "పాఠాన్ని జోడించు",
  "Length (optional)": "వ్యవధి (ఐచ్ఛికం)",
  "Free lesson": "ఉచిత పాఠం",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} యాప్ని రూపొందించారు. దీని గ్రంథాలు ప్రాథమిక రీతిలో ఆంగ్లంలో ఉన్నాయి; ఇతర భాషలను జోడించడానికి AI ఆన్తో ఫైల్లను, ఆపై భాషలను ఉపయోగించండి. మీరు చాట్లో టైటిల్, రంగు, లేత లేదా ముదురు రంగును మార్చవచ్చు లేదా ఫైల్లలో కోడ్ని సవరించవచ్చు."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} యాప్ని రూపొందించారు. దీని గ్రంథాలు ప్రాథమిక రీతిలో ఆంగ్లంలో ఉన్నాయి; ఇతర భాషలను జోడించడానికి AI ఆన్తో ఫైల్లను, ఆపై భాషలను ఉపయోగించండి. మీరు చాట్లో టైటిల్, రంగు, లేత లేదా ముదురు రంగును మార్చవచ్చు లేదా ఫైల్లలో కోడ్ని సవరించవచ్చు.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI పంపినదాన్ని నేను వర్తింపజేయలేకపోయాను, కాబట్టి ఏదీ సేవ్ కాలేదు. మీ ప్రాజెక్ట్ ఉన్నది ఉన్నట్లుగానే ఉంది.",
+ "Files it tried to write: ": "ఇది రాయడానికి ప్రయత్నించిన ఫైళ్లు: "
 }

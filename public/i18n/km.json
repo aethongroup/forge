@@ -348,5 +348,7 @@
  "Add a lesson": "បន្ថែមមេរៀន",
  "Length (optional)": "រយៈពេល (ស្រេចចិត្ត)",
  "Free lesson": "មេរៀនឥតគិតថ្លៃ",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "បានបង្កើតកម្មវិធី {s} ។ អត្ថបទរបស់វាជាភាសាអង់គ្លេសក្នុងទម្រង់មូលដ្ឋាន។ ប្រើឯកសារ បន្ទាប់មកភាសា ដោយបើក AI ដើម្បីបន្ថែមភាសាផ្សេងទៀត។ អ្នកអាចផ្លាស់ប្តូរចំណងជើង ពណ៌ ពន្លឺ ឬងងឹតនៅក្នុង Chat ឬកែសម្រួលកូដនៅក្នុងឯកសារ។"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "បានបង្កើតកម្មវិធី {s} ។ អត្ថបទរបស់វាជាភាសាអង់គ្លេសក្នុងទម្រង់មូលដ្ឋាន។ ប្រើឯកសារ បន្ទាប់មកភាសា ដោយបើក AI ដើម្បីបន្ថែមភាសាផ្សេងទៀត។ អ្នកអាចផ្លាស់ប្តូរចំណងជើង ពណ៌ ពន្លឺ ឬងងឹតនៅក្នុង Chat ឬកែសម្រួលកូដនៅក្នុងឯកសារ។",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "មិនអាចអនុវត្តអ្វីដែល AI បានផ្ញើទេ ដូច្នេះមិនមានអ្វីត្រូវបានរក្សាទុកឡើយ។ គម្រោងរបស់អ្នកគឺនៅដដែល។",
+ "Files it tried to write: ": "ឯកសារដែលវាបានព្យាយាមសរសេរ៖ "
 }

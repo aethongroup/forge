@@ -348,5 +348,7 @@
  "Add a lesson": "Adaugă o lecție",
  "Length (optional)": "Durată (opțional)",
  "Free lesson": "Lecție gratuită",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Am creat aplicația {s}. Textele sale sunt în limba engleză în modul de bază; utilizați Fișiere, apoi Limbi, cu AI activat, pentru a adăuga alte limbi. Puteți schimba titlul, culoarea, lumina sau întuneric în Chat sau editați codul în Fișiere."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Am creat aplicația {s}. Textele sale sunt în limba engleză în modul de bază; utilizați Fișiere, apoi Limbi, cu AI activat, pentru a adăuga alte limbi. Puteți schimba titlul, culoarea, lumina sau întuneric în Chat sau editați codul în Fișiere.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Nu am putut aplica ce a trimis IA, așa că nu s-a salvat nimic. Proiectul tău este exact cum era.",
+ "Files it tried to write: ": "Fișierele pe care a încercat să le scrie: "
 }

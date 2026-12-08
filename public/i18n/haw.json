@@ -348,5 +348,7 @@
  "Add a lesson": "Hoʻohui i kahi haʻawina",
  "Length (optional)": "Lōʻihi (koho)",
  "Free lesson": "Haʻawina manuahi",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Hana ʻia ka polokalamu {s}. Aia kāna mau kikokikona ma ka ʻōlelo Pelekania ma ke ʻano kumu; E hoʻohana i nā faila, a laila Languages, me AI, e hoʻohui i nā ʻōlelo ʻē aʻe. Hiki iā ʻoe ke hoʻololi i ke poʻo inoa, waihoʻoluʻu, māmā a ʻeleʻele paha ma Chat, a i ʻole e hoʻoponopono i ke code ma Files."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Hana ʻia ka polokalamu {s}. Aia kāna mau kikokikona ma ka ʻōlelo Pelekania ma ke ʻano kumu; E hoʻohana i nā faila, a laila Languages, me AI, e hoʻohui i nā ʻōlelo ʻē aʻe. Hiki iā ʻoe ke hoʻololi i ke poʻo inoa, waihoʻoluʻu, māmā a ʻeleʻele paha ma Chat, a i ʻole e hoʻoponopono i ke code ma Files.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "ʻAʻole i hiki ke hoʻohana i nā mea a ka AI i hoʻouna mai ai, no laila ʻaʻohe mea i hoʻōla ʻia. Aia nō kāu polokalamu me ka hualai mua.",
+ "Files it tried to write: ": "Nā waihona i hoʻāʻo ai e kākau: "
 }

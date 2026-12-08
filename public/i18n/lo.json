@@ -350,5 +350,7 @@
  "Add a lesson": "ເພີ່ມບົດຮຽນ",
  "Length (optional)": "ໄລຍະເວລາ (ບໍ່ບັງຄັບ)",
  "Free lesson": "ບົດຮຽນຟຣີ",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "ສ້າງແອັບ {s} ແລ້ວ. ບົດເລື່ອງຂອງມັນແມ່ນພາສາອັງກິດໃນຮູບແບບພື້ນຖານ; ໃຊ້ Files, ຈາກນັ້ນ Languages, ດ້ວຍການເປີດ AI, ເພື່ອເພີ່ມພາສາອື່ນ. ທ່ານສາມາດປ່ຽນຊື່, ສີ, ແສງ ຫຼື ມືດໄດ້ໃນ Chat, ຫຼືແກ້ໄຂລະຫັດໃນ Files."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "ສ້າງແອັບ {s} ແລ້ວ. ບົດເລື່ອງຂອງມັນແມ່ນພາສາອັງກິດໃນຮູບແບບພື້ນຖານ; ໃຊ້ Files, ຈາກນັ້ນ Languages, ດ້ວຍການເປີດ AI, ເພື່ອເພີ່ມພາສາອື່ນ. ທ່ານສາມາດປ່ຽນຊື່, ສີ, ແສງ ຫຼື ມືດໄດ້ໃນ Chat, ຫຼືແກ້ໄຂລະຫັດໃນ Files.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "ບໍ່ສາມາດນຳໃຊ້ສິ່ງທີ່ AI ສົ່ງມາໄດ້, ດັ່ງນັ້ນຈຶ່ງບໍ່ມີຫຍັງຖືກບັນທຶກ. ໂຄງການຂອງທ່ານຍັງຄືເກົ່າ.",
+ "Files it tried to write: ": "ໄຟລ໌ທີ່ພະຍາຍາມຂຽນ: "
 }

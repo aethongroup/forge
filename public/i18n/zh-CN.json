@@ -351,5 +351,7 @@
  "Add a lesson": "添加课时",
  "Length (optional)": "时长（可选）",
  "Free lesson": "免费课时",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "创建了 {s} 应用。其文本在基本模式下为英文；使用“文件”，然后使用“语言”，并启用人工智能来添加其他语言。您可以在聊天中更改标题、颜色、浅色或深色，或在文件中编辑代码。"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "创建了 {s} 应用。其文本在基本模式下为英文；使用“文件”，然后使用“语言”，并启用人工智能来添加其他语言。您可以在聊天中更改标题、颜色、浅色或深色，或在文件中编辑代码。",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "无法应用 AI 发送的内容，因此未保存任何更改。您的项目保持原样。",
+ "Files it tried to write: ": "尝试写入的文件： "
 }

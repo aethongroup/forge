@@ -348,5 +348,7 @@
  "Add a lesson": "Onjezani phunziro",
  "Length (optional)": "Kutalika (mukafuna)",
  "Free lesson": "Phunziro laulere",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Adapanga pulogalamu ya {s}. Zolemba zake zili mu Chingerezi mumayendedwe oyambira; gwiritsani ntchito Mafayilo, kenako Zinenero, ndi AI, kuti muwonjezere zilankhulo zina. Mutha kusintha mutu, mtundu, kuwala kapena mdima mu Chat, kapena kusintha khodi mu Mafayilo."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Adapanga pulogalamu ya {s}. Zolemba zake zili mu Chingerezi mumayendedwe oyambira; gwiritsani ntchito Mafayilo, kenako Zinenero, ndi AI, kuti muwonjezere zilankhulo zina. Mutha kusintha mutu, mtundu, kuwala kapena mdima mu Chat, kapena kusintha khodi mu Mafayilo.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Sinathe kugwiritsa ntchito zomwe AI yatumiza, choncho palibe chomwe chasungidwa. Pulojekiti yanu ili monga momwe yinalili.",
+ "Files it tried to write: ": "Mafayilo omwe yayesera kulemba: "
 }

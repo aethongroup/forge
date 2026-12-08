@@ -348,5 +348,7 @@
  "Add a lesson": "Dugang leksyon",
  "Length (optional)": "Kadugayon (opsyonal)",
  "Free lesson": "Libreng leksyon",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Gihimo ang {s} app. Ang mga teksto niini anaa sa English sa basic mode; gamita ang Files, dayon Languages, nga adunay AI, aron makadugang sa ubang mga pinulongan. Mahimo nimong usbon ang titulo, kolor, kahayag o ngitngit sa Chat, o i-edit ang code sa Files."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Gihimo ang {s} app. Ang mga teksto niini anaa sa English sa basic mode; gamita ang Files, dayon Languages, nga adunay AI, aron makadugang sa ubang mga pinulongan. Mahimo nimong usbon ang titulo, kolor, kahayag o ngitngit sa Chat, o i-edit ang code sa Files.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Wala nako ma-apply ang gipadala sa AI, busa walay na-save. Ang imong proyekto nagpabilin nga sama sa daan.",
+ "Files it tried to write: ": "Mga file nga gisulayan pag-sulat: "
 }

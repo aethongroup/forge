@@ -351,5 +351,7 @@
  "Add a lesson": "Ajouter une leçon",
  "Length (optional)": "Durée (facultatif)",
  "Free lesson": "Leçon gratuite",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Création de l'application {s}. Ses textes sont en anglais en mode basique ; utilisez Fichiers, puis Langues, avec l'IA activée, pour ajouter d'autres langues. Vous pouvez modifier le titre, la couleur, le clair ou le foncé dans Chat, ou modifier le code dans Fichiers."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Création de l'application {s}. Ses textes sont en anglais en mode basique ; utilisez Fichiers, puis Langues, avec l'IA activée, pour ajouter d'autres langues. Vous pouvez modifier le titre, la couleur, le clair ou le foncé dans Chat, ou modifier le code dans Fichiers.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Impossible d'appliquer ce que l'IA a envoyé, rien n'a donc été enregistré. Votre projet est exactement comme avant.",
+ "Files it tried to write: ": "Fichiers qu'elle a essayé d'écrire : "
 }

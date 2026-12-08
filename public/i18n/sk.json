@@ -348,5 +348,7 @@
  "Add a lesson": "Pridať lekciu",
  "Length (optional)": "Dĺžka (voliteľné)",
  "Free lesson": "Lekcia zadarmo",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Vytvorili aplikáciu {s}. Jeho texty sú v základnom režime v angličtine; použite Súbory, potom Jazyky so zapnutou AI a pridajte ďalšie jazyky. V Chate môžete zmeniť názov, farbu, svetlú alebo tmavú farbu alebo upraviť kód v Súboroch."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Vytvorili aplikáciu {s}. Jeho texty sú v základnom režime v angličtine; použite Súbory, potom Jazyky so zapnutou AI a pridajte ďalšie jazyky. V Chate môžete zmeniť názov, farbu, svetlú alebo tmavú farbu alebo upraviť kód v Súboroch.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Nepodarilo sa aplikovať to, čo poslala AI, takže sa nič neuložilo. Váš projekt je v pôvodnom stave.",
+ "Files it tried to write: ": "Súbory, ktoré sa pokúsil zapísať: "
 }

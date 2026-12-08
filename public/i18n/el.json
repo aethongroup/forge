@@ -348,5 +348,7 @@
  "Add a lesson": "Προσθήκη ενότητας",
  "Length (optional)": "Διάρκεια (προαιρετικό)",
  "Free lesson": "Δωρεάν ενότητα",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Δημιούργησε την εφαρμογή {s}. Τα κείμενά του είναι στα αγγλικά σε βασικό τρόπο. χρησιμοποιήστε τα Αρχεία και μετά τις Γλώσσες, με ενεργοποιημένη την τεχνητή νοημοσύνη, για να προσθέσετε άλλες γλώσσες. Μπορείτε να αλλάξετε τον τίτλο, το χρώμα, το ανοιχτό ή το σκούρο στο Chat ή να επεξεργαστείτε τον κώδικα στα Αρχεία."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Δημιούργησε την εφαρμογή {s}. Τα κείμενά του είναι στα αγγλικά σε βασικό τρόπο. χρησιμοποιήστε τα Αρχεία και μετά τις Γλώσσες, με ενεργοποιημένη την τεχνητή νοημοσύνη, για να προσθέσετε άλλες γλώσσες. Μπορείτε να αλλάξετε τον τίτλο, το χρώμα, το ανοιχτό ή το σκούρο στο Chat ή να επεξεργαστείτε τον κώδικα στα Αρχεία.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Δεν ήταν δυνατή η εφαρμογή όσων έστειλε το AI, επομένως δεν αποθηκεύτηκε τίποτα. Το έργο σας είναι όπως ακριβώς ήταν.",
+ "Files it tried to write: ": "Αρχεία που προσπάθησε να γράψει: "
 }

@@ -348,5 +348,7 @@
  "Add a lesson": "Faʻaopopo se lesona",
  "Length (optional)": "Umi (e filifili)",
  "Free lesson": "Lesona e leai se totogi",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Na faia le {s} app. O ana tusitusiga o lo'o i le gagana Peretania i le tulaga masani; fa'aoga Faila, sosoo ai ma Gagana, fa'atasi ai ma AI, e fa'aopoopo ai isi gagana. E mafai ona e suia le ulutala, lanu, malamalama poʻo le pogisa ile Chat, pe faʻasaʻo le code ile Files."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Na faia le {s} app. O ana tusitusiga o lo'o i le gagana Peretania i le tulaga masani; fa'aoga Faila, sosoo ai ma Gagana, fa'atasi ai ma AI, e fa'aopoopo ai isi gagana. E mafai ona e suia le ulutala, lanu, malamalama poʻo le pogisa ile Chat, pe faʻasaʻo le code ile Files.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "E leʻi mafai ona faʻaoga mea na lafo mai e le AI, o lea e leʻi faʻasaoina ai se mea. O lau poloketi o loʻo i ai lava i lona tulaga muamua.",
+ "Files it tried to write: ": "Faila na taumafai e tusi: "
 }

@@ -348,5 +348,7 @@
  "Add a lesson": "Lectionem addere",
  "Length (optional)": "Longitudo (ad libitum)",
  "Free lesson": "Lectio gratuita",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Creavit {s} app. Eius textus sunt Anglice in modo fundamentali; Lima utere, deinde Linguae, cum AI, alias linguas addere. Titulum, colorem, lucem vel obscurum in Chat mutare potes, vel in Tabulariis codicem recensere."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Creavit {s} app. Eius textus sunt Anglice in modo fundamentali; Lima utere, deinde Linguae, cum AI, alias linguas addere. Titulum, colorem, lucem vel obscurum in Chat mutare potes, vel in Tabulariis codicem recensere.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Quod AI misit adhibere non potui, ideo nihil servatum est. Proiectum tuum prorsus ut erat manet.",
+ "Files it tried to write: ": "Fasciculi quos scribere conatus est: "
 }

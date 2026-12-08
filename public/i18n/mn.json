@@ -348,5 +348,7 @@
  "Add a lesson": "Сургалт нэмэх",
  "Length (optional)": "Үргэлжлэх хугацаа (сонголтоор)",
  "Free lesson": "Үнэгүй сургалт",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} програмыг үүсгэсэн. Түүний бичвэрүүд үндсэн горимд англи хэл дээр байна; Бусад хэл нэмэхийн тулд AI асаалттай Files, дараа нь Languages-ийг ашиглана уу. Та Chat-н гарчиг, өнгө, цайвар эсвэл бараан зэргийг өөрчлөх, файлууд дотроос кодыг засах боломжтой."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} програмыг үүсгэсэн. Түүний бичвэрүүд үндсэн горимд англи хэл дээр байна; Бусад хэл нэмэхийн тулд AI асаалттай Files, дараа нь Languages-ийг ашиглана уу. Та Chat-н гарчиг, өнгө, цайвар эсвэл бараан зэргийг өөрчлөх, файлууд дотроос кодыг засах боломжтой.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Хиймэл интеллектээс илгээснийг ашиглаж чадаагүй тул юу ч хадгалагдаагүй. Таны төсөл яг хэвээрээ байна.",
+ "Files it tried to write: ": "Бичихийг оролдсон файлууд: "
 }

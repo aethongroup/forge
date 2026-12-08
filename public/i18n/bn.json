@@ -348,5 +348,7 @@
  "Add a lesson": "পাঠ যোগ করুন",
  "Length (optional)": "দৈর্ঘ্য (ঐচ্ছিক)",
  "Free lesson": "ফ্রি পাঠ",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} অ্যাপ তৈরি করেছে৷ এর পাঠ্যগুলি মৌলিক মোডে ইংরেজিতে; অন্যান্য ভাষা যোগ করতে AI চালু করে Files, তারপর Languages ব্যবহার করুন। আপনি চ্যাটে শিরোনাম, রঙ, হালকা বা অন্ধকার পরিবর্তন করতে পারেন বা ফাইলে কোডটি সম্পাদনা করতে পারেন।"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} অ্যাপ তৈরি করেছে৷ এর পাঠ্যগুলি মৌলিক মোডে ইংরেজিতে; অন্যান্য ভাষা যোগ করতে AI চালু করে Files, তারপর Languages ব্যবহার করুন। আপনি চ্যাটে শিরোনাম, রঙ, হালকা বা অন্ধকার পরিবর্তন করতে পারেন বা ফাইলে কোডটি সম্পাদনা করতে পারেন।",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI যা পাঠিয়েছে তা প্রয়োগ করা যায়নি, তাই কিছুই সংরক্ষিত হয়নি। আপনার প্রজেক্টটি আগের মতোই আছে।",
+ "Files it tried to write: ": "যে ফাইলগুলো লেখার চেষ্টা করা হয়েছিল: "
 }

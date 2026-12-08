@@ -348,5 +348,7 @@
  "Add a lesson": "Dars qo‘shish",
  "Length (optional)": "Davomiyligi (ixtiyoriy)",
  "Free lesson": "Bepul dars",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ilovasini yaratdi. Uning matnlari asosiy rejimda ingliz tilida; Boshqa tillarni qo‘shish uchun AI yoqilgan holda Files, so‘ng Languages-dan foydalaning. Chatda sarlavhani, rangni, ochiq yoki qorong‘ilikni o‘zgartirishingiz yoki Fayllarda kodni tahrirlashingiz mumkin."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ilovasini yaratdi. Uning matnlari asosiy rejimda ingliz tilida; Boshqa tillarni qo‘shish uchun AI yoqilgan holda Files, so‘ng Languages-dan foydalaning. Chatda sarlavhani, rangni, ochiq yoki qorong‘ilikni o‘zgartirishingiz yoki Fayllarda kodni tahrirlashingiz mumkin.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Sun'iy intellekt yuborgan o'zgarishlarni qo'llab bo'lmadi, shuning uchun hech narsa saqlanmadi. Loyihangiz avvalgidek qoldi.",
+ "Files it tried to write: ": "Yozishga harakat qilingan fayllar: "
 }

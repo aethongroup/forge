@@ -348,5 +348,7 @@
  "Add a lesson": "Les toevoegen",
  "Length (optional)": "Lengte (optioneel)",
  "Free lesson": "Gratis les",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "De app {s} gemaakt. De teksten zijn in de basismodus in het Engels; gebruik Bestanden en vervolgens Talen, met AI ingeschakeld, om andere talen toe te voegen. Je kunt de titel, kleur, licht of donker wijzigen in Chat, of de code bewerken in Bestanden."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "De app {s} gemaakt. De teksten zijn in de basismodus in het Engels; gebruik Bestanden en vervolgens Talen, met AI ingeschakeld, om andere talen toe te voegen. Je kunt de titel, kleur, licht of donker wijzigen in Chat, of de code bewerken in Bestanden.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ik kon niet toepassen wat de AI heeft gestuurd, dus er is niets opgeslagen. Je project is nog precies zoals het was.",
+ "Files it tried to write: ": "Bestanden die het probeerde te schrijven: "
 }

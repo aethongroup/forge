@@ -348,5 +348,7 @@
  "Add a lesson": "သင်ခန်းစာထည့်ရန်",
  "Length (optional)": "ကြာချိန် (ရွေးချယ်နိုင်)",
  "Free lesson": "အခမဲ့သင်ခန်းစာ",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} အက်ပ်ကို ဖန်တီးခဲ့သည်။ ၎င်း၏စာသားများသည် အခြေခံမုဒ်တွင် အင်္ဂလိပ်ဘာသာဖြင့် ဖြစ်သည်၊ အခြားဘာသာစကားများထည့်ရန် Files၊ ထို့နောက် Languages၊ AI ကိုဖွင့်ပါ။ Chat တွင် ခေါင်းစဉ်၊ အရောင်၊ အလင်း သို့မဟုတ် အမှောင်ကို ပြောင်းနိုင်သည် သို့မဟုတ် Files တွင် ကုဒ်ကို တည်းဖြတ်နိုင်သည်။"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} အက်ပ်ကို ဖန်တီးခဲ့သည်။ ၎င်း၏စာသားများသည် အခြေခံမုဒ်တွင် အင်္ဂလိပ်ဘာသာဖြင့် ဖြစ်သည်၊ အခြားဘာသာစကားများထည့်ရန် Files၊ ထို့နောက် Languages၊ AI ကိုဖွင့်ပါ။ Chat တွင် ခေါင်းစဉ်၊ အရောင်၊ အလင်း သို့မဟုတ် အမှောင်ကို ပြောင်းနိုင်သည် သို့မဟုတ် Files တွင် ကုဒ်ကို တည်းဖြတ်နိုင်သည်။",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI ပေးပို့သည်များကို မသုံးနိုင်သဖြင့် မည်သည့်အရာမှ မသိမ်းဆည်းရသေးပါ။ သင့်ပရောဂျက်သည် မူလအတိုင်းရှိနေပါသည်။",
+ "Files it tried to write: ": "ရေးသားရန် ကြိုးစားခဲ့သည့် ဖိုင်များ: "
 }

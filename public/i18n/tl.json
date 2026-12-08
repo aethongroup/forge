@@ -348,5 +348,7 @@
  "Add a lesson": "Magdagdag ng aralin",
  "Length (optional)": "Haba (opsyonal)",
  "Free lesson": "Libreng aralin",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Nilikha ang {s} app. Ang mga teksto nito ay nasa English sa basic mode; gumamit ng Files, pagkatapos ay Languages, na may AI, upang magdagdag ng iba pang mga wika. Maaari mong baguhin ang pamagat, kulay, maliwanag o madilim sa Chat, o i-edit ang code sa Files."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Nilikha ang {s} app. Ang mga teksto nito ay nasa English sa basic mode; gumamit ng Files, pagkatapos ay Languages, na may AI, upang magdagdag ng iba pang mga wika. Maaari mong baguhin ang pamagat, kulay, maliwanag o madilim sa Chat, o i-edit ang code sa Files.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Hindi ko nailapat ang ipinadala ng AI, kaya walang na-save. Ang proyekto mo ay katulad pa rin ng dati.",
+ "Files it tried to write: ": "Mga file na sinubukang isulat: "
 }

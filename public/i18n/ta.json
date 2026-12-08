@@ -348,5 +348,7 @@
  "Add a lesson": "பாடத்தைச் சேர்",
  "Length (optional)": "கால அளவு (விருப்பம்)",
  "Free lesson": "இலவசப் பாடம்",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} பயன்பாட்டை உருவாக்கியது. அதன் நூல்கள் அடிப்படை முறையில் ஆங்கிலத்தில் உள்ளன; பிற மொழிகளைச் சேர்க்க, கோப்புகள், பின்னர் மொழிகள், AI இயக்கத்தில் பயன்படுத்தவும். நீங்கள் அரட்டையில் தலைப்பு, நிறம், ஒளி அல்லது இருட்டாக மாற்றலாம் அல்லது கோப்புகளில் குறியீட்டைத் திருத்தலாம்."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} பயன்பாட்டை உருவாக்கியது. அதன் நூல்கள் அடிப்படை முறையில் ஆங்கிலத்தில் உள்ளன; பிற மொழிகளைச் சேர்க்க, கோப்புகள், பின்னர் மொழிகள், AI இயக்கத்தில் பயன்படுத்தவும். நீங்கள் அரட்டையில் தலைப்பு, நிறம், ஒளி அல்லது இருட்டாக மாற்றலாம் அல்லது கோப்புகளில் குறியீட்டைத் திருத்தலாம்.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI அனுப்பியதை என்னால் பயன்படுத்த முடியவில்லை, அதனால் எதுவும் சேமிக்கப்படவில்லை. உங்கள் திட்டம் முன்பு இருந்தபடியே உள்ளது.",
+ "Files it tried to write: ": "இது எழுத முயன்ற கோப்புகள்: "
 }

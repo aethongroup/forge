@@ -348,5 +348,7 @@
  "Add a lesson": "צולייגן אַ שיעור",
  "Length (optional)": "לענג (אָפּציאָנאַל)",
  "Free lesson": "פֿרײַער שיעור",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "באשאפן די {s} אַפּ. די טעקסטן זענען אין ענגליש אין יקערדיק מאָדע; ניצן פילעס, דעמאָלט שפּראַכן, מיט אַי אויף, צו לייגן אנדערע שפּראַכן. איר קענען טוישן דעם טיטל, קאָליר, ליכט אָדער טונקל אין טשאַט, אָדער רעדאַגירן די קאָד אין פילעס."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "באשאפן די {s} אַפּ. די טעקסטן זענען אין ענגליש אין יקערדיק מאָדע; ניצן פילעס, דעמאָלט שפּראַכן, מיט אַי אויף, צו לייגן אנדערע שפּראַכן. איר קענען טוישן דעם טיטל, קאָליר, ליכט אָדער טונקל אין טשאַט, אָדער רעדאַגירן די קאָד אין פילעס.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "איך האב נישט געקענט אנווענדן וואס די AI האט געשיקט, דעריבער איז גארנישט אפגעשפייכלערט געווארן. דיין פראיעקט איז גענוי ווי עס איז געווען.",
+ "Files it tried to write: ": "פיילס וואס עס האט פרובירט צו שרייבן: "
 }

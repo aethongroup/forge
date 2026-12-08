@@ -348,5 +348,7 @@
  "Add a lesson": "Engadir unha lección",
  "Length (optional)": "Duración (opcional)",
  "Free lesson": "Lección de balde",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Creouse a aplicación {s}. Os seus textos están en inglés en modo básico; utiliza Ficheiros, logo Idiomas, coa IA activada, para engadir outros idiomas. Podes cambiar o título, a cor, o claro ou o escuro en Chat ou editar o código en Ficheiros."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Creouse a aplicación {s}. Os seus textos están en inglés en modo básico; utiliza Ficheiros, logo Idiomas, coa IA activada, para engadir outros idiomas. Podes cambiar o título, a cor, o claro ou o escuro en Chat ou editar o código en Ficheiros.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Non puiden aplicar o que enviou a IA, polo que non se gardou nada. O teu proxecto está exactamente como estaba.",
+ "Files it tried to write: ": "Ficheiros que intentou escribir: "
 }

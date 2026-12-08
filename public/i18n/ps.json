@@ -348,5 +348,7 @@
  "Add a lesson": "لوست اضافه کړئ",
  "Length (optional)": "اوږدوالی (اختیاري)",
  "Free lesson": "وړیا لوست",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "د {s} اپلیکیشن جوړ کړ. متنونه یې په انګلیسي کې په بنسټیز حالت کې دي؛ فایلونه وکاروئ، بیا ژبې، د AI سره، د نورو ژبو اضافه کولو لپاره. تاسو کولی شئ په چیٹ کې سرلیک، رنګ، رڼا یا تیاره بدل کړئ، یا په فایلونو کې کوډ ایډیټ کړئ."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "د {s} اپلیکیشن جوړ کړ. متنونه یې په انګلیسي کې په بنسټیز حالت کې دي؛ فایلونه وکاروئ، بیا ژبې، د AI سره، د نورو ژبو اضافه کولو لپاره. تاسو کولی شئ په چیٹ کې سرلیک، رنګ، رڼا یا تیاره بدل کړئ، یا په فایلونو کې کوډ ایډیټ کړئ.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "زه ونه توانېدم هغه څه پلي کړم چې AI لېږلي وو، نو هېڅ شی خوندي نه شو. ستاسو پروژه کټ مټ هغسې ده لکه څنګه چې وه.",
+ "Files it tried to write: ": "هغه فایلونه چې د لیکلو هڅه یې شوې: "
 }

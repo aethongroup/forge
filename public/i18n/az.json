@@ -348,5 +348,7 @@
  "Add a lesson": "Dərs əlavə et",
  "Length (optional)": "Müddət (istəyə bağlı)",
  "Free lesson": "Pulsuz dərs",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} tətbiqini yaratdı. Onun mətnləri əsas rejimdə ingilis dilindədir; digər dilləri əlavə etmək üçün AI aktiv olaraq Faylları, sonra Dilləri istifadə edin. Siz Chat-da başlığı, rəngi, açıq və ya qaranlığı dəyişə və ya Fayllarda kodu redaktə edə bilərsiniz."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} tətbiqini yaratdı. Onun mətnləri əsas rejimdə ingilis dilindədir; digər dilləri əlavə etmək üçün AI aktiv olaraq Faylları, sonra Dilləri istifadə edin. Siz Chat-da başlığı, rəngi, açıq və ya qaranlığı dəyişə və ya Fayllarda kodu redaktə edə bilərsiniz.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Sİ-nin göndərdiyini tətbiq edə bilmədim, buna görə heç nə saxlanılmadı. Layihəniz dəqiq olduğu kimidir.",
+ "Files it tried to write: ": "Yazmağa çalışdığı fayllar: "
 }

@@ -348,5 +348,7 @@
  "Add a lesson": "Pridėti pamoką",
  "Length (optional)": "Trukmė (neprivaloma)",
  "Free lesson": "Nemokama pamoka",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Sukūrė {s} programą. Jo tekstai yra anglų kalba pagrindiniu režimu; naudokite Failai, tada Kalbos su įjungtu AI, kad pridėtumėte kitų kalbų. Programoje „Chat“ galite pakeisti pavadinimą, spalvą, šviesiai arba tamsiai arba redaguoti kodą „Failai“."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Sukūrė {s} programą. Jo tekstai yra anglų kalba pagrindiniu režimu; naudokite Failai, tada Kalbos su įjungtu AI, kad pridėtumėte kitų kalbų. Programoje „Chat“ galite pakeisti pavadinimą, spalvą, šviesiai arba tamsiai arba redaguoti kodą „Failai“.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Nepavyko pritaikyti to, ką atsiuntė DI, todėl nieko neišsaugota. Jūsų projektas liko toks pat, koks buvo.",
+ "Files it tried to write: ": "Failai, kuriuos bandyta įrašyti: "
 }

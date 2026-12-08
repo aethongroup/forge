@@ -348,5 +348,7 @@
  "Add a lesson": "Ավելացնել դաս",
  "Length (optional)": "Տևողություն (ըստ ցանկության)",
  "Free lesson": "Անվճար դաս",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ստեղծել է {s} հավելվածը: Նրա տեքստերը հիմնական ռեժիմով անգլերեն են. այլ լեզուներ ավելացնելու համար օգտագործեք Ֆայլեր, այնուհետև Լեզուներ, միացված AI-ով: Դուք կարող եք փոխել վերնագիրը, գույնը, բաց կամ մուգ գույնը Chat-ում կամ խմբագրել կոդը Ֆայլերում:"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ստեղծել է {s} հավելվածը: Նրա տեքստերը հիմնական ռեժիմով անգլերեն են. այլ լեզուներ ավելացնելու համար օգտագործեք Ֆայլեր, այնուհետև Լեզուներ, միացված AI-ով: Դուք կարող եք փոխել վերնագիրը, գույնը, բաց կամ մուգ գույնը Chat-ում կամ խմբագրել կոդը Ֆայլերում:",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Չհաջողվեց կիրառել AI-ի ուղարկածը, ուստի ոչինչ չպահպանվեց։ Ձեր նախագիծը մնացել է ճիշտ այնպես, ինչպես կար։",
+ "Files it tried to write: ": "Ֆայլեր, որոնք փորձում էր գրել. "
 }

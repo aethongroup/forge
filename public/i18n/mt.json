@@ -348,5 +348,7 @@
  "Add a lesson": "Żid lezzjoni",
  "Length (optional)": "Tul (mhux obbligatorju)",
  "Free lesson": "Lezzjoni b'xejn",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ħoloq l-app {s}. It-testi tiegħu huma bl-Ingliż fil-modalità bażika; uża Fajls, imbagħad Lingwi, bl-AI mixgħula, biex iżżid lingwi oħra. Tista' tibdel it-titlu, il-kulur, id-dawl jew id-dlam fiċ-Chat, jew teditja l-kodiċi fil-Fajls."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ħoloq l-app {s}. It-testi tiegħu huma bl-Ingliż fil-modalità bażika; uża Fajls, imbagħad Lingwi, bl-AI mixgħula, biex iżżid lingwi oħra. Tista' tibdel it-titlu, il-kulur, id-dawl jew id-dlam fiċ-Chat, jew teditja l-kodiċi fil-Fajls.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ma stajtx napplika dak li bagħat l-AI, għalhekk xejn ma ġie ssejvjat. Il-proġett tiegħek huwa eżattament kif kien.",
+ "Files it tried to write: ": "Fajls li pprova jikteb: "
 }

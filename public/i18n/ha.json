@@ -348,5 +348,7 @@
  "Add a lesson": "Ƙara darasi",
  "Length (optional)": "Tsawon lokaci (na zaɓi)",
  "Free lesson": "Darasin kyauta",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ƙirƙiri {s} app. Rubuce-rubucensa suna cikin Turanci a yanayin asali; yi amfani da Fayiloli, sannan Harsuna, tare da AI a kunne, don ƙara wasu harsuna. Kuna iya canza take, launi, haske ko duhu a cikin Taɗi, ko shirya lambar a cikin Fayiloli."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ƙirƙiri {s} app. Rubuce-rubucensa suna cikin Turanci a yanayin asali; yi amfani da Fayiloli, sannan Harsuna, tare da AI a kunne, don ƙara wasu harsuna. Kuna iya canza take, launi, haske ko duhu a cikin Taɗi, ko shirya lambar a cikin Fayiloli.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ban iya amfani da abin da AI ya aiko ba, saboda haka ba a adana komai ba. Aikin naku yana nan kamar yadda yake.",
+ "Files it tried to write: ": "Fayilolin da ya yi ƙoƙarin rubutawa: "
 }

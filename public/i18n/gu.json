@@ -348,5 +348,7 @@
  "Add a lesson": "પાઠ ઉમેરો",
  "Length (optional)": "અવધિ (વૈકલ્પિક)",
  "Free lesson": "મફત પાઠ",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ઍપ બનાવી. તેના પાઠો મૂળભૂત મોડમાં અંગ્રેજીમાં છે; અન્ય ભાષાઓ ઉમેરવા માટે AI ચાલુ સાથે ફાઇલો, પછી ભાષાઓનો ઉપયોગ કરો. તમે ચેટમાં શીર્ષક, રંગ, આછો અથવા ઘાટો બદલી શકો છો અથવા ફાઇલમાં કોડને સંપાદિત કરી શકો છો."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ઍપ બનાવી. તેના પાઠો મૂળભૂત મોડમાં અંગ્રેજીમાં છે; અન્ય ભાષાઓ ઉમેરવા માટે AI ચાલુ સાથે ફાઇલો, પછી ભાષાઓનો ઉપયોગ કરો. તમે ચેટમાં શીર્ષક, રંગ, આછો અથવા ઘાટો બદલી શકો છો અથવા ફાઇલમાં કોડને સંપાદિત કરી શકો છો.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI એ જે મોકલ્યું તે હું લાગુ કરી શક્યો નથી, તેથી કંઈપણ સેવ થયું નથી. તમારો પ્રોજેક્ટ બિલકુલ પહેલા જેવો જ છે.",
+ "Files it tried to write: ": "તેણે લખવાનો પ્રયાસ કરેલ ફાઇલો: "
 }

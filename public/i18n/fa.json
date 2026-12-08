@@ -351,5 +351,7 @@
  "Add a lesson": "افزودن درس",
  "Length (optional)": "مدت (اختیاری)",
  "Free lesson": "درس رایگان",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "برنامه {s} را ایجاد کرد. متون آن به زبان انگلیسی در حالت اولیه هستند. از Files و سپس Languages با هوش مصنوعی برای افزودن زبان های دیگر استفاده کنید. میتوانید عنوان، رنگ، روشن یا تیره را در چت تغییر دهید یا کد را در فایلها ویرایش کنید."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "برنامه {s} را ایجاد کرد. متون آن به زبان انگلیسی در حالت اولیه هستند. از Files و سپس Languages با هوش مصنوعی برای افزودن زبان های دیگر استفاده کنید. میتوانید عنوان، رنگ، روشن یا تیره را در چت تغییر دهید یا کد را در فایلها ویرایش کنید.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "نتوانستم آنچه را که هوش مصنوعی فرستاد اعمال کنم، بنابراین چیزی ذخیره نشد. پروژه شما دقیقاً همان‌طور که بود باقی مانده است.",
+ "Files it tried to write: ": "فایل‌هایی که سعی در نوشتن آن‌ها داشت: "
 }

@@ -348,5 +348,7 @@
  "Add a lesson": "เพิ่มบทเรียน",
  "Length (optional)": "ความยาว (ไม่บังคับ)",
  "Free lesson": "บทเรียนฟรี",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "สร้างแอป {s} ข้อความเป็นภาษาอังกฤษในโหมดพื้นฐาน ใช้ไฟล์ จากนั้นใช้ภาษา โดยเปิด AI เพื่อเพิ่มภาษาอื่นๆ คุณสามารถเปลี่ยนชื่อ สี สว่างหรือมืดได้ใน Chat หรือแก้ไขโค้ดใน Files"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "สร้างแอป {s} ข้อความเป็นภาษาอังกฤษในโหมดพื้นฐาน ใช้ไฟล์ จากนั้นใช้ภาษา โดยเปิด AI เพื่อเพิ่มภาษาอื่นๆ คุณสามารถเปลี่ยนชื่อ สี สว่างหรือมืดได้ใน Chat หรือแก้ไขโค้ดใน Files",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "ไม่สามารถใช้สิ่งที่ AI ส่งมาได้ จึงไม่มีการบันทึกใดๆ โปรเจกต์ของคุณยังคงเดิมทุกประการ",
+ "Files it tried to write: ": "ไฟล์ที่พยายามเขียน: "
 }

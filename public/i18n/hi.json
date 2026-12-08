@@ -351,5 +351,7 @@
  "Add a lesson": "पाठ जोड़ें",
  "Length (optional)": "अवधि (वैकल्पिक)",
  "Free lesson": "मुफ़्त पाठ",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ऐप बनाया गया. इसके पाठ मूल रूप में अंग्रेजी में हैं; अन्य भाषाओं को जोड़ने के लिए AI चालू करके फ़ाइलें, फिर भाषाओं का उपयोग करें। आप चैट में शीर्षक, रंग, हल्का या गहरा बदल सकते हैं, या फ़ाइलों में कोड संपादित कर सकते हैं।"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ऐप बनाया गया. इसके पाठ मूल रूप में अंग्रेजी में हैं; अन्य भाषाओं को जोड़ने के लिए AI चालू करके फ़ाइलें, फिर भाषाओं का उपयोग करें। आप चैट में शीर्षक, रंग, हल्का या गहरा बदल सकते हैं, या फ़ाइलों में कोड संपादित कर सकते हैं।",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI ने जो भेजा मैं उसे लागू नहीं कर सका, इसलिए कुछ भी सहेजा नहीं गया। आपका प्रोजेक्ट बिल्कुल वैसा ही है जैसा था।",
+ "Files it tried to write: ": "फ़ाइलें जिन्हें लिखने का प्रयास किया गया था: "
 }

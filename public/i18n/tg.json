@@ -348,5 +348,7 @@
  "Add a lesson": "Илова кардани дарс",
  "Length (optional)": "Муддат (ихтиёрӣ)",
  "Free lesson": "Дарси ройгон",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Барномаи {s}-ро офарид. Матнҳои он ба забони англисӣ дар ҳолати асосӣ мебошанд; Барои илова кардани забонҳои дигар, файлҳо ва баъд забонҳоро бо AI фаъол истифода баред. Шумо метавонед дар Чат унвон, ранг, равшан ё торикро тағир диҳед ё кодро дар Файлҳо таҳрир кунед."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Барномаи {s}-ро офарид. Матнҳои он ба забони англисӣ дар ҳолати асосӣ мебошанд; Барои илова кардани забонҳои дигар, файлҳо ва баъд забонҳоро бо AI фаъол истифода баред. Шумо метавонед дар Чат унвон, ранг, равшан ё торикро тағир диҳед ё кодро дар Файлҳо таҳрир кунед.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ман натавонистам он чизеро, ки AI фиристод, татбиқ кунам, бинобар ин чизе захира нашуд. Лоиҳаи шумо ба монанди пештара аст.",
+ "Files it tried to write: ": "Файлҳое, ки он кӯшиши навиштан кард: "
 }

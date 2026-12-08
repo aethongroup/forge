@@ -348,5 +348,7 @@
  "Add a lesson": "Engeza isifundo",
  "Length (optional)": "Ubude (ongakukhetha)",
  "Free lesson": "Isifundo samahhala",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Udale uhlelo lokusebenza lwe-{s}. Imibhalo yayo ibhalwe ngesiNgisi ngendlela eyisisekelo; sebenzisa Amafayela, bese Izilimi, ne-AI ivuliwe, ukuze wengeze ezinye izilimi. Ungashintsha isihloko, umbala, ukukhanya noma kumnyama ku-Chat, noma uhlele ikhodi kokuthi Amafayela."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Udale uhlelo lokusebenza lwe-{s}. Imibhalo yayo ibhalwe ngesiNgisi ngendlela eyisisekelo; sebenzisa Amafayela, bese Izilimi, ne-AI ivuliwe, ukuze wengeze ezinye izilimi. Ungashintsha isihloko, umbala, ukukhanya noma kumnyama ku-Chat, noma uhlele ikhodi kokuthi Amafayela.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Angikwazanga ukusebenzisa okuthunyelwe i-AI, ngakho-ke akukho okugciniwe. Iphrojekthi yakho injengoba yayinjalo.",
+ "Files it tried to write: ": "Amafayela azame ukuwabhala: "
 }

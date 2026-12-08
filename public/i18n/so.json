@@ -348,5 +348,7 @@
  "Add a lesson": "Ku dar cashar",
  "Length (optional)": "Muddo (ikhtiyaari)",
  "Free lesson": "Cashar bilaash ah",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Wuxuu sameeyay abka {s} Qoraalladeedu waxay ku qoran yihiin Ingiriis qaab aasaasi ah; isticmaal Files, ka dibna Luqadaha, oo AI shid, si aad ugu darto luqado kale. Waxaad ku beddeli kartaa cinwaanka, midabka, iftiinka ama mugdiga Chat, ama aad wax ka beddeli kartaa koodka Faylasha."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Wuxuu sameeyay abka {s} Qoraalladeedu waxay ku qoran yihiin Ingiriis qaab aasaasi ah; isticmaal Files, ka dibna Luqadaha, oo AI shid, si aad ugu darto luqado kale. Waxaad ku beddeli kartaa cinwaanka, midabka, iftiinka ama mugdiga Chat, ama aad wax ka beddeli kartaa koodka Faylasha.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ma karin inaan meelmariyo wixii ay AI soo dirtay, marka waxba ma kaydsamin. Mashruucaagu waa sida uu ahaa.",
+ "Files it tried to write: ": "Faylasha ay isku dayday inay qorto: "
 }

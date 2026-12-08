@@ -348,5 +348,7 @@
  "Add a lesson": "Dersek zêde bike",
  "Length (optional)": "Dirêjahî (bijarte)",
  "Free lesson": "Dersa belaş",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Sepana {s} çêkir. Nivîsên wê bi îngilîzî di moda bingehîn de ne; Pelên, paşê Zimanan, bi AI-ê re, bikar bînin da ku zimanên din zêde bikin. Hûn dikarin di Chat-ê de sernav, reng, ronahî an tarî biguherînin, an jî kodê di Pelan de biguherînin."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Sepana {s} çêkir. Nivîsên wê bi îngilîzî di moda bingehîn de ne; Pelên, paşê Zimanan, bi AI-ê re, bikar bînin da ku zimanên din zêde bikin. Hûn dikarin di Chat-ê de sernav, reng, ronahî an tarî biguherînin, an jî kodê di Pelan de biguherînin.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Min nekarî tiştê ku AIyê şand bisepînim, lewma tiştek nehat tomar kirin. Projeya we tam wekî berê ye.",
+ "Files it tried to write: ": "Pelên ku hewl da binivîse: "
 }

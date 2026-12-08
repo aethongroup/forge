@@ -348,5 +348,7 @@
  "Add a lesson": "Tambah pelajaran",
  "Length (optional)": "Tempoh (pilihan)",
  "Free lesson": "Pelajaran percuma",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Mencipta apl {s}. Teksnya dalam bahasa Inggeris dalam mod asas; gunakan Fail, kemudian Bahasa, dengan AI dihidupkan, untuk menambah bahasa lain. Anda boleh menukar tajuk, warna, terang atau gelap dalam Sembang atau edit kod dalam Fail."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Mencipta apl {s}. Teksnya dalam bahasa Inggeris dalam mod asas; gunakan Fail, kemudian Bahasa, dengan AI dihidupkan, untuk menambah bahasa lain. Anda boleh menukar tajuk, warna, terang atau gelap dalam Sembang atau edit kod dalam Fail.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Saya tidak dapat mengaplikasikan apa yang dihantar oleh AI, jadi tiada apa yang disimpan. Projek anda kekal seperti asal.",
+ "Files it tried to write: ": "Fail yang cuba ditulis: "
 }

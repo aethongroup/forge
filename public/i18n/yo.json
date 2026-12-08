@@ -348,5 +348,7 @@
  "Add a lesson": "Ṣàfikún ẹ̀kọ́",
  "Length (optional)": "Gígùn (àṣàyàn)",
  "Free lesson": "Ẹ̀kọ́ ọ̀fẹ́",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ṣẹda ohun elo {s}. Awọn ọrọ rẹ wa ni Gẹẹsi ni ipo ipilẹ; lo Awọn faili, lẹhinna Awọn ede, pẹlu AI lori, lati ṣafikun awọn ede miiran. O le yi akọle pada, awọ, ina tabi dudu ni Wiregbe, tabi ṣatunkọ koodu ni Awọn faili."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ṣẹda ohun elo {s}. Awọn ọrọ rẹ wa ni Gẹẹsi ni ipo ipilẹ; lo Awọn faili, lẹhinna Awọn ede, pẹlu AI lori, lati ṣafikun awọn ede miiran. O le yi akọle pada, awọ, ina tabi dudu ni Wiregbe, tabi ṣatunkọ koodu ni Awọn faili.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "N kò le lo ohun tí AI rán, nítorí náà kò sí ohun tí a pamọ́. Àkànṣe rẹ wà gẹ́gẹ́ bí ó ṣe wà.",
+ "Files it tried to write: ": "Àwọn fayìlì tí ó gbìyànjú láti kọ: "
 }

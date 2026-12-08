@@ -351,5 +351,7 @@
  "Add a lesson": "Добавить урок",
  "Length (optional)": "Длительность (необязательно)",
  "Free lesson": "Бесплатный урок",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Создано приложение {s}. Его тексты на английском языке в базовом режиме; используйте «Файлы», затем «Языки» с включенным AI, чтобы добавить другие языки. Вы можете изменить заголовок, цвет, светлый или тёмный цвет в Чате или отредактировать код в Файлах."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Создано приложение {s}. Его тексты на английском языке в базовом режиме; используйте «Файлы», затем «Языки» с включенным AI, чтобы добавить другие языки. Вы можете изменить заголовок, цвет, светлый или тёмный цвет в Чате или отредактировать код в Файлах.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Не удалось применить данные от ИИ, поэтому ничего не сохранено. Ваш проект остался без изменений.",
+ "Files it tried to write: ": "Файлы, которые пытался записать: "
 }

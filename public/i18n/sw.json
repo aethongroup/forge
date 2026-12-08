@@ -348,5 +348,7 @@
  "Add a lesson": "Ongeza somo",
  "Length (optional)": "Urefu (hiari)",
  "Free lesson": "Somo la bure",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Aliunda programu ya {s}. Maandishi yake yapo kwa Kiingereza katika hali ya msingi; tumia Faili, kisha Lugha, na AI imewashwa, ili kuongeza lugha zingine. Unaweza kubadilisha kichwa, rangi, mwanga au giza kwenye Chat, au uhariri msimbo katika Faili."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Aliunda programu ya {s}. Maandishi yake yapo kwa Kiingereza katika hali ya msingi; tumia Faili, kisha Lugha, na AI imewashwa, ili kuongeza lugha zingine. Unaweza kubadilisha kichwa, rangi, mwanga au giza kwenye Chat, au uhariri msimbo katika Faili.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Sikuweza kutumia kilichotumwa na AI, kwa hivyo hakuna kilichohifadhiwa. Mradi wako uko kama ulivyokuwa.",
+ "Files it tried to write: ": "Faili ilizojaribu kuandika: "
 }

@@ -348,5 +348,7 @@
  "Add a lesson": "Lisää oppitunti",
  "Length (optional)": "Kesto (valinnainen)",
  "Free lesson": "Ilmainen oppitunti",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Loi sovelluksen {s}. Sen tekstit ovat englanninkielisiä perustilassa; Lisää muita kieliä käyttämällä Tiedostot ja sitten Kielet, kun tekoäly on käytössä. Voit muuttaa otsikkoa, väriä, vaaleaa tai tummaa Chatissa tai muokata koodia Tiedostoissa."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Loi sovelluksen {s}. Sen tekstit ovat englanninkielisiä perustilassa; Lisää muita kieliä käyttämällä Tiedostot ja sitten Kielet, kun tekoäly on käytössä. Voit muuttaa otsikkoa, väriä, vaaleaa tai tummaa Chatissa tai muokata koodia Tiedostoissa.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Tekoälyn lähettämiä muutoksia ei voitu toteuttaa, joten mitään ei tallennettu. Projektisi on täysin ennallaan.",
+ "Files it tried to write: ": "Tiedostot, joita yritettiin kirjoittaa: "
 }

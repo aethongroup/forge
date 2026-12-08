@@ -348,5 +348,7 @@
  "Add a lesson": "Les tafoegje",
  "Length (optional)": "Doer (opsjoneel)",
  "Free lesson": "Fergees les",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "De app {s} makke. De teksten binne yn it Ingelsk yn basismodus; brûk Triemmen, dan Talen, mei AI oan, om oare talen ta te foegjen. Jo kinne de titel, kleur, ljocht of tsjuster yn Chat feroarje, of de koade yn Triemen bewurkje."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "De app {s} makke. De teksten binne yn it Ingelsk yn basismodus; brûk Triemmen, dan Talen, mei AI oan, om oare talen ta te foegjen. Jo kinne de titel, kleur, ljocht of tsjuster yn Chat feroarje, of de koade yn Triemen bewurkje.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ik koe net tapasse wat de AI stjoerd hat, dus er is neat opslein. Jo projekt is noch krekt sa't it wie.",
+ "Files it tried to write: ": "Triemmen dy't it besocht te skriuwen: "
 }

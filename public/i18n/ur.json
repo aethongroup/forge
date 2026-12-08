@@ -351,5 +351,7 @@
  "Add a lesson": "سبق شامل کریں",
  "Length (optional)": "دورانیہ (اختیاری)",
  "Free lesson": "مفت سبق",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ایپ بنائی۔ اس کی عبارتیں بنیادی موڈ میں انگریزی میں ہیں۔ دوسری زبانیں شامل کرنے کے لیے فائلز، پھر زبانیں، AI آن کے ساتھ استعمال کریں۔ آپ چیٹ میں عنوان، رنگ، روشنی یا گہرا تبدیل کر سکتے ہیں، یا فائلز میں کوڈ میں ترمیم کر سکتے ہیں۔"
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ایپ بنائی۔ اس کی عبارتیں بنیادی موڈ میں انگریزی میں ہیں۔ دوسری زبانیں شامل کرنے کے لیے فائلز، پھر زبانیں، AI آن کے ساتھ استعمال کریں۔ آپ چیٹ میں عنوان، رنگ، روشنی یا گہرا تبدیل کر سکتے ہیں، یا فائلز میں کوڈ میں ترمیم کر سکتے ہیں۔",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI کی طرف سے بھیجی گئی تبدیلیاں لاگو نہیں ہو سکیں، اس لیے کچھ بھی محفوظ نہیں ہوا۔ آپ کا پروجیکٹ بالکل پہلے جیسا ہے۔",
+ "Files it tried to write: ": "وہ فائلیں جنہیں لکھنے کی کوشش کی گئی: "
 }

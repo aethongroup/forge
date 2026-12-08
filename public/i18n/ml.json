@@ -348,5 +348,7 @@
  "Add a lesson": "ഒരു പാഠം ചേർക്കുക",
  "Length (optional)": "ദൈർഘ്യം (ഓപ്ഷണൽ)",
  "Free lesson": "സൗജന്യ പാഠം",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ആപ്പ് സൃഷ്ടിച്ചു. അതിൻ്റെ പാഠങ്ങൾ അടിസ്ഥാന മോഡിൽ ഇംഗ്ലീഷിലാണ്; മറ്റ് ഭാഷകൾ ചേർക്കാൻ AI ഓണുള്ള ഫയലുകളും തുടർന്ന് ഭാഷകളും ഉപയോഗിക്കുക. നിങ്ങൾക്ക് ചാറ്റിൽ ശീർഷകം, നിറം, വെളിച്ചം അല്ലെങ്കിൽ ഇരുണ്ടത് എന്നിവ മാറ്റാം അല്ലെങ്കിൽ ഫയലുകളിൽ കോഡ് എഡിറ്റ് ചെയ്യാം."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ആപ്പ് സൃഷ്ടിച്ചു. അതിൻ്റെ പാഠങ്ങൾ അടിസ്ഥാന മോഡിൽ ഇംഗ്ലീഷിലാണ്; മറ്റ് ഭാഷകൾ ചേർക്കാൻ AI ഓണുള്ള ഫയലുകളും തുടർന്ന് ഭാഷകളും ഉപയോഗിക്കുക. നിങ്ങൾക്ക് ചാറ്റിൽ ശീർഷകം, നിറം, വെളിച്ചം അല്ലെങ്കിൽ ഇരുണ്ടത് എന്നിവ മാറ്റാം അല്ലെങ്കിൽ ഫയലുകളിൽ കോഡ് എഡിറ്റ് ചെയ്യാം.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI അയച്ചത് പ്രയോഗിക്കാൻ കഴിഞ്ഞില്ല, അതിനാൽ ഒന്നും സംരക്ഷിച്ചിട്ടില്ല. നിങ്ങളുടെ പ്രോജക്റ്റ് മുമ്പത്തെപ്പോലെ തന്നെയാണ്.",
+ "Files it tried to write: ": "എഴുതാൻ ശ്രമിച്ച ഫയലുകൾ: "
 }

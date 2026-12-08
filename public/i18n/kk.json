@@ -348,5 +348,7 @@
  "Add a lesson": "Сабақ қосу",
  "Length (optional)": "Ұзақтығы (міндетті емес)",
  "Free lesson": "Тегін сабақ",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} қолданбасын жасады. Оның мәтіндері негізгі режимде ағылшын тілінде; Басқа тілдерді қосу үшін AI қосулы «Файлдарды», содан кейін Тілдерді пайдаланыңыз. Chat қолданбасында тақырыпты, түсін, ашық немесе күңгірт өзгертуге немесе файлдардағы кодты өңдеуге болады."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} қолданбасын жасады. Оның мәтіндері негізгі режимде ағылшын тілінде; Басқа тілдерді қосу үшін AI қосулы «Файлдарды», содан кейін Тілдерді пайдаланыңыз. Chat қолданбасында тақырыпты, түсін, ашық немесе күңгірт өзгертуге немесе файлдардағы кодты өңдеуге болады.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "ЖИ жіберген өзгерістерді қолдану мүмкін болмады, сондықтан ештеңе сақталмады. Жобаңыз бұрынғы қалпында қалды.",
+ "Files it tried to write: ": "Жазуға әрекет жасалған файлдар: "
 }

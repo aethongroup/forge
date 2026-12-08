@@ -348,5 +348,7 @@
  "Add a lesson": "Yongeza isifundo",
  "Length (optional)": "Ubude (ongakhethiweyo)",
  "Free lesson": "Isifundo simahla",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Yenze i- {s} app. Imibhalo yayo ibhalwe ngesiNgesi kwimowudi esisiseko; sebenzisa iiFayile, emva koko iiLwimi, kunye ne-AI kwi, ukongeza ezinye iilwimi. Ungasitshintsha isihloko, umbala, ukukhanya okanye kumnyama kwiNcoko, okanye uhlele ikhowudi kwiiFayile."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Yenze i- {s} app. Imibhalo yayo ibhalwe ngesiNgesi kwimowudi esisiseko; sebenzisa iiFayile, emva koko iiLwimi, kunye ne-AI kwi, ukongeza ezinye iilwimi. Ungasitshintsha isihloko, umbala, ukukhanya okanye kumnyama kwiNcoko, okanye uhlele ikhowudi kwiiFayile.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Khange ndikwazi ukuyosebenzisa okuthunyelwe yi-AI, ngoko akukho nto igciniweyo. Iprojekthi yakho isekwangendlela eyayiyiyo.",
+ "Files it tried to write: ": "Iifayile ezetraye ukuzibhala: "
 }

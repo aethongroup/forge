@@ -350,5 +350,7 @@
  "Add a lesson": "පාඩමක් එකතු කරන්න",
  "Length (optional)": "කාලය (අත්‍යවශ්‍ය නොවේ)",
  "Free lesson": "නොමිලේ පාඩම",
- "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} යෙදුම සාදන ලදී. එහි පාඨ මූලික මාදිලියේ ඉංග්රීසියෙන් ඇත; වෙනත් භාෂා එකතු කිරීමට AI ක්රියාත්මක කර ඇති ගොනු, පසුව භාෂා භාවිතා කරන්න. ඔබට කතාබස් තුළ මාතෘකාව, වර්ණය, ආලෝකය හෝ අඳුර වෙනස් කළ හැකිය, නැතහොත් ගොනු තුළ කේතය සංස්කරණය කළ හැකිය."
+ "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} යෙදුම සාදන ලදී. එහි පාඨ මූලික මාදිලියේ ඉංග්රීසියෙන් ඇත; වෙනත් භාෂා එකතු කිරීමට AI ක්රියාත්මක කර ඇති ගොනු, පසුව භාෂා භාවිතා කරන්න. ඔබට කතාබස් තුළ මාතෘකාව, වර්ණය, ආලෝකය හෝ අඳුර වෙනස් කළ හැකිය, නැතහොත් ගොනු තුළ කේතය සංස්කරණය කළ හැකිය.",
+ "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI මඟින් එවන ලද දේ යෙදීමට නොහැකි වූ බැවින් කිසිවක් සුරැකුණේ නැත. ඔබගේ ව්‍යාපෘතිය තිබූ ලෙසම පවතී.",
+ "Files it tried to write: ": "ලියන්නට උත්සාහ කළ ගොනු: "
 }
