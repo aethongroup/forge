@@ -25,7 +25,7 @@ tree_hash(){ { find public functions -type f ! -name sw.js ! -name index.html -p
 allowed(){ [ -n "$ALLOW_RED" ] || return 1; for a in $ALLOW_RED; do case "$*" in *"$a"*) return 0;; esac; done; return 1; }
 run(){ echo "---- $*"; "$@" || { if allowed "$*"; then echo "GATE RED, ALLOWED BY ALLOW_RED: $*"; RED_NOTE="${RED_NOTE:-}$* ;"; else echo "GATE FAILED: $*"; FAILED=1; fi; }; }
 if [ "${1:-}" = "--gates-a" ]; then
-  run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-lang-detect.js
+  run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-lang-detect.js
   run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-open-mark.js
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed."; exit 1; fi
   tree_hash > "$STAMP_A"; echo "half A passed and stamped: $(cat "$STAMP_A")"
