@@ -75,3 +75,6 @@ jobs:
           name: ship-log
           path: /tmp/ship.log
           if-no-files-found: warn
+          # the org's artifact storage was full, which cost us the log of the first red run; a few days is
+          # all anyone debugs, and the repo-level setting is the ceiling, this keeps it explicit per job
+          retention-days: 3
