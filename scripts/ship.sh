@@ -189,7 +189,7 @@ bash scripts/verify-live.sh || { echo "LIVE CONTENT VERIFICATION FAILED"; exit 1
 if ! node tests/check-open-layer.js "https://aethonforge.pages.dev/"; then echo "LIVE OPENING LAYER CHECK FAILED after deploy"; exit 1; fi
 if ! node tests/check-offline-dict.js "https://aethonforge.pages.dev/"; then echo "LIVE OFFLINE DICTIONARY CHECK FAILED after deploy"; exit 1; fi
 if ! BASE="https://aethonforge.pages.dev/" node tests/check-interactions.js; then echo "LIVE INTERACTION CHECK FAILED after deploy"; exit 1; fi
-cd "$STAGE/public" && rm -f /downloads/forge-site.zip && zip -qr /downloads/forge-site.zip .
+DL_DIR=${FORGE_DL_DIR:-/downloads}; mkdir -p "$DL_DIR" && cd "$STAGE/public" && rm -f "$DL_DIR/forge-site.zip" && zip -qr "$DL_DIR/forge-site.zip" .
 # Cloudflare Pages answers /index.html with a 308. cache.addAll rejects on any entry that is not a usable 2xx, so one
 # redirecting path in the precache list makes the whole install fail silently: the old worker stays in control and every
 # deploy looks correct on the server. Every precache entry is fetched and must be a 2xx.

@@ -48,6 +48,7 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          FORGE_DL_DIR: ${{ runner.temp }}/dl
         run: |
           set -o pipefail
           # the gates load the app from this server; half A needs it and does not start one, half B starts
@@ -56,7 +57,8 @@ jobs:
           sleep 2
           curl -sf -o /dev/null http://127.0.0.1:8099/ || { echo "the local server did not come up"; exit 1; }
           # post-deploy checks run from a checkout and write a zip to /downloads; on a runner both have to exist
-          mkdir -p /downloads /tmp/forge
+          # a runner cannot write /downloads at the root, so the zip target is set here instead of assumed
+          mkdir -p "$RUNNER_TEMP/dl" /tmp/forge
           cp -r "$GITHUB_WORKSPACE" /tmp/forge/site-preview
           bash scripts/ship.sh --gates-a 2>&1 | tee -a /tmp/ship.log
           bash scripts/ship.sh --gates-b 2>&1 | tee -a /tmp/ship.log
