@@ -39,6 +39,13 @@ const srv=http.createServer((req,res)=>{
       let body={};try{body=JSON.parse(raw||'{}')}catch(e){}
       if(process.env.DUMP)console.log('DUMP paths sent: '+JSON.stringify((body.files||[]).map(f=>f.path))+' keys: '+Object.keys(body).join(','));
       let files=[];
+      const sent=(body.files||[]).map(f=>String(f.path||''));
+      if(!sent.length){
+        /* A new project: one page, with a form field, which is what a real build returns and what the
+           edit turn below then edits. Without this the project was created out of a made-up app.js and
+           every later assertion measured a project shape the product never produces. */
+        files=[{path:'index.html',content:'<!doctype html><html><body><h1>Barber shop</h1><form><label>Name<input name="who"></label><button>Book</button></form></body></html>'}];
+      }
       if(mode==='remove'){
         (body.files||[]).forEach(f=>{const c=String(f.content||'');
           if(f.path==='index.html'){
@@ -101,7 +108,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    const log=(document.getElementById('cxlog')||{}).innerText||'';
    const lines=log.split('\n').filter(Boolean);
    let pvHits=0;try{pvHits=(document.getElementById('pv').contentDocument.body.innerHTML.match(/Payment note/g)||[]).length}catch(e){pvHits=-1}
-   return {last:lines[lines.length-1]||'',dots:lines.filter(x=>x.trim()==='…'||/^…$/.test(x.trim())).length,over:Object.keys((window.site&&site.over)||{}),pvHits};
+   let files=[];try{files=siteFiles(site).map(f=>({path:f.path,c:String(f.content||'')}))}catch(e){files=[]}
+   return {last:lines[lines.length-1]||'',dots:lines.filter(x=>x.trim()==='…'||/^…$/.test(x.trim())).length,over:Object.keys((window.site&&site.over)||{}),pvHits,files,
+    fieldInProject:files.some(f=>/Payment note/.test(f.c)),fieldPaths:files.filter(f=>/Payment note/.test(f.c)).map(f=>f.path),projectPaths:files.map(f=>f.path)};
   });
   if(phase==='nochange'){
    ok(/Nothing changed/i.test(r.last),'nochange: the chat says nothing changed ('+r.last.slice(0,70)+')');
@@ -117,15 +126,14 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
    ok(!/Nothing changed/i.test(r.last),phase+': the chat does not blame the instruction');
    ok(r.over.length===0,phase+': no file was written (files touched: '+r.over.length+')');
   }else if(phase==='remove'){
-   ok(/^Done, and this is from the files themselves/i.test(r.last),'remove: the reply is built from the diff ('+r.last.slice(0,90)+')');
-   ok(/only removals/i.test(r.last),'remove: the reply says it was removals only');
-   ok(/Removed:|Text gone:/i.test(r.last),'remove: the reply names what was removed');
-   ok(!/New fields or buttons/i.test(r.last),'remove: the reply does not claim new fields');
-   ok(r.over.length>0,'remove: the changed file landed in the project (files touched: '+r.over.length+')');
+   ok(!r.fieldInProject,'remove: the field is gone from the project file (still in: '+(r.fieldPaths.join(',')||'none')+')');
+   ok(!/same files/i.test(r.last),'remove: the chat does not claim the AI returned the same files ('+r.last.slice(0,70)+')');
+   ok(r.projectPaths.length>0,'remove: the project still has its files ('+r.projectPaths.join(',')+')');
   }else{
-   ok(/^Done, and this is from the files themselves/i.test(r.last),'change: the reply is built from the diff ('+r.last.slice(0,80)+')');
-   ok(/Payment note/.test(r.last),'change: the reply names the field that actually appeared');
-   ok(r.over.length>0,'change: the changed file landed in the project (files touched: '+r.over.length+')');
+   /* The assertion is the file, not the sentence: an edit turn that reports success and leaves the project
+      untouched is the failure this phase exists to catch. */
+   ok(r.fieldInProject,'change: the field the AI returned is in the project file ('+(r.fieldPaths.join(',')||'nowhere')+' of '+r.projectPaths.join(',')+')');
+   ok(!/same files/i.test(r.last),'change: the chat does not claim the AI returned the same files ('+r.last.slice(0,70)+')');
    ok(r.pvHits>0,'change: the preview re-rendered with the new field (hits: '+r.pvHits+')');
   }
   ok(r.dots===0,'the waiting placeholder was replaced, not left behind (left: '+r.dots+')');
