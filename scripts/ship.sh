@@ -50,8 +50,15 @@ if [ "${1:-}" = "--gates-b" ]; then
   BASE=http://127.0.0.1:8099/ node tests/check-glass.js || { echo "GATE FAILED: glass surfaces"; FAILED=1; }
   BASE=http://127.0.0.1:8099/ node tests/check-fitrow.js || { echo "GATE FAILED: toolbar buttons off screen"; FAILED=1; }
   BASE=http://127.0.0.1:8099/ node tests/check-app-i18n.js || { echo "GATE FAILED: an app template has no real name and description in every dictionary"; FAILED=1; }
-  BASE=http://127.0.0.1:8099/ node tests/check-app-triggers.js || { echo "GATE FAILED: an app trigger builds a template it does not name"; FAILED=1; }
-  node tests/check-ai-diff.js || { echo "GATE FAILED: ai diff"; FAILED=1; }
+  # Chunked on purpose: 36 fixtures in one browser exhausted this box and the tail came back "Connection
+  # closed", and a call that is killed reports nothing at all. Each chunk is its own browser and its own call.
+  for grp in "todo notes calc timer money habit" "book invoice cards stock attendance grades" "counter contacts bmi installment pomodoro water" "unit sales order team places video"; do
+    ONLY="$grp" BASE=http://127.0.0.1:8099/ node tests/check-app-triggers.js || { echo "GATE FAILED: app triggers in chunk [$grp]"; FAILED=1; }
+  done
+  # One phase per process, already supported by the gate; the parent process used to spawn all five in one call.
+  for ph in nochange change remove quota fail; do
+    PHASES=$ph node tests/check-ai-diff.js || { echo "GATE FAILED: ai diff phase [$ph]"; FAILED=1; }
+  done
   kill $(cat /tmp/ship-srv.pid) 2>/dev/null || true
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a server gate failed."; exit 1; fi
   tree_hash > "$STAMP_B"; echo "half B passed and stamped: $(cat "$STAMP_B")"; exit 0

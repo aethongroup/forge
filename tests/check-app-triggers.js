@@ -59,7 +59,11 @@ const PRECEDENCE = [
   const SEL = process.env.ONLY || '';
   if (SEL === 'prec') LIST = PRECEDENCE;
   else if (SEL === 'apps') LIST = APPS;
-  else if (SEL) LIST = LIST.filter(function (r) { return (r[0] + ' ' + r[1]).indexOf(SEL) >= 0; });
+  /* ONLY takes a comma or space separated list, so the runner can run the fixtures in chunks and every call
+     finishes inside the per-call limit. One browser per chunk: 36 fixtures in one browser exhausted this box
+     and the tail of the run came back "Connection closed", which reads like a defect in the tree. */
+  else if (SEL) { const sel = SEL.split(/[,\s]+/).filter(Boolean); LIST = LIST.filter(function (r) { const k = r[0] + ' ' + r[1]; return sel.some(function (x) { return k.indexOf(x) >= 0; }); }); }
+  if (!LIST.length) { console.log('APP-TRIGGER GATE RED: ONLY="' + SEL + '" matched no fixture'); process.exit(1); }
   for (const [phrase, expect] of LIST) {
    try {
     const p = await b.newPage();
