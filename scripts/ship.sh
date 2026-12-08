@@ -19,13 +19,9 @@ STAMP_RED=/tmp/forge/gate-red
 # is a code change to the line below, reviewed on purpose. Do not "fix" the asymmetry.
 ALLOW_RED=${ALLOW_RED:-}
 # The cache-version bump changes sw.js on every deploy, so that one line is normalised out of the hash.
-# version.json is in the same class as sw.js and index.html: it carries the build id, which the ship itself
-# rewrites between the gate stamp and the staging copy. Normalised here and in stage_hash, or the first build
-# after version.json existed can never pass its own check - the staged id is one number newer than the gated one.
-tree_hash(){ { find public functions -type f ! -name sw.js ! -name index.html ! -name version.json -print0 2>/dev/null | sort -z | xargs -0 sha256sum;
-  sed "s/forge-v[0-9]*/forge-vX/g" public/sw.js | sha256sum
-  sed "s/forge-v[0-9]*/forge-vX/g" public/index.html | sha256sum
-  sed "s/forge-v[0-9]*/forge-vX/g" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
+# The two tree hashes live in scripts/hash-lib.sh so the probe that proves they can fail tests the real
+# recipe rather than a copy of it. version.json carries the build id and is normalised there with the others.
+. "$(dirname "$0")/hash-lib.sh"
 allowed(){ [ -n "$ALLOW_RED" ] || return 1; for a in $ALLOW_RED; do case "$*" in *"$a"*) return 0;; esac; done; return 1; }
 # Every gate gets its own budget. A gate that runs out of time is neither red nor green: it is TIMED OUT,
 # which is its own result and blocks the ship, so no verdict depends on anyone remembering how long a gate
@@ -159,6 +155,9 @@ grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build sta
 printf '{"build":"%s","product":"FORGE"}\n' "$NEW" > public/version.json || { echo "could not write version.json"; exit 1; }
 python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
 grep -q "$NEW" public/sw.js || { echo "sw bump not applied"; exit 1; }
+# Prove the comparison below can still fail before trusting it: a tree one build id newer must hash equal,
+# a real content change must hash different, and a non-id change inside version.json must hash different.
+bash "$(dirname "$0")/check-hash-probe.sh" || { echo "SHIP BLOCKED: the tree hash cannot be trusted tonight."; exit 1; }
 STAGE=/tmp/forge/live-deploy
 rm -rf "$STAGE" && mkdir -p "$STAGE" || exit 1
 cp -r public functions wrangler.toml "$STAGE"/ || exit 1
@@ -167,10 +166,6 @@ grep -q "$NEW" "$STAGE/public/sw.js" || { echo "staged sw is stale"; exit 1; }
 # what was gated (a file touched after the stamps were written, a partial write, an editor autosave).
 # REDLINE's shape was a gate that validated one build and shipped another; this is the same family, so
 # the staged tree is hashed and compared before anything is uploaded.
-stage_hash(){ { cd "$STAGE" && find public functions -type f ! -name sw.js ! -name index.html ! -name version.json -print0 2>/dev/null | sort -z | xargs -0 sha256sum;
-  sed "s/forge-v[0-9]*/forge-vX/g" public/sw.js | sha256sum
-  sed "s/forge-v[0-9]*/forge-vX/g" public/index.html | sha256sum
-  sed "s/forge-v[0-9]*/forge-vX/g" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
 STAGED_HASH=$(stage_hash)
 if [ "$STAGED_HASH" != "$NOW_HASH" ]; then
   echo "SHIP BLOCKED: the staged tree ($STAGED_HASH) is not the tree the gates hashed ($NOW_HASH). Nothing was uploaded."

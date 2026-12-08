@@ -1,56 +1,58 @@
 #!/usr/bin/env bash
-# Proves, before any real staging, that the ship's staged-vs-gated comparison can still tell one build id
-# from another: a copy of the tree carrying the next build id must hash EQUAL to the tree, and a copy with a
-# real content change must hash DIFFERENT. The first case is the bug that blocked every deploy for a night
-# (version.json carried the new id and was not normalised). The second case is what stops this probe from
-# being decoration: if a future change makes both cases agree, the check is no longer checking anything.
+# Proves, before any real staging, that the ship's staged-vs-gated comparison can still tell one build from
+# another. It calls the real tree_hash from scripts/hash-lib.sh, the same function ship.sh gates on, so it
+# tests the recipe rather than a copy of it.
 #
-# The recipe below must stay in step with tree_hash/stage_hash in scripts/ship.sh. It is duplicated on purpose:
-# ship.sh runs as a script, so it cannot be sourced, and a probe that imports the thing it is testing can pass
-# for the same reason the thing is wrong.
+# Three cases, all required:
+#   1. a tree one build id newer hashes EQUAL   - the id is normalised everywhere it appears
+#   2. a real content change hashes DIFFERENT   - the comparison is not blind
+#   3. a change inside version.json that is not the build id hashes DIFFERENT - the file is hashed at all
+# Case 3 exists because case 1 alone cannot tell a normalised file from an ignored one: dropping version.json
+# from the recipe entirely still makes case 1 pass. An excluded file and a normalised file look identical.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+. "$ROOT/scripts/hash-lib.sh"
 PROBE=$(mktemp -d /tmp/forge-hash-probe.XXXXXX) || exit 1
 trap 'rm -rf "$PROBE"' EXIT
 
-hash_tree(){ # $1 = base directory holding public/, functions/, wrangler.toml
-  { cd "$1" || return 1
-    find public functions -type f ! -name sw.js ! -name index.html ! -name version.json -print0 2>/dev/null | sort -z | xargs -0 sha256sum
-    sed "s/forge-v[0-9]*/forge-vX/g" public/sw.js | sha256sum
-    sed "s/forge-v[0-9]*/forge-vX/g" public/index.html | sha256sum
-    sed "s/forge-v[0-9]*/forge-vX/g" public/version.json | sha256sum
-    sha256sum wrangler.toml
-  } | sha256sum | cut -d" " -f1
-}
+copy_tree(){ mkdir -p "$1" || return 1; cp -r "$ROOT/public" "$ROOT/functions" "$ROOT/wrangler.toml" "$1"/ || return 1; }
 
-copy_tree(){ # $1 = destination
-  mkdir -p "$1" || return 1
-  cp -r "$ROOT/public" "$ROOT/functions" "$ROOT/wrangler.toml" "$1"/ || return 1
-}
+BASE=$(cd "$ROOT" && tree_hash) || { echo "HASH PROBE FAILED: could not hash the tree"; exit 1; }
+[ -n "$BASE" ] || { echo "HASH PROBE FAILED: tree_hash returned nothing"; exit 1; }
 
-BASE=$(hash_tree "$ROOT") || { echo "HASH PROBE FAILED: could not hash the tree"; exit 1; }
-
-# case 1: one build id newer, nothing else touched. Must be equal.
 A="$PROBE/bump"; copy_tree "$A" || exit 1
 for f in public/sw.js public/index.html public/version.json; do
   cur=$(grep -o 'forge-v[0-9]*' "$A/$f" | head -1); [ -n "$cur" ] || { echo "HASH PROBE FAILED: no build id in $f"; exit 1; }
   n=$(( ${cur#forge-v} + 1 ))
   sed -i "s/$cur/forge-v$n/g" "$A/$f" || { echo "HASH PROBE FAILED: could not bump $f"; exit 1; }
 done
-BUMPED=$(hash_tree "$A") || exit 1
+BUMPED=$(cd "$A" && tree_hash) || exit 1
 if [ "$BUMPED" != "$BASE" ]; then
-  echo "HASH PROBE FAILED: a tree one build id newer hashes differently ($BASE vs $BUMPED)."
-  echo "The ship would refuse every deploy. Normalise the id in every file that carries it, in both hashes."
+  echo "HASH PROBE FAILED (case 1): a tree one build id newer hashes differently ($BASE vs $BUMPED)."
+  echo "Every deploy would refuse. Normalise the id in every file that carries it, in hash-lib.sh."
   exit 1
 fi
 
-# case 2: a real content change. Must be different, or the comparison proves nothing.
 B="$PROBE/real"; copy_tree "$B" || exit 1
 printf '\n<!-- probe: real content change -->\n' >> "$B/public/index.html" || exit 1
-CHANGED=$(hash_tree "$B") || exit 1
+CHANGED=$(cd "$B" && tree_hash) || exit 1
 if [ "$CHANGED" = "$BASE" ]; then
-  echo "HASH PROBE FAILED: a real content change hashed the same as the tree, so the comparison cannot fail."
+  echo "HASH PROBE FAILED (case 2): a real content change hashed the same as the tree, so the comparison cannot fail."
   exit 1
 fi
 
-echo "HASH PROBE PASSED: build id normalised ($BUMPED), real change detected ($CHANGED)"
+C="$PROBE/vjson"; copy_tree "$C" || exit 1
+python3 - "$C/public/version.json" <<'PY' || exit 1
+import json,sys
+p=sys.argv[1]; d=json.load(open(p)); d['probe']='not-the-build-id'
+json.dump(d,open(p,'w'))
+PY
+VCHANGED=$(cd "$C" && tree_hash) || exit 1
+if [ "$VCHANGED" = "$BASE" ]; then
+  echo "HASH PROBE FAILED (case 3): a change inside version.json did not move the hash, so version.json is not"
+  echo "being hashed at all. An excluded file and a normalised file look the same to case 1; this is the case"
+  echo "that tells them apart. Add it back to the recipe in hash-lib.sh."
+  exit 1
+fi
+
+echo "HASH PROBE PASSED: id normalised ($BUMPED), real change detected ($CHANGED), version.json hashed ($VCHANGED)"
