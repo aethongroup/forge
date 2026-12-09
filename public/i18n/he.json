@@ -144,7 +144,7 @@
  "Signed out.": "התנתקת.",
  "Could not open DATUM sign-in (network). Try again.": "לא ניתן היה לפתוח את ההתחברות ל-DATUM (ששת רשת). נסה שוב.",
  "Sign-in did not complete. Try again.": "ההתחברות לא הושלמה. נסה שוב.",
- "Basic mode builds from fixed templates, so it cannot follow a description like this exactly and would build something different. For real generation of what you described, turn on Forge AI (with your consent). Or I can build the basic template version.": "המצב הבסיסי נבناء מתבניות קבועות, ולכן אינו יכול לעקוב אחר תיאור כזה בדיוק והיה בונה משהו שונה. ליצירה אמיתית של מה שתארת, הפעל את Forge AI (בהסכמתך). לחלופין, אבנה את גרסת התבנית הבסיסית.",
+ "Basic mode builds from fixed templates, so it cannot follow a description like this exactly and would build something different. For real generation of what you described, turn on Forge AI (with your consent). Or I can build the basic template version.": "Basic mode builds from fixed templates, so it cannot follow a description like this exactly and would build something different. For real generation of what you described, turn on Forge AI (with your consent). Or I can build the basic template version.",
  "✨ Turn on AI and build it": "✨ הפעל AI ובנה זאת",
  "Build the basic version": "בנה את הגרסה הבסיסית",
  "Automatic": "אוטומטי",

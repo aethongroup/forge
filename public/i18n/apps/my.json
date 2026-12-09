@@ -1,6 +1,6 @@
 {
  "+ Add line": "+ တန်း ထည့်ရန်",
- "A big tap counter with a target and rounds, good for tasbeeh or any tally.": "ဘုရားသီးပုံ သို့မဟုတ် မည်သည့်ရေတွက်ခြင်းအတွက်မဆို ပန်းရန် အလျားနှင့် အပတ်များပါရှိသော ကြီးမားသော တပ်ခေါက် ကաոန်တာ။",
+ "A big tap counter with a target and rounds, good for tasbeeh or any tally.": "A big tap counter with a target and rounds, good for tasbeeh or any tally.",
  "A shopping list that fills your stock when you tick items, and warns when stock is low.": "အမှတ်ခြစ်သောအခါ စတော့ကို ဖြည့်စွက်ပြီး နည်းပါးလာသောအခါ သတိပေးသည့် ဈေးဝယ်စာရင်း။",
  "A working calculator that shows the last operation.": "နောက်ဆုံးတွက်ချက်မှုကို ပြသည့် အလုပ်လုပ်သော ဂဏန်းတွက်စက်။",
  "Add": "ထည့်ရန်",
@@ -33,7 +33,7 @@
  "Cost": "ကုန်ကျစရိတ်",
  "Countdown": "ပြောင်းပြန် ရေတွက်ခြင်း",
  "Countdown minutes": "ပြောင်းပြန် ရေတွက်ခြင်း မိနစ်",
- "Counter": "ကաոန်တာ",
+ "Counter": "Counter",
  "Currency": "ငွေကြေး",
  "Daily habits with streaks.": "ဆက်တိုက် မှတ်တမ်းများပါရှိသော နေ့စဉ် အလေ့အထ။",
  "Date": "ရက်စွဲ",
