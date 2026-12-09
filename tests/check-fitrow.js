@@ -3,7 +3,7 @@
    outside the viewport (scrollWidth 496 against 360) and at 320px in Arabic the store button started at
    x=-84, so the two buttons a person is least likely to go looking for were the two that fell off.
    The floor is 6 buttons checked at each of 4 width/language pairs, 0 allowed outside the viewport. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
 (async () => {

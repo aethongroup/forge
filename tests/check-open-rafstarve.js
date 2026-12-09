@@ -2,7 +2,7 @@
    is busy, which is the condition the cover exists to survive, so a removal path that waits on rAF hangs
    exactly when it matters. Here rAF is stubbed to never fire; the cover must still report and hide.
    A frame capture cannot prove this - a capture always has frames flowing. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const U = process.argv[2] || process.env.BASE || 'https://aethonforge.pages.dev/';
 (async () => {
   const b = await pup.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--disable-features=Translate'], headless: 'new' });

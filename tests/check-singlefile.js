@@ -1,6 +1,6 @@
 /* Single-file export: one page or an app becomes one HTML file; a multi-page site must be refused with a reason
    pointing at the zip, not silently exported with pages missing. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
 (async () => {

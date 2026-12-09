@@ -1,6 +1,6 @@
 /* Glass gate: the surfaces we control are translucent with a blur and a hairline, never a flat fill, and the rows
    inside the owner panel carry their own solid card so a row never reads as dimmed by what is behind the sheet. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
 (async () => {

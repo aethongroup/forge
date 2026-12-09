@@ -4,7 +4,7 @@
    blank dark screen that looks like a dead app. This gate samples the DOM from inside the page on
    timers (which keep running when rAF is starved), not just the pixels.
    Proved able to fail: a fixture with a promoted mark must be rejected by the same checker. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const U = process.argv[2] || process.env.BASE || 'https://aethonforge.pages.dev/';
 
 const SAMPLE = `(() => {

@@ -36,7 +36,7 @@ function staticTemplates() {
 }
 
 async function liveTemplates(base) {
-  const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+  const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
   const b = await pup.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'], headless: 'new' });
   try {
     const p = await b.newPage();

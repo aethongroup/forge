@@ -1,6 +1,6 @@
 /* Projects manager: one chip beside the shell's own list, a panel that lists projects, and copy/delete that
    persist. Opening must go through the shell's own chip - there must be exactly one open path. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
 (async () => {

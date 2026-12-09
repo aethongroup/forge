@@ -3,7 +3,7 @@
    For every app the usage guide names, this asserts the built template is the one the guide promised. A phrase that
    builds a neighbouring template FAILS with the template it actually got, so a new template cannot quietly inherit
    a neighbour's pattern. Apps that do not exist yet are listed with expect:null and fail until they are real. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
 
 /* the guide's 20 apps, in the guide's own words -> the template that must be built */

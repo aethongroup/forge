@@ -1,7 +1,7 @@
 /* A translation that only arrives when the network does is not in the app. Install the service worker, then
    take the network away and reload: the interface must still be in the person's language, not English.
    Web analogue of "a translation that lives in a host-injected script does not exist in a packaged app". */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const U = process.argv[2] || process.env.BASE || 'https://aethonforge.pages.dev/';
 (async () => {

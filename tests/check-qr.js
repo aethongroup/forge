@@ -1,6 +1,6 @@
 /* QR gate: the code must decode back to the exact live link with an independent decoder (jsqr), must refuse a link
    too long for it instead of drawing a wrong code, and must save a real PNG. Every assertion names its number. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const jsQR = require('/tmp/forge/t/node_modules/jsqr');
 const { assertSubject } = require('./lib/subject.js');
 const fs = require('fs');

@@ -5,6 +5,9 @@ const root=path.join(__dirname,'..','public');
 const mt={'.html':'text/html','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png'};
 const srv=http.createServer((q,r)=>{let u=q.url.split('?')[0];if(u.startsWith('/api/')){r.statusCode=503;return r.end('{}')}
  try{const f=path.join(root,u==='/'?'index.html':u);const d=fs.readFileSync(f);r.setHeader('content-type',mt[path.extname(f)]||'application/octet-stream');r.end(d)}catch(e){r.statusCode=404;r.end('nf')}});
+// screenshots are evidence, not the verdict: on a machine with no /downloads the gate still measures, and
+// says out loud that the picture was not saved rather than turning a missing directory into a failed check.
+const SHOT=process.env.FORGE_DL_DIR||'/downloads';try{fs.mkdirSync(SHOT,{recursive:true})}catch(e){}
 const sleep=t=>new Promise(r=>setTimeout(r,t));let bad=0;const ok=(c,m)=>{console.log(c?'PASS':'FAIL',m);if(!c)bad++};
 (async()=>{await new Promise(r=>srv.listen(0,r));
 const b=await puppeteer.launch({executablePath:process.env.CHROME||'/usr/bin/google-chrome',args:['--no-sandbox']});
@@ -31,7 +34,7 @@ for(const w of [360,390]){
    return {cx,cy,hit:el?(el.id||el.tagName+'.'+el.className):'null',isBtn:!!el&&(el===btn||btn.contains(el)),
      z:getComputedStyle(ov).zIndex,onScreen:q.width>0&&q.left>=0&&q.right<=innerWidth&&q.top>=0,box:[Math.round(q.left),Math.round(q.top),Math.round(q.width),Math.round(q.height)]}},id);
   ok(!r.err&&r.isBtn,w+' '+label+' ✕ is the topmost element at its centre  '+JSON.stringify(r));
-  await pg.screenshot({path:'/downloads/ov-'+id+'-'+w+'.png'});
+  try{await pg.screenshot({path:SHOT+'/ov-'+id+'-'+w+'.png'})}catch(e){console.log('NOTE: screenshot not saved for '+id+' at '+w+' ('+String(e).slice(0,60)+')')}
   await pg.evaluate(id=>{const x=document.getElementById(id+'x');if(x)x.click()},id);await sleep(400);
   ok(await pg.evaluate(id=>!document.getElementById(id).classList.contains('on'),id),w+' '+label+' closes on tap');
  }

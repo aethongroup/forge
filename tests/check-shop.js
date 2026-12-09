@@ -1,6 +1,6 @@
 /* Store gate: products render with per-project currency, the cart adds up, the order message carries every line,
    an empty store says so instead of showing a broken grid, and the export works from a plain file path. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const fs = require('fs');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';

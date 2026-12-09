@@ -1,6 +1,6 @@
 /* Store dashboard gate: the owner adds, edits and deletes products from a panel, switches the project to a store,
    sets the currency, and records orders - and every one of those reaches the site or the saved project. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
 (async () => {

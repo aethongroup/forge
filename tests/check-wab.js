@@ -1,6 +1,6 @@
 /* Floating WhatsApp gate: the button must appear only when it can point somewhere real, must carry the number the
    site actually has, and must reach the page a visitor loads - not just the string helper. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
 const PHONE = '+20 106 058 2201';

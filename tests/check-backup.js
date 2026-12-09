@@ -1,7 +1,7 @@
 /* Backup and restore: export the project list, wipe it, restore it, and require the projects back identical.
    Controls: a malformed payload must be refused WITHOUT wiping the list, and a v8-shaped payload
    ({d:"<json>"} wrappers) must restore. Also asserts the settings row exists in both languages. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
 (async () => {

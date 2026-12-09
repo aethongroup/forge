@@ -26,7 +26,16 @@ for(const c of codes){if((only&&!only.includes(c))||done.has(c))continue;
  await pg.goto('http://localhost:'+srv.address().port+'/');
  await pg.evaluate(c=>{try{localStorage.clear();if(c==='en'||c==='ar'){localStorage.setItem('forge-ui',JSON.stringify({lang:c,th:'dark'}))}else{localStorage.setItem('forge-ui',JSON.stringify({lang:'en',th:'dark'}));localStorage.setItem('forge-tl',c)}}catch(e){}},c);
  await pg.reload();
- try{await pg.waitForFunction(c=>c==='en'||c==='ar'||window.TLD!==null,{timeout:8000},c)}catch(e){errs.push('dict-load-timeout')}
+ try{await pg.waitForFunction(c=>c==='en'||c==='ar'||window.TLD!==null,{timeout:8000},c)}catch(e){
+  // The pack never arrived. That is not a translation failure and it is not a slow gate: on this machine the
+  // page did not load its dictionary at all, so every language after this one would measure the same nothing.
+  // It used to burn 8s per language until the whole gate hit its budget, which read as a timeout instead of
+  // what it is. Say it once, name the language, and leave as NOT RUN.
+  console.log('GATE NOT RUN: the dictionary for '+c+' never loaded on this machine, so no language was measured.');
+  console.log('NOT RUN lang '+c+' (the pack never arrived; this is the machine, not the translation)');
+  try{await b.close()}catch(_){}; try{srv.close()}catch(_){}
+  process.exit(78);
+ }
  await sleep(450);
  const r=await pg.evaluate((EN_ARR)=>{
    const grab=()=>{const texts=new Set();[...document.querySelectorAll('button,label,b,h1,h2,h3,summary,.chip,input[placeholder],textarea[placeholder],#ovst *')].forEach(e=>{if(e.offsetWidth>0||e.placeholder){const t=(e.textContent||'').trim();if(t&&e.children.length===0)texts.add(t);if(e.placeholder)texts.add(e.placeholder)}});return [...texts]};

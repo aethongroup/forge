@@ -1,7 +1,7 @@
 /* A deploy is invisible if the returning user keeps the old cache. This loads the site in a PERSISTENT profile,
    prints the build label and the service worker cache name, and can be run again after a deploy with the same
    profile to prove the second load is the new build without clearing anything. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const U = process.argv[2] || 'https://aethonforge.pages.dev/';
 const PROFILE = process.argv[3] || '/tmp/forge/profile-returning';
 const EXPECT = process.argv[4] || null;

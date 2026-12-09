@@ -1,6 +1,6 @@
 /* Course gate: a course renders its lessons in order, marks the paid ones, keeps the price in the project's
    currency, enrols through WhatsApp, says so when it is empty, and the export opens from a plain file path. */
-const pup = require('/tmp/forge/t/node_modules/puppeteer-core');
+const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
 const { assertSubject } = require('./lib/subject.js');
 const fs = require('fs');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
