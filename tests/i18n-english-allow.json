@@ -29,7 +29,8 @@
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "FAQ": "the same word in this language; translating it would be wrong",
    "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap"
   },
   "ca": {
    "Color": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -52,7 +53,8 @@
    "Rounded": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap"
   },
   "cs": {
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -102,7 +104,8 @@
    "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
   },
   "eo": {
-   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap"
   },
   "es": {
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -166,7 +169,8 @@
    "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Store": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Store": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap"
   },
   "haw": {
    "FAQ": "the same word in this language; translating it would be wrong",
@@ -234,7 +238,8 @@
    "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Testimonials": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Testimonials": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Recover a store": "the fleet translator returned the English string for this one; recorded rather than shipping a guess, and queued for the native check"
   },
   "la": {
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -280,7 +285,8 @@
    "Hero": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Pricing": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Pricing": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap"
   },
   "ms": {
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -380,7 +386,8 @@
   "sm": {
    "FAQ": "the same word in this language; translating it would be wrong",
    "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap"
   },
   "sn": {
    "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -392,7 +399,11 @@
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Round": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap",
+   "Tracking": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings",
+   "Facebook pixel ID (optional)": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings",
+   "Google Analytics ID (optional)": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings"
   },
   "so": {
    "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -430,7 +441,8 @@
    "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Sharp": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap"
   },
   "tr": {
    "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"

@@ -378,10 +378,10 @@
  "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "如果你遺失了這個瀏覽器，這家商店就會關閉。這就是它的全部作用：它無法打開、編輯、重新發布或更改商店，而且它不是密碼 - 沒有其他東西接受它。",
  "Recover with a code": "使用程式碼恢復",
  "Recover a store": "恢復商店",
- "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.",
- "Store id": "店舖編號",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "輸入你在發布時保留的復原碼。這會關閉那個商店。它無法恢復或開啟商店。",
+ "Store id": "商店 ID",
  "Take that store down": "把那家商店拿下來",
- "Both the store id and the code are needed.": "Both the store id and the code are needed.",
+ "Both the store id and the code are needed.": "商店 ID 和復原碼兩者都需要。",
  "Checking...": "檢查...",
  "That did not work: ": "那不起作用：",
  "That store is down and its published files are gone.": "該商店已關閉，其發布的文件也消失了。"
