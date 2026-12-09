@@ -1,3 +1,4 @@
 {
-  "sn": "the fleet translator returns English for Shona (36% echo); worker-engine retry scheduled. Delete this entry when the retry lands."
+  "sn": "the fleet translator returns English for Shona (36% echo); worker-engine retry scheduled. Delete this entry when the retry lands.",
+  "my": "the counter description is whole English on purpose: the Burmese value it replaced was wrong-script text that this gate passed. Recorded in docs/i18n-route-gaps.json; owed a Burmese reader. Delete this entry when a real translation lands."
 }
