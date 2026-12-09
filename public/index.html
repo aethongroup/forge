@@ -3852,7 +3852,9 @@ function drawLiveOrders(b){
    if(!o.seen)fresh.push(o.oid);
    var row=el("div","background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0");
    row.appendChild(el("div","font-size:14px;font-weight:600",(o.customer||tx("Customer","عميل"))+" \u00b7 "+money(Number(o.total||0),(st().currency||"EGP"),(st().lang||"en"))));
-   row.appendChild(el("div","font-size:12px;color:var(--mut)",String(o.items||"").slice(0,120)));
+   /* an item line like "2 x mug" is Latin inside an Arabic panel, and bidi reorders it to "x mug 2".
+      dir=auto lets the browser judge the line by its own first strong character instead of the panel's. */
+   var it2=el("div","font-size:12px;color:var(--mut)",String(o.items||"").slice(0,120));it2.setAttribute("dir","auto");row.appendChild(it2);
    box.appendChild(row);
   });
   var first=b.firstChild;if(first)b.insertBefore(box,first);else b.appendChild(box);
