@@ -115,7 +115,18 @@ body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 3
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--fg)}
 .brand img{width:34px;height:34px}.brand small{font-weight:500;color:var(--mut);font-size:12px;display:block;margin-top:-4px}
-.tools{display:flex;gap:8px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+/* The header row could not shrink: the tools took a fixed 407px whatever the screen was, so every
+   phone got a horizontal scrollbar and Arabic, whose labels are wider, got 433. It wraps now, and the
+   language field gives ground before the row does. */
+header{flex-wrap:wrap;row-gap:6px}
+header .tools>*{min-width:0}
+#lsel{max-width:min(120px,42vw)}
+@media (max-width:430px){
+ header{padding:10px 0}
+ .tools{gap:6px}
+ .tools .chip{padding-left:8px;padding-right:8px}
+}
 .chip{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--fg);color:var(--bg)}
 .chip.sm{padding:3px 10px;font-size:13px}
