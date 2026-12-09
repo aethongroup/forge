@@ -24,7 +24,11 @@ let pass=done.size,fails=[];
 for(const c of codes){if((only&&!only.includes(c))||done.has(c))continue;
  const errs=[];const h=e=>errs.push(String(e).slice(0,80));pg.on('pageerror',h);
  await pg.goto('http://localhost:'+srv.address().port+'/');
- await pg.evaluate(c=>{try{localStorage.clear();if(c==='en'||c==='ar'){localStorage.setItem('forge-ui',JSON.stringify({lang:c,th:'dark'}))}else{localStorage.setItem('forge-ui',JSON.stringify({lang:'en',th:'dark'}));localStorage.setItem('forge-tl',c)}}catch(e){}},c);
+ // The UI language and the translation have to agree. This used to store lang:'en' with forge-tl:'af', and the
+ // app's preboot resolves the language from forge-ui first, so it decided English, cleared forge-tl and never
+ // requested a pack at all. The gate then reported a dictionary that "never arrived" when it had never been
+ // asked for. Measured: with lang:'af' the pack is requested and TLD is an object in 459ms.
+ await pg.evaluate(c=>{try{localStorage.clear();localStorage.setItem('forge-ui',JSON.stringify({lang:c,th:'dark'}));if(c!=='en'&&c!=='ar')localStorage.setItem('forge-tl',c)}catch(e){}},c);
  // Wait for the navigation to finish before asking the page anything: without waitUntil the predicate can be
  // installed in the context that is being torn down, and the resulting "execution context destroyed" looked
  // exactly like a dictionary that never arrived. And the old predicate `window.TLD!==null` was true when TLD
