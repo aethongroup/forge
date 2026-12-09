@@ -65,7 +65,7 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
  await pg.evaluate(()=>{document.querySelector('#pubdlg').click()});await sleep(200);
  await pg.evaluate(()=>document.getElementById('cxin')&&0);
  const t2=await pg.evaluate(()=>{const t=document.querySelector('#cxin');t.value=document.documentElement.lang==='ar'||document.body.innerText.match(/[\u0600-\u06FF]/)?'انشر':'publish';t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));return 1});await sleep(3500);
- const url2=await pg.evaluate(()=>{const i=document.querySelector('#pubdlg input');return i?i.value:''});
+ const url2=await pg.evaluate(()=>{const i=document.querySelector('#pubdlg input');if(i)return i.value;const d=document.getElementById('fvpub_link');return d?d.innerText.trim():''});
  ok(url2===url,lang+' chat "publish" re-publishes to the SAME link');
  const bw=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg>div').getBoundingClientRect();return d.left>=0&&d.right<=innerWidth});ok(bw,lang+' dialog fits 576px');
  // the route back: close everything, come back later, and take the site down from Settings
