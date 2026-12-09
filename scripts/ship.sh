@@ -71,7 +71,7 @@ if [ "${1:-}" = "--gates" ]; then
   exit 0
 fi
 if [ "${1:-}" = "--gates-a" ]; then
-  run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-pack-completeness.js; run node tests/check-seo.js; run node tests/check-orders.js; run node tests/check-counter.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
+  run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-pack-completeness.js; run node tests/check-seo.js; run node tests/check-orders.js; run node tests/check-counter.js; run node tests/check-counter-only.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
   run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-open-mark.js
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed."; exit 1; fi
   tree_hash > "$STAMP_A"; echo "half A passed and stamped: $(cat "$STAMP_A")"
@@ -190,6 +190,17 @@ fi
 echo "both gate halves passed on this exact tree: $NOW_HASH"
 if [ -f "$STAMP_RED" ] && [ "$(cut -d" " -f1 "$STAMP_RED")" = "$NOW_HASH" ]; then
   echo "SHIPPING WITH AN ALLOWED RED GATE: $(cut -d" " -f2- "$STAMP_RED")"
+fi
+# A ship always increments, so on its own it will happily put a number live whose content is already there.
+# That happened twice on 9 Dec and it makes the counter stop meaning "which build is serving". Refuse when
+# the counter is the only thing that changed since the last deploy, and say so in one line.
+if [ "${SKIP_COUNTER_ONLY:-0}" != "1" ]; then
+  bash "$(dirname "$0")/counter-only.sh" "$(pwd)"; COUNTER_ONLY=$?
+  if [ "$COUNTER_ONLY" -eq 0 ]; then
+    echo "SHIP REFUSED: the only difference from the last deploy is the build counter, so this would ship a"
+    echo "     version whose content is already live. Change something, or set SKIP_COUNTER_ONLY=1 to re-ship on purpose."
+    exit 1
+  fi
 fi
 CUR=$(grep -o 'forge-v[0-9]*' public/sw.js | head -1); CUR_N=${CUR#forge-v}
 # The cache counter has to move forward, and this is checked against live rather than trusted. It was silently
