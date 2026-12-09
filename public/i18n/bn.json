@@ -365,6 +365,6 @@
  "Contact": "যোগাযোগ করুন",
  "Finishing the sign-in…": "সাইন-ইন শেষ করা হচ্ছে...",
  "You are signed in": "আপনি সাইন ইন করেছেন",
- "No sign-in is in progress on this page. Start it from the account button in Forge.": "এই পৃষ্ঠায় কোনো সাইন-ইন চলছে না। ফোরজে অ্যাকাউন্ট বোতাম থেকে এটি শুরু করুন।",
- "Back to Forge": "ফরজে ফিরে যান"
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "এই পৃষ্ঠায় কোনো সাইন-ইন চলছে না। এটি Forge এ অ্যাকাউন্ট বোতাম থেকে শুরু করুন।",
+ "Back to Forge": "Forge-এ ফিরে যান"
 }

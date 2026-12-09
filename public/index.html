@@ -1888,7 +1888,7 @@ function load(){if(ready)return ready;ready=new Promise(function(res,rej){var s=
 /* start: DATUM_OAUTH builds the authorize URL with this origin's registered client id and exact
    redirect_uri. It resolves false when this origin has no client row, and the browser stays put. */
 b.onclick=function(){if(em){if(!confirm(T2("Sign out of your DATUM account on this device?","تخرج من حساب DATUM على الجهاز ده؟")))return;try{window.DATUM_OAUTH&&window.DATUM_OAUTH.signOut()}catch(e){}setEm(null);chatSay("a",T2("Signed out.","خرجت من الحساب."));return}
-load().then(function(O){return O.start("/")}).then(function(ok){if(!ok)chatSay("a",T2("Could not start DATUM sign-in on this address. Try again.","مش قادر أبدأ دخول DATUM على العنوان ده. جرب تاني."))},function(){chatSay("a",T2("Could not start DATUM sign-in on this address. Try again.","مش قادر أبدأ دخول DATUM على العنوان ده. جرب تاني."))})};
+load().then(function(O){return O.start("/")}).then(function(ok){if(!ok)chatSay("a",T2("Could not open DATUM sign-in (network). Try again.","مش قادر أفتح دخول DATUM (الشبكة). جرب تاني."))},function(){chatSay("a",T2("Could not open DATUM sign-in (network). Try again.","مش قادر أفتح دخول DATUM (الشبكة). جرب تاني."))})};
 var lo=labels;labels=function(){lo();draw()};
 try{em=localStorage.getItem("forge-auth-email")}catch(e){}draw();
 /* a stored token is checked once on load: only the provider saying 401/403 clears it, a network

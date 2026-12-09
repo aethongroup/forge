@@ -15,7 +15,7 @@ ok(brandHits.length===0,'no old brand spelling in shipped files'+(brandHits.leng
 
 // (b) protected identifiers must still be present
 const PROTECTED=[
-  ['window.AethonAuth',/window\.AethonAuth/g,1,'auth global read by the sign-in panel'],
+  ['window.DATUM_OAUTH',/window\.DATUM_OAUTH/g,1,'auth global read by the sign-in panel'],
   ['aethon_token',/aethon_token/g,1,'stored sign-in token key'],
   ['aethonforge.pages.dev',/aethonforge\.pages\.dev/g,1,'deploy host'],
   ['datumhq.pages.dev',/datumhq\.pages\.dev/g,1,'company site host'],
@@ -40,7 +40,7 @@ ok(/by DATUM/.test(idx),'header lockup carries "by DATUM"');
 // (e) the sign-in script must still be loaded from one place and guarded
 const src=(idx.match(/s\.src\s*=\s*SRC/g)||[]).length;
 ok(src===1,'sign-in script loaded in exactly one place ('+src+')');
-ok(/window\.AethonAuth\s*\?\s*res\(window\.AethonAuth\)/.test(idx),'sign-in waits for the auth global before using it');
+ok(/window\.DATUM_OAUTH\s*\?\s*res\(window\.DATUM_OAUTH\)/.test(idx),'sign-in waits for the auth global before using it');
 
 console.log(fails?'RENAME GUARD FAILED':'RENAME GUARD PASSED');
 process.exit(fails?1:0);
