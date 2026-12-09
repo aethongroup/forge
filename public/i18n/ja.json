@@ -368,5 +368,17 @@
  "Contact": "お問い合わせ",
  "Tracking": "追跡設定",
  "Facebook pixel ID (optional)": "Facebook ピクセル ID (オプション)",
- "Google Analytics ID (optional)": "Google アナリティクス ID (オプション)"
+ "Google Analytics ID (optional)": "Google アナリティクス ID (オプション)",
+ "Keep this recovery code": "このリカバリーコードを保管しておいてください",
+ "Copy the code": "コードをコピーする",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "このブラウザを紛失すると、このストアは閉鎖されます。できることはこれだけです。ストアを開いたり、編集、再公開、変更したりすることはできません。また、パスワードではありません。それ以外に受け付けるものはありません。",
+ "Recover with a code": "コードで回復する",
+ "Recover a store": "ストアを回復する",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "公開時に保存したリカバリ コードを入力します。それはその店を潰すことになる。店舗を元に戻したり、開いたりすることはできません。",
+ "Store id": "ストアID",
+ "Take that store down": "あの店を潰せ",
+ "Both the store id and the code are needed.": "ストア ID とコードの両方が必要です。",
+ "Checking...": "チェック中...",
+ "That did not work: ": "それはうまくいきませんでした:",
+ "That store is down and its published files are gone.": "そのストアはダウンしており、公開されているファイルは失われています。"
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "Zpět na Forge",
  "Tracking": "Nastavení sledování",
  "Facebook pixel ID (optional)": "ID Facebook pixelu (volitelné)",
- "Google Analytics ID (optional)": "ID Google Analytics (volitelné)"
+ "Google Analytics ID (optional)": "ID Google Analytics (volitelné)",
+ "Keep this recovery code": "Tento kód pro obnovení si uschovejte",
+ "Copy the code": "Zkopírujte kód",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Pokud ztratíte tento prohlížeč, tento obchod se zruší. To je vše, co dělá: nemůže otevřít, upravit, znovu publikovat nebo změnit obchod a není to heslo - nic jiného ho nepřijímá.",
+ "Recover with a code": "Obnovit pomocí kódu",
+ "Recover a store": "Obnovit obchod",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Zadejte kód pro obnovení, který jste si ponechali při publikování. Bere to ten obchod dolů. Nemůže přivést obchod zpět ani jej otevřít.",
+ "Store id": "ID obchodu",
+ "Take that store down": "Sundejte ten obchod",
+ "Both the store id and the code are needed.": "Je potřeba jak ID obchodu, tak kód.",
+ "Checking...": "Kontrola...",
+ "That did not work: ": "To nefungovalo:",
+ "That store is down and its published files are gone.": "Tento obchod je mimo provoz a jeho publikované soubory jsou pryč."
 }

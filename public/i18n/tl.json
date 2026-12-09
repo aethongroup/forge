@@ -369,5 +369,17 @@
  "Back to Forge": "Bumalik sa Forge",
  "Tracking": "Mga setting ng pagsubaybay",
  "Facebook pixel ID (optional)": "Facebook pixel ID (opsyonal)",
- "Google Analytics ID (optional)": "Google Analytics ID (opsyonal)"
+ "Google Analytics ID (optional)": "Google Analytics ID (opsyonal)",
+ "Keep this recovery code": "Panatilihin itong recovery code",
+ "Copy the code": "Kopyahin ang code",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Aalisin nito ang tindahan kung mawala mo ang browser na ito. Iyon lang ang ginagawa nito: hindi nito maaaring buksan, i-edit, muling i-publish o baguhin ang tindahan, at hindi ito isang password - walang ibang tumatanggap nito.",
+ "Recover with a code": "Mabawi gamit ang isang code",
+ "Recover a store": "Bawiin ang isang tindahan",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "I-type ang recovery code na itinago mo noong nag-publish ka. Ibinaba nito ang tindahang iyon. Hindi nito maibabalik o mabubuksan ang isang tindahan.",
+ "Store id": "Store id",
+ "Take that store down": "Ibaba mo ang tindahang iyon",
+ "Both the store id and the code are needed.": "Parehong kailangan ang store id at ang code.",
+ "Checking...": "Sinusuri...",
+ "That did not work: ": "Hindi iyon gumana:",
+ "That store is down and its published files are gone.": "Nawala ang tindahang iyon at wala na ang mga nai-publish na file nito."
 }

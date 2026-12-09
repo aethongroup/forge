@@ -369,5 +369,17 @@
  "Back to Forge": "Forgeக்குத் திரும்பு",
  "Tracking": "கண்காணிப்பு அமைப்புகள்",
  "Facebook pixel ID (optional)": "Facebook பிக்சல் ஐடி (விரும்பினால்)",
- "Google Analytics ID (optional)": "Google Analytics ஐடி (விரும்பினால்)"
+ "Google Analytics ID (optional)": "Google Analytics ஐடி (விரும்பினால்)",
+ "Keep this recovery code": "இந்த மீட்புக் குறியீட்டை வைத்திருங்கள்",
+ "Copy the code": "குறியீட்டை நகலெடுக்கவும்",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "இந்த உலாவியை நீங்கள் இழந்தால், இது இந்த ஸ்டோரைக் குறைக்கும். அது அவ்வளவுதான்: இது கடையைத் திறக்கவோ, திருத்தவோ, மறுபதிப்பு செய்யவோ அல்லது மாற்றவோ முடியாது, மேலும் இது கடவுச்சொல் அல்ல - வேறு எதுவும் அதை ஏற்காது.",
+ "Recover with a code": "குறியீட்டைக் கொண்டு மீட்டெடுக்கவும்",
+ "Recover a store": "ஒரு கடையை மீட்டெடுக்கவும்",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "நீங்கள் வெளியிட்டபோது வைத்திருந்த மீட்புக் குறியீட்டை உள்ளிடவும். அது அந்தக் கடையை வீழ்த்துகிறது. அது ஒரு கடையை மீண்டும் கொண்டு வரவோ திறக்கவோ முடியாது.",
+ "Store id": "ஸ்டோர் ஐடி",
+ "Take that store down": "அந்த கடையை கீழே இறக்கு",
+ "Both the store id and the code are needed.": "ஸ்டோர் ஐடி மற்றும் குறியீடு இரண்டும் தேவை.",
+ "Checking...": "சரிபார்க்கிறது...",
+ "That did not work: ": "அது வேலை செய்யவில்லை:",
+ "That store is down and its published files are gone.": "அந்த ஸ்டோர் செயலிழந்து, அதன் வெளியிடப்பட்ட கோப்புகள் போய்விட்டன."
 }

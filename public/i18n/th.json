@@ -369,5 +369,17 @@
  "Back to Forge": "กลับไปที่ Forge",
  "Tracking": "การตั้งค่าการติดตาม",
  "Facebook pixel ID (optional)": "ID พิกเซลของ Facebook (ไม่บังคับ)",
- "Google Analytics ID (optional)": "รหัส Google Analytics (ไม่บังคับ)"
+ "Google Analytics ID (optional)": "รหัส Google Analytics (ไม่บังคับ)",
+ "Keep this recovery code": "เก็บรหัสกู้คืนนี้ไว้",
+ "Copy the code": "คัดลอกรหัส",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "จะทำให้ร้านค้านี้ล่มหากคุณทำเบราว์เซอร์นี้หาย นั่นคือทั้งหมดที่มันทำ: ไม่สามารถเปิด แก้ไข เผยแพร่ซ้ำ หรือเปลี่ยนแปลงร้านค้าได้ และไม่ใช่รหัสผ่าน - ไม่มีอะไรยอมรับอีก",
+ "Recover with a code": "กู้คืนด้วยรหัส",
+ "Recover a store": "กู้คืนร้านค้า",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "พิมพ์รหัสกู้คืนที่คุณเก็บไว้เมื่อคุณเผยแพร่ มันทำให้ร้านนั้นพังลง ไม่สามารถนำร้านกลับมาหรือเปิดได้",
+ "Store id": "รหัสร้านค้า",
+ "Take that store down": "เอาร้านนั้นลงเลย",
+ "Both the store id and the code are needed.": "จำเป็นต้องมีทั้งรหัสร้านค้าและรหัส",
+ "Checking...": "กำลังตรวจสอบ...",
+ "That did not work: ": "นั่นไม่ได้ผล:",
+ "That store is down and its published files are gone.": "ร้านค้านั้นหยุดทำงานและไฟล์ที่เผยแพร่หายไป"
 }

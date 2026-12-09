@@ -372,5 +372,17 @@
  "Back to Forge": "بازگشت به Forge",
  "Tracking": "تنظیمات ردیابی",
  "Facebook pixel ID (optional)": "شناسه پیکسل فیس بوک (اختیاری)",
- "Google Analytics ID (optional)": "شناسه Google Analytics (اختیاری)"
+ "Google Analytics ID (optional)": "شناسه Google Analytics (اختیاری)",
+ "Keep this recovery code": "این کد بازیابی را نگه دارید",
+ "Copy the code": "کد را کپی کنید",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "اگر این مرورگر را گم کنید، این فروشگاه را از بین می برد. این تمام کاری است که می کند: نمی تواند فروشگاه را باز کند، ویرایش کند، بازنشر یا تغییر دهد، و رمز عبور نیست - هیچ چیز دیگری آن را نمی پذیرد.",
+ "Recover with a code": "با یک کد بازیابی کنید",
+ "Recover a store": "یک فروشگاه را بازیابی کنید",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "کد بازیابی را که هنگام انتشار نگه داشته اید تایپ کنید. آن فروشگاه را از بین می برد. نمی تواند یک فروشگاه را بازگرداند یا باز کند.",
+ "Store id": "شناسه فروشگاه",
+ "Take that store down": "آن فروشگاه را پایین بیاور",
+ "Both the store id and the code are needed.": "هم شناسه فروشگاه و هم کد مورد نیاز است.",
+ "Checking...": "در حال بررسی...",
+ "That did not work: ": "که کار نکرد:",
+ "That store is down and its published files are gone.": "آن فروشگاه از کار افتاده و فایل های منتشر شده آن از بین رفته است."
 }

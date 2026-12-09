@@ -369,5 +369,17 @@
  "Back to Forge": "Buyela ku Forge",
  "Tracking": "Iisetingi zokulandela umkhondo",
  "Facebook pixel ID (optional)": "Facebook pixel ID (uyazikhethela)",
- "Google Analytics ID (optional)": "Isazisi sohlalutyo lukaGoogle (uyazikhethela)"
+ "Google Analytics ID (optional)": "Isazisi sohlalutyo lukaGoogle (uyazikhethela)",
+ "Keep this recovery code": "Gcina le khowudi yokubuyisela",
+ "Copy the code": "Khuphela ikhowudi",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Ithatha le venkile phantsi ukuba ulahlekelwe sesi sikhangeli. Yiyo yonke into eyenzayo: ayinakuvula, ukuhlela, ukupapasha kwakhona okanye ukutshintsha ivenkile, kwaye ayilogama lokugqitha-ayikho enye into eyamnkelayo.",
+ "Recover with a code": "Buyisa ngekhowudi",
+ "Recover a store": "Fumana ivenkile",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Chwetheza ikhowudi yokubuyisela oyigcinileyo xa ubupapasha. Ithathela phantsi loo venkile. Ayinakubuyisela ivenkile okanye ukuyivula.",
+ "Store id": "Isazisi sevenkile",
+ "Take that store down": "Yehlisa loo venkile",
+ "Both the store id and the code are needed.": "Zombini i-id yevenkile kunye nekhowudi ziyafuneka.",
+ "Checking...": "Iyajonga...",
+ "That did not work: ": "Ayizange isebenze:",
+ "That store is down and its published files are gone.": "Loo venkile iphantsi kwaye iifayile zayo ezipapashiweyo zihambile."
 }

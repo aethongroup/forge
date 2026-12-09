@@ -369,5 +369,17 @@
  "Back to Forge": "Emuva ku-Forge",
  "Tracking": "Izilungiselelo zokulandelela",
  "Facebook pixel ID (optional)": "I-ID yephikseli ye-Facebook (uyazikhethela)",
- "Google Analytics ID (optional)": "I-ID ye-Google Analytics (kuyakhetheka)"
+ "Google Analytics ID (optional)": "I-ID ye-Google Analytics (kuyakhetheka)",
+ "Keep this recovery code": "Gcina le khodi yokutakula",
+ "Copy the code": "Kopisha ikhodi",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Kwehlisa lesi sitolo uma ulahlekelwa yilesi siphequluli. Yilokho kuphela ekwenzayo: ayikwazi ukuvula, ukuhlela, ukushicilela kabusha noma ukushintsha isitolo, futhi aliyona igama-mfihlo - akukho okunye okuyamukelayo.",
+ "Recover with a code": "Phinda uthole ngekhodi",
+ "Recover a store": "Buyisa isitolo",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Thayipha ikhodi yokutakula oyigcinile ngenkathi ushicilela. Sehlisa leso sitolo. Ayikwazi ukubuyisa isitolo noma ukusivula.",
+ "Store id": "I-id yesitolo",
+ "Take that store down": "Yehlisa leso sitolo",
+ "Both the store id and the code are needed.": "Kudingeka kokubili i-id yesitolo kanye nekhodi.",
+ "Checking...": "Iyahlola...",
+ "That did not work: ": "Lokho akusebenzanga:",
+ "That store is down and its published files are gone.": "Leso sitolo siphansi futhi amafayela aso ashicilelwe awasekho."
 }

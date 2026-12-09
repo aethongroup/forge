@@ -371,5 +371,17 @@
  "Back to Forge": "Miverina any amin'ny Forge",
  "Tracking": "Fikirana fanaraha-maso",
  "Facebook pixel ID (optional)": "Facebook pixel ID (tsy voatery)",
- "Google Analytics ID (optional)": "Google Analytics ID (tsy voatery)"
+ "Google Analytics ID (optional)": "Google Analytics ID (tsy voatery)",
+ "Keep this recovery code": "Tazony ity kaody fanarenana ity",
+ "Copy the code": "Adikao ny kaody",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Esory ity fivarotana ity raha very ity navigateur ity. Izay ihany no ataony: tsy afaka manokatra, manitsy, mamoaka na manova ny fivarotana izy, ary tsy tenimiafina - tsy misy zavatra hafa manaiky azy.",
+ "Recover with a code": "Avereno amin'ny kaody",
+ "Recover a store": "Avereno fivarotana",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Soraty ny kaody fanarenana notazoninao rehefa namoaka. Mampidina io fivarotana io. Tsy afaka mamerina na manokatra fivarotana izy io.",
+ "Store id": "Store id",
+ "Take that store down": "Ento midina io fivarotana io",
+ "Both the store id and the code are needed.": "Samy ilaina ny ID fivarotana na ny code.",
+ "Checking...": "Manamarina...",
+ "That did not work: ": "Tsy nahomby izany:",
+ "That store is down and its published files are gone.": "Nidina io tranombarotra io ary lasa ny rakitra navoakany."
 }

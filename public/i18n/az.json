@@ -369,5 +369,17 @@
  "Back to Forge": "Forge səhifəsinə qayıt",
  "Tracking": "İzləmə parametrləri",
  "Facebook pixel ID (optional)": "Facebook piksel ID (isteğe bağlı)",
- "Google Analytics ID (optional)": "Google Analytics ID (isteğe bağlı)"
+ "Google Analytics ID (optional)": "Google Analytics ID (isteğe bağlı)",
+ "Keep this recovery code": "Bu bərpa kodunu saxlayın",
+ "Copy the code": "Kodu kopyalayın",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Bu brauzeri itirsəniz, bu mağazanı ləğv edir. Onun etdiyi hər şey budur: mağazanı aça, redaktə edə, yenidən dərc edə və ya dəyişdirə bilməz və bu, parol deyil - başqa heç nə onu qəbul etmir.",
+ "Recover with a code": "Kod ilə bərpa edin",
+ "Recover a store": "Mağazanı bərpa edin",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Dərc etdiyiniz zaman saxladığınız bərpa kodunu yazın. Həmin mağazanı aşağı salır. O, mağazanı geri gətirə və ya aça bilməz.",
+ "Store id": "Mağaza id",
+ "Take that store down": "O mağazanı aşağı salın",
+ "Both the store id and the code are needed.": "Həm mağaza id, həm də kod lazımdır.",
+ "Checking...": "Yoxlanır...",
+ "That did not work: ": "Bu işə yaramadı:",
+ "That store is down and its published files are gone.": "Həmin mağaza işləmir və dərc edilmiş faylları yoxa çıxıb."
 }

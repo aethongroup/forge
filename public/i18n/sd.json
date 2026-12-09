@@ -369,5 +369,17 @@
  "Back to Forge": "واپس Forge ڏانھن",
  "Tracking": "ٽريڪنگ سيٽنگون",
  "Facebook pixel ID (optional)": "فيسبوڪ پکسل ID (اختياري)",
- "Google Analytics ID (optional)": "Google Analytics ID (اختياري)"
+ "Google Analytics ID (optional)": "Google Analytics ID (اختياري)",
+ "Keep this recovery code": "هي وصولي ڪوڊ رکو",
+ "Copy the code": "ڪوڊ ڪاپي ڪريو",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "جيڪڏهن توهان هي برائوزر وڃائي ڇڏيو ته اهو هن اسٽور کي ختم ڪري ٿو. اهو سڀ ڪجهه ڪري ٿو: اهو اسٽور نه کولي، ايڊٽ ڪري، ٻيهر شايع ڪري سگهي ٿو يا تبديل نٿو ڪري سگهي، ۽ اهو پاسورڊ ناهي - ٻيو ڪجهه به ان کي قبول نٿو ڪري.",
+ "Recover with a code": "هڪ ڪوڊ سان ٻيهر حاصل ڪريو",
+ "Recover a store": "اسٽور بحال ڪريو",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "وصولي ڪوڊ ٽائپ ڪريو جيڪو توهان رکيو هو جڏهن توهان شايع ڪيو. اهو اسٽور هيٺ وٺي ٿو. اهو هڪ دڪان واپس نه آڻي سگهي ٿو يا ان کي کوليو.",
+ "Store id": "اسٽور جي سڃاڻپ",
+ "Take that store down": "هن دڪان کي هيٺ آڻيو",
+ "Both the store id and the code are needed.": "ٻئي اسٽور جي سڃاڻپ ۽ ڪوڊ جي ضرورت آهي.",
+ "Checking...": "چيڪ ڪري رهيو آهي...",
+ "That did not work: ": "اهو ڪم نه ڪيو:",
+ "That store is down and its published files are gone.": "اهو اسٽور بند آهي ۽ ان جون شايع ٿيل فائلون هليو ويون آهن."
 }

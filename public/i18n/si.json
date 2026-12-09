@@ -371,5 +371,17 @@
  "Back to Forge": "ආපසු Forge වෙත",
  "Tracking": "ලුහුබැඳීමේ සැකසුම්",
  "Facebook pixel ID (optional)": "Facebook පික්සල් ID (විකල්ප)",
- "Google Analytics ID (optional)": "Google Analytics ID (විකල්ප)"
+ "Google Analytics ID (optional)": "Google Analytics ID (විකල්ප)",
+ "Keep this recovery code": "මෙම ප්රතිසාධන කේතය තබා ගන්න",
+ "Copy the code": "කේතය පිටපත් කරන්න",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "ඔබට මෙම බ්රවුසරය නැති වුවහොත් එය මෙම ගබඩාව අඩු කරයි. එය කරන්නේ එපමණයි: එයට ගබඩාව විවෘත කිරීමට, සංස්කරණය කිරීමට, නැවත ප්රකාශ කිරීමට හෝ වෙනස් කිරීමට නොහැකි අතර එය මුරපදයක් නොවේ - වෙන කිසිවක් එය පිළිගන්නේ නැත.",
+ "Recover with a code": "කේතයක් සමඟ නැවත ලබා ගන්න",
+ "Recover a store": "ගබඩාවක් නැවත ලබා ගන්න",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "ඔබ ප්රකාශනය කරන විට ඔබ තබා ගත් ප්රතිසාධන කේතය ටයිප් කරන්න. එය එම ගබඩාව බිමට ගෙන යයි. එයට ගබඩාවක් ආපසු ගෙන ඒමට හෝ එය විවෘත කිරීමට නොහැකිය.",
+ "Store id": "ගබඩා හැඳුනුම්පත",
+ "Take that store down": "අර කඩේ බාන්න",
+ "Both the store id and the code are needed.": "ගබඩා හැඳුනුම්පත සහ කේතය යන දෙකම අවශ්ය වේ.",
+ "Checking...": "පරීක්ෂා කරමින්...",
+ "That did not work: ": "එය වැඩ කළේ නැත:",
+ "That store is down and its published files are gone.": "එම ගබඩාව ක්රියා විරහිත වී ඇති අතර එහි ප්රකාශිත ගොනු නැති වී ඇත."
 }

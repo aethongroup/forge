@@ -369,5 +369,17 @@
  "Back to Forge": "Ar ais go Forge",
  "Tracking": "Socruithe rianaithe",
  "Facebook pixel ID (optional)": "ID picteilín Facebook (roghnach)",
- "Google Analytics ID (optional)": "Aitheantas Google Analytics (roghnach)"
+ "Google Analytics ID (optional)": "Aitheantas Google Analytics (roghnach)",
+ "Keep this recovery code": "Coinnigh an cód athshlánaithe seo",
+ "Copy the code": "Cóipeáil an cód",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Tógann sé an stór seo síos má chailleann tú an brabhsálaí seo. Is é sin go léir a dhéanann sé: ní féidir leis an siopa a oscailt, a chur in eagar, a athfhoilsiú ná a athrú, agus ní focal faire é - ní ghlacann aon rud eile leis.",
+ "Recover with a code": "Ghnóthú le cód",
+ "Recover a store": "Ghnóthú siopa",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Clóscríobh an cód athshlánaithe a choinnigh tú nuair a d'fhoilsigh tú. Tógann sé an stór sin síos. Ní féidir leis stór a thabhairt ar ais ná é a oscailt.",
+ "Store id": "Aitheantas an tsiopa",
+ "Take that store down": "Tóg an siopa sin síos",
+ "Both the store id and the code are needed.": "Tá an t-aitheantas siopa agus an cód ag teastáil.",
+ "Checking...": "Ag seiceáil...",
+ "That did not work: ": "Níor oibrigh sin:",
+ "That store is down and its published files are gone.": "Tá an stór sin síos agus a chuid comhad foilsithe imithe."
 }

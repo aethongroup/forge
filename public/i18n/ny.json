@@ -369,5 +369,17 @@
  "Back to Forge": "Kubwerera ku Forge",
  "Tracking": "Zokonda zotsata",
  "Facebook pixel ID (optional)": "Facebook pixel ID (ngati mukufuna)",
- "Google Analytics ID (optional)": "ID ya Google Analytics (posankha)"
+ "Google Analytics ID (optional)": "ID ya Google Analytics (posankha)",
+ "Keep this recovery code": "Sungani code iyi yobwezeretsa",
+ "Copy the code": "Koperani kodi",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Zimatengera sitolo iyi ngati mutaya msakatuliyu. Ndizo zonse zomwe zimachita: sichingatsegule, kusintha, kusindikizanso kapena kusintha sitolo, ndipo sichinsinsi - palibe china chomwe chimavomereza.",
+ "Recover with a code": "Bwezerani ndi code",
+ "Recover a store": "Bwezerani sitolo",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Lembani nambala yobwezeretsa yomwe mudasunga pamene mudasindikiza. Imachotsera sitoloyo. Sizingabweretse sitolo kapena kutsegula.",
+ "Store id": "ID ya sitolo",
+ "Take that store down": "Tengani sitoloyo pansi",
+ "Both the store id and the code are needed.": "Id ya sitolo ndi code ndizofunikira.",
+ "Checking...": "Kuyang'ana...",
+ "That did not work: ": "Izo sizinagwire ntchito:",
+ "That store is down and its published files are gone.": "Sitoloyo ili pansi ndipo mafayilo ake osindikizidwa apita."
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "Retounen nan Forge",
  "Tracking": "Suivi paramètres",
  "Facebook pixel ID (optional)": "ID pixel Facebook (si ou vle)",
- "Google Analytics ID (optional)": "Google Analytics ID (si ou vle)"
+ "Google Analytics ID (optional)": "Google Analytics ID (si ou vle)",
+ "Keep this recovery code": "Kenbe kòd rekiperasyon sa a",
+ "Copy the code": "Kopi kòd la",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Li pran magazen sa a desann si ou pèdi navigatè sa a. Sa a se tout sa li fè: li pa ka louvri, edite, repibliye oswa chanje magazen an, epi li pa yon modpas - pa gen anyen lòt aksepte li.",
+ "Recover with a code": "Refè ak yon kòd",
+ "Recover a store": "Refè yon magazen",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Tape kòd rekiperasyon an ou te kenbe lè ou pibliye. Li pran magazen sa a desann. Li pa ka pote yon magazen tounen oswa louvri li.",
+ "Store id": "Sere id",
+ "Take that store down": "Pran magazen sa a desann",
+ "Both the store id and the code are needed.": "Tou de id magazen an ak kòd la nesesè.",
+ "Checking...": "Tcheke...",
+ "That did not work: ": "Sa pa t travay:",
+ "That store is down and its published files are gone.": "Magazen sa a desann epi dosye li yo pibliye yo disparèt."
 }

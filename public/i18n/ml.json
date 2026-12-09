@@ -369,5 +369,17 @@
  "Back to Forge": "Forge എന്നതിലേക്ക് മടങ്ങുക",
  "Tracking": "ട്രാക്കിംഗ് ക്രമീകരണങ്ങൾ",
  "Facebook pixel ID (optional)": "Facebook പിക്സൽ ഐഡി (ഓപ്ഷണൽ)",
- "Google Analytics ID (optional)": "Google Analytics ഐഡി (ഓപ്ഷണൽ)"
+ "Google Analytics ID (optional)": "Google Analytics ഐഡി (ഓപ്ഷണൽ)",
+ "Keep this recovery code": "ഈ വീണ്ടെടുക്കൽ കോഡ് സൂക്ഷിക്കുക",
+ "Copy the code": "കോഡ് പകർത്തുക",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "നിങ്ങൾക്ക് ഈ ബ്രൗസർ നഷ്ടപ്പെടുകയാണെങ്കിൽ അത് ഈ സ്റ്റോർ ഇല്ലാതാക്കും. അത് ചെയ്യുന്നത് അത്രയേയുള്ളൂ: ഇതിന് സ്റ്റോർ തുറക്കാനോ എഡിറ്റുചെയ്യാനോ പുനഃപ്രസിദ്ധീകരിക്കാനോ മാറ്റാനോ കഴിയില്ല, മാത്രമല്ല ഇത് ഒരു പാസ്വേഡല്ല - മറ്റൊന്നും അത് സ്വീകരിക്കുന്നില്ല.",
+ "Recover with a code": "ഒരു കോഡ് ഉപയോഗിച്ച് വീണ്ടെടുക്കുക",
+ "Recover a store": "ഒരു സ്റ്റോർ വീണ്ടെടുക്കുക",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "നിങ്ങൾ പ്രസിദ്ധീകരിച്ചപ്പോൾ സൂക്ഷിച്ചിരുന്ന വീണ്ടെടുക്കൽ കോഡ് ടൈപ്പ് ചെയ്യുക. അത് ആ കടയെ താഴെയിറക്കുന്നു. ഇതിന് ഒരു സ്റ്റോർ തിരികെ കൊണ്ടുവരാനോ തുറക്കാനോ കഴിയില്ല.",
+ "Store id": "സ്റ്റോർ ഐഡി",
+ "Take that store down": "ആ കട ഇറക്കുക",
+ "Both the store id and the code are needed.": "സ്റ്റോർ ഐഡിയും കോഡും ആവശ്യമാണ്.",
+ "Checking...": "പരിശോധിക്കുന്നു...",
+ "That did not work: ": "അത് പ്രവർത്തിച്ചില്ല:",
+ "That store is down and its published files are gone.": "ആ സ്റ്റോർ പ്രവർത്തനരഹിതമാണ്, അതിൻ്റെ പ്രസിദ്ധീകരിച്ച ഫയലുകൾ ഇല്ലാതായി."
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "დაბრუნება Forge-ზე",
  "Tracking": "თვალთვალის პარამეტრები",
  "Facebook pixel ID (optional)": "Facebook pixel ID (სურვილისამებრ)",
- "Google Analytics ID (optional)": "Google Analytics ID (არასავალდებულო)"
+ "Google Analytics ID (optional)": "Google Analytics ID (არასავალდებულო)",
+ "Keep this recovery code": "შეინახეთ აღდგენის ეს კოდი",
+ "Copy the code": "დააკოპირეთ კოდი",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "ის წაშლის ამ მაღაზიას, თუ დაკარგავთ ამ ბრაუზერს. ეს მხოლოდ ამას აკეთებს: მას არ შეუძლია მაღაზიის გახსნა, რედაქტირება, ხელახლა გამოქვეყნება ან შეცვლა, და ეს არ არის პაროლი - სხვა არაფერი არ იღებს მას.",
+ "Recover with a code": "აღადგინეთ კოდით",
+ "Recover a store": "აღადგინეთ მაღაზია",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "ჩაწერეთ აღდგენის კოდი, რომელიც შეინახეთ გამოქვეყნებისას. ის ტოვებს იმ მაღაზიას. მას არ შეუძლია მაღაზიის დაბრუნება ან გახსნა.",
+ "Store id": "მაღაზიის ID",
+ "Take that store down": "წაიღე ეგ მაღაზია",
+ "Both the store id and the code are needed.": "საჭიროა ორივე მაღაზიის ID და კოდი.",
+ "Checking...": "მიმდინარეობს შემოწმება...",
+ "That did not work: ": "ამან არ იმუშავა:",
+ "That store is down and its published files are gone.": "ეს მაღაზია გათიშულია და მისი გამოქვეყნებული ფაილები გაქრა."
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "ወደ Forge ተመለስ",
  "Tracking": "የመከታተያ ቅንብሮች",
  "Facebook pixel ID (optional)": "Facebook ፒክስል መታወቂያ (አማራጭ)",
- "Google Analytics ID (optional)": "ጉግል አናሌቲክስ መታወቂያ (አማራጭ)"
+ "Google Analytics ID (optional)": "ጉግል አናሌቲክስ መታወቂያ (አማራጭ)",
+ "Keep this recovery code": "ይህን የመልሶ ማግኛ ኮድ ያቆዩት።",
+ "Copy the code": "ኮዱን ይቅዱ",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "ይህ አሳሽ ከጠፋብዎት ይህንን ማከማቻ ያወርዳል። ያ ብቻ ነው፡ ሱቁን መክፈት፣ ማርትዕ፣ ማተም ወይም መቀየር አይችልም፣ እና የይለፍ ቃል አይደለም - የሚቀበለው ሌላ ነገር የለም።",
+ "Recover with a code": "በኮድ ማገገም",
+ "Recover a store": "አንድ ሱቅ መልሰው ያግኙ",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "ሲያትሙ ያስቀመጡትን የመልሶ ማግኛ ኮድ ይተይቡ። ያንን ሱቅ ያወርዳል። ሱቅ መመለስም ሆነ መክፈት አይችልም።",
+ "Store id": "የማከማቻ መታወቂያ",
+ "Take that store down": "ያንን ሱቅ አውርዱ",
+ "Both the store id and the code are needed.": "ሁለቱም የመደብር መታወቂያ እና ኮድ ያስፈልጋሉ።",
+ "Checking...": "በማጣራት ላይ...",
+ "That did not work: ": "ያ አልሰራም።",
+ "That store is down and its published files are gone.": "ያ መደብር ጠፍቷል እና የታተሙት ፋይሎቹ ጠፍተዋል።"
 }

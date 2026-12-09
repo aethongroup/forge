@@ -369,5 +369,17 @@
  "Back to Forge": "Tillbaka till Forge",
  "Tracking": "Spårningsinställningar",
  "Facebook pixel ID (optional)": "Facebook-pixel-ID (valfritt)",
- "Google Analytics ID (optional)": "Google Analytics ID (valfritt)"
+ "Google Analytics ID (optional)": "Google Analytics ID (valfritt)",
+ "Keep this recovery code": "Behåll den här återställningskoden",
+ "Copy the code": "Kopiera koden",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Det tar ner den här butiken om du tappar bort den här webbläsaren. Det är allt det gör: det kan inte öppna, redigera, publicera eller ändra butiken, och det är inte ett lösenord - inget annat accepterar det.",
+ "Recover with a code": "Återställ med en kod",
+ "Recover a store": "Återställ en butik",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Ange återställningskoden du behöll när du publicerade. Det tar ner den butiken. Det kan inte ta tillbaka en butik eller öppna den.",
+ "Store id": "Butiks-id",
+ "Take that store down": "Ta ner den där butiken",
+ "Both the store id and the code are needed.": "Både butiks-id och koden behövs.",
+ "Checking...": "Kontroll...",
+ "That did not work: ": "Det fungerade inte:",
+ "That store is down and its published files are gone.": "Den butiken är nere och dess publicerade filer är borta."
 }

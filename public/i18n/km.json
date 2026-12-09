@@ -369,5 +369,17 @@
  "Back to Forge": "ត្រឡប់ទៅ Forge",
  "Tracking": "ការកំណត់តាមដាន",
  "Facebook pixel ID (optional)": "Facebook pixel ID (ជាជម្រើស)",
- "Google Analytics ID (optional)": "លេខសម្គាល់ Google Analytics (ជាជម្រើស)"
+ "Google Analytics ID (optional)": "លេខសម្គាល់ Google Analytics (ជាជម្រើស)",
+ "Keep this recovery code": "រក្សាលេខកូដសង្គ្រោះនេះ។",
+ "Copy the code": "ចម្លងកូដ",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "វាធ្វើឱ្យហាងនេះធ្លាក់ចុះប្រសិនបើអ្នកបាត់បង់កម្មវិធីរុករកនេះ។ នោះហើយជាអ្វីដែលវាធ្វើ៖ វាមិនអាចបើក កែសម្រួល បោះពុម្ពឡើងវិញ ឬផ្លាស់ប្តូរហាងបានទេ ហើយវាមិនមែនជាពាក្យសម្ងាត់ទេ - គ្មានអ្វីផ្សេងទៀតទទួលយកវាទេ។",
+ "Recover with a code": "ងើបឡើងវិញដោយប្រើលេខកូដ",
+ "Recover a store": "ស្តារហាង",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "វាយបញ្ចូលលេខកូដសង្គ្រោះដែលអ្នកបានរក្សាទុកនៅពេលអ្នកបោះផ្សាយ។ វាយកហាងនោះចុះ។ វាមិនអាចយកហាងមកវិញ ឬបើកវាបានទេ។",
+ "Store id": "លេខសម្គាល់ហាង",
+ "Take that store down": "យកហាងនោះចុះ",
+ "Both the store id and the code are needed.": "ទាំងលេខសម្គាល់ហាង និងលេខកូដគឺចាំបាច់។",
+ "Checking...": "កំពុងពិនិត្យ...",
+ "That did not work: ": "វាមិនដំណើរការទេ៖",
+ "That store is down and its published files are gone.": "ហាងនោះរលំ ហើយឯកសារដែលបានបោះផ្សាយរបស់វាត្រូវបានបាត់។"
 }

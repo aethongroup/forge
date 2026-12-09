@@ -369,5 +369,17 @@
  "Back to Forge": "Ku noqo Forge",
  "Tracking": "Goobaha raadraaca",
  "Facebook pixel ID (optional)": "Facebook pixel ID (ikhtiyaar)",
- "Google Analytics ID (optional)": "Aqoonsiga Google Analytics (ikhtiyaar)"
+ "Google Analytics ID (optional)": "Aqoonsiga Google Analytics (ikhtiyaar)",
+ "Keep this recovery code": "Hayso koodka soo kabashada",
+ "Copy the code": "Nuqul ka samee koodka",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Dukaankaan hoos ayuu u dhigayaa haddii aad lumiso browser-kan. Taasi waa waxa kaliya ee ay sameyso: ma furi karo, tafatirin karo, dib uma daabici karo, mana beddeli karto dukaanka, mana aha erayga sirta ah - wax kale ma aqbalayo.",
+ "Recover with a code": "Ku soo kabso kood",
+ "Recover a store": "Soo kabso bakhaar",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Ku qor koodka soo kabashada ee aad xafiday markii aad daabacday. Dukaankaas ayay hoos u dhigaysaa. Ma soo celin karto bakhaar mana furi karto.",
+ "Store id": "Dukaanka aqoonsiga",
+ "Take that store down": "Soo deji dukaankaas",
+ "Both the store id and the code are needed.": "Aqoonsiga dukaanka iyo koodka labadaba waa loo baahan yahay.",
+ "Checking...": "Hubinta...",
+ "That did not work: ": "Taasi ma shaqayn:",
+ "That store is down and its published files are gone.": "Bakhaarkaasi wuu go'ay oo faylalkiisii la daabacayna way baxeen."
 }

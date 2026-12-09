@@ -369,5 +369,17 @@
  "Back to Forge": "Hoʻi i Forge",
  "Tracking": "Nā hoʻonohonoho ʻimi",
  "Facebook pixel ID (optional)": "Facebook pixel ID (koho)",
- "Google Analytics ID (optional)": "Google Analytics ID (koho)"
+ "Google Analytics ID (optional)": "Google Analytics ID (koho)",
+ "Keep this recovery code": "E mālama i kēia code hoʻihoʻi",
+ "Copy the code": "E kope i ke code",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Hoʻopau ia i kēia hale kūʻai inā nalowale ʻoe i kēia polokalamu kele pūnaewele. ʻO ia wale nō: ʻaʻole hiki iā ia ke wehe, hoʻoponopono, hoʻopuka hou a hoʻololi i ka hale kūʻai, ʻaʻole ia he ʻōlelo huna - ʻaʻohe mea ʻē aʻe e ʻae.",
+ "Recover with a code": "E hoʻihoʻi me kahi code",
+ "Recover a store": "Hoʻihoʻi hou i kahi hale kūʻai",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Kākau i ke code hoʻihoʻi āu i mālama ai i kou paʻi ʻana. Lawe ia i kēlā hale kūʻai i lalo. ʻAʻole hiki iā ia ke hoʻihoʻi i kahi hale kūʻai a wehe paha.",
+ "Store id": "id hale kūʻai",
+ "Take that store down": "E lawe i kēlā hale kūʻai i lalo",
+ "Both the store id and the code are needed.": "Pono ka id hale kūʻai a me ke code.",
+ "Checking...": "Ke nānā nei...",
+ "That did not work: ": "ʻAʻole i hana kēlā:",
+ "That store is down and its published files are gone.": "Ua pau kēlā hale kūʻai a ua pau kāna mau faila i paʻi ʻia."
 }

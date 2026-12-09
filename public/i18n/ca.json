@@ -369,5 +369,17 @@
  "Back to Forge": "Torna a Forge",
  "Tracking": "Configuració de seguiment",
  "Facebook pixel ID (optional)": "ID de píxel de Facebook (opcional)",
- "Google Analytics ID (optional)": "Identificador de Google Analytics (opcional)"
+ "Google Analytics ID (optional)": "Identificador de Google Analytics (opcional)",
+ "Keep this recovery code": "Conserveu aquest codi de recuperació",
+ "Copy the code": "Copia el codi",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Elimina aquesta botiga si perds aquest navegador. Això és tot el que fa: no pot obrir, editar, tornar a publicar o canviar la botiga, i no és una contrasenya, res més l'accepta.",
+ "Recover with a code": "Recuperació amb un codi",
+ "Recover a store": "Recuperar una botiga",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Escriviu el codi de recuperació que vau guardar quan vau publicar. Es fa baixar aquesta botiga. No pot tornar una botiga ni obrir-la.",
+ "Store id": "Identificador de la botiga",
+ "Take that store down": "Baixa aquesta botiga",
+ "Both the store id and the code are needed.": "Es necessiten tant l'identificador de la botiga com el codi.",
+ "Checking...": "S'està comprovant...",
+ "That did not work: ": "Això no va funcionar:",
+ "That store is down and its published files are gone.": "Aquesta botiga està caiguda i els seus fitxers publicats han desaparegut."
 }

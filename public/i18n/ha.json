@@ -369,5 +369,17 @@
  "Back to Forge": "Komawa zuwa Forge",
  "Tracking": "Saitunan bin diddigi",
  "Facebook pixel ID (optional)": "Facebook pixel ID (na zaɓi)",
- "Google Analytics ID (optional)": "Google Analytics ID (na zaɓi)"
+ "Google Analytics ID (optional)": "Google Analytics ID (na zaɓi)",
+ "Keep this recovery code": "Ajiye wannan lambar dawowa",
+ "Copy the code": "Kwafi lambar",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Yana saukar da wannan kantin sayar da idan kun rasa wannan mai binciken. Wannan shi ne abin da yake yi: ba zai iya buɗewa, gyara, sake bugawa ko canza kantin sayar da ba, kuma ba kalmar sirri ba - babu wani abu da zai yarda da shi.",
+ "Recover with a code": "Maido da lamba",
+ "Recover a store": "Maida kantin sayar da kaya",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Buga lambar dawo da da kuka adana lokacin da kuka buga. Yana ɗaukar wannan kantin. Ba zai iya dawo da kantin sayar da ko buɗe shi ba.",
+ "Store id": "Store id",
+ "Take that store down": "Dauke wannan kantin",
+ "Both the store id and the code are needed.": "Dukansu id ɗin shagon da lambar ana buƙata.",
+ "Checking...": "Ana dubawa...",
+ "That did not work: ": "Hakan bai yi aiki ba:",
+ "That store is down and its published files are gone.": "Wannan kantin yana ƙare kuma fayilolin da aka buga sun tafi."
 }

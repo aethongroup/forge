@@ -371,5 +371,17 @@
  "Back to Forge": "ກັບໄປທີ່ Forge",
  "Tracking": "ການຕັ້ງຄ່າການຕິດຕາມ",
  "Facebook pixel ID (optional)": "Facebook pixel ID (ເລືອກໄດ້)",
- "Google Analytics ID (optional)": "Google Analytics ID (ທາງເລືອກ)"
+ "Google Analytics ID (optional)": "Google Analytics ID (ທາງເລືອກ)",
+ "Keep this recovery code": "ຮັກສາລະຫັດການຟື້ນຕົວນີ້",
+ "Copy the code": "ສຳເນົາລະຫັດ",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "ມັນເຮັດໃຫ້ຮ້ານຄ້ານີ້ລົງຖ້າທ່ານສູນເສຍຕົວທ່ອງເວັບນີ້. ນັ້ນແມ່ນສິ່ງທີ່ມັນເຮັດ: ມັນບໍ່ສາມາດເປີດ, ແກ້ໄຂ, ເຜີຍແຜ່ໃຫມ່ຫຼືປ່ຽນຮ້ານຄ້າ, ແລະມັນບໍ່ແມ່ນລະຫັດຜ່ານ - ບໍ່ມີຫຍັງຍອມຮັບມັນ.",
+ "Recover with a code": "ກູ້ຄືນດ້ວຍລະຫັດ",
+ "Recover a store": "ກູ້ຮ້ານຄືນມາ",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "ພິມລະຫັດການກູ້ຂໍ້ມູນທີ່ທ່ານເກັບໄວ້ເມື່ອທ່ານເຜີຍແຜ່. ມັນໃຊ້ເວລາຮ້ານນັ້ນລົງ. ມັນບໍ່ສາມາດເອົາຮ້ານຄືນຫຼືເປີດມັນ.",
+ "Store id": "ໄອດີຮ້ານ",
+ "Take that store down": "ເອົາຮ້ານນັ້ນລົງ",
+ "Both the store id and the code are needed.": "ທັງ ID ຮ້ານ ແລະລະຫັດແມ່ນຈໍາເປັນ.",
+ "Checking...": "ກຳລັງກວດສອບ...",
+ "That did not work: ": "ນັ້ນບໍ່ໄດ້ຜົນ:",
+ "That store is down and its published files are gone.": "ຮ້ານຄ້ານັ້ນຖືກປິດລົງ ແລະໄຟລ໌ທີ່ເຜີຍແຜ່ຂອງມັນຫາຍໄປ."
 }

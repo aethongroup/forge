@@ -369,8 +369,20 @@
  "Finishing the sign-in…": "完成登入...",
  "You are signed in": "您已登入",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "此頁面上沒有進行任何登入。從 Forge 中的帳戶按鈕啟動它。",
- "Back to Forge": "回到FORGE",
+ "Back to Forge": "回到Forge",
  "Tracking": "追蹤設定",
  "Facebook pixel ID (optional)": "Facebook 像素 ID（可選）",
- "Google Analytics ID (optional)": "Google分析ID（可選）"
+ "Google Analytics ID (optional)": "Google分析ID（可選）",
+ "Keep this recovery code": "保留此恢復代碼",
+ "Copy the code": "複製程式碼",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "如果你遺失了這個瀏覽器，這家商店就會關閉。這就是它的全部作用：它無法打開、編輯、重新發布或更改商店，而且它不是密碼 - 沒有其他東西接受它。",
+ "Recover with a code": "使用程式碼恢復",
+ "Recover a store": "恢復商店",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.",
+ "Store id": "店舖編號",
+ "Take that store down": "把那家商店拿下來",
+ "Both the store id and the code are needed.": "Both the store id and the code are needed.",
+ "Checking...": "檢查...",
+ "That did not work: ": "那不起作用：",
+ "That store is down and its published files are gone.": "該商店已關閉，其發布的文件也消失了。"
 }

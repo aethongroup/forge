@@ -369,5 +369,17 @@
  "Back to Forge": "Atgal į Forge",
  "Tracking": "Stebėjimo nustatymai",
  "Facebook pixel ID (optional)": "„Facebook“ pikselio ID (neprivaloma)",
- "Google Analytics ID (optional)": "„Google Analytics“ ID (neprivaloma)"
+ "Google Analytics ID (optional)": "„Google Analytics“ ID (neprivaloma)",
+ "Keep this recovery code": "Išsaugokite šį atkūrimo kodą",
+ "Copy the code": "Nukopijuokite kodą",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Praradus šią naršyklę, ši parduotuvė sumažės. Tai viskas, ką ji daro: ji negali atidaryti, redaguoti, iš naujo paskelbti ar pakeisti parduotuvės, ir tai nėra slaptažodis – niekas kitas jo nepriima.",
+ "Recover with a code": "Atkurti su kodu",
+ "Recover a store": "Atkurti parduotuvę",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Įveskite atkūrimo kodą, kurį išsaugojote paskelbdami. Tai sumažina tą parduotuvę. Jis negali grąžinti parduotuvės arba jos atidaryti.",
+ "Store id": "Parduotuvės id",
+ "Take that store down": "Nuleiskite tą parduotuvę",
+ "Both the store id and the code are needed.": "Reikalingas ir parduotuvės ID, ir kodas.",
+ "Checking...": "Tikrinama...",
+ "That did not work: ": "Tai nepadėjo:",
+ "That store is down and its published files are gone.": "Ta parduotuvė neveikia, o paskelbtų failų nebėra."
 }

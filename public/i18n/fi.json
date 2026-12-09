@@ -369,5 +369,17 @@
  "Back to Forge": "Takaisin Forge",
  "Tracking": "Seuranta-asetukset",
  "Facebook pixel ID (optional)": "Facebook-pikselin tunnus (valinnainen)",
- "Google Analytics ID (optional)": "Google Analytics -tunnus (valinnainen)"
+ "Google Analytics ID (optional)": "Google Analytics -tunnus (valinnainen)",
+ "Keep this recovery code": "Säilytä tämä palautuskoodi",
+ "Copy the code": "Kopioi koodi",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Tämä myymälä kaatuu, jos kadotat tämän selaimen. Siinä kaikki: se ei voi avata, muokata, julkaista uudelleen tai muuttaa kauppaa, eikä se ole salasana - mikään muu ei hyväksy sitä.",
+ "Recover with a code": "Palauta koodilla",
+ "Recover a store": "Palauta kauppa",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Kirjoita palautuskoodi, jonka pidit julkaisemisen yhteydessä. Se vie sen kaupan alas. Se ei voi tuoda kauppaa takaisin tai avata sitä.",
+ "Store id": "Kaupan tunnus",
+ "Take that store down": "Ota se kauppa alas",
+ "Both the store id and the code are needed.": "Sekä kaupan tunnus että koodi tarvitaan.",
+ "Checking...": "Tarkistetaan...",
+ "That did not work: ": "Se ei toiminut:",
+ "That store is down and its published files are gone.": "Tämä kauppa ei toimi ja sen julkaistut tiedostot ovat poissa."
 }

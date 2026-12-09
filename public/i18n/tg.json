@@ -369,5 +369,17 @@
  "Back to Forge": "Бозгашт ба Forge",
  "Tracking": "Танзимоти пайгирӣ",
  "Facebook pixel ID (optional)": "ID пиксел Facebook (ихтиёрӣ)",
- "Google Analytics ID (optional)": "ID Google Analytics (ихтиёрӣ)"
+ "Google Analytics ID (optional)": "ID Google Analytics (ихтиёрӣ)",
+ "Keep this recovery code": "Ин рамзи барқароркуниро нигоҳ доред",
+ "Copy the code": "Рамзро нусхабардорӣ кунед",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Агар шумо ин браузерро гум кунед, ин мағозаро қатъ мекунад. Ин ҳама кор мекунад: он наметавонад мағозаро кушояд, таҳрир кунад, дубора нашр кунад ё тағир диҳад ва ин парол нест - ҳеҷ чизи дигаре онро қабул намекунад.",
+ "Recover with a code": "Бо код барқарор кунед",
+ "Recover a store": "Мағозаро барқарор кунед",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Рамзи барқароркуниро, ки ҳангоми интишори шумо нигоҳ доштаед, ворид кунед. Он мағозаро ба поён мебарад. Он наметавонад мағозаро баргардонад ё онро кушояд.",
+ "Store id": "ID-и мағоза",
+ "Take that store down": "Он мағозаро зер кунед",
+ "Both the store id and the code are needed.": "Ҳам ID мағоза ва ҳам код лозим аст.",
+ "Checking...": "Санҷиш...",
+ "That did not work: ": "Ин кор накард:",
+ "That store is down and its published files are gone.": "Он мағоза кор намекунад ва файлҳои нашршудаи он нест шудаанд."
 }

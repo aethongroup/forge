@@ -369,5 +369,17 @@
  "Back to Forge": "Kembali ke Forge",
  "Tracking": "Tetapan penjejakan",
  "Facebook pixel ID (optional)": "ID piksel Facebook (pilihan)",
- "Google Analytics ID (optional)": "ID Google Analitis (pilihan)"
+ "Google Analytics ID (optional)": "ID Google Analitis (pilihan)",
+ "Keep this recovery code": "Simpan kod pemulihan ini",
+ "Copy the code": "Salin kod",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Ia akan mematikan kedai ini jika anda kehilangan penyemak imbas ini. Itu sahaja yang dilakukan: ia tidak boleh membuka, mengedit, menerbitkan semula atau menukar kedai, dan ia bukan kata laluan - tiada apa-apa lagi yang menerimanya.",
+ "Recover with a code": "Pulih dengan kod",
+ "Recover a store": "Pulihkan kedai",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Taip kod pemulihan yang anda simpan semasa anda menerbitkan. Ia menurunkan kedai itu. Ia tidak boleh membawa kedai kembali atau membukanya.",
+ "Store id": "id kedai",
+ "Take that store down": "Turun kedai tu",
+ "Both the store id and the code are needed.": "Kedua-dua id kedai dan kod diperlukan.",
+ "Checking...": "Menyemak...",
+ "That did not work: ": "Itu tidak berjaya:",
+ "That store is down and its published files are gone.": "Kedai itu tidak berfungsi dan fail yang diterbitkan hilang."
 }

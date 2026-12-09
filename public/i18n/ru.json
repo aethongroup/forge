@@ -372,5 +372,17 @@
  "Back to Forge": "Вернуться в Forge",
  "Tracking": "Настройки отслеживания",
  "Facebook pixel ID (optional)": "Идентификатор пикселя Facebook (необязательно)",
- "Google Analytics ID (optional)": "Идентификатор Google Analytics (необязательно)"
+ "Google Analytics ID (optional)": "Идентификатор Google Analytics (необязательно)",
+ "Keep this recovery code": "Сохраните этот код восстановления",
+ "Copy the code": "Скопируйте код",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Если вы потеряете этот браузер, этот магазин будет закрыт. Это все, что он делает: он не может открывать, редактировать, переиздавать или менять магазин, и это не пароль — ничто другое его не принимает.",
+ "Recover with a code": "Восстановить с помощью кода",
+ "Recover a store": "Восстановить магазин",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Введите код восстановления, который вы сохранили при публикации. Это разрушает этот магазин. Он не может вернуть магазин или открыть его.",
+ "Store id": "Идентификатор магазина",
+ "Take that store down": "Снести этот магазин",
+ "Both the store id and the code are needed.": "Необходимы как идентификатор магазина, так и код.",
+ "Checking...": "Проверка...",
+ "That did not work: ": "Это не сработало:",
+ "That store is down and its published files are gone.": "Это хранилище не работает, а опубликованные в нем файлы исчезли."
 }

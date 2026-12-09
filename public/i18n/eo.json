@@ -369,5 +369,17 @@
  "Back to Forge": "Reen al Forge",
  "Tracking": "Spurado de agordoj",
  "Facebook pixel ID (optional)": "Facebook-piksela ID (laŭvola)",
- "Google Analytics ID (optional)": "ID de Google Analytics (laŭvola)"
+ "Google Analytics ID (optional)": "ID de Google Analytics (laŭvola)",
+ "Keep this recovery code": "Konservu ĉi tiun reakiran kodon",
+ "Copy the code": "Kopiu la kodon",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Ĝi detruas ĉi tiun vendejon se vi perdas ĉi tiun retumilon. Tio estas ĉio, kion ĝi faras: ĝi ne povas malfermi, redakti, reeldoni aŭ ŝanĝi la vendejon, kaj ĝi ne estas pasvorto - nenio alia akceptas ĝin.",
+ "Recover with a code": "Rekuperi per kodo",
+ "Recover a store": "Reakiru vendejon",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Tajpu la reakiran kodon, kiun vi konservis kiam vi publikigis. Ĝi prenas tiun vendejon malsupren. Ĝi ne povas revenigi vendejon aŭ malfermi ĝin.",
+ "Store id": "Store id",
+ "Take that store down": "Prenu tiun vendejon malsupren",
+ "Both the store id and the code are needed.": "Kaj la vendeja identigilo kaj la kodo estas bezonataj.",
+ "Checking...": "Kontrolante...",
+ "That did not work: ": "Tio ne funkciis:",
+ "That store is down and its published files are gone.": "Tiu vendejo estas malfunkcia kaj ĝiaj publikigitaj dosieroj malaperis."
 }

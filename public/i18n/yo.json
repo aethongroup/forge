@@ -369,5 +369,17 @@
  "Back to Forge": "Pada si Forge",
  "Tracking": "Eto ipasẹ",
  "Facebook pixel ID (optional)": "Facebook ID pixel (aṣayan)",
- "Google Analytics ID (optional)": "ID Google Analytics (aṣayan)"
+ "Google Analytics ID (optional)": "ID Google Analytics (aṣayan)",
+ "Keep this recovery code": "Jeki koodu imularada yii",
+ "Copy the code": "Da koodu naa",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Yoo gba ile itaja yii silẹ ti o ba padanu ẹrọ aṣawakiri yii. Iyẹn ni gbogbo ohun ti o ṣe: ko le ṣii, ṣatunkọ, tun ṣejade tabi yi ile itaja pada, ati pe kii ṣe ọrọ igbaniwọle - ko si ohun miiran ti o gba.",
+ "Recover with a code": "Bọsipọ pẹlu koodu kan",
+ "Recover a store": "Bọsipọ a itaja",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Tẹ koodu imularada ti o tọju nigbati o ṣe atẹjade. O gba ile itaja yẹn silẹ. Ko le mu ile itaja pada tabi ṣi i.",
+ "Store id": "Itaja id",
+ "Take that store down": "Mu ile itaja yẹn silẹ",
+ "Both the store id and the code are needed.": "Mejeeji id itaja ati koodu naa nilo.",
+ "Checking...": "Ṣiṣayẹwo...",
+ "That did not work: ": "Iyẹn ko ṣiṣẹ:",
+ "That store is down and its published files are gone.": "Ile itaja yẹn ti lọ silẹ ati pe awọn faili ti a tẹjade ti lọ."
 }

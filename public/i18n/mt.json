@@ -369,5 +369,17 @@
  "Back to Forge": "Lura għal Forge",
  "Tracking": "Settings tat-traċċar",
  "Facebook pixel ID (optional)": "ID tal-pixel ta' Facebook (mhux obbligatorju)",
- "Google Analytics ID (optional)": "Google Analytics ID (mhux obbligatorju)"
+ "Google Analytics ID (optional)": "Google Analytics ID (mhux obbligatorju)",
+ "Keep this recovery code": "Żomm dan il-kodiċi ta 'rkupru",
+ "Copy the code": "Ikkopja l-kodiċi",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Huwa jieħu dan il-maħżen 'l isfel jekk titlef dan il-browser. Dan huwa dak kollu li jagħmel: ma jistax jiftaħ, jeditja, jerġa 'jippubblika jew ibiddel il-maħżen, u mhuwiex password - xejn aktar jaċċettaha.",
+ "Recover with a code": "Jirkupra b'kodiċi",
+ "Recover a store": "Jirkupra maħżen",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Ittajpja l-kodiċi ta 'rkupru li żammejt meta ppublikajt. Huwa jieħu dak il-maħżen isfel. Ma jistax iġib maħżen lura jew tiftaħha.",
+ "Store id": "Aħżen id",
+ "Take that store down": "Ħu dak il-maħżen 'l isfel",
+ "Both the store id and the code are needed.": "Kemm l-id tal-maħżen kif ukoll il-kodiċi huma meħtieġa.",
+ "Checking...": "Tiċċekkja...",
+ "That did not work: ": "Dan ma ħadimx:",
+ "That store is down and its published files are gone.": "Dak il-maħżen huwa mwaqqaf u l-fajls ippubblikati tiegħu spiċċaw."
 }

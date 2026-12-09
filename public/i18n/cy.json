@@ -369,5 +369,17 @@
  "Back to Forge": "Yn ôl i Forge",
  "Tracking": "Gosodiadau olrhain",
  "Facebook pixel ID (optional)": "ID picsel Facebook (dewisol)",
- "Google Analytics ID (optional)": "ID Google Analytics (dewisol)"
+ "Google Analytics ID (optional)": "ID Google Analytics (dewisol)",
+ "Keep this recovery code": "Cadwch y cod adfer hwn",
+ "Copy the code": "Copïwch y cod",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Mae'n cymryd y storfa hon i lawr os byddwch chi'n colli'r porwr hwn. Dyna'r cyfan y mae'n ei wneud: ni all agor, golygu, ailgyhoeddi na newid y storfa, ac nid yw'n gyfrinair - nid oes unrhyw beth arall yn ei dderbyn.",
+ "Recover with a code": "Adfer gyda chod",
+ "Recover a store": "Adfer siop",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Teipiwch y cod adfer a gadwyd gennych pan wnaethoch chi gyhoeddi. Mae'n cymryd y storfa honno i lawr. Ni all ddod â storfa yn ôl na'i hagor.",
+ "Store id": "ID siop",
+ "Take that store down": "Tynnwch y storfa honno i lawr",
+ "Both the store id and the code are needed.": "Mae angen id y siop a'r cod.",
+ "Checking...": "Wrthi'n gwirio...",
+ "That did not work: ": "Wnaeth hynny ddim gweithio:",
+ "That store is down and its published files are gone.": "Mae'r storfa honno i lawr ac mae ei ffeiliau cyhoeddedig wedi diflannu."
 }

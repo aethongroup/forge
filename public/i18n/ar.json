@@ -361,5 +361,17 @@
  "Testimonials": "آراء العملاء",
  "FAQ": "أسئلة شائعة",
  "Call to action": "دعوة للتحرك",
- "Contact": "التواصل"
+ "Contact": "التواصل",
+ "Keep this recovery code": "احفظ رمز الاستعادة هذا",
+ "Copy the code": "انسخ الرمز",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "يُغلق هذا المتجر إذا فقدت هذا المتصفح. هذا كل ما يفعله: لا يمكنه فتح المتجر أو تعديله أو إعادة نشره أو تغييره، وهو ليس كلمة مرور — لا شيء آخر يقبله.",
+ "Recover with a code": "استعادة متجر برمز",
+ "Recover a store": "استعادة متجر",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "اكتب رمز الاستعادة الذي احتفظت به عند النشر. سيُغلق ذلك المتجر. ولا يمكنه إعادة متجر أو فتحه.",
+ "Store id": "معرّف المتجر",
+ "Take that store down": "أغلق ذلك المتجر",
+ "Both the store id and the code are needed.": "يلزم معرّف المتجر والرمز معًا.",
+ "Checking...": "جارٍ التحقق...",
+ "That did not work: ": "لم ينجح ذلك: ",
+ "That store is down and its published files are gone.": "أُغلق المتجر واختفت ملفاته المنشورة."
 }

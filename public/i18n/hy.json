@@ -369,5 +369,17 @@
  "Back to Forge": "Վերադառնալ Forge",
  "Tracking": "Հետևման կարգավորումներ",
  "Facebook pixel ID (optional)": "Facebook pixel ID (ըստ ցանկության)",
- "Google Analytics ID (optional)": "Google Analytics ID (ըստ ցանկության)"
+ "Google Analytics ID (optional)": "Google Analytics ID (ըստ ցանկության)",
+ "Keep this recovery code": "Պահպանեք այս վերականգնման կոդը",
+ "Copy the code": "Պատճենեք կոդը",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Այն կզրկվի այս խանութից, եթե կորցնեք այս դիտարկիչը: Դա այն ամենն է, ինչ անում է. այն չի կարող բացել, խմբագրել, վերահրատարակել կամ փոխել խանութը, և դա գաղտնաբառ չէ, այլ ոչ մի բան չի ընդունում այն:",
+ "Recover with a code": "Վերականգնել կոդով",
+ "Recover a store": "Վերականգնել խանութը",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Մուտքագրեք վերականգնման կոդը, որը պահել եք հրապարակելիս: Դա տանում է այդ խանութը: Այն չի կարող խանութը հետ բերել կամ բացել։",
+ "Store id": "Խանութի ID",
+ "Take that store down": "Վերցրեք այդ խանութը",
+ "Both the store id and the code are needed.": "Անհրաժեշտ են և՛ խանութի ID-ն, և՛ կոդը:",
+ "Checking...": "Ստուգվում է...",
+ "That did not work: ": "Դա չաշխատեց.",
+ "That store is down and its published files are gone.": "Այդ խանութն անջատված է, և դրա հրապարակված ֆայլերը չկան:"
 }

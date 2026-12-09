@@ -369,5 +369,17 @@
  "Back to Forge": "Forge मा फर्कनुहोस्",
  "Tracking": "ट्र्याकिङ सेटिङहरू",
  "Facebook pixel ID (optional)": "फेसबुक पिक्सेल आईडी (वैकल्पिक)",
- "Google Analytics ID (optional)": "Google Analytics ID (वैकल्पिक)"
+ "Google Analytics ID (optional)": "Google Analytics ID (वैकल्पिक)",
+ "Keep this recovery code": "यो रिकभरी कोड राख्नुहोस्",
+ "Copy the code": "कोड प्रतिलिपि गर्नुहोस्",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "यदि तपाईंले यो ब्राउजर गुमाउनु भयो भने यसले यो स्टोरलाई तल लैजान्छ। यो सबै गर्छ: यसले स्टोर खोल्न, सम्पादन गर्न, पुन: प्रकाशित गर्न वा परिवर्तन गर्न सक्दैन, र यो पासवर्ड होइन - अरू केहि पनि यसलाई स्वीकार गर्दैन।",
+ "Recover with a code": "कोडको साथ पुन: प्राप्ति गर्नुहोस्",
+ "Recover a store": "स्टोर पुन: प्राप्ति गर्नुहोस्",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "तपाईंले प्रकाशित गर्दा तपाईंले राख्नुभएको रिकभरी कोड टाइप गर्नुहोस्। यसले त्यो पसललाई तल लैजान्छ। यसले पसल फिर्ता ल्याउन वा खोल्न सक्दैन।",
+ "Store id": "स्टोर आईडी",
+ "Take that store down": "त्यो पसल तल लैजानुहोस्",
+ "Both the store id and the code are needed.": "स्टोर आईडी र कोड दुवै आवश्यक छ।",
+ "Checking...": "जाँच गर्दै...",
+ "That did not work: ": "यसले काम गरेन:",
+ "That store is down and its published files are gone.": "त्यो स्टोर बन्द छ र यसका प्रकाशित फाइलहरू गएका छन्।"
 }

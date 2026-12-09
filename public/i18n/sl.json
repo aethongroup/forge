@@ -369,5 +369,17 @@
  "Back to Forge": "Nazaj na Forge",
  "Tracking": "Nastavitve sledenja",
  "Facebook pixel ID (optional)": "Facebook ID pikslov (neobvezno)",
- "Google Analytics ID (optional)": "Google Analytics ID (neobvezno)"
+ "Google Analytics ID (optional)": "Google Analytics ID (neobvezno)",
+ "Keep this recovery code": "Shranite to obnovitveno kodo",
+ "Copy the code": "Kopirajte kodo",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Če izgubite ta brskalnik, ta trgovina preneha veljati. To je vse, kar počne: ne more odpreti, urejati, ponovno objaviti ali spremeniti trgovine in ni geslo - nič drugega ga ne sprejme.",
+ "Recover with a code": "Obnovi s kodo",
+ "Recover a store": "Obnovite trgovino",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Vnesite obnovitveno kodo, ki ste jo shranili ob objavi. To trgovino uniči. Trgovine ne more vrniti ali odpreti.",
+ "Store id": "ID trgovine",
+ "Take that store down": "Poruši to trgovino",
+ "Both the store id and the code are needed.": "Potrebna sta ID trgovine in koda.",
+ "Checking...": "Preverjanje ...",
+ "That did not work: ": "To ni delovalo:",
+ "That store is down and its published files are gone.": "Ta trgovina ne deluje in njenih objavljenih datotek ni več."
 }

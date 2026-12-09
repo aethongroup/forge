@@ -369,5 +369,17 @@
  "Back to Forge": "తిరిగి Forgeకి",
  "Tracking": "ట్రాకింగ్ సెట్టింగ్లు",
  "Facebook pixel ID (optional)": "Facebook పిక్సెల్ ID (ఐచ్ఛికం)",
- "Google Analytics ID (optional)": "Google Analytics ID (ఐచ్ఛికం)"
+ "Google Analytics ID (optional)": "Google Analytics ID (ఐచ్ఛికం)",
+ "Keep this recovery code": "ఈ రికవరీ కోడ్ని ఉంచండి",
+ "Copy the code": "కోడ్ను కాపీ చేయండి",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "మీరు ఈ బ్రౌజర్ను కోల్పోతే, ఇది ఈ స్టోర్ను తగ్గిస్తుంది. ఇది చేసేది అంతే: ఇది స్టోర్ను తెరవదు, సవరించదు, మళ్లీ ప్రచురించదు లేదా మార్చదు మరియు ఇది పాస్వర్డ్ కాదు - మరేదీ అంగీకరించదు.",
+ "Recover with a code": "కోడ్తో పునరుద్ధరించండి",
+ "Recover a store": "దుకాణాన్ని పునరుద్ధరించండి",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "మీరు ప్రచురించినప్పుడు మీరు ఉంచిన రికవరీ కోడ్ను టైప్ చేయండి. అది ఆ దుకాణాన్ని దించుతుంది. ఇది దుకాణాన్ని తిరిగి తీసుకురాదు లేదా తెరవదు.",
+ "Store id": "స్టోర్ ఐడి",
+ "Take that store down": "ఆ దుకాణాన్ని దించండి",
+ "Both the store id and the code are needed.": "స్టోర్ ఐడి మరియు కోడ్ రెండూ అవసరం.",
+ "Checking...": "తనిఖీ చేస్తోంది...",
+ "That did not work: ": "అది పని చేయలేదు:",
+ "That store is down and its published files are gone.": "ఆ స్టోర్ డౌన్లో ఉంది మరియు దాని ప్రచురించిన ఫైల్లు లేవు."
 }

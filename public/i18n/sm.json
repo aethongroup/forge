@@ -369,5 +369,17 @@
  "Back to Forge": "Toe fo'i i le Forge",
  "Tracking": "Su'ega fa'atulagaina",
  "Facebook pixel ID (optional)": "Facebook pixel ID (filifiliga)",
- "Google Analytics ID (optional)": "Google Analytics ID (filifiliga)"
+ "Google Analytics ID (optional)": "Google Analytics ID (filifiliga)",
+ "Keep this recovery code": "Taofi le code toe faaleleia",
+ "Copy the code": "Kopi le code",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "E ave i lalo le faleoloa pe a leiloa lenei su'esu'ega. Pau lava le mea e fai: e le mafai ona tatalaina, faʻasaʻo, toe faʻasalalau pe suia le faleoloa, ma e le o se faʻaupuga - e leai se isi mea na te taliaina.",
+ "Recover with a code": "Toe faʻaleleia ma se code",
+ "Recover a store": "Toe maua se faleoloa",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Fa'aoga le code toe fa'aleleia na e tausia ina ua e fa'asalalau. E ave i lalo lena faleoloa. E le mafai ona toe aumaia se faleoloa pe tatala.",
+ "Store id": "Store id",
+ "Take that store down": "Ave i lalo lena faleoloa",
+ "Both the store id and the code are needed.": "E manaʻomia uma le faleoloa id ma le code.",
+ "Checking...": "Siaki...",
+ "That did not work: ": "E leʻi aoga lena mea:",
+ "That store is down and its published files are gone.": "O lena faleoloa ua i lalo ma ona faila lolomi ua leai."
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "Forge дегенге оралу",
  "Tracking": "Бақылау параметрлері",
  "Facebook pixel ID (optional)": "Facebook пиксель идентификаторы (міндетті емес)",
- "Google Analytics ID (optional)": "Google Analytics идентификаторы (міндетті емес)"
+ "Google Analytics ID (optional)": "Google Analytics идентификаторы (міндетті емес)",
+ "Keep this recovery code": "Осы қалпына келтіру кодын сақтаңыз",
+ "Copy the code": "Кодты көшіріңіз",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Бұл браузерді жоғалтсаңыз, ол дүкенді өшіреді. Мұның бәрі: ол дүкенді аша, өңдеу, қайта жариялау немесе өзгерту мүмкін емес және бұл құпия сөз емес - оны басқа ештеңе қабылдамайды.",
+ "Recover with a code": "Кодпен қалпына келтіріңіз",
+ "Recover a store": "Дүкенді қалпына келтіріңіз",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Жариялаған кезде сақтаған қалпына келтіру кодын теріңіз. Ол дүкенді түсіреді. Ол дүкенді қайтара алмайды немесе аша алмайды.",
+ "Store id": "Дүкен идентификаторы",
+ "Take that store down": "Дүкенді түсіріңіз",
+ "Both the store id and the code are needed.": "Дүкен идентификаторы да, код та қажет.",
+ "Checking...": "Тексерілуде...",
+ "That did not work: ": "Бұл жұмыс істемеді:",
+ "That store is down and its published files are gone.": "Бұл дүкен жұмыс істемейді және оның жарияланған файлдары жойылды."
 }

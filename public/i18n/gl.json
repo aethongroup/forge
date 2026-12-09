@@ -369,5 +369,17 @@
  "Back to Forge": "Volver a Forge",
  "Tracking": "Configuración de seguimento",
  "Facebook pixel ID (optional)": "ID de píxel de Facebook (opcional)",
- "Google Analytics ID (optional)": "ID de Google Analytics (opcional)"
+ "Google Analytics ID (optional)": "ID de Google Analytics (opcional)",
+ "Keep this recovery code": "Conserva este código de recuperación",
+ "Copy the code": "Copia o código",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Elimina esta tenda se perde este navegador. Iso é todo o que fai: non pode abrir, editar, volver publicar nin cambiar a tenda, e non é un contrasinal; nada máis o acepta.",
+ "Recover with a code": "Recuperar cun código",
+ "Recover a store": "Recuperar unha tenda",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Escribe o código de recuperación que gardou cando publicaches. Leva esa tenda abaixo. Non pode traer de volta unha tenda nin abrila.",
+ "Store id": "ID da tenda",
+ "Take that store down": "Baixa esa tenda",
+ "Both the store id and the code are needed.": "Precísanse tanto o ID da tenda como o código.",
+ "Checking...": "Comprobando...",
+ "That did not work: ": "Iso non funcionou:",
+ "That store is down and its published files are gone.": "Esa tenda caeu e os seus ficheiros publicados desapareceron."
 }

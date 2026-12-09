@@ -369,5 +369,17 @@
  "Back to Forge": "Επιστροφή στο Forge",
  "Tracking": "Ρυθμίσεις παρακολούθησης",
  "Facebook pixel ID (optional)": "Facebook pixel ID (προαιρετικό)",
- "Google Analytics ID (optional)": "Αναγνωριστικό Google Analytics (προαιρετικό)"
+ "Google Analytics ID (optional)": "Αναγνωριστικό Google Analytics (προαιρετικό)",
+ "Keep this recovery code": "Διατηρήστε αυτόν τον κωδικό ανάκτησης",
+ "Copy the code": "Αντιγράψτε τον κωδικό",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Καταργεί αυτό το κατάστημα εάν χάσετε αυτό το πρόγραμμα περιήγησης. Αυτό είναι το μόνο που κάνει: δεν μπορεί να ανοίξει, να επεξεργαστεί, να αναδημοσιεύσει ή να αλλάξει το κατάστημα και δεν είναι κωδικός πρόσβασης - τίποτα άλλο δεν το δέχεται.",
+ "Recover with a code": "Ανάκτηση με κωδικό",
+ "Recover a store": "Ανακτήστε ένα κατάστημα",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Πληκτρολογήστε τον κωδικό ανάκτησης που κρατήσατε όταν δημοσιεύσατε. Καταργεί αυτό το κατάστημα. Δεν μπορεί να φέρει πίσω ή να το ανοίξει ένα κατάστημα.",
+ "Store id": "Αναγνωριστικό καταστήματος",
+ "Take that store down": "Κατέβασε αυτό το κατάστημα",
+ "Both the store id and the code are needed.": "Χρειάζονται τόσο το αναγνωριστικό καταστήματος όσο και ο κωδικός.",
+ "Checking...": "Ελεγχος...",
+ "That did not work: ": "Αυτό δεν λειτούργησε:",
+ "That store is down and its published files are gone.": "Αυτό το κατάστημα είναι εκτός λειτουργίας και τα δημοσιευμένα αρχεία του έχουν εξαφανιστεί."
 }

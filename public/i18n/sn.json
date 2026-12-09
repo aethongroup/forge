@@ -366,5 +366,17 @@
  "Finishing the sign-in…": "Kupedza kusaina…",
  "You are signed in": "Wasaina",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Hapana kusaina kuri kuitika pane ino peji. Zvitange kubva kubatani reakaundi mu Forge.",
- "Back to Forge": "Dzokera ku Forge"
+ "Back to Forge": "Dzokera ku Forge",
+ "Keep this recovery code": "Chengeta iyi kodhi yekudzoreredza",
+ "Copy the code": "Kopa kodhi",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Zvinotora chitoro ichi pasi kana ukarasikirwa nebrowser iyi. Ndizvo zvazvinoita: haigone kuvhura, kugadzirisa, kutsikisa kana kushandura chitoro, uye haisi password - hapana chimwe chinochigamuchira.",
+ "Recover with a code": "Dzora nekodhi",
+ "Recover a store": "Dzorera chitoro",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Nyora kodhi yekudzoreredza yawakachengeta pawakaburitsa. Zvinotora chitoro ichocho pasi. Haikwanise kudzosa chitoro kana kuvhura.",
+ "Store id": "Store id",
+ "Take that store down": "Tora chitoro ichocho pasi",
+ "Both the store id and the code are needed.": "Zvose id yechitoro nekodhi zvinodiwa.",
+ "Checking...": "Kutarisa...",
+ "That did not work: ": "Izvo hazvina kushanda:",
+ "That store is down and its published files are gone.": "Chitoro ichocho chiri pasi uye mafaera ayo akaburitswa aenda."
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "Tagasi Forge",
  "Tracking": "Jälgimisseaded",
  "Facebook pixel ID (optional)": "Facebooki piksli ID (valikuline)",
- "Google Analytics ID (optional)": "Google Analyticsi ID (valikuline)"
+ "Google Analytics ID (optional)": "Google Analyticsi ID (valikuline)",
+ "Keep this recovery code": "Hoidke see taastekood alles",
+ "Copy the code": "Kopeerige kood",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Kui kaotate selle brauseri, ajab see poe alla. See on kõik, mida see teeb: see ei saa poodi avada, redigeerida, uuesti avaldada ega muuta ning see ei ole parool – miski muu ei aktsepteeri seda.",
+ "Recover with a code": "Taastage koodiga",
+ "Recover a store": "Taastage kauplus",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Sisestage taastekood, mille avaldamisel alles hoidsite. See viib selle poe alla. See ei saa poodi tagasi tuua ega avada.",
+ "Store id": "Kaupluse id",
+ "Take that store down": "Võtke see pood alla",
+ "Both the store id and the code are needed.": "Vaja on nii poe ID-d kui ka koodi.",
+ "Checking...": "Kontrollimine...",
+ "That did not work: ": "See ei töötanud:",
+ "That store is down and its published files are gone.": "See pood on maas ja selle avaldatud failid on kadunud."
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "Itzuli Forge-ra",
  "Tracking": "Jarraipen ezarpenak",
  "Facebook pixel ID (optional)": "Facebook pixel ID (aukerakoa)",
- "Google Analytics ID (optional)": "Google Analytics ID (aukerakoa)"
+ "Google Analytics ID (optional)": "Google Analytics ID (aukerakoa)",
+ "Keep this recovery code": "Mantendu berreskuratzeko kode hau",
+ "Copy the code": "Kopiatu kodea",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Denda hau kentzen du arakatzaile hau galtzen baduzu. Hori da egiten duen guztia: ezin du denda ireki, editatu, berriro argitaratu edo aldatu, eta ez da pasahitza - beste ezerk ez du onartzen.",
+ "Recover with a code": "Berreskuratu kode batekin",
+ "Recover a store": "Denda bat berreskuratu",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Idatzi argitaratu zenuenean gorde zenuen berreskuratzeko kodea. Denda hori behera egiten du. Ezin du denda bat itzuli edo ireki.",
+ "Store id": "Dendaren ID",
+ "Take that store down": "Eraman denda hori",
+ "Both the store id and the code are needed.": "Dendaren IDa eta kodea behar dira.",
+ "Checking...": "Egiaztatzen...",
+ "That did not work: ": "Horrek ez zuen funtzionatu:",
+ "That store is down and its published files are gone.": "Denda hori desagertu egin da eta argitaratutako fitxategiak desagertu egin dira."
 }

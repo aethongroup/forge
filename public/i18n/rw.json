@@ -369,5 +369,17 @@
  "Back to Forge": "Subira kuri Forge",
  "Tracking": "Gukurikirana igenamiterere",
  "Facebook pixel ID (optional)": "Indangamuntu ya pigiseli ya Facebook (bidashoboka)",
- "Google Analytics ID (optional)": "Google Analytics ID (bidashoboka)"
+ "Google Analytics ID (optional)": "Google Analytics ID (bidashoboka)",
+ "Keep this recovery code": "Komeza iyi code yo kugarura",
+ "Copy the code": "Gukoporora kode",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Ifata ububiko hasi niba ubuze iyi mushakisha. Nibyo byose ikora: ntishobora gufungura, guhindura, gutangaza cyangwa guhindura ububiko, kandi ntabwo ari ijambo ryibanga - ntakindi kibyemera.",
+ "Recover with a code": "Kira hamwe na kode",
+ "Recover a store": "Kugarura ububiko",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Andika kode yo kugarura wabitse mugihe wasohoye. Ifata ububiko hasi. Ntishobora kugarura ububiko cyangwa gufungura.",
+ "Store id": "Ububiko id",
+ "Take that store down": "Fata iryo duka hasi",
+ "Both the store id and the code are needed.": "Byombi id iduka hamwe na code birakenewe.",
+ "Checking...": "Kugenzura ...",
+ "That did not work: ": "Ibyo ntibyagenze neza:",
+ "That store is down and its published files are gone.": "Ububiko buramanutse kandi dosiye zasohotse zagiye."
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "Înapoi la Forge",
  "Tracking": "Setări de urmărire",
  "Facebook pixel ID (optional)": "ID-ul pixelului Facebook (opțional)",
- "Google Analytics ID (optional)": "ID Google Analytics (opțional)"
+ "Google Analytics ID (optional)": "ID Google Analytics (opțional)",
+ "Keep this recovery code": "Păstrați acest cod de recuperare",
+ "Copy the code": "Copiați codul",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Acesta dă jos acest magazin dacă pierzi acest browser. Asta este tot ce face: nu poate deschide, edita, republica sau modifica magazinul și nu este o parolă - nimic altceva nu o acceptă.",
+ "Recover with a code": "Recuperați cu un cod",
+ "Recover a store": "Recuperează un magazin",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Introdu codul de recuperare pe care l-ai păstrat când ai publicat. Dă jos acel magazin. Nu poate aduce un magazin înapoi sau deschide.",
+ "Store id": "ID magazin",
+ "Take that store down": "Dă jos acel magazin",
+ "Both the store id and the code are needed.": "Sunt necesare atât id-ul magazinului, cât și codul.",
+ "Checking...": "Control...",
+ "That did not work: ": "Asta nu a mers:",
+ "That store is down and its published files are gone.": "Magazinul s-a oprit și fișierele publicate au dispărut."
 }

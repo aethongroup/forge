@@ -369,5 +369,17 @@
  "Back to Forge": "بېرته Forge ته",
  "Tracking": "د تعقیب تنظیمات",
  "Facebook pixel ID (optional)": "د فیسبوک پکسل ID (اختیاري)",
- "Google Analytics ID (optional)": "د Google Analytics ID (اختیاري)"
+ "Google Analytics ID (optional)": "د Google Analytics ID (اختیاري)",
+ "Keep this recovery code": "دا د بیا رغونې کوډ وساتئ",
+ "Copy the code": "کوډ کاپي کړئ",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "دا دا پلورنځي له لاسه ورکوي که تاسو دا براوزر له لاسه ورکړئ. دا ټول هغه څه دي: دا نشي کولی پلورنځي خلاص ، ایډیټ ، بیا خپروي یا بدل کړي ، او دا پاسورډ ندی - بل هیڅ شی یې نه مني.",
+ "Recover with a code": "د کوډ سره بیرته ترلاسه کړئ",
+ "Recover a store": "یو پلورنځی بیرته ترلاسه کړئ",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "د بیا رغونې کوډ ټایپ کړئ کله چې تاسو یې خپور کړی و. دا هغه پلورنځي اخلي. دا نشي کولی پلورنځي بیرته راوړي یا یې خلاص کړي.",
+ "Store id": "د پلورنځي id",
+ "Take that store down": "هغه پلورنځي ښکته کړئ",
+ "Both the store id and the code are needed.": "د پلورنځي ID او کوډ دواړه اړین دي.",
+ "Checking...": "چک کول...",
+ "That did not work: ": "دا کار ونه کړ:",
+ "That store is down and its published files are gone.": "دا پلورنځي بند دی او خپاره شوي فایلونه ورک شوي دي."
 }

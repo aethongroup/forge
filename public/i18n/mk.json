@@ -369,5 +369,17 @@
  "Back to Forge": "Назад на Forge",
  "Tracking": "Поставки за следење",
  "Facebook pixel ID (optional)": "ID на пиксели на Facebook (опционално)",
- "Google Analytics ID (optional)": "ID на Google Analytics (изборно)"
+ "Google Analytics ID (optional)": "ID на Google Analytics (изборно)",
+ "Keep this recovery code": "Чувајте го овој код за враќање",
+ "Copy the code": "Копирајте го кодот",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Ќе ја уништи оваа продавница ако го изгубите овој прелистувач. Тоа е сè што прави: не може да ја отвори, уредува, повторно објавува или менува продавницата и не е лозинка - ништо друго не ја прифаќа.",
+ "Recover with a code": "Закрепнете со шифра",
+ "Recover a store": "Закрепнете продавница",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Внесете го кодот за враќање што го зачувавте кога го објавувавте. Ја одзема таа продавница. Не може да врати продавница или да ја отвори.",
+ "Store id": "ИД на продавницата",
+ "Take that store down": "Тргнете ја таа продавница",
+ "Both the store id and the code are needed.": "Потребни се и ID на продавницата и кодот.",
+ "Checking...": "Се проверува...",
+ "That did not work: ": "Тоа не успеа:",
+ "That store is down and its published files are gone.": "Продавницата не работи и нејзините објавени датотеки ги нема."
 }

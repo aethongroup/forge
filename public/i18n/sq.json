@@ -369,5 +369,17 @@
  "Back to Forge": "Kthehu te Forge",
  "Tracking": "Cilësimet e gjurmimit",
  "Facebook pixel ID (optional)": "ID-ja e pikselit të Facebook (opsionale)",
- "Google Analytics ID (optional)": "ID-ja e Google Analytics (opsionale)"
+ "Google Analytics ID (optional)": "ID-ja e Google Analytics (opsionale)",
+ "Keep this recovery code": "Mbaje këtë kod rikuperimi",
+ "Copy the code": "Kopjo kodin",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Ai e heq këtë dyqan nëse e humbet këtë shfletues. Kjo është gjithçka që bën: nuk mund të hapë, modifikojë, ripublikojë ose ndryshojë dyqanin, dhe nuk është një fjalëkalim - asgjë tjetër nuk e pranon atë.",
+ "Recover with a code": "Rikuperoni me një kod",
+ "Recover a store": "Rikuperoni një dyqan",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Shkruani kodin e rikuperimit që keni mbajtur kur keni publikuar. E merr atë dyqan poshtë. Nuk mund ta kthejë një dyqan ose ta hapë atë.",
+ "Store id": "ID-ja e dyqanit",
+ "Take that store down": "Hiqe atë dyqan",
+ "Both the store id and the code are needed.": "Të dy ID-ja e dyqanit dhe kodi janë të nevojshme.",
+ "Checking...": "Po kontrollon...",
+ "That did not work: ": "Kjo nuk funksionoi:",
+ "That store is down and its published files are gone.": "Ai dyqan nuk funksionon dhe skedarët e tij të publikuar janë zhdukur."
 }

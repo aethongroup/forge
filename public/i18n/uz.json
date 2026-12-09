@@ -369,5 +369,17 @@
  "Back to Forge": "Forge ga qaytish",
  "Tracking": "Kuzatuv sozlamalari",
  "Facebook pixel ID (optional)": "Facebook piksel identifikatori (ixtiyoriy)",
- "Google Analytics ID (optional)": "Google Analytics ID (ixtiyoriy)"
+ "Google Analytics ID (optional)": "Google Analytics ID (ixtiyoriy)",
+ "Keep this recovery code": "Ushbu tiklash kodini saqlang",
+ "Copy the code": "Kodni nusxalash",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Agar siz ushbu brauzerni yo'qotsangiz, bu do'kon o'chiriladi. Bu faqat shunday qiladi: u do'konni ocholmaydi, tahrirlay olmaydi, qayta nashr eta olmaydi yoki o'zgartira olmaydi va bu parol emas - boshqa hech narsa uni qabul qilmaydi.",
+ "Recover with a code": "Kod bilan tiklang",
+ "Recover a store": "Do'konni tiklash",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Chop etish paytida saqlagan tiklash kodini kiriting. Bu do'konni olib tashlaydi. U do'konni qaytarib olib yoki ocholmaydi.",
+ "Store id": "Do'kon identifikatori",
+ "Take that store down": "Do'konni pastga tushiring",
+ "Both the store id and the code are needed.": "Ham do'kon identifikatori, ham kod kerak.",
+ "Checking...": "Tekshirilmoqda...",
+ "That did not work: ": "Bu ish bermadi:",
+ "That store is down and its published files are gone.": "Bu doʻkon ishlamayapti va uning chop etilgan fayllari yoʻq."
 }

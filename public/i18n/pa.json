@@ -369,5 +369,17 @@
  "Back to Forge": "Forge 'ਤੇ ਵਾਪਸ ਜਾਓ",
  "Tracking": "ਟਰੈਕਿੰਗ ਸੈਟਿੰਗਜ਼",
  "Facebook pixel ID (optional)": "ਫੇਸਬੁੱਕ ਪਿਕਸਲ ID (ਵਿਕਲਪਿਕ)",
- "Google Analytics ID (optional)": "ਗੂਗਲ ਵਿਸ਼ਲੇਸ਼ਣ ID (ਵਿਕਲਪਿਕ)"
+ "Google Analytics ID (optional)": "ਗੂਗਲ ਵਿਸ਼ਲੇਸ਼ਣ ID (ਵਿਕਲਪਿਕ)",
+ "Keep this recovery code": "ਇਸ ਰਿਕਵਰੀ ਕੋਡ ਨੂੰ ਰੱਖੋ",
+ "Copy the code": "ਕੋਡ ਦੀ ਨਕਲ ਕਰੋ",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "ਜੇਕਰ ਤੁਸੀਂ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਨੂੰ ਗੁਆ ਦਿੰਦੇ ਹੋ ਤਾਂ ਇਹ ਸਟੋਰ ਨੂੰ ਹੇਠਾਂ ਲੈ ਜਾਂਦਾ ਹੈ। ਇਹ ਸਭ ਕੁਝ ਇਹ ਕਰਦਾ ਹੈ: ਇਹ ਸਟੋਰ ਨੂੰ ਖੋਲ੍ਹ, ਸੰਪਾਦਿਤ, ਮੁੜ ਪ੍ਰਕਾਸ਼ਿਤ ਜਾਂ ਬਦਲ ਨਹੀਂ ਸਕਦਾ, ਅਤੇ ਇਹ ਇੱਕ ਪਾਸਵਰਡ ਨਹੀਂ ਹੈ - ਹੋਰ ਕੁਝ ਵੀ ਇਸਨੂੰ ਸਵੀਕਾਰ ਨਹੀਂ ਕਰਦਾ।",
+ "Recover with a code": "ਇੱਕ ਕੋਡ ਨਾਲ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰੋ",
+ "Recover a store": "ਇੱਕ ਸਟੋਰ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰੋ",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "ਰਿਕਵਰੀ ਕੋਡ ਟਾਈਪ ਕਰੋ ਜੋ ਤੁਸੀਂ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਵੇਲੇ ਰੱਖਿਆ ਸੀ। ਇਹ ਉਸ ਸਟੋਰ ਨੂੰ ਹੇਠਾਂ ਲੈ ਜਾਂਦਾ ਹੈ। ਇਹ ਸਟੋਰ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਸਕਦਾ ਜਾਂ ਇਸਨੂੰ ਖੋਲ੍ਹ ਨਹੀਂ ਸਕਦਾ।",
+ "Store id": "ਸਟੋਰ ਆਈ.ਡੀ",
+ "Take that store down": "ਉਸ ਸਟੋਰ ਨੂੰ ਹੇਠਾਂ ਲੈ ਜਾਓ",
+ "Both the store id and the code are needed.": "ਸਟੋਰ ਆਈਡੀ ਅਤੇ ਕੋਡ ਦੋਵਾਂ ਦੀ ਲੋੜ ਹੈ।",
+ "Checking...": "ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...",
+ "That did not work: ": "ਇਹ ਕੰਮ ਨਹੀਂ ਕੀਤਾ:",
+ "That store is down and its published files are gone.": "ਉਹ ਸਟੋਰ ਬੰਦ ਹੈ ਅਤੇ ਇਸ ਦੀਆਂ ਪ੍ਰਕਾਸ਼ਿਤ ਫਾਈਲਾਂ ਖਤਮ ਹੋ ਗਈਆਂ ਹਨ।"
 }

@@ -369,5 +369,17 @@
  "Back to Forge": "Vissza ide: Forge",
  "Tracking": "Követési beállítások",
  "Facebook pixel ID (optional)": "Facebook pixel azonosító (opcionális)",
- "Google Analytics ID (optional)": "Google Analytics azonosító (opcionális)"
+ "Google Analytics ID (optional)": "Google Analytics azonosító (opcionális)",
+ "Keep this recovery code": "Őrizze meg ezt a helyreállítási kódot",
+ "Copy the code": "Másolja ki a kódot",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Ha elveszti ezt a böngészőt, akkor ez a bolt leépül. Ez minden: nem tudja megnyitni, szerkeszteni, újra közzétenni vagy módosítani az áruházat, és ez nem jelszó - semmi más nem fogadja el.",
+ "Recover with a code": "Helyreállítás kóddal",
+ "Recover a store": "Szerezzen vissza egy boltot",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Írja be a közzétételkor megtartott helyreállítási kódot. Leépíti az üzletet. Nem hozhat vissza vagy nyithat ki egy boltot.",
+ "Store id": "Boltazonosító",
+ "Take that store down": "Vedd le azt a boltot",
+ "Both the store id and the code are needed.": "Mind az üzletazonosító, mind a kód szükséges.",
+ "Checking...": "Ellenőrzés...",
+ "That did not work: ": "Ez nem sikerült:",
+ "That store is down and its published files are gone.": "Az üzlet nem működik, a közzétett fájlok pedig eltűntek."
 }

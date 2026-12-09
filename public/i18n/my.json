@@ -369,5 +369,17 @@
  "Back to Forge": "Forge သို့ ပြန်သွားရန်",
  "Tracking": "ခြေရာခံခြင်း ဆက်တင်များ",
  "Facebook pixel ID (optional)": "Facebook pixel ID (ချန်လှပ်ထားနိုင်သည်)",
- "Google Analytics ID (optional)": "Google Analytics ID (ချန်လှပ်ထားနိုင်သည်)"
+ "Google Analytics ID (optional)": "Google Analytics ID (ချန်လှပ်ထားနိုင်သည်)",
+ "Keep this recovery code": "ဤပြန်လည်ရယူရေးကုဒ်ကို သိမ်းဆည်းထားပါ။",
+ "Copy the code": "ကုဒ်ကို ကူးယူပါ။",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "ဤဘရောက်ဆာကို သင်ဆုံးရှုံးသွားပါက ဤစတိုးကို ဖြုတ်ချလိုက်ပါ။ ဒါပါပဲ- စတိုးဆိုင်ကို ဖွင့်ခြင်း၊ တည်းဖြတ်ခြင်း၊ ပြန်လည်ထုတ်ဝေခြင်း သို့မဟုတ် ပြောင်းလဲခြင်း မပြုလုပ်နိုင်ဘဲ၊ ၎င်းသည် စကားဝှက်မဟုတ်ပါ - အခြားမည်သည့်အရာမှ လက်မခံပါ။",
+ "Recover with a code": "ကုဒ်ဖြင့် ပြန်လည်ရယူပါ။",
+ "Recover a store": "စတိုးဆိုင်ကို ပြန်လည်ရယူပါ။",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "သင်ထုတ်ဝေသည့်အခါ သင်သိမ်းဆည်းထားသည့် ပြန်လည်ရယူရေးကုဒ်ကို ရိုက်ထည့်ပါ။ အဲဒီဆိုင်ကို သိမ်းတယ်။ စတိုးဆိုင်ကို ပြန်ယူနိုင်သလို ဖွင့်လို့မရပါဘူး။",
+ "Store id": "Store ID",
+ "Take that store down": "အဲဒီဆိုင်ကို ဆင်းလိုက်ပါ။",
+ "Both the store id and the code are needed.": "စတိုး ID နှင့် ကုဒ် နှစ်ခုစလုံး လိုအပ်ပါသည်။",
+ "Checking...": "စစ်ဆေးနေသည်...",
+ "That did not work: ": "အဲဒါက အလုပ်မဖြစ်ဘူး-",
+ "That store is down and its published files are gone.": "အဲဒီစတိုးဆိုင်က ပျက်သွားပြီး သူ့ရဲ့လွှင့်တင်ထားတဲ့ဖိုင်တွေလည်း ပျောက်သွားတယ်။"
 }

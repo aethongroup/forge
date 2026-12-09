@@ -369,5 +369,17 @@
  "Back to Forge": "צוריק צו Forge",
  "Tracking": "טראַקינג סעטטינגס",
  "Facebook pixel ID (optional)": "Facebook פּיקסעל שייַן (אַפּשאַנאַל)",
- "Google Analytics ID (optional)": "Google Analytics ID (אַפּשאַנאַל)"
+ "Google Analytics ID (optional)": "Google Analytics ID (אַפּשאַנאַל)",
+ "Keep this recovery code": "האַלטן דעם אָפּזוך קאָד",
+ "Copy the code": "נאָכמאַכן די קאָד",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "עס נעמט דעם קראָם אַראָפּ אויב איר פאַרלירן דעם בלעטערער. דאָס איז אַלע וואָס עס טוט: עס קען נישט עפֿענען, רעדאַגירן, רעפּובליקירן אָדער טוישן די קראָם, און עס איז נישט אַ פּאַראָל - גאָרנישט אַנדערש אַקסעפּץ עס.",
+ "Recover with a code": "צוריקקריגן מיט אַ קאָד",
+ "Recover a store": "צוריקקריגן אַ קראָם",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "טיפּ די אָפּזוך קאָד איר געהאלטן ווען איר ארויס. עס נעמט דעם קראָם אַראָפּ. עס קען נישט ברענגען אַ קראָם צוריק אָדער עפענען עס.",
+ "Store id": "קראָם שייַן",
+ "Take that store down": "נעמען דעם קראָם אַראָפּ",
+ "Both the store id and the code are needed.": "ביידע די קראָם שייַן און די קאָד זענען דארף.",
+ "Checking...": "טשעק...",
+ "That did not work: ": "דאָס האָט נישט געארבעט:",
+ "That store is down and its published files are gone.": "די קראָם איז אַראָפּ און די ארויס טעקעס זענען ניטאָ."
 }

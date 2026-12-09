@@ -369,5 +369,17 @@
  "Back to Forge": "Вярнуцца да Forge",
  "Tracking": "Налады адсочвання",
  "Facebook pixel ID (optional)": "Ідэнтыфікатар пікселя Facebook (неабавязкова)",
- "Google Analytics ID (optional)": "Google Analytics ID (неабавязкова)"
+ "Google Analytics ID (optional)": "Google Analytics ID (неабавязкова)",
+ "Keep this recovery code": "Захавайце гэты код аднаўлення",
+ "Copy the code": "Скапіруйце код",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Калі вы страціце гэты браўзер, гэтая крама не працуе. Гэта ўсё, што ён робіць: ён не можа адкрыць, рэдагаваць, перавыдаць або змяніць краму, і гэта не пароль - нішто іншае не прымае яго.",
+ "Recover with a code": "Аднавіць з дапамогай кода",
+ "Recover a store": "Аднавіць краму",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Увядзіце код аднаўлення, захаваны пры публікацыі. Ён здымае гэты магазін. Ён не можа вярнуць краму або адкрыць яе.",
+ "Store id": "Ідэнтыфікатар крамы",
+ "Take that store down": "Знясіце гэтую краму",
+ "Both the store id and the code are needed.": "Патрэбны як ідэнтыфікатар крамы, так і код.",
+ "Checking...": "Ідзе праверка...",
+ "That did not work: ": "Гэта не спрацавала:",
+ "That store is down and its published files are gone.": "Гэта крама не працуе, а апублікаваныя файлы зніклі."
 }

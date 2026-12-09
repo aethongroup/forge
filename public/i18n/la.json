@@ -369,5 +369,17 @@
  "Back to Forge": "Ad Forge",
  "Tracking": "tracking occasus",
  "Facebook pixel ID (optional)": "Facebook pixel ID (libitum)",
- "Google Analytics ID (optional)": "Google Analytics ID (libitum)"
+ "Google Analytics ID (optional)": "Google Analytics ID (libitum)",
+ "Keep this recovery code": "Serva hoc codice recuperatio",
+ "Copy the code": "Effingo in codice",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Hanc thesaurum sumit si hoc navigatrum perdis. Hoc totum agit: non potest aperire, recensere, reclamare vel mutare copiam, ac tesseram non est - nihil aliud accipit.",
+ "Recover with a code": "Recuperet cum codice",
+ "Recover a store": "Recuperet copia",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Typus receptam codicem servasti, cum edidisti. Recipit id prompta pro. Copiam referre non potest nec aperire.",
+ "Store id": "Congregem id",
+ "Take that store down": "Accipe quod copia descendit",
+ "Both the store id and the code are needed.": "Utraque copia id et codice opus est.",
+ "Checking...": "Reperiens...",
+ "That did not work: ": "Quod non fecit;",
+ "That store is down and its published files are gone.": "Copia illa descendit et eius tabulae publicatae sunt."
 }

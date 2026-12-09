@@ -372,5 +372,17 @@
  "Back to Forge": "Forge로 돌아가기",
  "Tracking": "추적 설정",
  "Facebook pixel ID (optional)": "Facebook 픽셀 ID(선택사항)",
- "Google Analytics ID (optional)": "Google Analytics ID(선택사항)"
+ "Google Analytics ID (optional)": "Google Analytics ID(선택사항)",
+ "Keep this recovery code": "이 복구 코드를 보관하세요",
+ "Copy the code": "코드 복사",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "이 브라우저를 분실하면 이 저장소가 다운됩니다. 그게 전부입니다. 스토어를 열거나 편집하거나 다시 게시하거나 변경할 수 없으며 비밀번호도 아닙니다. 다른 어떤 것도 이를 허용하지 않습니다.",
+ "Recover with a code": "코드로 복구",
+ "Recover a store": "매장 복구",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "게시할 때 보관했던 복구 코드를 입력하세요. 그 가게를 무너뜨리는 거죠. 상점을 다시 가져오거나 열 수 없습니다.",
+ "Store id": "매장아이디",
+ "Take that store down": "그 가게를 무너뜨려라",
+ "Both the store id and the code are needed.": "매장 ID와 코드가 모두 필요합니다.",
+ "Checking...": "확인 중...",
+ "That did not work: ": "작동하지 않았습니다.",
+ "That store is down and its published files are gone.": "해당 저장소는 다운되었으며 게시된 파일도 사라졌습니다."
 }

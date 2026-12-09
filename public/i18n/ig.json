@@ -371,5 +371,17 @@
  "Back to Forge": "laghachi na Forge",
  "Tracking": "Ntọala nsochi",
  "Facebook pixel ID (optional)": "Facebook pixel ID (nhọrọ)",
- "Google Analytics ID (optional)": "NJ nyocha Google (nhọrọ)"
+ "Google Analytics ID (optional)": "NJ nyocha Google (nhọrọ)",
+ "Keep this recovery code": "Debe koodu mgbake a",
+ "Copy the code": "Detuo koodu ahụ",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Ọ ga-ewetu ụlọ ahịa a ma ọ bụrụ na ihe nchọgharị a tufuru. Nke ahụ bụ naanị ihe ọ na-eme: ọ nweghị ike imeghe, dezie, bipụtaghachi ma ọ bụ gbanwee ụlọ ahịa ahụ, ọ bụghịkwa paswọọdụ - ọ nweghị ihe ọzọ na-anabata ya.",
+ "Recover with a code": "Jiri koodu nwetaghachi",
+ "Recover a store": "Weghachite ụlọ ahịa",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Pịnye koodu mgbake ị debere mgbe ibipụtara. Ọ na-eweda ụlọ ahịa ahụ. Ọ nweghị ike iweghachite ụlọ ahịa ma ọ bụ mepee ya.",
+ "Store id": "Id ụlọ ahịa",
+ "Take that store down": "Wetuo ụlọ ahịa ahụ",
+ "Both the store id and the code are needed.": "Ma id ụlọ ahịa na koodu dị mkpa.",
+ "Checking...": "Na-enyocha...",
+ "That did not work: ": "Nke ahụ anaghị arụ ọrụ:",
+ "That store is down and its published files are gone.": "Ụlọ ahịa ahụ adaala ma faịlụ ya ebipụtara agakwaghị."
 }

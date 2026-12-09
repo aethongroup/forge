@@ -369,5 +369,17 @@
  "Back to Forge": "Forge руу буцах",
  "Tracking": "Хяналтын тохиргоо",
  "Facebook pixel ID (optional)": "Facebook пиксел ID (заавал биш)",
- "Google Analytics ID (optional)": "Google Analytics ID (заавал биш)"
+ "Google Analytics ID (optional)": "Google Analytics ID (заавал биш)",
+ "Keep this recovery code": "Энэ сэргээх кодыг хадгал",
+ "Copy the code": "Кодоо хуулна уу",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Хэрэв та энэ хөтчийг алдсан бол энэ дэлгүүрийг устгана. Энэ нь зөвхөн дэлгүүрийг нээх, засах, дахин нийтлэх, өөрчлөх боломжгүй бөгөөд нууц үг биш - өөр юу ч үүнийг хүлээн зөвшөөрөхгүй.",
+ "Recover with a code": "Кодоор сэргээнэ үү",
+ "Recover a store": "Дэлгүүрээ сэргээх",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Нийтлэхдээ хадгалсан сэргээх кодыг оруулна уу. Тэр дэлгүүрийг буулгана. Энэ нь дэлгүүрээ буцааж авчрах эсвэл нээх боломжгүй.",
+ "Store id": "Дэлгүүрийн ID",
+ "Take that store down": "Тэр дэлгүүрийг буулга",
+ "Both the store id and the code are needed.": "Дэлгүүрийн ID болон код хоёулаа шаардлагатай.",
+ "Checking...": "Шалгаж байна...",
+ "That did not work: ": "Энэ нь бүтсэнгүй:",
+ "That store is down and its published files are gone.": "Тэр дэлгүүр унтарсан бөгөөд нийтэлсэн файлууд нь алга болсон."
 }

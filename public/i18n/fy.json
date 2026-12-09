@@ -369,5 +369,17 @@
  "Back to Forge": "Werom nei Forge",
  "Tracking": "Tracking ynstellings",
  "Facebook pixel ID (optional)": "Facebook pixel ID (opsjoneel)",
- "Google Analytics ID (optional)": "Google Analytics ID (opsjoneel)"
+ "Google Analytics ID (optional)": "Google Analytics ID (opsjoneel)",
+ "Keep this recovery code": "Hâld dizze herstelkoade",
+ "Copy the code": "Kopiearje de koade",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "It nimt dizze winkel del as jo dizze browser ferlieze. Dat is alles wat it docht: it kin de winkel net iepenje, bewurkje, opnij publisearje of feroarje, en it is gjin wachtwurd - neat oars akseptearret it.",
+ "Recover with a code": "Herstellen mei in koade",
+ "Recover a store": "Herstelle in winkel",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Typ de herstelkoade dy't jo bewarre as jo publisearre. It nimt dy winkel del. It kin gjin winkel werom bringe of it iepenje.",
+ "Store id": "Winkel id",
+ "Take that store down": "Nim dy winkel del",
+ "Both the store id and the code are needed.": "Sawol de winkel-id as de koade binne nedich.",
+ "Checking...": "Kontrolearje...",
+ "That did not work: ": "Dat slagge net:",
+ "That store is down and its published files are gone.": "Dy winkel is del en de publisearre bestannen binne fuort."
 }

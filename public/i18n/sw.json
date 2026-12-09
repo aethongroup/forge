@@ -369,5 +369,17 @@
  "Back to Forge": "Rudi kwa Forge",
  "Tracking": "Mipangilio ya ufuatiliaji",
  "Facebook pixel ID (optional)": "Kitambulisho cha pixel ya Facebook (si lazima)",
- "Google Analytics ID (optional)": "Kitambulisho cha Google Analytics (si lazima)"
+ "Google Analytics ID (optional)": "Kitambulisho cha Google Analytics (si lazima)",
+ "Keep this recovery code": "Weka msimbo huu wa kurejesha akaunti",
+ "Copy the code": "Nakili msimbo",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Itapunguza duka hili ukipoteza kivinjari hiki. Hiyo ndiyo yote inafanya: haiwezi kufungua, kuhariri, kuchapisha upya au kubadilisha duka, na sio nenosiri - hakuna kitu kingine kinachokubali.",
+ "Recover with a code": "Rejesha kwa kutumia msimbo",
+ "Recover a store": "Rejesha duka",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Andika msimbo wa urejeshaji uliohifadhi ulipochapisha. Inachukua duka hilo chini. Haiwezi kurudisha duka au kuifungua.",
+ "Store id": "Kitambulisho cha duka",
+ "Take that store down": "Chukua duka hilo chini",
+ "Both the store id and the code are needed.": "Kitambulisho cha duka na msimbo zinahitajika.",
+ "Checking...": "Inaangalia...",
+ "That did not work: ": "Hiyo haikufanya kazi:",
+ "That store is down and its published files are gone.": "Hifadhi hiyo iko chini na faili zake zilizochapishwa hazipo."
 }

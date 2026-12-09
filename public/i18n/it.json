@@ -372,5 +372,17 @@
  "Back to Forge": "Torna a Forge",
  "Tracking": "Impostazioni di monitoraggio",
  "Facebook pixel ID (optional)": "ID pixel di Facebook (facoltativo)",
- "Google Analytics ID (optional)": "ID Google Analytics (facoltativo)"
+ "Google Analytics ID (optional)": "ID Google Analytics (facoltativo)",
+ "Keep this recovery code": "Conserva questo codice di ripristino",
+ "Copy the code": "Copia il codice",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "Questo negozio verrà disattivato se perdi questo browser. Questo è tutto ciò che fa: non può aprire, modificare, ripubblicare o cambiare il negozio e non è una password: nient'altro la accetta.",
+ "Recover with a code": "Recupera con un codice",
+ "Recover a store": "Recuperare un negozio",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Digita il codice di ripristino che hai conservato al momento della pubblicazione. Fa crollare quel negozio. Non può riportare indietro un negozio o aprirlo.",
+ "Store id": "Identificativo negozio",
+ "Take that store down": "Smontare quel negozio",
+ "Both the store id and the code are needed.": "Sono necessari sia l'ID del negozio che il codice.",
+ "Checking...": "Controllo...",
+ "That did not work: ": "Non ha funzionato:",
+ "That store is down and its published files are gone.": "Quel negozio è inattivo e i suoi file pubblicati sono spariti."
 }
