@@ -54,6 +54,9 @@ jobs:
 
       - name: Ship
         env:
+          # the desktop-copy gate reads aethon-desktop to prove the two copies match; the default token
+          # cannot see another repo, so without a PAT with access to it the gate reports NOT RUN (78)
+          GITHUB_TOKEN: ${{ secrets.FORGE_ORG_READ_TOKEN || secrets.GITHUB_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           FORGE_DL_DIR: ${{ runner.temp }}/dl
