@@ -38,3 +38,22 @@ A bundle is a whole repository in one file, so pushing is: re-bundle, then overw
     # then: google-drive update --file-id <the forge-src.bundle id> --file-path /tmp/forge-src.bundle
 
 Keep the same file id so the link never changes. `git bundle verify` on the downloaded file proves it is a complete history.
+
+## What the deployer assumes about the machine it runs on
+
+`scripts/ship.sh` is the only thing that publishes aethonforge. It assumes an environment; the GitHub
+workflow builds that environment in its install step, and a fresh sandbox does not have it. The list, so
+nobody has to rediscover it from an `ERR_CONNECTION_REFUSED`:
+
+- `node` and a Chrome binary at `/usr/bin/google-chrome` (the browser gates hardcode that path).
+- `puppeteer-core` and `jsqr` in a `node_modules` the gates can see, named by `PPT` and `JSQR`.
+- `python3` with Pillow (`check-open-layer` counts colours in a screenshot with it). Without it that gate
+  now reports NOT RUN and exits 78 instead of crashing.
+- A static server on `127.0.0.1:8099` serving `public/`, already running before the chain starts. The
+  workflow starts one in the Ship step; a sandbox has to start it by hand or `check-glass` and the other
+  half-A browser gates fail with a connection refused.
+- `/tmp/forge/site-preview` for `verify-live.sh`, and the Cloudflare API token either in
+  `CLOUDFLARE_API_TOKEN` or at its vault path. CI passes the workflow secret instead.
+
+Half A and half B each stamp the tree they gated and the deploy refuses to run unless both stamps match the
+tree it is about to stage, so a full ship is: `--gates-a`, then `--gates-b`, then `SKIP_GATES=1`.
