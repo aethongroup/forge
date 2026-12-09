@@ -71,7 +71,7 @@ if [ "${1:-}" = "--gates" ]; then
   exit 0
 fi
 if [ "${1:-}" = "--gates-a" ]; then
-  run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-pack-completeness.js; run node tests/check-seo.js; run node tests/check-orders.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
+  run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-pack-completeness.js; run node tests/check-seo.js; run node tests/check-orders.js; run node tests/check-counter.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
   run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-open-mark.js
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed."; exit 1; fi
   tree_hash > "$STAMP_A"; echo "half A passed and stamped: $(cat "$STAMP_A")"
@@ -303,3 +303,20 @@ case "$AIBODY" in
   *'"ok":true'*'"backends":'*) echo "ai-status: $AIBODY ($AICODE)";;
   *) echo "AI-STATUS CHECK FAILED: /api/ai-status did not return JSON ($AICODE: ${AIBODY:0:80})"; exit 1;;
 esac
+# The counter this deploy wrote is a fact about what is serving, so it is committed in the same breath as the
+# deploy. A number written by a deploy and left uncommitted is how git came to say v149 while live served v150,
+# and a counter that disagrees with its own history stops meaning "which build is live".
+if git rev-parse --git-dir >/dev/null 2>&1 && [ -z "${GITHUB_ACTIONS:-}" ]; then
+  if ! git diff --quiet -- public/sw.js public/index.html public/version.json; then
+    git add public/sw.js public/index.html public/version.json
+    git -c user.name="forge-ship" -c user.email="aethontechgroup@gmail.com" commit -q -m "build: $NEW deployed to aethonforge.pages.dev
+
+The build id is written by the ship from the counter, so the commit that records it belongs to the
+ship rather than to a hand edit. It is committed here because a deploy that moves the number and
+leaves it uncommitted makes git describe a build that is not serving." \
+      && echo "committed the build counter: $NEW" \
+      || echo "WARNING: deployed $NEW but could not commit the counter; commit public/sw.js, public/index.html and public/version.json"
+  fi
+else
+  echo "NOTE: not a git checkout or running in CI, so the counter $NEW is not committed here; commit it with the deploy."
+fi
