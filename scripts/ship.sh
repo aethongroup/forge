@@ -166,14 +166,27 @@ while IFS= read -r f; do node --check "$f" >/dev/null 2>&1 || { echo "PARSE FAIL
 [ "$PARSE_BAD" = "0" ] || { echo "SHIP BLOCKED: a shipped script does not parse."; exit 1; }
 echo "every shipped script parses"
 NOW_HASH=$(tree_hash)
-for pair in "A:$STAMP_A" "B:$STAMP_B"; do
-  name=${pair%%:*}; f=${pair#*:}
-  if [ ! -f "$f" ]; then echo "SHIP BLOCKED: gate half $name has no stamp. Run --gates-a and --gates-b first."; exit 1; fi
-  if [ "$(cat "$f")" != "$NOW_HASH" ]; then
-    echo "SHIP BLOCKED: the tree changed after gate half $name (stamp $(cat "$f"), now $NOW_HASH). Re-run the gates."
-    exit 1
-  fi
+for f in "$STAMP_A" "$STAMP_B"; do
+  [ -f "$f" ] || { echo "SHIP BLOCKED: no gate stamp at $f. Run --gates-a and --gates-b first: the gates have not run on this tree."; exit 1; }
 done
+HASH_A=$(cat "$STAMP_A"); HASH_B=$(cat "$STAMP_B")
+# Two opposite situations used to print the same sentence here, and tonight that cost three attempts: a stale
+# stamp means nothing changed and the gates are out of date, a changed tree means the gates are right and the
+# code moved under them. Say which one it is, with both hashes, so the reader knows whether to re-run or to look.
+if [ "$HASH_A" != "$NOW_HASH" ] || [ "$HASH_B" != "$NOW_HASH" ]; then
+  echo "SHIP BLOCKED: the gate stamps are not this tree."
+  echo "     half A stamp ($STAMP_A): ${HASH_A:0:16}"
+  echo "     half B stamp ($STAMP_B): ${HASH_B:0:16}"
+  echo "     this tree now:               ${NOW_HASH:0:16}"
+  if [ "$HASH_A" != "$HASH_B" ]; then
+    echo "     STALE STAMP: the two halves stamped different trees, so at least one half is older than the other."
+    echo "     Nothing here says the code is wrong. Re-run both halves in order: --gates-a then --gates-b."
+  else
+    echo "     TREE CHANGED: both halves stamped the same tree and this is a different one, so something wrote to the"
+    echo "     tree after the gates ran. The gates were right about the old tree. Find what changed, then re-run both halves."
+  fi
+  exit 1
+fi
 echo "both gate halves passed on this exact tree: $NOW_HASH"
 if [ -f "$STAMP_RED" ] && [ "$(cut -d" " -f1 "$STAMP_RED")" = "$NOW_HASH" ]; then
   echo "SHIPPING WITH AN ALLOWED RED GATE: $(cut -d" " -f2- "$STAMP_RED")"
