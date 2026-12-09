@@ -3303,7 +3303,6 @@ function ar(){return (document.documentElement.lang||"").slice(0,2)==="ar"}
 function tx(en,a){return ar()?a:en}
 function digits(c){return String(c||"").replace(/\D/g,"")}
 function waLink(s){var d=digits(s&&s.contact);return d.length>=8?("https://wa.me/"+d):""}
-function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
 var CSS=".fwa{position:fixed;inset-inline-end:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:40;transition:transform .2s}.fwa:hover{transform:scale(1.08)}.fwa:focus-visible{outline:3px solid #0b6b52;outline-offset:3px}@media (prefers-reduced-motion:reduce){.fwa{transition:none}}@media print{.fwa{display:none}}";
 var ICON="<svg width='30' height='30' viewBox='0 0 24 24' aria-hidden='true'><path fill='#fff' d='M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8z'/><path fill='#fff' d='M16.5 14.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8.9c-.2.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.7-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.6 4.1 3.6 2 .8 2.4.7 2.9.6.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.1-.2-.3-.3z'/></svg>";
 function inject(h,s){
@@ -3349,7 +3348,6 @@ window.__forgeWab={inject:inject,link:function(){return waLink(window.site)},on:
 /* Store mode: products the owner entered, a cart that survives a page change, and a checkout that turns the cart
    into a finished WhatsApp message. No server, no payment, nothing to load. */
 (function(){
-function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
 function money(v,cur,loc){var n=Number(v);if(!isFinite(n))n=0;
  try{return new Intl.NumberFormat(loc||"en",{style:"currency",currency:(cur||"EGP"),numberingSystem:"latn",maximumFractionDigits:2}).format(n)}
  catch(e){return (Math.round(n*100)/100).toLocaleString("en-US")+" "+String(cur||"")}}
@@ -3513,7 +3511,6 @@ window.__forgeShop={html:window.shopHtml,products:products};
 /* Course mode: the lessons the owner entered, a price, and an enrol button that opens WhatsApp with the course
    name filled in. No video hosting, no accounts, nothing to load. */
 (function(){
-function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
 function money(v,cur,loc){var n=Number(v);if(!isFinite(n))n=0;
  try{return new Intl.NumberFormat(loc||"en",{style:"currency",currency:(cur||"EGP"),numberingSystem:"latn",maximumFractionDigits:2}).format(n)}
  catch(e){return (Math.round(n*100)/100).toLocaleString("en-US")+" "+String(cur||"")}}
@@ -3574,7 +3571,6 @@ window.__forgeCourse={html:window.courseHtml};
 /* Store dashboard: the owner manages products, currency and orders without touching code. Everything lives on the
    project, so it saves, restores and exports with it. Orders are recorded here after they arrive on WhatsApp. */
 (function(){
-function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function ar(){return (document.documentElement.lang||"").slice(0,2)==="ar"}
 function tx(en,a){return ar()?a:en}
 function st(){return window.site||null}
