@@ -25,8 +25,22 @@ for(const c of codes){if((only&&!only.includes(c))||done.has(c))continue;
  const errs=[];const h=e=>errs.push(String(e).slice(0,80));pg.on('pageerror',h);
  await pg.goto('http://localhost:'+srv.address().port+'/');
  await pg.evaluate(c=>{try{localStorage.clear();if(c==='en'||c==='ar'){localStorage.setItem('forge-ui',JSON.stringify({lang:c,th:'dark'}))}else{localStorage.setItem('forge-ui',JSON.stringify({lang:'en',th:'dark'}));localStorage.setItem('forge-tl',c)}}catch(e){}},c);
- await pg.reload();
- try{await pg.waitForFunction(c=>c==='en'||c==='ar'||window.TLD!==null,{timeout:8000},c)}catch(e){
+ // Wait for the navigation to finish before asking the page anything: without waitUntil the predicate can be
+ // installed in the context that is being torn down, and the resulting "execution context destroyed" looked
+ // exactly like a dictionary that never arrived. And the old predicate `window.TLD!==null` was true when TLD
+ // was undefined, so it passed on a page with no dictionary at all and the gate then measured English strings.
+ await pg.reload({waitUntil:'load'});
+ // Poll instead of waitForFunction: the page reloads itself once the service worker takes over, and a wait
+ // installed across that navigation dies with "execution context destroyed" - which the catch could not tell
+ // apart from a dictionary that never arrived. Measured: the pack is there 329ms after load, and the old
+ // wait still reported a timeout, because it was watching the context that went away.
+ let gotDict=(c==='en'||c==='ar'),lastErr='',tries=0;
+ for(let a=0;a<20&&!gotDict;a++){
+   tries++;
+   try{gotDict=await pg.evaluate(()=>!!(window.TLD&&typeof window.TLD==='object'))}catch(e){lastErr=String(e).slice(0,90)}
+   if(!gotDict)await sleep(400);
+ }
+ if(!gotDict){
   // The pack never arrived. That is not a translation failure and it is not a slow gate: on this machine the
   // page did not load its dictionary at all, so every language after this one would measure the same nothing.
   // It used to burn 8s per language until the whole gate hit its budget, which read as a timeout instead of
@@ -40,6 +54,7 @@ for(const c of codes){if((only&&!only.includes(c))||done.has(c))continue;
      i18n:(performance.getEntriesByType('resource')||[]).filter(e=>String(e.name).indexOf('i18n')>=0).slice(0,4).map(e=>e.name.replace(/^https?:\/\/[^/]+/,'')+' status='+(e.responseStatus===undefined?'?':e.responseStatus)+' '+(e.transferSize||0)+'B')}));
    console.log('  page state: '+JSON.stringify(d));
    if(errs.length)console.log('  errors seen: '+errs.slice(0,4).join(' | '));
+   console.log('  polling: '+tries+' tries, last error: '+(lastErr||'none'));
   }catch(e){console.log('  page state unavailable: '+String(e).slice(0,80))}
   console.log('NOT RUN lang '+c+' (the pack never arrived; this is the machine, not the translation)');
   try{await b.close()}catch(_){}; try{srv.close()}catch(_){}
