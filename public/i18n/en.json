@@ -361,5 +361,20 @@
  "Testimonials": "Testimonials",
  "FAQ": "FAQ",
  "Call to action": "Call to action",
- "Contact": "Contact"
+ "Contact": "Contact",
+ "Keep this recovery code": "Keep this recovery code",
+ "Copy the code": "Copy the code",
+ "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.": "It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.",
+ "Recover with a code": "Recover with a code",
+ "Recover a store": "Recover a store",
+ "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.": "Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.",
+ "Store id": "Store id",
+ "Take that store down": "Take that store down",
+ "Both the store id and the code are needed.": "Both the store id and the code are needed.",
+ "Checking...": "Checking...",
+ "That did not work: ": "That did not work: ",
+ "That store is down and its published files are gone.": "That store is down and its published files are gone.",
+ "Tracking": "Tracking",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (optional)",
+ "Google Analytics ID (optional)": "Google Analytics ID (optional)"
 }

@@ -264,7 +264,8 @@
    "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Soft": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Store": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Tracking": "loanword: Luxembourgish uses Tracking for this settings label, so an English-identical value is the correct translation here, not a gap"
   },
   "lo": {
    "FAQ": "the same word in this language; translating it would be wrong"

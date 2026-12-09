@@ -373,5 +373,8 @@
  "Both the store id and the code are needed.": "يلزم معرّف المتجر والرمز معًا.",
  "Checking...": "جارٍ التحقق...",
  "That did not work: ": "لم ينجح ذلك: ",
- "That store is down and its published files are gone.": "أُغلق المتجر واختفت ملفاته المنشورة."
+ "That store is down and its published files are gone.": "أُغلق المتجر واختفت ملفاته المنشورة.",
+ "Tracking": "التتبع",
+ "Facebook pixel ID (optional)": "معرّف بكسل فيسبوك (اختياري)",
+ "Google Analytics ID (optional)": "معرّف Google Analytics (اختياري)"
 }

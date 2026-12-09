@@ -378,5 +378,8 @@
  "Both the store id and the code are needed.": "Souwuel d'Geschäft ID wéi de Code sinn néideg.",
  "Checking...": "Iwwerpréift ...",
  "That did not work: ": "Dat huet net geschafft:",
- "That store is down and its published files are gone.": "Dëse Buttek ass erof a seng publizéiert Dateien sinn fort."
+ "That store is down and its published files are gone.": "Dëse Buttek ass erof a seng publizéiert Dateien sinn fort.",
+ "Tracking": "Tracking",
+ "Facebook pixel ID (optional)": "Facebook-Pixel-ID (fakultativ)",
+ "Google Analytics ID (optional)": "Google Analytics-ID (fakultativ)"
 }
