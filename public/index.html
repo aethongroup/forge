@@ -689,14 +689,6 @@ function trackHead(s){
  if(ga)o+="<script async src='https://www.googletagmanager.com/gtag/js?id="+ga+"'><\/script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','"+ga+"');<\/script>";
  return o;
 }
-function pageHtml(s,pi,prev){
- var ar=!!RTL[s.lang],p=s.pages[pi],multi=s.pages.length>1;
- var nav="<div class='w'><nav><b>"+esc(s.name)+"</b>"+(multi?"<div class='l'>"+s.pages.map(function(q,i){return "<a href='"+fname(q,i)+".html' class='"+(i===pi?"on":"")+"' data-pg='"+i+"'>"+esc(q.title)+"</a>"}).join("")+"</div>":"")+"</nav></div>";
- var body=p.secs.map(function(x){return secHtml(x,s)}).join("");
- var scr=prev?"<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var g=a.getAttribute('data-pg');if(g!==null){e.preventDefault();parent.postMessage({forgePg:+g},'*')}else if(a.getAttribute('href')&&!/^#/.test(a.getAttribute('href'))){e.preventDefault()}})<\/script>":"";
- return "<!doctype html><html lang='"+s.lang+"' dir='"+(ar?"rtl":"ltr")+"'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='icon' href='"+fav(s)+"'><title>"+esc(s.name)+(multi&&pi>0?" · "+esc(p.title):"")+"</title><meta property='og:title' content='"+esc(s.name)+"'><meta property='og:type' content='website'><meta name='description' content='"+esc((p.secs[0]&&p.secs[0].d&&(p.secs[0].d.sub||p.secs[0].d.text))||s.name)+"'>"+trackHead(s)+"<style>"+css(s)+"</style></head><body>"+nav+body+courseHtml(s)+shopHtml(s)+"<footer><div class='w'>© "+new Date().getFullYear()+" "+esc(s.name)+" · Made with Forge by DATUM</div></footer>"+(s.lsw&&!prev?lswHtml(s):"")+scr+wabHtml(s)+"</body></html>";
-}
-
 /* ---------- zip (store, no compression) ---------- */
 var CRC=(function(){var t=[],c,n,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc32(b){var c=0xFFFFFFFF;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
