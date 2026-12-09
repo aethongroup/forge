@@ -48,6 +48,15 @@ run(){ local secs; secs=$(gate_budget "$*"); echo "---- $* (budget ${secs}s)"; t
   # blocks the ship, and it is written down so no later reader takes tonight's build for fully gated.
   if [ "$rc" = "78" ]; then echo "GATE NOT RUN: $* - the gate did not exercise its subject; the ship is blocked and this build is not fully gated"; echo "$*" >> /tmp/forge/gate-notrun; FAILED=1; return; fi
   if [ "$rc" != "0" ]; then if allowed "$*"; then echo "GATE RED, ALLOWED BY ALLOW_RED: $*"; RED_NOTE="${RED_NOTE:-}$* ;"; else echo "GATE FAILED: $*"; FAILED=1; fi; fi; }
+if [ "${1:-}" = "--gates" ]; then
+  # The usage line at the top promises "gates only", but no branch ever answered to --gates: it fell
+  # through to the full pipeline, which deploys the moment both stamps match. A run meant to check the
+  # gates could ship. This branch runs both halves and stops, which is what the usage says.
+  bash "$0" --gates-a || exit 1
+  bash "$0" --gates-b || exit 1
+  echo "GATES PASSED: both halves stamped this tree; nothing was staged or deployed"
+  exit 0
+fi
 if [ "${1:-}" = "--gates-a" ]; then
   run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
   run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-open-mark.js
