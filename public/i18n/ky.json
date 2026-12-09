@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Кирүү бүтүүдө…",
  "You are signed in": "Сиз кирдиңиз",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Бул бетте эч кандай кирүү жүрүп жатат. Аны Forge ичиндеги каттоо эсеби баскычынан баштаңыз.",
- "Back to Forge": "Forge дегенге кайтуу"
+ "Back to Forge": "Forge дегенге кайтуу",
+ "Tracking": "Көз салуу жөндөөлөрү",
+ "Facebook pixel ID (optional)": "Facebook пиксел ID (милдеттүү эмес)",
+ "Google Analytics ID (optional)": "Google Analytics ID (милдеттүү эмес)"
 }

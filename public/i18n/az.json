@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Giriş tamamlanır...",
  "You are signed in": "Siz daxil olmusunuz",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Bu səhifədə heç bir giriş davam etmir. Onu Forge daxilindəki hesab düyməsindən başlayın.",
- "Back to Forge": "Forge səhifəsinə qayıt"
+ "Back to Forge": "Forge səhifəsinə qayıt",
+ "Tracking": "İzləmə parametrləri",
+ "Facebook pixel ID (optional)": "Facebook piksel ID (isteğe bağlı)",
+ "Google Analytics ID (optional)": "Google Analytics ID (isteğe bağlı)"
 }

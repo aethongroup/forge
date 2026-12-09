@@ -368,5 +368,8 @@
  "Finishing the sign-in…": "Na-emecha nbanye…",
  "You are signed in": "Ị banyere",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Enweghị nbanye na-aga n'ihu na ibe a. Bido ya na bọtịnụ akaụntụ dị na Forge.",
- "Back to Forge": "laghachi na Forge"
+ "Back to Forge": "laghachi na Forge",
+ "Tracking": "Ntọala nsochi",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (nhọrọ)",
+ "Google Analytics ID (optional)": "NJ nyocha Google (nhọrọ)"
 }

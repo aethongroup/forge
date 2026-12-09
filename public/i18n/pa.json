@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "ਸਾਈਨ-ਇਨ ਪੂਰਾ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...",
  "You are signed in": "ਤੁਸੀਂ ਸਾਈਨ ਇਨ ਹੋ",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "ਇਸ ਪੰਨੇ 'ਤੇ ਕੋਈ ਸਾਈਨ-ਇਨ ਜਾਰੀ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ Forge ਵਿੱਚ ਖਾਤਾ ਬਟਨ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ।",
- "Back to Forge": "Forge 'ਤੇ ਵਾਪਸ ਜਾਓ"
+ "Back to Forge": "Forge 'ਤੇ ਵਾਪਸ ਜਾਓ",
+ "Tracking": "ਟਰੈਕਿੰਗ ਸੈਟਿੰਗਜ਼",
+ "Facebook pixel ID (optional)": "ਫੇਸਬੁੱਕ ਪਿਕਸਲ ID (ਵਿਕਲਪਿਕ)",
+ "Google Analytics ID (optional)": "ਗੂਗਲ ਵਿਸ਼ਲੇਸ਼ਣ ID (ਵਿਕਲਪਿਕ)"
 }

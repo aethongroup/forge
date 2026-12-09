@@ -3689,11 +3689,11 @@ function drawSettings(b){
  b.appendChild(el("div","font-size:12.5px;color:var(--mut);margin:8px 0 14px",mode==="store"?tx("The shop section and the cart are on the site.","قسم المتجر والسلة ظاهرين على الموقع."):mode==="course"?tx("The course section and its lessons are on the site.","قسم الكورس ودروسه ظاهرين على الموقع."):tx("A website with pages, no shop.","موقع بصفحات، من غير متجر.")));
  b.appendChild(el("b","font-size:15px;display:block;margin:4px 0 8px",tx("Currency","العملة")));
  var cur=field(b,tx("Currency code (EGP, USD, EUR, SAR...)","كود العملة (EGP، USD، EUR، SAR...)"),s.currency||"EGP");cur.id="fvstf_cur";
- var sv=btn(tx("Save currency","احفظ العملة"),function(){
+ var sv=btn(tx("Save","احفظ"),function(){
   var v=(cur.value||"").trim().toUpperCase().slice(0,3);
   if(!/^[A-Z]{3}$/.test(v)){cur.focus();return}
   s.currency=v;save();drawSettings(b);
- });
+ });sv.id="fvstf_savecur";
  b.appendChild(sv);
  b.appendChild(el("b","font-size:15px;display:block;margin:16px 0 8px",tx("Look","الشكل")));
  var h=s.hero||(s.hero={});
@@ -3709,7 +3709,7 @@ function drawSettings(b){
  var pxf=field(b,tx("Facebook pixel ID (optional)","معرّف بيكسل فيسبوك (اختياري)"),s.pixel||"");
  var gaf=field(b,tx("Google Analytics ID (optional)","معرّف تحليلات جوجل (اختياري)"),s.ga||"");
  pxf.id="fvstf_px";gaf.id="fvstf_ga";
- var svt=btn(tx("Save tracking","احفظ التتبع"),function(){
+ var svt=btn(tx("Save","احفظ"),function(){
   s.pixel=String(pxf.value||"").replace(/[^0-9]/g,"").slice(0,20);
   s.ga=String(gaf.value||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,20);
   save();drawSettings(b);

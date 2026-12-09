@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Sisselogimise lõpetamine…",
  "You are signed in": "Olete sisse logitud",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Sellel lehel sisselogimine pole pooleli. Käivitage see Forge konto nupust.",
- "Back to Forge": "Tagasi Forge"
+ "Back to Forge": "Tagasi Forge",
+ "Tracking": "Jälgimisseaded",
+ "Facebook pixel ID (optional)": "Facebooki piksli ID (valikuline)",
+ "Google Analytics ID (optional)": "Google Analyticsi ID (valikuline)"
 }

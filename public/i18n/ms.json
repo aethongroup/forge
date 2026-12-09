@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Menyelesaikan log masuk…",
  "You are signed in": "Anda telah log masuk",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Tiada log masuk sedang dijalankan di halaman ini. Mulakannya dari butang akaun dalam Forge.",
- "Back to Forge": "Kembali ke Forge"
+ "Back to Forge": "Kembali ke Forge",
+ "Tracking": "Tetapan penjejakan",
+ "Facebook pixel ID (optional)": "ID piksel Facebook (pilihan)",
+ "Google Analytics ID (optional)": "ID Google Analitis (pilihan)"
 }

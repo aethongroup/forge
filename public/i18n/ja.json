@@ -365,5 +365,8 @@
  "Testimonials": "お客様の声",
  "FAQ": "よくある質問",
  "Call to action": "行動喚起",
- "Contact": "お問い合わせ"
+ "Contact": "お問い合わせ",
+ "Tracking": "追跡設定",
+ "Facebook pixel ID (optional)": "Facebook ピクセル ID (オプション)",
+ "Google Analytics ID (optional)": "Google アナリティクス ID (オプション)"
 }

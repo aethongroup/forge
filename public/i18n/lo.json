@@ -368,5 +368,8 @@
  "Finishing the sign-in…": "ກຳລັງສຳເລັດການເຂົ້າສູ່ລະບົບ...",
  "You are signed in": "ເຈົ້າເຂົ້າສູ່ລະບົບແລ້ວ",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "ບໍ່ມີການເຂົ້າສູ່ລະບົບຢູ່ໃນໜ້ານີ້. ເລີ່ມຕົ້ນມັນຈາກປຸ່ມບັນຊີໃນ Forge.",
- "Back to Forge": "ກັບໄປທີ່ Forge"
+ "Back to Forge": "ກັບໄປທີ່ Forge",
+ "Tracking": "ການຕັ້ງຄ່າການຕິດຕາມ",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (ເລືອກໄດ້)",
+ "Google Analytics ID (optional)": "Google Analytics ID (ທາງເລືອກ)"
 }

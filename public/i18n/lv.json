@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Notiek pierakstīšanās pabeigšana…",
  "You are signed in": "Jūs esat pierakstījies",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Šajā lapā netiek veikta pierakstīšanās. Sāciet to no konta pogas Forge.",
- "Back to Forge": "Atpakaļ uz Forge"
+ "Back to Forge": "Atpakaļ uz Forge",
+ "Tracking": "Izsekošanas iestatījumi",
+ "Facebook pixel ID (optional)": "Facebook pikseļa ID (pēc izvēles)",
+ "Google Analytics ID (optional)": "Google Analytics ID (neobligāti)"
 }

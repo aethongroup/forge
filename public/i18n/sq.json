@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Po përfundon identifikimin…",
  "You are signed in": "Ju jeni identifikuar",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Asnjë identifikim nuk është në proces në këtë faqe. Niseni nga butoni i llogarisë në Forge.",
- "Back to Forge": "Kthehu te Forge"
+ "Back to Forge": "Kthehu te Forge",
+ "Tracking": "Cilësimet e gjurmimit",
+ "Facebook pixel ID (optional)": "ID-ja e pikselit të Facebook (opsionale)",
+ "Google Analytics ID (optional)": "ID-ja e Google Analytics (opsionale)"
 }

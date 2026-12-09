@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "સાઇન-ઇન સમાપ્ત કરી રહ્યાં છીએ...",
  "You are signed in": "તમે સાઇન ઇન છો",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "આ પૃષ્ઠ પર કોઈ સાઇન-ઇન ચાલુ નથી. તેને Forge માં એકાઉન્ટ બટનથી શરૂ કરો.",
- "Back to Forge": "Forge પર પાછા"
+ "Back to Forge": "Forge પર પાછા",
+ "Tracking": "ટ્રેકિંગ સેટિંગ્સ",
+ "Facebook pixel ID (optional)": "ફેસબુક પિક્સેલ આઈડી (વૈકલ્પિક)",
+ "Google Analytics ID (optional)": "Google Analytics ID (વૈકલ્પિક)"
 }

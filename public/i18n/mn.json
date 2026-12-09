@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Нэвтрэлтийг дуусгаж байна...",
  "You are signed in": "Та нэвтэрсэн байна",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Энэ хуудсанд нэвтэрч хийгээгүй байна. Үүнийг Forge дахь бүртгэлийн товчлуураас эхлүүлнэ үү.",
- "Back to Forge": "Forge руу буцах"
+ "Back to Forge": "Forge руу буцах",
+ "Tracking": "Хяналтын тохиргоо",
+ "Facebook pixel ID (optional)": "Facebook пиксел ID (заавал биш)",
+ "Google Analytics ID (optional)": "Google Analytics ID (заавал биш)"
 }

@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Завяршэнне ўваходу…",
  "You are signed in": "Вы ўвайшлі ў сістэму",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Уваход на гэтай старонцы не выконваецца. Запусціце гэта з кнопкі акаўнта ў Forge.",
- "Back to Forge": "Вярнуцца да Forge"
+ "Back to Forge": "Вярнуцца да Forge",
+ "Tracking": "Налады адсочвання",
+ "Facebook pixel ID (optional)": "Ідэнтыфікатар пікселя Facebook (неабавязкова)",
+ "Google Analytics ID (optional)": "Google Analytics ID (неабавязкова)"
 }

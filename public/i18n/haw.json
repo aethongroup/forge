@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Ke hoʻopau nei i ke kau inoa ʻana…",
  "You are signed in": "Kau inoa ʻoe",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "ʻAʻohe kau inoa e holo nei ma kēia ʻaoʻao. E hoʻomaka ia mai ka pihi moʻokāki ma Forge.",
- "Back to Forge": "Hoʻi i Forge"
+ "Back to Forge": "Hoʻi i Forge",
+ "Tracking": "Nā hoʻonohonoho ʻimi",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (koho)",
+ "Google Analytics ID (optional)": "Google Analytics ID (koho)"
 }

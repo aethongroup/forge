@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Saioa hasten amaitzen…",
  "You are signed in": "Saioa hasi duzu",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Ez dago saio-hasierarik orri honetan. Hasi Forge kontuaren botoitik.",
- "Back to Forge": "Itzuli Forge-ra"
+ "Back to Forge": "Itzuli Forge-ra",
+ "Tracking": "Jarraipen ezarpenak",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (aukerakoa)",
+ "Google Analytics ID (optional)": "Google Analytics ID (aukerakoa)"
 }

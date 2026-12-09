@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "د ننوتلو بشپړول…",
  "You are signed in": "تاسو لاسلیک شوی یاست",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "په دې پاڼه کې هیڅ لاسلیک نه دی شوی. دا په Forge کې د حساب تڼۍ څخه پیل کړئ.",
- "Back to Forge": "بېرته Forge ته"
+ "Back to Forge": "بېرته Forge ته",
+ "Tracking": "د تعقیب تنظیمات",
+ "Facebook pixel ID (optional)": "د فیسبوک پکسل ID (اختیاري)",
+ "Google Analytics ID (optional)": "د Google Analytics ID (اختیاري)"
 }

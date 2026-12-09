@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Finante la ensaluto...",
  "You are signed in": "Vi estas ensalutinta",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Neniu ensaluto estas en progreso sur ĉi tiu paĝo. Komencu ĝin de la konta butono en Forge.",
- "Back to Forge": "Reen al Forge"
+ "Back to Forge": "Reen al Forge",
+ "Tracking": "Spurado de agordoj",
+ "Facebook pixel ID (optional)": "Facebook-piksela ID (laŭvola)",
+ "Google Analytics ID (optional)": "ID de Google Analytics (laŭvola)"
 }

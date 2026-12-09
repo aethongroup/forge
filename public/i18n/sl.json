@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Zaključevanje prijave ...",
  "You are signed in": "Prijavljeni ste",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Na tej strani ne poteka nobena prijava. Zaženite ga z gumbom računa v Forge.",
- "Back to Forge": "Nazaj na Forge"
+ "Back to Forge": "Nazaj na Forge",
+ "Tracking": "Nastavitve sledenja",
+ "Facebook pixel ID (optional)": "Facebook ID pikslov (neobvezno)",
+ "Google Analytics ID (optional)": "Google Analytics ID (neobvezno)"
 }

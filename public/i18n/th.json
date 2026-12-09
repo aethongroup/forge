@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "สิ้นสุดการลงชื่อเข้าใช้...",
  "You are signed in": "คุณลงชื่อเข้าใช้แล้ว",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "ไม่มีการลงชื่อเข้าใช้ในหน้านี้ เริ่มจากปุ่มบัญชีใน Forge",
- "Back to Forge": "กลับไปที่ Forge"
+ "Back to Forge": "กลับไปที่ Forge",
+ "Tracking": "การตั้งค่าการติดตาม",
+ "Facebook pixel ID (optional)": "ID พิกเซลของ Facebook (ไม่บังคับ)",
+ "Google Analytics ID (optional)": "รหัส Google Analytics (ไม่บังคับ)"
 }

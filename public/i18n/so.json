@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Dhamaystirka soo gelista…",
  "You are signed in": "Waad saxiixday",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Ma jiro soo gelid ka socota boggan. Ka bilow badhanka akoontada Forge.",
- "Back to Forge": "Ku noqo Forge"
+ "Back to Forge": "Ku noqo Forge",
+ "Tracking": "Goobaha raadraaca",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (ikhtiyaar)",
+ "Google Analytics ID (optional)": "Aqoonsiga Google Analytics (ikhtiyaar)"
 }

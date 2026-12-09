@@ -368,5 +368,8 @@
  "Finishing the sign-in…": "Mamarana ny fidirana…",
  "You are signed in": "Miditra ianao",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Tsy misy fidirana amin'ity pejy ity. Atombohy amin'ny bokotra kaonty ao amin'ny Forge.",
- "Back to Forge": "Miverina any amin'ny Forge"
+ "Back to Forge": "Miverina any amin'ny Forge",
+ "Tracking": "Fikirana fanaraha-maso",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (tsy voatery)",
+ "Google Analytics ID (optional)": "Google Analytics ID (tsy voatery)"
 }

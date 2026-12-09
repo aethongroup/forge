@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "సైన్-ఇన్ను పూర్తి చేస్తోంది...",
  "You are signed in": "మీరు సైన్ ఇన్ చేసారు",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "ఈ పేజీలో ఏ సైన్-ఇన్ ప్రోగ్రెస్లో లేదు. దీన్ని Forgeలోని ఖాతా బటన్ నుండి ప్రారంభించండి.",
- "Back to Forge": "తిరిగి Forgeకి"
+ "Back to Forge": "తిరిగి Forgeకి",
+ "Tracking": "ట్రాకింగ్ సెట్టింగ్లు",
+ "Facebook pixel ID (optional)": "Facebook పిక్సెల్ ID (ఐచ్ఛికం)",
+ "Google Analytics ID (optional)": "Google Analytics ID (ఐచ్ఛికం)"
 }

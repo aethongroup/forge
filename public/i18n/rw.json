@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Kurangiza kwinjira…",
  "You are signed in": "Winjiye",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Nta kwiyandikisha biri gukorwa kuriyi page. Tangira uhereye kuri konte ya konte muri Forge.",
- "Back to Forge": "Subira kuri Forge"
+ "Back to Forge": "Subira kuri Forge",
+ "Tracking": "Gukurikirana igenamiterere",
+ "Facebook pixel ID (optional)": "Indangamuntu ya pigiseli ya Facebook (bidashoboka)",
+ "Google Analytics ID (optional)": "Google Analytics ID (bidashoboka)"
 }

@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "A bejelentkezés befejezése…",
  "You are signed in": "Be vagy jelentkezve",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Ezen az oldalon nincs folyamatban bejelentkezés. Indítsa el a fiók gombjával a Forge alkalmazásban.",
- "Back to Forge": "Vissza ide: Forge"
+ "Back to Forge": "Vissza ide: Forge",
+ "Tracking": "Követési beállítások",
+ "Facebook pixel ID (optional)": "Facebook pixel azonosító (opcionális)",
+ "Google Analytics ID (optional)": "Google Analytics azonosító (opcionális)"
 }

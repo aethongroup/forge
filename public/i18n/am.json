@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "መግቢያውን በማጠናቀቅ ላይ…",
  "You are signed in": "ገብተሃል",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "በዚህ ገጽ ላይ ምንም በመለያ መግባት በሂደት ላይ አይደለም። በForge ውስጥ ካለው መለያ ቁልፍ ጀምር።",
- "Back to Forge": "ወደ Forge ተመለስ"
+ "Back to Forge": "ወደ Forge ተመለስ",
+ "Tracking": "የመከታተያ ቅንብሮች",
+ "Facebook pixel ID (optional)": "Facebook ፒክስል መታወቂያ (አማራጭ)",
+ "Google Analytics ID (optional)": "ጉግል አናሌቲክስ መታወቂያ (አማራጭ)"
 }

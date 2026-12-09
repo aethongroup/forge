@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Ба итмом расидани воридшавӣ…",
  "You are signed in": "Шумо ворид шудаед",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Дар ин саҳифа воридшавӣ ҷараён надорад. Онро аз тугмаи ҳисоб дар Forge оғоз кунед.",
- "Back to Forge": "Бозгашт ба Forge"
+ "Back to Forge": "Бозгашт ба Forge",
+ "Tracking": "Танзимоти пайгирӣ",
+ "Facebook pixel ID (optional)": "ID пиксел Facebook (ихтиёрӣ)",
+ "Google Analytics ID (optional)": "ID Google Analytics (ихтиёрӣ)"
 }

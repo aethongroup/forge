@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Ipari iwọle…",
  "You are signed in": "O ti wole",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Ko si ibuwolu wọle ni ilọsiwaju lori oju-iwe yii. Bẹrẹ lati bọtini akọọlẹ ni Forge.",
- "Back to Forge": "Pada si Forge"
+ "Back to Forge": "Pada si Forge",
+ "Tracking": "Eto ipasẹ",
+ "Facebook pixel ID (optional)": "Facebook ID pixel (aṣayan)",
+ "Google Analytics ID (optional)": "ID Google Analytics (aṣayan)"
 }

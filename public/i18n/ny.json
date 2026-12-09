@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Kumaliza kulowa…",
  "You are signed in": "Mwalowa",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Palibe kulowa komwe kukuchitika patsambali. Yambitsani kuchokera pa batani la akaunti mu Forge.",
- "Back to Forge": "Kubwerera ku Forge"
+ "Back to Forge": "Kubwerera ku Forge",
+ "Tracking": "Zokonda zotsata",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (ngati mukufuna)",
+ "Google Analytics ID (optional)": "ID ya Google Analytics (posankha)"
 }

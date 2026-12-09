@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Tispiċċa d-dħul...",
  "You are signed in": "Inti ffirmat",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "M'hemm l-ebda sign-in għaddejja f'din il-paġna. Ibda mill-buttuna tal-kont f'Forge.",
- "Back to Forge": "Lura għal Forge"
+ "Back to Forge": "Lura għal Forge",
+ "Tracking": "Settings tat-traċċar",
+ "Facebook pixel ID (optional)": "ID tal-pixel ta' Facebook (mhux obbligatorju)",
+ "Google Analytics ID (optional)": "Google Analytics ID (mhux obbligatorju)"
 }

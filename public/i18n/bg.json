@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Завършване на влизането…",
  "You are signed in": "Влезли сте",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "На тази страница не се извършва влизане. Стартирайте го от бутона на акаунта в Forge.",
- "Back to Forge": "Назад към Forge"
+ "Back to Forge": "Назад към Forge",
+ "Tracking": "Настройки за проследяване",
+ "Facebook pixel ID (optional)": "ID на Facebook пиксел (по избор)",
+ "Google Analytics ID (optional)": "ID на Google Анализ (по избор)"
 }

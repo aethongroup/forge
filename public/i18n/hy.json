@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Մուտքն ավարտվում է…",
  "You are signed in": "Դուք մուտք եք գործել",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Այս էջում ոչ մի մուտք չի գործում: Սկսեք այն Forge-ի հաշվի կոճակից:",
- "Back to Forge": "Վերադառնալ Forge"
+ "Back to Forge": "Վերադառնալ Forge",
+ "Tracking": "Հետևման կարգավորումներ",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (ըստ ցանկության)",
+ "Google Analytics ID (optional)": "Google Analytics ID (ըստ ցանկության)"
 }

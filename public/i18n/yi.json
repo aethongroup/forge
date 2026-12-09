@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "פאַרענדיקן די צייכן אין…",
  "You are signed in": "איר זענט איינגעשריבן",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "קיין צייכן אין איז אין פּראָגרעס אויף דעם בלאַט. אָנהייב עס פֿון די חשבון קנעפּל אין Forge.",
- "Back to Forge": "צוריק צו Forge"
+ "Back to Forge": "צוריק צו Forge",
+ "Tracking": "טראַקינג סעטטינגס",
+ "Facebook pixel ID (optional)": "Facebook פּיקסעל שייַן (אַפּשאַנאַל)",
+ "Google Analytics ID (optional)": "Google Analytics ID (אַפּשאַנאַל)"
 }

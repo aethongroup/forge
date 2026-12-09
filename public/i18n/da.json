@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Afslutter login...",
  "You are signed in": "Du er logget ind",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Intet login er i gang på denne side. Start det fra kontoknappen i Forge.",
- "Back to Forge": "Tilbage til Forge"
+ "Back to Forge": "Tilbage til Forge",
+ "Tracking": "Sporingsindstillinger",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (valgfrit)",
+ "Google Analytics ID (optional)": "Google Analytics-id (valgfrit)"
 }

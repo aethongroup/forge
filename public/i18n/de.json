@@ -369,5 +369,8 @@
  "Finishing the sign-in…": "Die Anmeldung wird abgeschlossen…",
  "You are signed in": "Sie sind angemeldet",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Auf dieser Seite wird keine Anmeldung durchgeführt. Starten Sie es über die Kontoschaltfläche in Forge.",
- "Back to Forge": "Zurück zu Forge"
+ "Back to Forge": "Zurück zu Forge",
+ "Tracking": "Tracking-Einstellungen",
+ "Facebook pixel ID (optional)": "Facebook-Pixel-ID (optional)",
+ "Google Analytics ID (optional)": "Google Analytics-ID (optional)"
 }

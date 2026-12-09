@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Se termină conectarea...",
  "You are signed in": "Sunteți conectat",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Nu este în curs de conectare pe această pagină. Porniți-l de la butonul de cont din Forge.",
- "Back to Forge": "Înapoi la Forge"
+ "Back to Forge": "Înapoi la Forge",
+ "Tracking": "Setări de urmărire",
+ "Facebook pixel ID (optional)": "ID-ul pixelului Facebook (opțional)",
+ "Google Analytics ID (optional)": "ID Google Analytics (opțional)"
 }

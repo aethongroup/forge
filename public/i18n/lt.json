@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Baigiamas prisijungimas…",
  "You are signed in": "Esate prisijungę",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Šiame puslapyje nevyksta joks prisijungimas. Paleiskite jį naudodami paskyros mygtuką Forge.",
- "Back to Forge": "Atgal į Forge"
+ "Back to Forge": "Atgal į Forge",
+ "Tracking": "Stebėjimo nustatymai",
+ "Facebook pixel ID (optional)": "„Facebook“ pikselio ID (neprivaloma)",
+ "Google Analytics ID (optional)": "„Google Analytics“ ID (neprivaloma)"
 }

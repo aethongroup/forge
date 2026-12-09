@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "מסיים את הכניסה...",
  "You are signed in": "אתה מחובר",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "לא מתבצעת כניסה בדף זה. התחל אותו מכפתור החשבון ב-Forge.",
- "Back to Forge": "חזרה אל Forge"
+ "Back to Forge": "חזרה אל Forge",
+ "Tracking": "הגדרות מעקב",
+ "Facebook pixel ID (optional)": "מזהה פיקסל בפייסבוק (אופציונלי)",
+ "Google Analytics ID (optional)": "מזהה Google Analytics (אופציונלי)"
 }

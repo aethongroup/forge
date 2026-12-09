@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Kończę logowanie…",
  "You are signed in": "Jesteś zalogowany",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Na tej stronie nie trwa żadne logowanie. Uruchom go za pomocą przycisku konta w Forge.",
- "Back to Forge": "Powrót do Forge"
+ "Back to Forge": "Powrót do Forge",
+ "Tracking": "Ustawienia śledzenia",
+ "Facebook pixel ID (optional)": "Identyfikator piksela Facebooka (opcjonalnie)",
+ "Google Analytics ID (optional)": "Identyfikator Google Analytics (opcjonalnie)"
 }

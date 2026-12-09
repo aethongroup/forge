@@ -369,5 +369,8 @@
  "Finishing the sign-in…": "Oturum açma işlemi tamamlanıyor…",
  "You are signed in": "Oturum açtınız",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Bu sayfada herhangi bir oturum açma işlemi gerçekleştirilmiyor. Forge'daki hesap düğmesinden başlatın.",
- "Back to Forge": "Forge'a geri dön"
+ "Back to Forge": "Forge'a geri dön",
+ "Tracking": "İzleme ayarları",
+ "Facebook pixel ID (optional)": "Facebook piksel kimliği (isteğe bağlı)",
+ "Google Analytics ID (optional)": "Google Analytics Kimliği (isteğe bağlı)"
 }

@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Inamaliza kuingia...",
  "You are signed in": "Umeingia",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Hakuna kuingia kunaendelea kwenye ukurasa huu. Ianze kutoka kwa kitufe cha akaunti katika Forge.",
- "Back to Forge": "Rudi kwa Forge"
+ "Back to Forge": "Rudi kwa Forge",
+ "Tracking": "Mipangilio ya ufuatiliaji",
+ "Facebook pixel ID (optional)": "Kitambulisho cha pixel ya Facebook (si lazima)",
+ "Google Analytics ID (optional)": "Kitambulisho cha Google Analytics (si lazima)"
 }

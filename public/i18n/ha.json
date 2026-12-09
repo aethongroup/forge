@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Ana gama shiga…",
  "You are signed in": "An shiga",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Babu shiga da ke ci gaba a wannan shafin. Fara shi daga maɓallin asusun a cikin Forge.",
- "Back to Forge": "Komawa zuwa Forge"
+ "Back to Forge": "Komawa zuwa Forge",
+ "Tracking": "Saitunan bin diddigi",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (na zaɓi)",
+ "Google Analytics ID (optional)": "Google Analytics ID (na zaɓi)"
 }

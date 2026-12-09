@@ -369,5 +369,8 @@
  "Finishing the sign-in…": "سائن ان مکمل ہو رہا ہے…",
  "You are signed in": "آپ سائن ان ہیں۔",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "اس صفحہ پر کوئی سائن ان جاری نہیں ہے۔ اسے Forge میں اکاؤنٹ بٹن سے شروع کریں۔",
- "Back to Forge": "واپس Forge پر"
+ "Back to Forge": "واپس Forge پر",
+ "Tracking": "ٹریکنگ کی ترتیبات",
+ "Facebook pixel ID (optional)": "فیس بک پکسل آئی ڈی (اختیاری)",
+ "Google Analytics ID (optional)": "Google Analytics ID (اختیاری)"
 }

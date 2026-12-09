@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Pagtapos sa pag-sign-in…",
  "You are signed in": "Naka-sign in ka",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Walay sign-in nga nagpadayon sa niini nga panid. Sugdi kini gikan sa buton sa account sa Forge.",
- "Back to Forge": "Balik sa Forge"
+ "Back to Forge": "Balik sa Forge",
+ "Tracking": "Mga setting sa pagsubay",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (opsyonal)",
+ "Google Analytics ID (optional)": "Google Analytics ID (opsyonal)"
 }

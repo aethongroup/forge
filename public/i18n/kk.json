@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Кіру аяқталуда…",
  "You are signed in": "Сіз жүйеге кірдіңіз",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Бұл бетте жүйеге кіру орындалмаған. Оны Forge ішіндегі есептік жазба түймесінен бастаңыз.",
- "Back to Forge": "Forge дегенге оралу"
+ "Back to Forge": "Forge дегенге оралу",
+ "Tracking": "Бақылау параметрлері",
+ "Facebook pixel ID (optional)": "Facebook пиксель идентификаторы (міндетті емес)",
+ "Google Analytics ID (optional)": "Google Analytics идентификаторы (міндетті емес)"
 }

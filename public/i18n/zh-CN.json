@@ -369,5 +369,8 @@
  "Finishing the sign-in…": "完成登录...",
  "You are signed in": "您已登录",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "此页面上没有进行任何登录。从 Forge 中的帐户按钮启动它。",
- "Back to Forge": "回到锻造"
+ "Back to Forge": "回到锻造",
+ "Tracking": "追踪设置",
+ "Facebook pixel ID (optional)": "Facebook 像素 ID（可选）",
+ "Google Analytics ID (optional)": "谷歌分析ID（可选）"
 }

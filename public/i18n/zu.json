@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Iqedela ukungena ngemvume...",
  "You are signed in": "Ungene ngemvume",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Akukho ukungena ngemvume okuqhubekayo kuleli khasi. Iqale kusukela kunkinobho ye-akhawunti kokuthi Forge.",
- "Back to Forge": "Emuva ku-Forge"
+ "Back to Forge": "Emuva ku-Forge",
+ "Tracking": "Izilungiselelo zokulandelela",
+ "Facebook pixel ID (optional)": "I-ID yephikseli ye-Facebook (uyazikhethela)",
+ "Google Analytics ID (optional)": "I-ID ye-Google Analytics (kuyakhetheka)"
 }

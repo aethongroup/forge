@@ -369,5 +369,8 @@
  "Finishing the sign-in…": "Completamento dell'accesso…",
  "You are signed in": "Hai effettuato l'accesso",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Nessun accesso in corso su questa pagina. Avvialo dal pulsante dell'account in Forge.",
- "Back to Forge": "Torna a Forge"
+ "Back to Forge": "Torna a Forge",
+ "Tracking": "Impostazioni di monitoraggio",
+ "Facebook pixel ID (optional)": "ID pixel di Facebook (facoltativo)",
+ "Google Analytics ID (optional)": "ID Google Analytics (facoltativo)"
 }

@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Sisäänkirjautumista viimeistellään…",
  "You are signed in": "Olet kirjautunut sisään",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Tällä sivulla ei ole kirjautumista käynnissä. Käynnistä se tilipainikkeesta Forge:ssa.",
- "Back to Forge": "Takaisin Forge"
+ "Back to Forge": "Takaisin Forge",
+ "Tracking": "Seuranta-asetukset",
+ "Facebook pixel ID (optional)": "Facebook-pikselin tunnus (valinnainen)",
+ "Google Analytics ID (optional)": "Google Analytics -tunnus (valinnainen)"
 }

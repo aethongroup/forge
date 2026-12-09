@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "S'està acabant l'inici de sessió...",
  "You are signed in": "Heu iniciat la sessió",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "No hi ha cap inici de sessió en curs en aquesta pàgina. Inicieu-lo des del botó del compte a Forge.",
- "Back to Forge": "Torna a Forge"
+ "Back to Forge": "Torna a Forge",
+ "Tracking": "Configuració de seguiment",
+ "Facebook pixel ID (optional)": "ID de píxel de Facebook (opcional)",
+ "Google Analytics ID (optional)": "Identificador de Google Analytics (opcional)"
 }

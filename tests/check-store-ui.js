@@ -57,7 +57,8 @@ const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
     document.getElementById('fvstt_settings').click();
     const i = document.getElementById('fvstf_cur');
     i.value = 'eur';
-    [...document.querySelectorAll('#fvstb .chip')].find(x => /Save currency/.test(x.textContent.trim())).click();
+    /* by id, not by label: the panel speaks the locale now, so the English text is not there to match */
+    document.getElementById('fvstf_savecur').click();
     window.site.lang = 'de';
     const h = window.pageHtml(window.site, 0, false);
     return { code: window.site.currency, price: (h.match(/class='pr'>([^<]+)</) || [])[1] || '' };

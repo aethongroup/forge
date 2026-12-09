@@ -369,5 +369,8 @@
  "Finishing the sign-in…": "در حال اتمام ورود به سیستم…",
  "You are signed in": "شما وارد سیستم شده اید",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "هیچ ورود به سیستم در این صفحه در حال انجام است. آن را از دکمه حساب در Forge شروع کنید.",
- "Back to Forge": "بازگشت به Forge"
+ "Back to Forge": "بازگشت به Forge",
+ "Tracking": "تنظیمات ردیابی",
+ "Facebook pixel ID (optional)": "شناسه پیکسل فیس بوک (اختیاری)",
+ "Google Analytics ID (optional)": "شناسه Google Analytics (اختیاری)"
 }

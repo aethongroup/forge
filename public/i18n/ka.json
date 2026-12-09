@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "შესვლის დასრულება…",
  "You are signed in": "თქვენ შესული ხართ",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "ამ გვერდზე შესვლა არ მიმდინარეობს. დაიწყეთ ის ანგარიშის ღილაკიდან Forge-ში.",
- "Back to Forge": "დაბრუნება Forge-ზე"
+ "Back to Forge": "დაბრუნება Forge-ზე",
+ "Tracking": "თვალთვალის პარამეტრები",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (სურვილისამებრ)",
+ "Google Analytics ID (optional)": "Google Analytics ID (არასავალდებულო)"
 }

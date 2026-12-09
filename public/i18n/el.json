@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Ολοκλήρωση της σύνδεσης…",
  "You are signed in": "Είστε συνδεδεμένοι",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Δεν υπάρχει σύνδεση σε εξέλιξη σε αυτήν τη σελίδα. Ξεκινήστε το από το κουμπί λογαριασμού στο Forge.",
- "Back to Forge": "Επιστροφή στο Forge"
+ "Back to Forge": "Επιστροφή στο Forge",
+ "Tracking": "Ρυθμίσεις παρακολούθησης",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (προαιρετικό)",
+ "Google Analytics ID (optional)": "Αναγνωριστικό Google Analytics (προαιρετικό)"
 }

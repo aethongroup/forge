@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Consummatione sign-in...",
  "You are signed in": "Vos signati in",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Nullum signum-in in hac pagina profectum est. Committitur a puga pyga in Forge.",
- "Back to Forge": "Ad Forge"
+ "Back to Forge": "Ad Forge",
+ "Tracking": "tracking occasus",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (libitum)",
+ "Google Analytics ID (optional)": "Google Analytics ID (libitum)"
 }

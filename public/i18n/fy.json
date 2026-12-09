@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "De oanmelding foltôgje...",
  "You are signed in": "Jo binne oanmeld",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Gjin oanmelding is dwaande op dizze side. Begjin it fanút de akkountknop yn Forge.",
- "Back to Forge": "Werom nei Forge"
+ "Back to Forge": "Werom nei Forge",
+ "Tracking": "Tracking ynstellings",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (opsjoneel)",
+ "Google Analytics ID (optional)": "Google Analytics ID (opsjoneel)"
 }

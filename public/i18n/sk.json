@@ -366,5 +366,8 @@
  "Finishing the sign-in…": "Dokončuje sa prihlásenie…",
  "You are signed in": "Ste prihlásení",
  "No sign-in is in progress on this page. Start it from the account button in Forge.": "Na tejto stránke neprebieha žiadne prihlásenie. Spustite ho tlačidlom účtu v Forge.",
- "Back to Forge": "Späť na Forge"
+ "Back to Forge": "Späť na Forge",
+ "Tracking": "Nastavenia sledovania",
+ "Facebook pixel ID (optional)": "Facebook pixel ID (voliteľné)",
+ "Google Analytics ID (optional)": "ID Google Analytics (voliteľné)"
 }
