@@ -1,0 +1,79 @@
+name: FORGE daily sweep
+
+# Two gates prove things the ship cannot prove, because they talk to the real publish worker instead of a
+# fake: that a published store answers 200, that a stale key cannot take it down while the real key can
+# (404), and that a store taken down while a customer has the page open stops taking orders.
+#
+# They are not in scripts/ship.sh for that reason, and for the same reason they must not live on memory
+# alone: a cron runs them daily. Each gate deletes the store it publishes and exits 2 if it could not.
+# This job turns exit 2 into a red run, so a sweep that leaves a page up fails instead of printing a URL
+# and passing.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: forge-daily-sweep
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PPT: ${{ github.workspace }}/node_modules/puppeteer-core
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Chrome and the driver both gates launch
+        run: |
+          set -eu
+          test -x /usr/bin/google-chrome || { echo "NO CHROME at /usr/bin/google-chrome - both gates hardcode that path"; exit 1; }
+          npm install --no-audit --no-fund --no-save puppeteer-core@23
+          test -d "$PPT" || { echo "puppeteer-core did not install where the gates look for it"; exit 1; }
+
+      - name: Serve the app for the closed-store gate
+        run: |
+          set -eu
+          ( cd public && python3 -m http.server 8099 --bind 127.0.0.1 > /tmp/srv.log 2>&1 & )
+          sleep 2
+          curl -sf -o /dev/null http://127.0.0.1:8099/ || { echo "the local server did not come up"; cat /tmp/srv.log; exit 1; }
+
+      - name: Publish and unpublish, from clicks
+        run: |
+          set -o pipefail
+          node tests/check-journey-publish.js 2>&1 | tee /tmp/pub.log
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" = "2" ]; then
+            echo "::error::the publish gate could not delete the store it published - a page may still be up"
+          fi
+          exit "$rc"
+
+      - name: A closed store stops taking orders
+        run: |
+          set -o pipefail
+          BASE=http://127.0.0.1:8099/ node tests/check-store-closed.js 2>&1 | tee /tmp/closed.log
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" = "2" ]; then
+            echo "::error::the closed-store gate could not delete the store it published - a page may still be up"
+          fi
+          exit "$rc"
+
+      - name: Keep the logs when a gate goes red
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-daily-sweep-logs
+          path: |
+            /tmp/pub.log
+            /tmp/closed.log
+            /tmp/srv.log
+          if-no-files-found: ignore

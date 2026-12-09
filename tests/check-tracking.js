@@ -43,7 +43,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   chk(!/alert\(/.test(hostile), 'a hostile id cannot put a script into the page');
   chk(!/"><script/.test(hostile), 'and cannot break out of the attribute it sits in');
   chk(/fbq\('init','1'\)|fbq\('init',''\)/.test(head) || !/fbq\('init'/.test(head), 'the pixel id is reduced to digits or dropped: ' + JSON.stringify((head.match(/fbq\('init','([^']*)'\)/) || [])[1] || 'dropped'));
-  chk(!/alert/.test(head), 'nothing from the hostile input survives in the head');
+  const hpx = (head.match(/fbq\('init','([^']*)'\)/) || [])[1] || '';
+  const hga = (head.match(/gtag\('config','([^']*)'\)/) || [])[1] || '';
+  chk(/^[0-9]*$/.test(hpx), 'the pixel id that reaches the page is digits only: ' + JSON.stringify(hpx));
+  chk(/^[A-Za-z0-9-]*$/.test(hga), 'the Analytics id that reaches the page is letters, digits and dashes only: ' + JSON.stringify(hga));
+  chk(!/[<>"'`();\/\\]/.test(hpx + hga), 'no quoting, bracket or script character from the hostile input reaches an id: ' + JSON.stringify(hpx + hga));
 
   const store = await render({ mode: 'store', currency: 'EGP', products: [{ id: 'p1', name: 'Espresso', price: 45 }], pixel: '987654321098765' });
   chk(/fbq\('init','987654321098765'\)/.test(store) && /id='shop'/.test(store), 'a store carries the pixel and its shop in the same page');
