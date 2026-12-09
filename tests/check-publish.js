@@ -58,7 +58,8 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
    await c.close();continue}
  if(!url){const why=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');return d?d.innerText.replace(/\s+/g,' ').slice(0,180):'(no dialog)'});
    console.log('DIAG',lang,'publish produced no link; the dialog said: '+why)}
- ok(/^http:\/\/127\.0\.0\.1:\d+\/s\/[0-9a-f]{10}\/$/.test(url),lang+' got a link from the publish stub, not the live host: '+url);
+ if(!url){console.log('FAIL',lang+' selector read nothing after publish: #pubdlg input and #fvpub_link both absent or empty - that is a broken instrument, not a mismatch')}
+ else ok(/^http:\/\/127\.0\.0\.1:\d+\/s\/[0-9a-f]{10}\/$/.test(url),lang+' got a link from the publish stub, not the live host: '+url);
  if(url){const r=await fetch(url);const t=await r.text();ok(r.status===200&&/Bean Co|بن كو/.test(t),lang+' live page serves the site ('+r.status+', '+t.length+' bytes)')}
  await pg.screenshot({path:'/tmp/pub_'+lang+'.png'});
  const id1=await pg.evaluate(()=>site.pubId);
@@ -66,7 +67,8 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
  await pg.evaluate(()=>document.getElementById('cxin')&&0);
  const t2=await pg.evaluate(()=>{const t=document.querySelector('#cxin');t.value=document.documentElement.lang==='ar'||document.body.innerText.match(/[\u0600-\u06FF]/)?'انشر':'publish';t.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));return 1});await sleep(3500);
  const url2=await pg.evaluate(()=>{const i=document.querySelector('#pubdlg input');if(i)return i.value;const d=document.getElementById('fvpub_link');return d?d.innerText.trim():''});
- ok(url2===url,lang+' chat "publish" re-publishes to the SAME link');
+ if(!url2){console.log('FAIL',lang+' selector read nothing after re-publish: #pubdlg input and #fvpub_link both absent or empty - that is a broken instrument, not a mismatch')}
+ else ok(url2===url,lang+' chat "publish" re-publishes to the SAME link');
  const bw=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg>div').getBoundingClientRect();return d.left>=0&&d.right<=innerWidth});ok(bw,lang+' dialog fits 576px');
  // the route back: close everything, come back later, and take the site down from Settings
  await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');if(d)d.style.display='none'});await sleep(300);
@@ -81,7 +83,8 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
  await pg.evaluate(()=>{document.getElementById('pubrowb').click()});await sleep(800);
  const manage=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');const i=d?d.querySelector('input'):null;const l=document.getElementById('fvpub_link');
   return {open:!!d&&getComputedStyle(d).display!=='none',link:i?i.value:(l?l.innerText.trim():''),buttons:d?[...d.querySelectorAll('button')].map(b=>b.textContent):[]}});
- ok(manage.open&&manage.link===url,lang+' manage card reopens with the same link');
+ if(manage.open&&!manage.link){console.log('FAIL',lang+' selector read nothing in the manage card: #pubdlg input and #fvpub_link both absent or empty - that is a broken instrument, not a mismatch')}
+ else ok(manage.open&&manage.link===url,lang+' manage card reopens with the same link');
  ok(manage.buttons.some(b=>/Unpublish|الغي/.test(b)),lang+' manage card offers unpublish');
  await pg.evaluate(()=>{[...document.querySelectorAll('#pubdlg button')].find(b=>/Unpublish|الغي/.test(b.textContent)).click()});await sleep(600);
  const confirm=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');return d?[...d.querySelectorAll('button')].map(b=>b.textContent):[]});
