@@ -1,0 +1,4 @@
+# Cloudflare Pages routing for the DATUM sign-in page.
+# The registered OAuth redirect URI is https://aethonforge.pages.dev/auth, so the extensionless path has to
+# serve the page. Without this line /auth is a 404 and the redirect comes back to a dead address.
+/auth /auth.html 200
