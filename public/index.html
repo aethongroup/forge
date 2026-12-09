@@ -2018,7 +2018,7 @@ function needServer(after){var c=card();
 function err(m){var c=card();c.appendChild(head(tx("Could not publish","معرفتش أنشر")));c.appendChild(el("div","color:#f87171",m));var r=row();r.appendChild(btn(tx("Try again","جرّب تاني"),doPublish,true));r.appendChild(btn(tx("Server address","عنوان السيرفر"),function(){needServer(doPublish)}));r.appendChild(btn(tx("Close","إغلاق"),close));c.appendChild(r)}
 function copy(text,b){var d=function(){var o=b.textContent;b.textContent=tx("Copied","اتنسخ");setTimeout(function(){b.textContent=o},1400)};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(d,function(){});else{var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");d()}catch(e){}t.remove()}}
-function done(url){var c=card();
+function done(url,recovery){var c=card();
  c.appendChild(head("\u2705 "+(site.kind==="app"?tx("Your app is live","تطبيقك اتنشر"):tx("Your site is live","موقعك اتنشر"))));
  var i=el("input",INP);i.readOnly=true;i.value=url;i.onfocus=function(){i.select()};c.appendChild(i);
  var r=row();var cp=btn(tx("Copy link","انسخ الرابط"),function(){copy(url,cp)},true);r.appendChild(cp);
@@ -2027,7 +2027,39 @@ function done(url){var c=card();
  if(navigator.share)r.appendChild(btn(tx("Share","شارك"),function(){navigator.share({title:site.name,url:url}).catch(function(){})}));
  c.appendChild(r);
  c.appendChild(el("div","color:var(--mut);font-size:12px",tx("Anyone with this link can open it. Change something, then press Publish again to update the same link.","أي حد معاه الرابط يقدر يفتحه. غيّر أي حاجة وادوس انشر تاني عشان يتحدّث نفس الرابط.")+(site.kind==="app"?" "+tx("Data typed into the app stays on each person's own device.","البيانات اللي بتتكتب في التطبيق بتفضل على جهاز كل شخص."):"")));
- var r2=row();r2.appendChild(btn(tx("Unpublish","الغي النشر"),unpub));r2.appendChild(btn(tx("Close","إغلاق"),close));c.appendChild(r2)}
+ if(recovery){/* shown once, on the publish that created the store: the worker keeps only its hash */
+  var rc=el("div","margin:14px 0 4px;padding:10px;border:1px solid #a3e635;border-radius:10px");
+  rc.appendChild(el("b","display:block;font-size:14px;margin-bottom:6px",tx("Keep this recovery code","احفظ كود الاسترجاع ده")));
+  var code=el("div","font-family:ui-monospace,monospace;font-size:18px;letter-spacing:1px;direction:ltr;text-align:center;user-select:all",recovery);
+  code.id="fvrec_code";rc.appendChild(code);
+  var rr=row();var cpb=btn(tx("Copy the code","انسخ الكود"),function(){copy(recovery,cpb)},true);rr.appendChild(cpb);rc.appendChild(rr);
+  rc.appendChild(el("div","color:var(--mut);font-size:12px;margin-top:6px",
+   tx("It takes this store down if you lose this browser. That is all it does: it cannot open, edit, republish or change the store, and it is not a password - nothing else accepts it.",
+      "بيشيل المتجر ده لو ضاع منك المتصفح. وده كل اللي بيعمله: مش بيفتح ولا بيعدّل ولا بينشر ولا بيغيّر المتجر، ومش باسورد - مفيش حاجة تانية بتقبله.")));
+  c.appendChild(rc)}
+ var r2=row();r2.appendChild(btn(tx("Unpublish","الغي النشر"),unpub));
+ if(isPub())r2.appendChild(btn(tx("Recover with a code","استرجع بكود"),recAsk));
+ r2.appendChild(btn(tx("Close","إغلاق"),close));c.appendChild(r2)}
+/* Recovery: the only route when the browser that published the store is gone. Remove-only, by design. */
+function recAsk(){var c=card();
+ c.appendChild(head(tx("Recover a store","استرجاع متجر")));
+ c.appendChild(el("div","color:var(--mut);font-size:13px",tx("Type the recovery code you kept when you published. It takes that store down. It cannot bring a store back or open it.",
+  "اكتب كود الاسترجاع اللي حفظته وقت النشر. بيشيل المتجر ده. مش بيرجّع متجر ولا بيفتحه.")));
+ var idIn=el("input",INP);idIn.id="fvrec_id";idIn.placeholder=tx("Store id","معرّف المتجر");idIn.value=(site&&site.pubId)||"";c.appendChild(idIn);
+ var codeIn=el("input",INP);codeIn.id="fvrec_input";codeIn.placeholder="XXXX-XXXX-XXXX";codeIn.style.direction="ltr";c.appendChild(codeIn);
+ var msg=el("div","color:#f87171;min-height:1.2em;font-size:12px");c.appendChild(msg);
+ var r=row();
+ r.appendChild(btn(tx("Take that store down","شيل المتجر ده"),function(){
+  var id=String(idIn.value||"").trim(),code=String(codeIn.value||"").trim();
+  if(!id||!code){msg.textContent=tx("Both the store id and the code are needed.","محتاج معرّف المتجر والكود.");return}
+  msg.textContent=tx("Checking...","بتراجع...");
+  fetch(base()+"/recover",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,code:code})})
+   .then(function(r){return r.json()}).then(function(j){
+    if(!j.ok){msg.textContent=tx("That did not work: ","مش نافع: ")+(j.error||"error");return}
+    var c2=card();c2.appendChild(el("div","",tx("That store is down and its published files are gone.","المتجر ده اتشال وملفاته اتمسحت.")));
+    var r2=row();r2.appendChild(btn(tx("Close","إغلاق"),close));c2.appendChild(r2)})
+   .catch(function(){msg.textContent=tx("Could not reach the publish server.","مقدرتش أوصل لسيرفر النشر.")})},true));
+ r.appendChild(btn(tx("Cancel","إلغاء"),close));c.appendChild(r)}
 function collect(){return siteFiles(site).map(function(x){if(x.asset){var a=String(x.asset);var k=a.indexOf("base64,");return {path:x.path,b64:k>=0?a.slice(k+7):a}}return {path:x.path,text:String(x.content==null?"":x.content)}})}
 function pubLink(){var id=site&&site.pubId;return id?base()+"/s/"+id+"/":""}
 function isPub(){return !!(site&&site.pubId&&keys()[site.pubId])}
@@ -2054,7 +2086,7 @@ function doPublishNow(){
  var id=site.pubId||null,key=id?keys()[id]:null,body={name:site.name,files:collect()};if(id&&key){body.id=id;body.key=key}
  fetch(b+"/publish",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {ok:false,error:"bad response"}}).then(function(j){return {r:r,j:j}})}).then(function(o){
   var j=o.j;if(!j.ok){if(j.code==="key"){delete site.pubId;return doPublish()}return err(j.error||("HTTP "+o.r.status))}
-  site.pubId=j.id;if(j.key){var m=keys();m[j.id]=j.key;lsPut(K_KEYS,JSON.stringify(m))}persist();done(j.url)
+  site.pubId=j.id;if(j.key){var m=keys();m[j.id]=j.key;lsPut(K_KEYS,JSON.stringify(m))}persist();done(j.url,j.recovery)
  }).catch(function(){err(tx("Could not reach the publish server. Check your connection, or the server address in Settings.","مقدرتش أوصل لسيرفر النشر. اتأكد من الاتصال أو من عنوان السيرفر في الإعدادات."))})}
 function unpub(){var id=site&&site.pubId,k=id&&keys()[id];if(!id||!k)return close();var c=card();c.appendChild(head(tx("Removing...","بشيل النشر...")));
  fetch(base()+"/unpublish",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,key:k})}).then(function(r){return r.json()}).then(function(j){

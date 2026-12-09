@@ -11,6 +11,14 @@ function json(env,req,o,s){return new Response(JSON.stringify(o),{status:s||200,
 function hex(buf){return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
 async function sha(s){return hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))}
 function rnd(n){const a=new Uint8Array(n);crypto.getRandomValues(a);return hex(a)}
+/* Recovery code: the owner keeps it, the worker keeps only its hash. Crockford base32 (no I, L, O, U)
+   so it can be read off a phone screen and typed back without guessing. 12 characters is 60 bits. */
+const CROCK="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+export function recCode(){const a=new Uint8Array(12);crypto.getRandomValues(a);let s="";
+ for(let i=0;i<12;i++)s+=CROCK[a[i]&31];return s.slice(0,4)+"-"+s.slice(4,8)+"-"+s.slice(8,12)}
+export function recNorm(c){return String(c||"").toUpperCase().replace(/[^0-9A-Z]/g,"")
+ .replace(/[IL]/g,"1").replace(/O/g,"0")}
+export function recOk(c){const n=recNorm(c);return n.length===12&&/^[0-9A-HJKMNP-TV-Z]{12}$/.test(n)}
 function cleanPath(p){p=String(p||"").replace(/\\/g,"/").replace(/^\/+/,"");if(!p||p.length>200||p.split("/").some(s=>s===".."||s===""||s==="."))return null;return p}
 function b64bytes(b){const s=atob(b);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 
@@ -18,21 +26,47 @@ export class Store{
  constructor(state,env){this.sql=state.storage.sql;this.env=env;
   this.sql.exec("CREATE TABLE IF NOT EXISTS sites(id TEXT PRIMARY KEY,keyhash TEXT,name TEXT,created INTEGER,updated INTEGER)");
   this.sql.exec("CREATE TABLE IF NOT EXISTS files(id TEXT,path TEXT,text TEXT,b64 TEXT,PRIMARY KEY(id,path))");
-  this.sql.exec("CREATE TABLE IF NOT EXISTS rl(ip TEXT,hour INTEGER,n INTEGER,PRIMARY KEY(ip,hour))")}
+  this.sql.exec("CREATE TABLE IF NOT EXISTS rl(ip TEXT,hour INTEGER,n INTEGER,PRIMARY KEY(ip,hour))");
+  /* one row per published store: the hash of its recovery code, and how many codes have been tried
+     against it in the current hour. The code itself is never stored. */
+  this.sql.exec("CREATE TABLE IF NOT EXISTS rec(id TEXT PRIMARY KEY,hash TEXT,n INTEGER,hour INTEGER)")}
  async fetch(req){const q=await req.json();const f=this[q.op];return f?Response.json(await f.call(this,q)):Response.json({ok:false,error:"bad op"},{status:400})}
  rate(q){const lim=parseInt(this.env.RL_LIMIT||"0",10);if(!lim)return true;const h=Math.floor(Date.now()/3600000);
   this.sql.exec("DELETE FROM rl WHERE hour<?",h-1);const r=[...this.sql.exec("SELECT n FROM rl WHERE ip=? AND hour=?",q.ip,h)][0];
   if(r&&r.n>=lim)return false;this.sql.exec("INSERT INTO rl(ip,hour,n) VALUES(?,?,1) ON CONFLICT(ip,hour) DO UPDATE SET n=n+1",q.ip,h);return true}
  async publish(q){
   if(!this.rate(q))return{ok:false,error:"Too many publishes from this connection. Try again in an hour.",status:429};
-  let id=q.id,key=q.key,newKey=null;
+  let id=q.id,key=q.key,newKey=null,recovery=null;
   if(id){const r=[...this.sql.exec("SELECT keyhash FROM sites WHERE id=?",id)][0];
    if(!r||!key||r.keyhash!==await sha(key))return{ok:false,code:"key",error:"This link was not created from this browser. A new link will be made.",status:403}}
-  else{id=rnd(5);key=rnd(16);newKey=key;this.sql.exec("INSERT INTO sites(id,keyhash,name,created,updated) VALUES(?,?,?,?,?)",id,await sha(key),String(q.name||"").slice(0,80),Date.now(),Date.now())}
+  else{id=rnd(5);key=rnd(16);newKey=key;recovery=recCode();
+   this.sql.exec("INSERT INTO sites(id,keyhash,name,created,updated) VALUES(?,?,?,?,?)",id,await sha(key),String(q.name||"").slice(0,80),Date.now(),Date.now());
+   this.sql.exec("INSERT OR REPLACE INTO rec(id,hash,n,hour) VALUES(?,?,0,0)",id,await sha(recNorm(recovery)))}
   this.sql.exec("DELETE FROM files WHERE id=?",id);
   for(const f of q.files)this.sql.exec("INSERT INTO files(id,path,text,b64) VALUES(?,?,?,?)",id,f.path,f.text==null?null:f.text,f.b64==null?null:f.b64);
   this.sql.exec("UPDATE sites SET updated=?,name=? WHERE id=?",Date.now(),String(q.name||"").slice(0,80),id);
-  return{ok:true,id,key:newKey}}
+  return{ok:true,id,key:newKey,recovery}   /* shown once, on the publish that created the store */}
+ /* Remove a store with its recovery code. Remove-only on purpose: the code cannot read, edit, republish
+    or re-key anything, so a leaked code costs an owner their page, never their data. Five codes per
+    store per hour, then it refuses until the next hour. */
+ async recover(q){
+  const id=String(q.id||""),code=String(q.code||"");
+  const r=[...this.sql.exec("SELECT hash,n,hour FROM rec WHERE id=?",id)][0];
+  if(!r)return{ok:false,error:"No store with that id.",status:404};
+  const h=Math.floor(Date.now()/3600000);
+  const n=(r.hour===h?(r.n||0):0);
+  if(n>=5)return{ok:false,error:"Too many codes tried for this store. Try again in an hour.",status:429};
+  this.sql.exec("INSERT OR REPLACE INTO rec(id,hash,n,hour) VALUES(?,?,?,?)",id,r.hash,n+1,h);
+  if(!recOk(code)||r.hash!==await sha(recNorm(code)))return{ok:false,error:"That code does not match this store.",status:403};
+  this.sql.exec("DELETE FROM files WHERE id=?",id);this.sql.exec("DELETE FROM sites WHERE id=?",id);
+  this.sql.exec("DELETE FROM rec WHERE id=?",id);
+  return{ok:true,removed:id}}
+ /* A new code, from a browser that still holds the key. The old code stops working. */
+ async rekey(q){const r=[...this.sql.exec("SELECT keyhash FROM sites WHERE id=?",q.id)][0];
+  if(!r||!q.key||r.keyhash!==await sha(q.key))return{ok:false,error:"Not allowed.",status:403};
+  const recovery=recCode();
+  this.sql.exec("INSERT OR REPLACE INTO rec(id,hash,n,hour) VALUES(?,?,0,0)",q.id,await sha(recNorm(recovery)));
+  return{ok:true,recovery}}
  async unpublish(q){const r=[...this.sql.exec("SELECT keyhash FROM sites WHERE id=?",q.id)][0];
   if(!r||!q.key||r.keyhash!==await sha(q.key))return{ok:false,error:"Not allowed.",status:403};
   this.sql.exec("DELETE FROM files WHERE id=?",q.id);this.sql.exec("DELETE FROM sites WHERE id=?",q.id);return{ok:true}}
@@ -53,10 +87,12 @@ export default{
   if(u.pathname==="/__list")return json(env,req,await call({op:"list"}));
   if(req.method==="POST"&&u.pathname==="/__purge")return json(env,req,await call({op:"purge2"}));
   if(u.pathname==="/health")return json(env,req,{ok:true,service:"forge-publish"});
-  if(req.method==="POST"&&(u.pathname==="/publish"||u.pathname==="/unpublish")){
+  if(req.method==="POST"&&(u.pathname==="/publish"||u.pathname==="/unpublish"||u.pathname==="/recover"||u.pathname==="/rekey")){
    if(o&&!allowed(env,o))return json(env,req,{ok:false,error:"This site is not allowed to publish here."},403);
    let b;try{b=await req.json()}catch(e){return json(env,req,{ok:false,error:"Bad request."},400)}
    const ip=req.headers.get("cf-connecting-ip")||"x";
+   if(u.pathname==="/recover"){const r=await call({op:"recover",id:String(b.id||""),code:String(b.code||"")});return json(env,req,r,r.status||200)}
+   if(u.pathname==="/rekey"){const r=await call({op:"rekey",id:String(b.id||""),key:String(b.key||"")});return json(env,req,r,r.status||200)}
    if(u.pathname==="/unpublish"){const r=await call({op:"unpublish",id:String(b.id||""),key:String(b.key||"")});return json(env,req,r,r.status||200)}
    const max=parseInt(env.MAX_BYTES||"4000000",10);let total=0;const files=[];
    if(!Array.isArray(b.files)||!b.files.length||b.files.length>400)return json(env,req,{ok:false,error:"No files, or too many files."},400);
