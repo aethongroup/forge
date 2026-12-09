@@ -1,68 +1,79 @@
-/* Desktop copy gate: FORGE's page exists once, and the desktop build copies it.
+/* Desktop copy gate: the page the desktop ships must be the page forge main serves.
 
-   aethongroup/forge/public/index.html is the only source. aethon-desktop keeps a packaged copy at
-   forge-desk-src/app/index.html, and two hand-maintained copies of one page is the same shape as two
-   declarations of one function: whichever is edited second wins silently and nobody can say which one
-   shipped. This gate makes that divergence a red build instead of a mystery six weeks later.
+   aethongroup/forge/public/index.html is the only source. The desktop build fetches it at build time into
+   work/app/index.html and packages that, so there is no second hand-kept copy to drift. Two things can
+   still go wrong, and both are silent:
+     1. the build fetches from a commit that is behind main, so the desktop wraps an old page;
+     2. the built output is not the page that was fetched.
+   This gate checks both against the same pin.
 
-   Run: node tests/check-desktop-copy.mjs [--remote-file PATH]
-     with no flags it reads the desktop copy from GitHub with GITHUB_TOKEN (the API refuses anonymous
-     reads of a private repo, which is the honest reason to report NOT RUN rather than PASS).
-   Exit 0 = the two files are byte-identical; 1 = they diverge, with both hashes and sizes;
-   78 = the desktop copy could not be read, so nothing was compared. */
+   Run: node tests/check-desktop-copy.mjs --pin <forge commit sha> [--built PATH]
+
+   --pin is the forge commit the desktop build fetches from. Without it the gate reports NOT RUN (78)
+   rather than inventing a pin. --built is the packaged output; when it is missing the gate checks the pin
+   alone and says so, because a build output does not exist until someone builds it.
+
+   Exit 0 = the pinned page and, when given, the built output are byte-identical to this worktree's page;
+   1 = they are not; 78 = nothing was compared.
+
+   The token this needs also lives in the vault, and renewing it there leaves the repo secret
+   FORGE_ORG_READ_TOKEN silently dead. The symptom is NOT RUN, which reads as "the gate is broken" rather
+   than "the token expired". The user's PAT renews on 1 January: re-set the secret in the same sitting. */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
-const REPO = 'aethongroup/aethon-desktop';
-const PATH = 'forge-desk-src/app/index.html';
-const SOURCE = 'public/index.html';
+const arg = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
+const REPO = 'aethongroup/forge';
+const PAGE = 'public/index.html';
 const sha = b => createHash('sha256').update(b).digest('hex');
+const n = x => (typeof x === 'number' ? x : x.length).toLocaleString('en-US');
 
-const argFile = (() => { const i = process.argv.indexOf('--remote-file'); return i > 0 ? process.argv[i + 1] : null; })();
+const pin = arg('pin') || process.env.FORGE_PIN || '';
+const builtPath = arg('built') || '';
+const local = readFileSync(PAGE);
 
-const local = readFileSync(SOURCE);
-let remote = null, how = '';
+function notRun(why) { console.log('NOT RUN: ' + why); process.exit(78); }
 
-if (argFile) {
-  remote = readFileSync(argFile);
-  how = 'file ' + argFile;
+if (!/^[0-9a-f]{7,40}$/.test(pin)) notRun('no --pin (a forge commit sha) was given, so there is nothing to compare against');
+
+const tok = process.env.GITHUB_TOKEN || '';
+if (!tok) notRun('no GITHUB_TOKEN and ' + REPO + ' is private, so the pinned page cannot be read');
+
+const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${PAGE}?ref=${pin}`, {
+  headers: { authorization: `token ${tok}`, accept: 'application/vnd.github+json', 'user-agent': 'forge-desktop-copy-gate' },
+});
+if (!r.ok) notRun('GitHub answered ' + r.status + ' for ' + PAGE + ' at ' + pin + ', so nothing was compared');
+const j = await r.json();
+if (!j.content) notRun('the API returned no content for ' + PAGE + ' at ' + pin);
+const pinned = Buffer.from(j.content, 'base64');
+
+const fails = [];
+const a = sha(local), b = sha(pinned);
+
+if (a !== b) {
+  fails.push(`the pin ${pin} serves a page that is not main's: pinned ${n(pinned)} bytes sha256 ${b.slice(0, 16)}, main ${n(local)} bytes sha256 ${a.slice(0, 16)} (${local.length > pinned.length ? n(local.length - pinned.length) + ' bytes behind' : n(pinned.length - local.length) + ' bytes ahead'}). The desktop wraps whatever the pin serves, so it would ship an old page.`);
 } else {
-  // This token lives in two places: the vault copy the CI agent pushes with, and the repo secret
-  // FORGE_ORG_READ_TOKEN that supplies this env var. Renewing it in one place leaves the other silently
-  // dead, and the symptom here is NOT RUN, which everyone reads as "the gate is broken" rather than
-  // "the token expired". The user's PAT renews on 1 January: re-set the repo secret in the same sitting.
-  const tok = process.env.GITHUB_TOKEN || '';
-  if (!tok) {
-    console.log('NOT RUN: no GITHUB_TOKEN, and the desktop repo is private, so the copy cannot be read');
-    process.exit(78);
-  }
-  const r = await fetch(`https://api.github.com/repos/${REPO}/contents/${PATH}`, {
-    headers: { authorization: `token ${tok}`, accept: 'application/vnd.github+json', 'user-agent': 'forge-desktop-copy-gate' },
-  });
-  if (!r.ok) {
-    console.log('NOT RUN: GitHub answered ' + r.status + ' for ' + REPO + '/' + PATH + ' - nothing was compared');
-    process.exit(78);
-  }
-  const j = await r.json();
-  if (!j.content) {
-    console.log('NOT RUN: ' + REPO + '/' + PATH + ' has no content in the API answer');
-    process.exit(78);
-  }
-  remote = Buffer.from(j.content, 'base64');
-  how = REPO + '/' + PATH;
+  console.log(`PASS the pin ${pin} carries exactly main's page (${n(local)} bytes, sha256 ${a.slice(0, 16)})`);
 }
 
-const a = sha(local), b = sha(remote);
-if (a === b) {
-  console.log('PASS the desktop copy is byte-identical to ' + SOURCE + ' (' + local.length + ' bytes, ' + a.slice(0, 16) + ')');
-  console.log('desktop copy gate passed');
-  process.exit(0);
+if (builtPath) {
+  if (!existsSync(builtPath)) {
+    console.log(`NOT RUN the built output ${builtPath} does not exist yet, so only the pin was checked`);
+  } else {
+    const built = readFileSync(builtPath);
+    const c = sha(built);
+    if (c !== b) fails.push(`the built output ${builtPath} is not the page fetched at the pin: built ${n(built)} bytes sha256 ${c.slice(0, 16)}, pinned ${n(pinned)} bytes sha256 ${b.slice(0, 16)}.`);
+    else console.log(`PASS the built output ${builtPath} is byte-identical to the page at the pin (${n(built)} bytes, sha256 ${c.slice(0, 16)})`);
+  }
+} else {
+  console.log('NOT RUN no --built path given, so the packaged output was not inspected');
 }
 
-console.log('FAIL the desktop copy has drifted from the source of truth');
-console.log('     source of truth: ' + SOURCE + ' - ' + local.length + ' bytes, sha256 ' + a.slice(0, 16));
-console.log('     desktop copy:    ' + how + ' - ' + remote.length + ' bytes, sha256 ' + b.slice(0, 16));
-console.log('     ' + (remote.length < local.length ? 'The desktop copy is ' + (local.length - remote.length) + ' bytes behind.' : 'The desktop copy is ' + (remote.length - local.length) + ' bytes ahead.'));
-console.log('     Fix by regenerating the desktop copy from ' + SOURCE + ' at build time, or by copying it over. Never by hand-editing the copy.');
-console.log('desktop copy gate failed');
-process.exit(1);
+if (fails.length) {
+  console.log('FAIL the desktop copy gate');
+  fails.forEach(f => console.log('     ' + f));
+  console.log('     Fix by building from a pin that carries main, and by packaging the page the fetch produced. Never by hand-editing a copy.');
+  process.exit(1);
+}
+console.log('desktop copy gate passed');
+process.exit(0);
