@@ -8,6 +8,13 @@
 # is one id newer than the gated tree, which refuses every deploy while looking like a gate problem.
 # Files that carry the id are excluded from the raw file list on purpose, so they are hashed exactly once,
 # through the normalising sed.
+#
+# Two guards, and neither is sufficient alone. This hash covers the code, and it normalises the build id,
+# so a tree whose counter says v147 and one whose counter says v148 hash the same. The counter check in
+# ship.sh covers the build id by comparing it to what live serves. That is why the ship refused to put
+# v147 over a live v148 on 9 Dec, and why this hash could not have caught it: the two trees differ in the
+# one field this function rewrites. Before treating the counter check as redundant next to the hash, note
+# that removing it leaves a stale counter able to carry a stamp it did not earn.
 
 tree_hash(){ { find public functions -type f ! -name sw.js ! -name index.html ! -name version.json -print0 2>/dev/null | sort -z | xargs -0 sha256sum;
   sed "s/forge-v[0-9]*/forge-vX/g" public/sw.js | sha256sum
