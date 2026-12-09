@@ -13,7 +13,25 @@
    Step 2 is the one that matters: if a wrong key can delete a store, the gate is decoration.
 
    Run: PPT=<puppeteer-core> node tests/check-journey-publish.js [origin]
-   Exit 0 = all three held and the store is gone; 1 = a step failed; 2 = the store may still be up. */
+   Exit 0 = all three held and the store is gone; 1 = a step failed; 2 = could not publish; 3 = the store may still be up. */
+const path = require('path');
+const fs = require('fs');
+/* Evidence never goes to an absolute path: a runner has no /downloads, and a gate that dies writing its
+   screenshot is a gate that leaves a live page behind. Default is tests/.evidence, created if missing. */
+const EV = process.env.EVIDENCE_DIR || path.join(__dirname, '.evidence');
+fs.mkdirSync(EV, { recursive: true });
+const shot = async (pg, name) => {
+  try { await pg.screenshot({ path: path.join(EV, name) }); }
+  catch (e) { console.log('EVIDENCE FAILED ' + name + ': ' + (e && e.message)); process.exit(4); }
+};
+/* The store this run publishes, on disk, before anything can fail. If the process dies mid-gate the
+   workflow's always-step reads this file and takes the store down. A key that exists only in a dead
+   runner's localStorage is a page nobody can delete. */
+const SPILL = path.join(EV, 'published.jsonl');
+const spill = (gate, id, key) => { try { fs.appendFileSync(SPILL, JSON.stringify({ gate, id, key, at: new Date().toISOString() }) + '\n'); } catch (e) { console.log('SPILL FAILED: ' + (e && e.message)); } };
+/* Exit codes, one per cause, so a workflow can say what happened instead of guessing:
+   0 pass  1 an assertion failed  2 could not publish  3 could not delete (a page may still be up)
+   4 evidence could not be written  5 unexpected error */
 const pup = require(process.env.PPT || '/tmp/forge/t/node_modules/puppeteer-core');
 const LIVE = process.argv[2] || 'https://aethonforge.pages.dev/';
 const NAME = 'قهوة النيل (test)';
@@ -53,8 +71,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   }
   chk(!!pub.id && !!pub.key, 'clicking publish stores a site id and a key: id=' + pub.id);
   if (!pub.id) { await b.close(); process.exit(2); }
+  spill('journey-publish', pub.id, pub.key);
   const url = 'https://forge-publish.aethongroup.workers.dev/s/' + pub.id + '/';
-  await p.screenshot({ path: '/downloads/gate-publish-01-published.png' });
+  await shot(p, 'gate-publish-01-published.png');
 
   const up = await fetch(url).then(r => r.status).catch(() => 0);
   chk(up === 200, 'the published link answers 200: ' + url + ' -> ' + up);
@@ -83,7 +102,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   }, K_KEYS);
   chk(afterStale === 200, 'a stale key is refused and the store still answers 200 (got ' + afterStale + ')');
   chk(!!stillThere.id, 'and the app keeps the site id, because nothing was deleted');
-  await p.screenshot({ path: '/downloads/gate-publish-02-stale-key-refused.png' });
+  await shot(p, 'gate-publish-02-stale-key-refused.png');
 
   /* 2. the real key takes it down */
   await p.evaluate((K, id, key) => {
@@ -104,15 +123,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const cleared = await p.evaluate(() => ({ id: (window.site && site.pubId) || '' }));
   chk(gone === 404, 'the real key takes the store down and the link answers 404 (got ' + gone + ')');
   chk(!cleared.id, 'and the app forgets the publish id');
-  await p.screenshot({ path: '/downloads/gate-publish-03-unpublished.png' });
+  await shot(p, 'gate-publish-03-unpublished.png');
 
   chk(errs.length === 0, 'no page errors (' + errs.length + ')');
   await b.close();
   const left = gone === 404 && !cleared.id;
   if (!left) {
     console.log('LEFT BEHIND: ' + url + ' - delete it by hand before anything else');
-    process.exit(2);
+    process.exit(3);
   }
   console.log(fail.length ? 'PUBLISH JOURNEY FAILED: ' + fail.length + ' step(s)' : 'publish journey passed: publish, stale key refused, real key removes the store');
   process.exit(fail.length ? 1 : 0);
-})().catch(e => { console.log('PUBLISH JOURNEY ERROR ' + (e && e.message)); process.exit(2); });
+})().catch(e => { console.log('PUBLISH JOURNEY ERROR ' + (e && e.message)); process.exit(5); });

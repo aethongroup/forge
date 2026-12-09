@@ -50,22 +50,39 @@ jobs:
       - name: Publish and unpublish, from clicks
         run: |
           set -o pipefail
-          node tests/check-journey-publish.js 2>&1 | tee /tmp/pub.log
-          rc=${PIPESTATUS[0]}
-          if [ "$rc" = "2" ]; then
-            echo "::error::the publish gate could not delete the store it published - a page may still be up"
-          fi
-          exit "$rc"
+          node tests/check-journey-publish.js > /tmp/pub.log 2>&1
+          rc=$?
+          cat /tmp/pub.log
+          case "$rc" in
+            0) ;;
+            1) echo "::error::the publish gate failed an assertion (exit 1). Last lines: $(tail -c 600 /tmp/pub.log | tr '\n' ' ')"; exit 1 ;;
+            2) echo "::error::the publish gate could not publish at all (exit 2) - no store exists, nothing is left behind. Last lines: $(tail -c 600 /tmp/pub.log | tr '\n' ' ')"; exit 2 ;;
+            3) echo "::error::the publish gate left a store published (exit 3) - a page is up. The cleanup step below has its id and key. Last lines: $(tail -c 600 /tmp/pub.log | tr '\n' ' ')"; exit 3 ;;
+            4) echo "::error::the publish gate could not write its evidence screenshot (exit 4). Last lines: $(tail -c 600 /tmp/pub.log | tr '\n' ' ')"; exit 4 ;;
+            *) echo "::error::the publish gate died unexpectedly (exit $rc). Last lines: $(tail -c 600 /tmp/pub.log | tr '\n' ' ')"; exit 5 ;;
+          esac
 
       - name: A closed store stops taking orders
         run: |
           set -o pipefail
-          BASE=http://127.0.0.1:8099/ node tests/check-store-closed.js 2>&1 | tee /tmp/closed.log
-          rc=${PIPESTATUS[0]}
-          if [ "$rc" = "2" ]; then
-            echo "::error::the closed-store gate could not delete the store it published - a page may still be up"
-          fi
-          exit "$rc"
+          BASE=http://127.0.0.1:8099/ node tests/check-store-closed.js > /tmp/closed.log 2>&1
+          rc=$?
+          cat /tmp/closed.log
+          case "$rc" in
+            0) ;;
+            1) echo "::error::the closed-store gate failed an assertion (exit 1). Last lines: $(tail -c 600 /tmp/closed.log | tr '\n' ' ')"; exit 1 ;;
+            2) echo "::error::the closed-store gate could not publish at all (exit 2) - no store exists, nothing is left behind. Last lines: $(tail -c 600 /tmp/closed.log | tr '\n' ' ')"; exit 2 ;;
+            3) echo "::error::the closed-store gate left a store published (exit 3) - a page is up. The cleanup step below has its id and key. Last lines: $(tail -c 600 /tmp/closed.log | tr '\n' ' ')"; exit 3 ;;
+            4) echo "::error::the closed-store gate could not write its evidence screenshot (exit 4). Last lines: $(tail -c 600 /tmp/closed.log | tr '\n' ' ')"; exit 4 ;;
+            *) echo "::error::the closed-store gate died unexpectedly (exit $rc). Last lines: $(tail -c 600 /tmp/closed.log | tr '\n' ' ')"; exit 5 ;;
+          esac
+
+      # A gate that dies leaves its store's id and key in the evidence file. This runs whatever happened
+      # above, so a red run does not leave a live page behind - which is the failure these gates exist to
+      # catch, and the one the first sweep run produced.
+      - name: Take down anything a gate left published
+        if: always()
+        run: node tests/unpublish-leftovers.js
 
       - name: Keep the logs when a gate goes red
         if: failure()
@@ -76,4 +93,5 @@ jobs:
             /tmp/pub.log
             /tmp/closed.log
             /tmp/srv.log
+            tests/.evidence
           if-no-files-found: ignore

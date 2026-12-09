@@ -6,11 +6,28 @@
    so in the console - the same choice every time, because a network blip must not close a live shop.
 
    This gate talks to the live worker (the worker only accepts the real origin), so it runs on demand.
-   It always deletes the store it publishes, and exits 2 if it cannot.
+   It always deletes the store it publishes, and exits 3 if it cannot.
 
    Run: PPT=<puppeteer-core> BASE=<local app> node tests/check-store-closed.js */
-const pup = require(process.env.PPT || '/tmp/forge/t/node_modules/puppeteer-core');
+const path = require('path');
 const fs = require('fs');
+/* Evidence never goes to an absolute path: a runner has no /downloads, and a gate that dies writing its
+   screenshot is a gate that leaves a live page behind. Default is tests/.evidence, created if missing. */
+const EV = process.env.EVIDENCE_DIR || path.join(__dirname, '.evidence');
+fs.mkdirSync(EV, { recursive: true });
+const shot = async (pg, name) => {
+  try { await pg.screenshot({ path: path.join(EV, name) }); }
+  catch (e) { console.log('EVIDENCE FAILED ' + name + ': ' + (e && e.message)); process.exit(4); }
+};
+/* The store this run publishes, on disk, before anything can fail. If the process dies mid-gate the
+   workflow's always-step reads this file and takes the store down. A key that exists only in a dead
+   runner's localStorage is a page nobody can delete. */
+const SPILL = path.join(EV, 'published.jsonl');
+const spill = (gate, id, key) => { try { fs.appendFileSync(SPILL, JSON.stringify({ gate, id, key, at: new Date().toISOString() }) + '\n'); } catch (e) { console.log('SPILL FAILED: ' + (e && e.message)); } };
+/* Exit codes, one per cause, so a workflow can say what happened instead of guessing:
+   0 pass  1 an assertion failed  2 could not publish  3 could not delete (a page may still be up)
+   4 evidence could not be written  5 unexpected error */
+const pup = require(process.env.PPT || '/tmp/forge/t/node_modules/puppeteer-core');
 const BASE = process.env.BASE || 'http://127.0.0.1:8099/';
 const WORKER = 'https://forge-publish.aethongroup.workers.dev';
 const ORIGIN = 'https://aethonforge.pages.dev';
@@ -43,6 +60,7 @@ const call = async (path, body) => {
   const pub = await call('/publish', { name: 'قهوة النيل (closed test)', files: [{ path: 'index.html', text: html }] });
   chk(pub.ok === true, 'published the test store: ' + JSON.stringify({ ok: pub.ok, id: pub.id }));
   if (!pub.ok || !pub.url) { await b.close(); process.exit(2); }
+  spill('closed-store', pub.id, pub.key);
   const url = pub.url;
 
   const page = await b.newPage();
@@ -105,7 +123,7 @@ const call = async (path, body) => {
   });
   chk(cartShot.orderInView && cartShot.disabled, 'with the cart open the order button is visible and dead: ' + JSON.stringify(cartShot));
   chk(cartShot.addCount > 0 && cartShot.addsDisabled, 'and every add-to-cart control is dead too, so the page does not look open: ' + JSON.stringify(cartShot));
-  await page.screenshot({ path: '/downloads/closed-01-store-gone.png' });
+  await shot(page, 'closed-01-store-gone.png');
 
   /* nothing fixed to the bottom may sit on the last line of the page. Measured with the cart closed:
      the cart is a full-screen dialog, and a dialog covering the page is not the defect this tests. */
@@ -137,7 +155,7 @@ const call = async (path, body) => {
   chk(errs.length === 0, 'no page errors on the storefront (' + errs.length + ')');
   await b.close();
   const gone = await fetch(url).then(x => x.status).catch(() => 0);
-  if (gone !== 404) { console.log('LEFT BEHIND: ' + url); process.exit(2); }
+  if (gone !== 404) { console.log('LEFT BEHIND: ' + url + ' id=' + pub.id); process.exit(3); }
   console.log(fail.length ? 'CLOSED STORE FAILED: ' + fail.length + ' step(s)' : 'closed store gate passed: a live store sends orders, a dead one stops and says so');
   process.exit(fail.length ? 1 : 0);
-})().catch(e => { console.log('CLOSED STORE ERROR ' + (e && e.message)); process.exit(2); });
+})().catch(e => { console.log('CLOSED STORE ERROR ' + (e && e.message)); process.exit(5); });
