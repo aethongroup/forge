@@ -25,8 +25,13 @@ function canon(c){return SUPPC[supKey(c)]||null}
 function detect(){var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
  for(var i=0;i<ls.length;i++){var c=supKey(ls[i]);var h=canon(c);if(h)return h;var b=c.split('-')[0];h=canon(b);if(h)return h}
  return 'en'}
-var lg=canon(u.lang)||detect()||'en';if(!has(lg))lg='en';window.__lang0=lg;
-try{var changed=!has(u.lang);u.lang=lg;
+// One source of truth for the language the reader chose. It used to be two: this read the UI state's lang
+// first and cleared forge-tl whenever that said English, while the picker wrote only forge-tl - so a chosen
+// translation survived the session and was thrown away on the next load, with no message. The stored
+// translation now wins, and the state's lang is not overwritten when it exists.
+var tlStored='';try{tlStored=localStorage.getItem('forge-tl')||''}catch(e){}
+var lg=canon(tlStored)||canon(u.lang)||detect()||'en';if(!has(lg))lg='en';window.__lang0=lg;
+try{var changed=!has(u.lang);if(!tlStored)u.lang=lg;
  if(lg!=='en'&&lg!=='ar'){u.tl=lg;localStorage.setItem('forge-tl',lg)}else{u.tl='';localStorage.removeItem('forge-tl')}
  if(changed)localStorage.setItem('forge-ui',JSON.stringify(u))}catch(e){}
 d.setAttribute('data-th',th);var RT0='ar,he,fa,ur,ps,ku,sd,yi'.split(',');

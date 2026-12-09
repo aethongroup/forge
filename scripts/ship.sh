@@ -83,6 +83,7 @@ if [ "$SKIP_GATES" != "1" ]; then
   run node tests/check-brand.js
   run node tests/check-i18n-ui.js
   run node tests/check-lang-detect.js
+  run node tests/check-lang-persist.js
   run node tests/check-flow.js
   run node tests/check-tabfade.js
   run node tests/check-open-mark.js
