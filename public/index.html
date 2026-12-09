@@ -681,12 +681,20 @@ function lswHtml(s){
 }
 
 function fname(p,i){return i===0?"index":(p.slug||"page"+i)}
+function trackHead(s){
+ var px=String((s&&s.pixel)||"").replace(/[^0-9]/g,"").slice(0,20);
+ var ga=String((s&&s.ga)||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,20);
+ var o="";
+ if(px)o+="<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','"+px+"');fbq('track','PageView');<\/script><noscript><img height='1' width='1' style='display:none' src='https://www.facebook.com/tr?id="+px+"&ev=PageView&noscript=1'></noscript>";
+ if(ga)o+="<script async src='https://www.googletagmanager.com/gtag/js?id="+ga+"'><\/script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','"+ga+"');<\/script>";
+ return o;
+}
 function pageHtml(s,pi,prev){
  var ar=!!RTL[s.lang],p=s.pages[pi],multi=s.pages.length>1;
  var nav="<div class='w'><nav><b>"+esc(s.name)+"</b>"+(multi?"<div class='l'>"+s.pages.map(function(q,i){return "<a href='"+fname(q,i)+".html' class='"+(i===pi?"on":"")+"' data-pg='"+i+"'>"+esc(q.title)+"</a>"}).join("")+"</div>":"")+"</nav></div>";
  var body=p.secs.map(function(x){return secHtml(x,s)}).join("");
  var scr=prev?"<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var g=a.getAttribute('data-pg');if(g!==null){e.preventDefault();parent.postMessage({forgePg:+g},'*')}else if(a.getAttribute('href')&&!/^#/.test(a.getAttribute('href'))){e.preventDefault()}})<\/script>":"";
- return "<!doctype html><html lang='"+s.lang+"' dir='"+(ar?"rtl":"ltr")+"'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='icon' href='"+fav(s)+"'><title>"+esc(s.name)+(multi&&pi>0?" · "+esc(p.title):"")+"</title><meta property='og:title' content='"+esc(s.name)+"'><meta property='og:type' content='website'><meta name='description' content='"+esc((p.secs[0]&&p.secs[0].d&&(p.secs[0].d.sub||p.secs[0].d.text))||s.name)+"'><style>"+css(s)+"</style></head><body>"+nav+body+courseHtml(s)+shopHtml(s)+"<footer><div class='w'>© "+new Date().getFullYear()+" "+esc(s.name)+" · Made with Forge by DATUM</div></footer>"+(s.lsw&&!prev?lswHtml(s):"")+scr+wabHtml(s)+"</body></html>";
+ return "<!doctype html><html lang='"+s.lang+"' dir='"+(ar?"rtl":"ltr")+"'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><link rel='icon' href='"+fav(s)+"'><title>"+esc(s.name)+(multi&&pi>0?" · "+esc(p.title):"")+"</title><meta property='og:title' content='"+esc(s.name)+"'><meta property='og:type' content='website'><meta name='description' content='"+esc((p.secs[0]&&p.secs[0].d&&(p.secs[0].d.sub||p.secs[0].d.text))||s.name)+"'>"+trackHead(s)+"<style>"+css(s)+"</style></head><body>"+nav+body+courseHtml(s)+shopHtml(s)+"<footer><div class='w'>© "+new Date().getFullYear()+" "+esc(s.name)+" · Made with Forge by DATUM</div></footer>"+(s.lsw&&!prev?lswHtml(s):"")+scr+wabHtml(s)+"</body></html>";
 }
 
 /* ---------- zip (store, no compression) ---------- */
@@ -3420,7 +3428,17 @@ var JS=[
 " var go=document.getElementById('fgo');if(go)go.disabled=!C.length}",
 "function open(){var o=document.getElementById('fcv');if(!o)return;o.className='fcv on';draw()}",
 "function close(){var o=document.getElementById('fcv');if(o)o.className='fcv'}",
-"function order(){",
+"var LIVE=true;",
+"function closedUI(){var g=document.getElementById('fgo');if(g){g.disabled=true;g.textContent=S.t.closed}",
+" var b=document.getElementById('fshut');if(b)b.style.display='block'}",
+"function check(cb){",
+" var u=location.href.split('#')[0].split('?')[0]+'?live='+Date.now();",
+" fetch(u,{cache:'no-store'}).then(function(r){",
+"  if(r.status===404){LIVE=false;closedUI();if(cb)cb(false);return}",
+"  LIVE=true;if(cb)cb(true)",
+" }).catch(function(){LIVE=true;try{console.log('[forge] store server unreachable; keeping the store open')}catch(e){};if(cb)cb(true)})}",
+"function order(){check(function(ok){if(ok)send()})}",
+"function send(){",
 " if(!C.length)return;",
 " var nm=(document.getElementById('fnm')||{}).value||'',ph=(document.getElementById('fph')||{}).value||'',nt=(document.getElementById('fnt')||{}).value||'';",
 " var lines=[S.t.order+' - '+S.name,''];",
@@ -3433,6 +3451,7 @@ var JS=[
 " if(digits){window.open('https://wa.me/'+digits+'?text='+encodeURIComponent(txt),'_blank','noopener')}",
 " else{var a=document.createElement('a');a.href='mailto:'+encodeURIComponent(S.mail||'')+'?subject='+encodeURIComponent(S.t.order+' - '+S.name)+'&body='+encodeURIComponent(txt);a.click()}",
 " close()}",
+"check();",
 "document.addEventListener('click',function(e){var t=e.target;if(!t||!t.getAttribute)return;",
 " var id=t.getAttribute('data-add');if(id){add(id);return}",
 " if(t.id==='fbar'||t.id==='fct'){open();return}",
@@ -3449,7 +3468,7 @@ window.shopHtml=function(s){
    total:ar?"الإجمالي":"Total",name:ar?"الاسم":"Name",phone:ar?"رقم الموبايل":"Phone",note:ar?"ملاحظات":"Note",
    less:ar?"أقل":"Less",more:ar?"أكتر":"More",checkout:ar?"كمّل الطلب على واتساب":"Send the order on WhatsApp",
    sub:ar?"اختار وأضف للسلة، والطلب يوصلك على واتساب.":"Pick what you want, and the order reaches you on WhatsApp.",
-   title:ar?"المتجر":"Shop",add:ar?"إضافة":"Add",items:ar?"منتج":"items",other:ar?"منتجات تانية":"More"};
+   title:ar?"المتجر":"Shop",add:ar?"إضافة":"Add",items:ar?"منتج":"items",other:ar?"منتجات تانية":"More",closed:ar?"المتجر مقفل":"This store is closed",shut:ar?"المتجر ده مقفل، والطلب مش شغال.":"This store is closed, so orders cannot be sent."};
  var heroTitle=(H.t||"").trim()||(ar?"متجر ":"")+String(s.name||"").trim();
  var heroSub=(H.s||"").trim()||T.sub;
  var heroImg=(H.img||"").trim();
@@ -3477,7 +3496,7 @@ window.shopHtml=function(s){
    "<div class='fhi'><h2>"+esc(heroTitle)+"</h2><p class='sub'>"+esc(heroSub)+"</p>"+
    "<button type='button' class='fct' id='fct'></button></div></div>"+
   inner+"</section>"+
-  "<button type='button' class='fbar' id='fbar'></button>"+
+  "<div id='fshut' style='display:none;margin:14px auto;max-width:640px;padding:12px 14px;border:1px solid #a3e635;border-radius:12px;color:#a3e635;font-weight:600;text-align:center'>"+esc(T.shut)+"</div>"+"<button type='button' class='fbar' id='fbar'></button>"+
   "<div class='fcv' id='fcv' role='dialog' aria-modal='true'><div class='in'>"+
    "<button type='button' class='x' id='fcx' aria-label='"+esc(ar?"إغلاق":"Close")+"'>\u2715</button>"+
    "<h3>"+esc(T.cart)+"</h3><div id='fcl'></div>"+
@@ -3691,6 +3710,16 @@ function drawSettings(b){
   save();drawSettings(b);
  });
  hv.id="fvstf_savehero";b.appendChild(hv);
+ b.appendChild(el("b","font-size:15px;display:block;margin:16px 0 8px",tx("Tracking","التتبع")));
+ var pxf=field(b,tx("Facebook pixel ID (optional)","معرّف بيكسل فيسبوك (اختياري)"),s.pixel||"");
+ var gaf=field(b,tx("Google Analytics ID (optional)","معرّف تحليلات جوجل (اختياري)"),s.ga||"");
+ pxf.id="fvstf_px";gaf.id="fvstf_ga";
+ var svt=btn(tx("Save tracking","احفظ التتبع"),function(){
+  s.pixel=String(pxf.value||"").replace(/[^0-9]/g,"").slice(0,20);
+  s.ga=String(gaf.value||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,20);
+  save();drawSettings(b);
+ });
+ svt.id="fvstf_savetrk";b.appendChild(svt);
 }
 function course(){var s=st();if(!s)return null;if(!s.course||typeof s.course!=="object")s.course={};if(!Array.isArray(s.course.lessons))s.course.lessons=[];return s.course}
 function drawCourse(b){
