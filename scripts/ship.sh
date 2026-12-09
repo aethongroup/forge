@@ -92,6 +92,7 @@ if [ "${1:-}" = "--gates-b" ]; then
   run env BASE=http://127.0.0.1:8099/ node tests/check-wab.js
   run env BASE=http://127.0.0.1:8099/ node tests/check-shop.js
   run env BASE=http://127.0.0.1:8099/ node tests/check-store-ui.js
+  run env BASE=http://127.0.0.1:8099/ node tests/check-journey.js
   run env BASE=http://127.0.0.1:8099/ node tests/check-course.js
   run env BASE=http://127.0.0.1:8099/ node tests/check-glass.js
   run env BASE=http://127.0.0.1:8099/ node tests/check-fitrow.js
