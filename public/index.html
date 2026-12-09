@@ -2022,8 +2022,12 @@ function done(url,recovery){var c=card();
  c.appendChild(head("\u2705 "+(site.kind==="app"?tx("Your app is live","تطبيقك اتنشر"):tx("Your site is live","موقعك اتنشر"))));
  /* the whole link, wrapped, never truncated: the store id is the only part that differs and it sits at
     the end, so a field that clips at the right edge hides the one thing a person needs to see */
- var i=el("div","font-family:ui-monospace,monospace;font-size:12.5px;direction:ltr;text-align:left;word-break:break-all;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;user-select:all;line-height:1.45",url);
- i.id="fvpub_link";c.appendChild(i);
+ var i=el("div","font-family:ui-monospace,monospace;font-size:12.5px;direction:ltr;text-align:left;overflow-wrap:anywhere;word-break:normal;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;user-select:all;line-height:1.45","");
+ i.id="fvpub_link";
+ /* break at the dots and slashes rather than anywhere: a URL that breaks between "aethongroup." and
+    "workers.dev" reads like a URL, and the store id still lands on the second line, in view */
+ i.innerHTML=String(url).replace(/&/g,"&amp;").replace(/</g,"&lt;").split(/([./])/).map(function(t){return /^[./]$/.test(t)?t+"<wbr>":t}).join("");
+ c.appendChild(i);
  var r=row();var cp=btn(tx("Copy link","انسخ الرابط"),function(){copy(url,cp)},true);r.appendChild(cp);
  r.appendChild(btn(tx("Open","افتح"),function(){window.open(url,"_blank")}));
  r.appendChild(btn(fx("WhatsApp","واتساب"),function(){window.open("https://wa.me/?text="+encodeURIComponent((site&&site.name?site.name+"\n":"")+url),"_blank","noopener")}));
@@ -2070,8 +2074,12 @@ function pubCard(){var url=pubLink(),c=card();
  c.appendChild((function(){var h=head("");h.innerHTML=ICON.check;var s2=document.createElement("span");s2.textContent=fx("Published","منشور");h.appendChild(s2);return h})());
  /* the whole link, wrapped, never truncated: the store id is the only part that differs and it sits at
     the end, so a field that clips at the right edge hides the one thing a person needs to see */
- var i=el("div","font-family:ui-monospace,monospace;font-size:12.5px;direction:ltr;text-align:left;word-break:break-all;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;user-select:all;line-height:1.45",url);
- i.id="fvpub_link";c.appendChild(i);
+ var i=el("div","font-family:ui-monospace,monospace;font-size:12.5px;direction:ltr;text-align:left;overflow-wrap:anywhere;word-break:normal;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;user-select:all;line-height:1.45","");
+ i.id="fvpub_link";
+ /* break at the dots and slashes rather than anywhere: a URL that breaks between "aethongroup." and
+    "workers.dev" reads like a URL, and the store id still lands on the second line, in view */
+ i.innerHTML=String(url).replace(/&/g,"&amp;").replace(/</g,"&lt;").split(/([./])/).map(function(t){return /^[./]$/.test(t)?t+"<wbr>":t}).join("");
+ c.appendChild(i);
  c.appendChild(el("div","color:var(--mut);font-size:12px",tx("Anyone with this link can open it.","أي حد معاه الرابط يقدر يفتحه.")));
  var r=row();var cp=btn(tx("Copy link","انسخ الرابط"),function(){copy(url,cp)},true);r.appendChild(cp);
  r.appendChild(btn(tx("Open","افتح"),function(){window.open(url,"_blank")}));c.appendChild(r);
