@@ -152,7 +152,13 @@ export default{
   if(m&&(req.method==="GET"||req.method==="HEAD")){
    if(!m[2])return Response.redirect(u.origin+"/s/"+m[1]+"/",301);
    let p=cleanPath(decodeURIComponent(m[2]))||"index.html";if(m[2].endsWith("/"))p=(cleanPath(decodeURIComponent(m[2]))||"")?cleanPath(decodeURIComponent(m[2]))+"/index.html":"index.html";
-   let r=await call({op:"get",id:m[1],path:p});if(!r.ok&&!/\.[a-z0-9]+$/i.test(p))r=await call({op:"get",id:m[1],path:"index.html"}),p="index.html";
+   let r=await call({op:"get",id:m[1],path:p});
+   /* An extensionless path asks for the page of that name, so try the file the builder actually writes
+      before anything else. It used to fall back to index.html here, which meant /menu answered 200 with
+      the home page - a visitor who dropped the .html got the wrong page and no error. A path that exists
+      in neither form is a 404 now, because a static site that answers everything with its front page
+      cannot be linked to. */
+   if(!r.ok&&!/\.[a-z0-9]+$/i.test(p)){const alt=p+".html";const r2=await call({op:"get",id:m[1],path:alt});if(r2.ok){r=r2;p=alt}}
    if(!r.ok)return new Response("Not found",{status:404,headers:{"content-type":"text/plain"}});
    const ext=(p.split(".").pop()||"").toLowerCase();const body=r.b64!=null?b64bytes(r.b64):r.text;
    return new Response(req.method==="HEAD"?null:body,{headers:{"content-type":MIME[ext]||"application/octet-stream","x-content-type-options":"nosniff","referrer-policy":"no-referrer","cache-control":"public, max-age=60"}})}
