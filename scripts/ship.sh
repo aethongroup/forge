@@ -233,6 +233,22 @@ sleep 6
 LIVE=$(curl -s "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9]*' | head -1)
 echo "live serves: $LIVE (expected $NEW)"
 [ "$LIVE" = "$NEW" ] || { echo "LIVE MISMATCH"; exit 1; }
+
+# The deploy is read back, backend included. A Pages deploy uploads what is in the directory: without functions/
+# beside it the six API routes answer 200 with the app page and every static check still passes. The gate is the
+# fleet's own file, fetched at a pinned commit rather than copied, so there is one copy of it in the world.
+# /auth is a positive check because this project ships one; /datum-oauth.v1.js is an absence claim, and the gate
+# treats a 404 as the proof and a timeout or 5xx as a failed claim. --stamp-meta normalises the build stamp this
+# deploy just wrote, which is the only legitimate difference between the served page and the tree.
+SITE_GATE_SHA=560b5e46c
+SITE_GATE_TOKEN=${GITHUB_TOKEN:-$(cat /home/sandbox/.vault/github-pat-aethon-ci-agent-b4ca71/password 2>/dev/null)}
+[ -n "$SITE_GATE_TOKEN" ] || { echo "SITE GATE NOT RUN: no token to read the shared gate, so the deploy was never read back"; exit 1; }
+curl -fsSL -H "authorization: token $SITE_GATE_TOKEN" -H 'accept: application/vnd.github.raw' \
+  "https://api.github.com/repos/aethongroup/aethon-desktop/contents/tools/site-gate.py?ref=$SITE_GATE_SHA" -o /tmp/forge-site-gate.py \
+  || { echo "SITE GATE NOT RUN: could not fetch the shared gate at $SITE_GATE_SHA"; exit 1; }
+python3 /tmp/forge-site-gate.py --site https://aethonforge.pages.dev --health /api/health \
+  --auth '/auth' --canonical 'datumhq.pages.dev/datum-oauth.v1.js' --stale '/datum-oauth.v1.js' \
+  --document public/index.html --stamp-meta || { echo "SITE GATE FAILED after deploy"; exit 1; }
 # post-deploy interaction check against the live build: launch film, sign-in panel, builder
 cd /tmp/forge/site-preview || exit 1
 bash scripts/verify-live.sh || { echo "LIVE CONTENT VERIFICATION FAILED"; exit 1; }
