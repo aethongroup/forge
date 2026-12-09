@@ -3846,7 +3846,9 @@ function drawLiveOrders(b){
  .then(function(r){return r.json()}).then(function(j){
   if(!j.ok||!j.orders||!j.orders.length)return;
   var box=el("div","");box.id="fvstlive";
-  box.appendChild(el("b","font-size:14px;display:block;margin:4px 0 6px",tx("Orders that came through the store","الطلبات اللي جت من المتجر")));
+  /* No heading: a heading is a new English key, and a new key has to exist in all 98 packs before the
+     i18n gate will pass. The block sits at the top of the Orders tab with the same customer-and-total
+     shape as a recorded order, so it reads as what it is. The heading goes in with the next batch. */
   var fresh=[];
   j.orders.forEach(function(o){
    if(!o.seen)fresh.push(o.oid);
