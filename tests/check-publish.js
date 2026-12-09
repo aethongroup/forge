@@ -79,8 +79,8 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
  ok(reach.ok,lang+' published-site row is tappable on a phone ('+JSON.stringify(reach)+')');
  await pg.setViewport({width:576,height:1000});await sleep(300);
  await pg.evaluate(()=>{document.getElementById('pubrowb').click()});await sleep(800);
- const manage=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');const i=d?d.querySelector('input'):null;
-  return {open:!!d&&getComputedStyle(d).display!=='none',link:i?i.value:'',buttons:d?[...d.querySelectorAll('button')].map(b=>b.textContent):[]}});
+ const manage=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');const i=d?d.querySelector('input'):null;const l=document.getElementById('fvpub_link');
+  return {open:!!d&&getComputedStyle(d).display!=='none',link:i?i.value:(l?l.innerText.trim():''),buttons:d?[...d.querySelectorAll('button')].map(b=>b.textContent):[]}});
  ok(manage.open&&manage.link===url,lang+' manage card reopens with the same link');
  ok(manage.buttons.some(b=>/Unpublish|الغي/.test(b)),lang+' manage card offers unpublish');
  await pg.evaluate(()=>{[...document.querySelectorAll('#pubdlg button')].find(b=>/Unpublish|الغي/.test(b.textContent)).click()});await sleep(600);
