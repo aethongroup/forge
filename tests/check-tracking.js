@@ -38,6 +38,27 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   chk((both.match(/gtag\('config','G-ABC123XYZ'\)/g) || []).length === 1, 'Analytics is configured once with the owner\'s id');
   chk(/googletagmanager\.com\/gtag\/js\?id=G-ABC123XYZ/.test(both), 'and loads from Google\'s own script');
 
+  /* the path a person takes: type the ids into the panel's own fields, press its own save, and read
+     what the store then publishes. The builder can be right while the field never reaches it. */
+  const typed = await p.evaluate(() => {
+    window.site = Object.assign({ name: 'Nile Cafe', kind: 'store', lang: 'en', currency: 'EGP', products: [], pages: [{ t: 'Home', secs: [] }] });
+    const stb = document.getElementById('stb');
+    if (stb) stb.click();
+    const tb = document.getElementById('fvstt_settings');
+    if (tb) tb.click();
+    const px = document.getElementById('fvstf_px'), ga = document.getElementById('fvstf_ga'), sv = document.getElementById('fvstf_savetrk');
+    if (px) px.value = '112233445566778';
+    if (ga) ga.value = 'G-TYPED1234';
+    if (sv) sv.click();
+    const html = window.pageHtml(window.site, 0, false);
+    return { fields: !!px && !!ga && !!sv, pixel: window.site.pixel, ga: window.site.ga, html: html };
+  });
+  chk(typed.fields, 'the settings panel has a pixel field, an Analytics field and a save button');
+  chk(typed.pixel === '112233445566778', 'the typed pixel id reaches the store: ' + JSON.stringify(typed.pixel));
+  chk(typed.ga === 'G-TYPED1234', 'the typed Analytics id reaches the store: ' + JSON.stringify(typed.ga));
+  chk(/fbq\('init','112233445566778'\)/.test(typed.html), 'and the page the store publishes carries the typed pixel');
+  chk(/gtag\('config','G-TYPED1234'\)/.test(typed.html), 'and the typed Analytics id');
+
   const hostile = await render({ pixel: '"><script>alert(1)</script>', ga: "G-1';alert(2)//" });
   const head = hostile.slice(0, hostile.indexOf('<style>'));
   chk(!/alert\(/.test(hostile), 'a hostile id cannot put a script into the page');
