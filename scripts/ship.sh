@@ -5,6 +5,19 @@
 # Scroll/fit gates are run separately (they exceed one tool call): tests/check-scroll.js with VP=0,1,2 then VP=3,4,5.
 set -u
 cd "$(dirname "$0")/.." || exit 1
+
+# An argument that is not one of the documented ones is not a request for the default pipeline: it is a
+# typo, and before this guard it fell through to the deploy path. "ship.sh --gate" - one letter short of
+# --gates - would have run the gates and then deployed, which is the same shape as the --gates defect
+# itself: a documented flag with no branch. Only a known flag, or no argument at all, gets past here.
+case "${1:-}" in
+  ""|--gates|--gates-a|--gates-b) ;;
+  *) echo "SHIP BLOCKED: unrecognised argument '$1'." >&2
+     echo "              Known: --gates (both halves, nothing staged or deployed), --gates-a, --gates-b," >&2
+     echo "              or no argument for the full ship. A flag this script does not know is not the" >&2
+     echo "              default path, so nothing was staged and nothing was deployed." >&2
+     exit 2;;
+esac
 export PPT=${PPT:-/tmp/forge/t/node_modules/puppeteer-core}
 FAILED=0
 SKIP_GATES=${SKIP_GATES:-0}
