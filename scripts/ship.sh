@@ -97,7 +97,6 @@ if [ "$SKIP_GATES" != "1" ]; then
   run node tests/check-ar-pack-keys.js
   run node tests/check-first-paint-ar.js
   run node tests/check-ar-rendered.js
-  run node tests/check-ar-rendered.js
   run node tests/check-overflow-390.js
   run node tests/check-brand.js
   run node tests/check-i18n-ui.js
