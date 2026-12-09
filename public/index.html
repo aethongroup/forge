@@ -2020,7 +2020,10 @@ function copy(text,b){var d=function(){var o=b.textContent;b.textContent=tx("Cop
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(d,function(){});else{var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");d()}catch(e){}t.remove()}}
 function done(url,recovery){var c=card();
  c.appendChild(head("\u2705 "+(site.kind==="app"?tx("Your app is live","تطبيقك اتنشر"):tx("Your site is live","موقعك اتنشر"))));
- var i=el("input",INP);i.readOnly=true;i.value=url;i.onfocus=function(){i.select()};c.appendChild(i);
+ /* the whole link, wrapped, never truncated: the store id is the only part that differs and it sits at
+    the end, so a field that clips at the right edge hides the one thing a person needs to see */
+ var i=el("div","font-family:ui-monospace,monospace;font-size:12.5px;direction:ltr;text-align:left;word-break:break-all;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;user-select:all;line-height:1.45",url);
+ i.id="fvpub_link";c.appendChild(i);
  var r=row();var cp=btn(tx("Copy link","انسخ الرابط"),function(){copy(url,cp)},true);r.appendChild(cp);
  r.appendChild(btn(tx("Open","افتح"),function(){window.open(url,"_blank")}));
  r.appendChild(btn(fx("WhatsApp","واتساب"),function(){window.open("https://wa.me/?text="+encodeURIComponent((site&&site.name?site.name+"\n":"")+url),"_blank","noopener")}));
@@ -2065,7 +2068,10 @@ function pubLink(){var id=site&&site.pubId;return id?base()+"/s/"+id+"/":""}
 function isPub(){return !!(site&&site.pubId&&keys()[site.pubId])}
 function pubCard(){var url=pubLink(),c=card();
  c.appendChild((function(){var h=head("");h.innerHTML=ICON.check;var s2=document.createElement("span");s2.textContent=fx("Published","منشور");h.appendChild(s2);return h})());
- var i=el("input",INP);i.readOnly=true;i.value=url;i.onfocus=function(){i.select()};c.appendChild(i);
+ /* the whole link, wrapped, never truncated: the store id is the only part that differs and it sits at
+    the end, so a field that clips at the right edge hides the one thing a person needs to see */
+ var i=el("div","font-family:ui-monospace,monospace;font-size:12.5px;direction:ltr;text-align:left;word-break:break-all;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 10px;user-select:all;line-height:1.45",url);
+ i.id="fvpub_link";c.appendChild(i);
  c.appendChild(el("div","color:var(--mut);font-size:12px",tx("Anyone with this link can open it.","أي حد معاه الرابط يقدر يفتحه.")));
  var r=row();var cp=btn(tx("Copy link","انسخ الرابط"),function(){copy(url,cp)},true);r.appendChild(cp);
  r.appendChild(btn(tx("Open","افتح"),function(){window.open(url,"_blank")}));c.appendChild(r);
