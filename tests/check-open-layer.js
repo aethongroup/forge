@@ -111,8 +111,14 @@ function judge(rows) {
     box = b2;
     const shot = await p.screenshot({ clip: b2, encoding: 'base64' });
     require('fs').writeFileSync('/tmp/open-mark-box.png', Buffer.from(shot, 'base64'));
-    const out = require('child_process').execFileSync('python3', ['-c',
-      'from PIL import Image;import sys;im=Image.open("/tmp/open-mark-box.png").convert("RGB");print(len(set(im.getdata())))']).toString().trim();
+    let out;
+    try {
+      out = require('child_process').execFileSync('python3', ['-c',
+        'from PIL import Image;import sys;im=Image.open("/tmp/open-mark-box.png").convert("RGB");print(len(set(im.getdata())))']).toString().trim();
+    } catch (e) {
+      console.log('NOT RUN: python3 with Pillow is not installed for this gate, so the colours in the mark box cannot be counted (' + String(e.message).split('\n')[0] + ')');
+      process.exit(78);
+    }
     const c = parseInt(out, 10) || 0;
     if (c > colours) colours = c;
     if (colours < 12) await new Promise(r => setTimeout(r, 20));

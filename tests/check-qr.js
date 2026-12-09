@@ -1,7 +1,9 @@
 /* QR gate: the code must decode back to the exact live link with an independent decoder (jsqr), must refuse a link
    too long for it instead of drawing a wrong code, and must save a real PNG. Every assertion names its number. */
 const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
-const jsQR = require('/tmp/forge/t/node_modules/jsqr');
+const jsQR = (() => { try { return require(process.env.JSQR || '/tmp/forge/t/node_modules/jsqr'); } catch (e) {
+  console.log('NOT RUN: the jsqr decoder is not installed for this gate, so no code can be decoded (' + String(e.message).split('\n')[0] + ')');
+  process.exit(78); } })();
 const { assertSubject } = require('./lib/subject.js');
 const fs = require('fs');
 const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';

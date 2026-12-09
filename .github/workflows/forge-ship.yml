@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 90
     env:
       PPT: ${{ github.workspace }}/node_modules/puppeteer-core
+      JSQR: ${{ github.workspace }}/node_modules/jsqr
     steps:
       - uses: actions/checkout@v4
 
@@ -41,8 +42,12 @@ jobs:
           set -eu
           node -v
           if [ -x /usr/bin/google-chrome ]; then echo "chrome: $(/usr/bin/google-chrome --version)"; else echo "NO CHROME at /usr/bin/google-chrome - the browser gates hardcode that path"; fi
-          npm install --no-audit --no-fund --no-save puppeteer-core@23
+          npm install --no-audit --no-fund --no-save puppeteer-core@23 jsqr
           test -d "$PPT" || { echo "puppeteer-core did not install where the gates look for it"; exit 1; }
+          test -d "$JSQR" || { echo "jsqr did not install where the QR gate looks for it"; exit 1; }
+          # check-open-layer counts colours in a PNG with Python+Pillow; the sandbox has it, a runner does not
+          python3 -m pip install --quiet --break-system-packages Pillow 2>/dev/null || python3 -m pip install --quiet Pillow 2>/dev/null || true
+          python3 -c 'from PIL import Image' && echo "pillow: ok" || echo "NO PILLOW - check-open-layer will report NOT RUN and block the ship"
 
       - name: Ship
         env:
