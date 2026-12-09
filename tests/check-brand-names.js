@@ -14,6 +14,49 @@ let fails = 0, entries = 0, files = 0;
 const ok = (c, m) => { console.log((c ? 'PASS' : 'FAIL') + ' ' + m); if (!c) fails++; };
 const bad = [];
 
+/* The document is a surface too. The inline en/ar blocks and the attributes around them are what a person
+   reads before any pack loads, and a key-by-key check of public/i18n never looked at them: the greeting and
+   the chat placeholder shipped with the name transliterated while every pack was clean. Two rules here:
+   no Arabic transliteration of a product name anywhere in the document, and every inline Arabic value whose
+   English counterpart names a product must still carry that name in Latin. */
+(function () {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  const TRANSLIT = { 'فورج': 'FORGE', 'داتوم': 'DATUM', 'كورتكس': 'CORTEX', 'بريزم': 'PRISM', 'لوسيد': 'LUCID', 'أوريون': 'ORION' };
+  let inlineEntries = 0;
+  for (const [word, name] of Object.entries(TRANSLIT)) {
+    const n = (html.match(new RegExp(word, 'g')) || []).length;
+    ok(n === 0, `index.html carries no transliteration of ${name} (found ${n})`);
+  }
+  const block = (lang) => {
+    const i = html.indexOf(lang + ':{');
+    if (i < 0) return null;
+    let depth = 0, j = i + lang.length + 1;
+    for (; j < html.length; j++) {
+      if (html[j] === '{') depth++;
+      else if (html[j] === '}') { depth--; if (depth === 0) break; }
+    }
+    const out = {};
+    const re = /([A-Za-z_][A-Za-z0-9_]*):"([^"]*)"/g;
+    let m; const src = html.slice(i, j + 1);
+    while ((m = re.exec(src))) out[m[1]] = m[2];
+    return out;
+  };
+  const en = block('en'), ar = block('ar');
+  ok(!!en && !!ar, 'the inline English and Arabic blocks were both found');
+  if (en && ar) {
+    for (const k of Object.keys(en)) {
+      if (!(k in ar)) continue;
+      inlineEntries++;
+      for (const name of NAMES) {
+        if (!new RegExp('(^|[^A-Za-z])' + name + '([^A-Za-z]|$)', 'i').test(en[k])) continue;
+        ok(new RegExp('(^|[^A-Za-z])' + name + '([^A-Za-z]|$)', 'i').test(ar[k]), `inline ar keeps "${name}" in Latin for key ${k}`);
+      }
+    }
+  }
+  ok(inlineEntries > 100, `inline blocks compared: ${inlineEntries} keys (a corpus this small cannot pass)`);
+})();
+
+
 const fileList = fs.readdirSync(DIR).filter(f => f.endsWith('.json')).sort();
 for (const f of fileList) {
   let d;
