@@ -77,6 +77,12 @@ jobs:
             *) echo "::error::the closed-store gate died unexpectedly (exit $rc). Last lines: $(tail -c 600 /tmp/closed.log | tr '\n' ' ')"; exit 5 ;;
           esac
 
+      # Runs the moment the recovery routes are deployed; NOT RUN (78) until then, and a NOT RUN does not
+      # pass quietly - the step is allowed to fail so the missing proof stays visible in the run history.
+      - name: A wrong recovery code never deletes a store
+        continue-on-error: true
+        run: node tests/check-recovery-worker.mjs
+
       # A gate that dies leaves its store's id and key in the evidence file. This runs whatever happened
       # above, so a red run does not leave a live page behind - which is the failure these gates exist to
       # catch, and the one the first sweep run produced.
