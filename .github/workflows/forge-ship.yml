@@ -8,6 +8,9 @@ name: FORGE ship
 # stamp the tree they gated, and the last one refuses to deploy unless both stamps match the tree it is about
 # to stage. Run them in one job so the stamps and the deploy are on the same tree and the same runner.
 
+# CI is a parity check, not a second deployer. The sandbox runs scripts/ship.sh and publishes; this job proves
+# the same gates pass on a clean runner. Do not wire it to deploy: two things that can publish the same product
+# are two things that can disagree, and tonight showed how long a disagreement takes to find.
 on:
   workflow_dispatch:
     inputs:
@@ -73,7 +76,23 @@ jobs:
             echo "gates only: deploy was not requested, so nothing was staged or uploaded"
           fi
 
+      - name: Cap the ship log
+        if: always()
+        run: |
+          # a log that grows without a ceiling is what filled the artifact quota; keep the end, which is where
+          # a failure is, and say at the top that the beginning was dropped
+          if [ -f /tmp/ship.log ]; then
+            if [ "$(wc -c < /tmp/ship.log)" -gt 4000000 ]; then
+              { echo "[log capped: only the last 4 MB of this run is here]"; tail -c 4000000 /tmp/ship.log; } > /tmp/ship-capped.log
+              mv /tmp/ship-capped.log /tmp/ship.log
+              echo "ship log capped to its last 4 MB"
+            else
+              echo "ship log is $(wc -c < /tmp/ship.log) bytes, no cap needed"
+            fi
+          fi
+
       - name: Ship log
+        id: shiplog
         if: always()
         uses: actions/upload-artifact@v4
         # the org's artifact storage is full; a log upload that fails must not paint a green gate run red,
@@ -86,3 +105,10 @@ jobs:
           # the org's artifact storage was full, which cost us the log of the first red run; a few days is
           # all anyone debugs, and the repo-level setting is the ceiling, this keeps it explicit per job
           retention-days: 3
+          compression-level: 9
+
+      - name: Say when the log artifact did not upload
+        if: always() && steps.shiplog.outcome == 'failure'
+        run: |
+          echo "ARTIFACT UPLOAD SKIPPED: the org's artifact storage is full (last known cause: quota exhausted) - the gates above are unaffected, and this run's log is in this job's output instead"
+
