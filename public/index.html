@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- the app translates itself, so the browser must not offer to translate it -->
-<meta name="build" content="forge-v139"><meta name="google" content="notranslate">
+<meta name="build" content="forge-v140"><meta name="google" content="notranslate">
 <!-- the first bytes carry the opening screen's own colour, so the very first paint is the splash
      background rather than the browser's white default. Nothing can be painted before this. -->
 <style id="bootbg">html,body{background:#121413;margin:0}</style>
@@ -31,6 +31,9 @@ function detect(){var ls=(navigator.languages&&navigator.languages.length)?navig
 // translation now wins, and the state's lang is not overwritten when it exists.
 var tlStored='';try{tlStored=localStorage.getItem('forge-tl')||''}catch(e){}
 var lg=canon(tlStored)||canon(u.lang)||detect()||'en';if(!has(lg))lg='en';window.__lang0=lg;
+/* Arabic used to be the one language with its strings inside this document, so nothing ever loaded its pack.
+   The request starts here, in the head, before a single frame is painted; the boot waits for it. */
+if(lg==='ar'){try{window.__arP=fetch('i18n/ar.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){window.__arP=null}}
 try{var changed=!has(u.lang);if(!tlStored)u.lang=lg;
  if(lg!=='en'&&lg!=='ar'){u.tl=lg;localStorage.setItem('forge-tl',lg)}else{u.tl='';localStorage.removeItem('forge-tl')}
  if(changed)localStorage.setItem('forge-ui',JSON.stringify(u))}catch(e){}
@@ -269,7 +272,8 @@ html[lang="ar"] .lonly-en,html:not([lang="ar"]) .lonly-ar{display:none}
     body.appendChild(d);
   }
   function boot(){ add(); try{new MutationObserver(add).observe(document.body,{childList:true,subtree:true})}catch(e){} }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+  function bootWithPack(){if(window.__arP){window.__arP.then(function(p){if(p){window.TLD=Object.assign(window.TLD||{},p)}boot()},boot)}else boot()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootWithPack);else bootWithPack();
 })();
 </script>
 </head>
