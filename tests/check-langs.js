@@ -32,6 +32,15 @@ for(const c of codes){if((only&&!only.includes(c))||done.has(c))continue;
   // It used to burn 8s per language until the whole gate hit its budget, which read as a timeout instead of
   // what it is. Say it once, name the language, and leave as NOT RUN.
   console.log('GATE NOT RUN: the dictionary for '+c+' never loaded on this machine, so no language was measured.');
+  // Say what the page actually did, so the next reader does not have to guess whether the pack failed to
+  // arrive, the page never loaded, or the machine was too slow to get there inside the wait.
+  try{
+   const d=await pg.evaluate(()=>({tld:typeof window.TLD,tl:(function(){try{return localStorage.getItem('forge-tl')}catch(e){return 'ls-blocked'}})(),
+     lang:document.documentElement.lang,title:document.title,ready:document.readyState,
+     i18n:(performance.getEntriesByType('resource')||[]).filter(e=>String(e.name).indexOf('i18n')>=0).slice(0,4).map(e=>e.name.replace(/^https?:\/\/[^/]+/,'')+' status='+(e.responseStatus===undefined?'?':e.responseStatus)+' '+(e.transferSize||0)+'B')}));
+   console.log('  page state: '+JSON.stringify(d));
+   if(errs.length)console.log('  errors seen: '+errs.slice(0,4).join(' | '));
+  }catch(e){console.log('  page state unavailable: '+String(e).slice(0,80))}
   console.log('NOT RUN lang '+c+' (the pack never arrived; this is the machine, not the translation)');
   try{await b.close()}catch(_){}; try{srv.close()}catch(_){}
   process.exit(78);
