@@ -3387,7 +3387,7 @@ var CSS=[
 ".fbar{position:fixed;inset-inline-end:16px;bottom:84px;z-index:41;display:none;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:700;background:#a3e635;color:#121413;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}",
 ".fbar.on{display:flex}",
 ".fcv{position:fixed;inset:0;z-index:60;display:none;background:rgba(0,0,0,.55);padding:16px}",
-".fcv.on{display:flex;align-items:flex-end;justify-content:center}",
+".fcv.on{display:flex;align-items:flex-end;justify-content:center}","body.shut .fcv.on{align-items:flex-start;padding-top:80px}",
 ".fcv .in{background:#fff;color:#121413;border-radius:18px;width:100%;max-width:420px;max-height:86vh;overflow:auto;padding:16px}",
 ".fcv h3{margin:0 0 12px;font-size:18px}",
 ".fcv .ln{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:14px}",
@@ -3429,8 +3429,10 @@ var JS=[
 "function open(){var o=document.getElementById('fcv');if(!o)return;o.className='fcv on';draw()}",
 "function close(){var o=document.getElementById('fcv');if(o)o.className='fcv'}",
 "var LIVE=true;",
-"function closedUI(){var g=document.getElementById('fgo');if(g){g.disabled=true;g.textContent=S.t.closed}",
-" var b=document.getElementById('fshut');if(b)b.style.display='block'}",
+"function closedUI(){var g=document.getElementById('fgo');if(g){g.disabled=true;g.textContent=S.t.closed;g.style.opacity='.45';g.style.filter='grayscale(.5)'}",
+" var b=document.getElementById('fshut');if(b)b.style.display='block';try{document.body.classList.add('shut')}catch(e){}",
+" Array.prototype.forEach.call(document.querySelectorAll('[data-add]'),function(x){x.disabled=true;x.style.opacity='.45'})",
+" var fb=document.getElementById('fbar'),ct=document.getElementById('fct');if(fb){fb.disabled=true;fb.style.opacity='.45'}if(ct){ct.disabled=true;ct.style.opacity='.45'}}",
 "function check(cb){",
 " var u=location.href.split('#')[0].split('?')[0]+'?live='+Date.now();",
 " fetch(u,{cache:'no-store'}).then(function(r){",
@@ -3496,7 +3498,8 @@ window.shopHtml=function(s){
    "<div class='fhi'><h2>"+esc(heroTitle)+"</h2><p class='sub'>"+esc(heroSub)+"</p>"+
    "<button type='button' class='fct' id='fct'></button></div></div>"+
   inner+"</section>"+
-  "<div id='fshut' style='display:none;margin:14px auto;max-width:640px;padding:12px 14px;border:1px solid #a3e635;border-radius:12px;color:#a3e635;font-weight:600;text-align:center'>"+esc(T.shut)+"</div>"+"<button type='button' class='fbar' id='fbar'></button>"+
+  "<div id='fshut' style='display:none;position:fixed;inset-inline:0;top:0;z-index:90;padding:12px 14px;background:#121413;border-bottom:1px solid #a3e635;color:#a3e635;font-weight:700;text-align:center'>"+esc(T.shut)+"</div>"+"<button type='button' class='fbar' id='fbar'></button>"+
+  "<div aria-hidden='true' style='height:132px'></div>"+
   "<div class='fcv' id='fcv' role='dialog' aria-modal='true'><div class='in'>"+
    "<button type='button' class='x' id='fcx' aria-label='"+esc(ar?"إغلاق":"Close")+"'>\u2715</button>"+
    "<h3>"+esc(T.cart)+"</h3><div id='fcl'></div>"+

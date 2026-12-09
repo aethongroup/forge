@@ -86,7 +86,41 @@ const call = async (path, body) => {
   const after = await page.evaluate(() => ({ wa: window.__wa || '', shut: getComputedStyle(document.getElementById('fshut')).display, btn: (document.getElementById('fgo') || {}).disabled, label: (document.getElementById('fgo') || {}).textContent }));
   chk(after.wa === '', 'the order button produces no WhatsApp message after the store is gone: ' + JSON.stringify({ wa: after.wa.slice(0, 40) }));
   chk(after.shut !== 'none' && after.btn === true, 'and the page says the store is closed and the button is dead: ' + JSON.stringify(after));
+
+  /* the person who had the page open must see it where they are, without scrolling */
+  const seen = await page.evaluate(() => {
+    const n = document.getElementById('fshut'), g = document.getElementById('fgo');
+    const nr = n.getBoundingClientRect(), gr = g.getBoundingClientRect();
+    const inView = (r) => r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+    return { noticeInView: inView(nr), noticeTop: Math.round(nr.top), orderInView: inView(gr), orderDisabled: g.disabled, orderLabel: g.textContent.trim() };
+  });
+  chk(seen.noticeInView && seen.noticeTop === 0, 'the closed notice is at the top of the screen without scrolling: ' + JSON.stringify(seen));
+  const cartShot = await page.evaluate(() => {
+    const ct = document.getElementById('fct'); if (ct && !ct.disabled) ct.click();
+    const o = document.getElementById('fcv'); if (o && !o.className.match(/\bon\b/)) o.className = 'fcv on';
+    const g = document.getElementById('fgo');
+    const adds = [...document.querySelectorAll('[data-add]')].map(x => x.disabled);
+    const r = g.getBoundingClientRect();
+    return { orderInView: r.top >= 0 && r.bottom <= innerHeight, disabled: g.disabled, label: g.textContent.trim(), addsDisabled: adds.every(Boolean), addCount: adds.length };
+  });
+  chk(cartShot.orderInView && cartShot.disabled, 'with the cart open the order button is visible and dead: ' + JSON.stringify(cartShot));
+  chk(cartShot.addCount > 0 && cartShot.addsDisabled, 'and every add-to-cart control is dead too, so the page does not look open: ' + JSON.stringify(cartShot));
   await page.screenshot({ path: '/downloads/closed-01-store-gone.png' });
+
+  /* nothing fixed to the bottom may sit on the last line of the page. Measured with the cart closed:
+     the cart is a full-screen dialog, and a dialog covering the page is not the defect this tests. */
+  await page.evaluate(() => { const o = document.getElementById('fcv'); if (o) o.className = 'fcv'; });
+  await wait(300);
+  const overlap = await page.evaluate(() => {
+    window.scrollTo(0, document.body.scrollHeight);
+    const f = document.querySelector('footer .w') || document.querySelector('footer');
+    const last = f ? f.getBoundingClientRect() : null;
+    const fixed = [...document.querySelectorAll('body *')].filter(e => getComputedStyle(e).position === 'fixed' && getComputedStyle(e).display !== 'none' && e.id !== 'fshut');
+    const hits = fixed.map(e => { const r = e.getBoundingClientRect(); return { id: e.id || e.className, top: Math.round(r.top), bottom: Math.round(r.bottom) }; })
+      .filter(r => last && r.bottom > last.top && r.top < last.bottom);
+    return { footerTop: last ? Math.round(last.top) : null, footerBottom: last ? Math.round(last.bottom) : null, fixedCount: fixed.length, hits };
+  });
+  chk(overlap.hits.length === 0, 'no fixed element sits on the last line of the page at 390x844: ' + JSON.stringify(overlap));
 
   /* a fresh load of the same dead link cannot even start an order */
   const fresh = await b.newPage();
