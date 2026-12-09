@@ -350,5 +350,21 @@
  "Free lesson": "സൗജന്യ പാഠം",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ആപ്പ് സൃഷ്ടിച്ചു. അതിൻ്റെ പാഠങ്ങൾ അടിസ്ഥാന മോഡിൽ ഇംഗ്ലീഷിലാണ്; മറ്റ് ഭാഷകൾ ചേർക്കാൻ AI ഓണുള്ള ഫയലുകളും തുടർന്ന് ഭാഷകളും ഉപയോഗിക്കുക. നിങ്ങൾക്ക് ചാറ്റിൽ ശീർഷകം, നിറം, വെളിച്ചം അല്ലെങ്കിൽ ഇരുണ്ടത് എന്നിവ മാറ്റാം അല്ലെങ്കിൽ ഫയലുകളിൽ കോഡ് എഡിറ്റ് ചെയ്യാം.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI അയച്ചത് പ്രയോഗിക്കാൻ കഴിഞ്ഞില്ല, അതിനാൽ ഒന്നും സംരക്ഷിച്ചിട്ടില്ല. നിങ്ങളുടെ പ്രോജക്റ്റ് മുമ്പത്തെപ്പോലെ തന്നെയാണ്.",
- "Files it tried to write: ": "എഴുതാൻ ശ്രമിച്ച ഫയലുകൾ: "
+ "Files it tried to write: ": "എഴുതാൻ ശ്രമിച്ച ഫയലുകൾ: ",
+ "Photos": "ഫോട്ടോകൾ",
+ "Links": "ലിങ്കുകൾ",
+ "Hero": "ഹീറോ",
+ "Features": "സവിശേഷതകൾ",
+ "About": "കുറിച്ച്",
+ "Steps": "ഘട്ടങ്ങൾ",
+ "Numbers": "നമ്പറുകൾ",
+ "Pricing": "വിലനിർണ്ണയം",
+ "Testimonials": "സാക്ഷ്യപത്രങ്ങൾ",
+ "FAQ": "പതിവ് ചോദ്യങ്ങൾ",
+ "Call to action": "കോൾ ടു ആക്ഷൻ",
+ "Contact": "ബന്ധപ്പെടുക",
+ "Finishing the sign-in…": "സൈൻ-ഇൻ പൂർത്തിയാക്കുന്നു...",
+ "You are signed in": "നിങ്ങൾ സൈൻ ഇൻ ചെയ്തു",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "ഈ പേജിൽ സൈൻ ഇൻ ഒന്നും നടക്കുന്നില്ല. ഫോർജിലെ അക്കൗണ്ട് ബട്ടണിൽ നിന്ന് ഇത് ആരംഭിക്കുക.",
+ "Back to Forge": "ഫോർജിലേക്ക് മടങ്ങുക"
 }

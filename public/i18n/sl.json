@@ -350,5 +350,21 @@
  "Free lesson": "Brezplačna lekcija",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Ustvaril aplikacijo {s}. Njena besedila so v angleščini v osnovnem načinu; uporabite Datoteke, nato Jeziki, z vklopljeno AI, da dodate druge jezike. V aplikaciji Chat lahko spremenite naslov, barvo, svetlo ali temno ali uredite kodo v aplikaciji Datoteke.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Nisem mogel uporabiti tega, kar je poslala AI, zato ni bilo nič shranjeno. Vaš projekt je natanko takšen, kot je bil.",
- "Files it tried to write: ": "Datoteke, ki jih je poskušal zapisati: "
+ "Files it tried to write: ": "Datoteke, ki jih je poskušal zapisati: ",
+ "Photos": "Fotografije",
+ "Links": "Povezave",
+ "Hero": "junak",
+ "Features": "Funkcije",
+ "About": "O",
+ "Steps": "Koraki",
+ "Numbers": "Številke",
+ "Pricing": "Cene",
+ "Testimonials": "Pričevanja",
+ "FAQ": "Pogosta vprašanja",
+ "Call to action": "Poziv k dejanju",
+ "Contact": "Kontakt",
+ "Finishing the sign-in…": "Zaključevanje prijave ...",
+ "You are signed in": "Prijavljeni ste",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Na tej strani ne poteka nobena prijava. Zaženite ga z gumbom računa v Forge.",
+ "Back to Forge": "Nazaj v Forge"
 }

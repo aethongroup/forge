@@ -350,5 +350,21 @@
  "Free lesson": "Pelajaran percuma",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Mencipta apl {s}. Teksnya dalam bahasa Inggeris dalam mod asas; gunakan Fail, kemudian Bahasa, dengan AI dihidupkan, untuk menambah bahasa lain. Anda boleh menukar tajuk, warna, terang atau gelap dalam Sembang atau edit kod dalam Fail.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Saya tidak dapat mengaplikasikan apa yang dihantar oleh AI, jadi tiada apa yang disimpan. Projek anda kekal seperti asal.",
- "Files it tried to write: ": "Fail yang cuba ditulis: "
+ "Files it tried to write: ": "Fail yang cuba ditulis: ",
+ "Photos": "Foto",
+ "Links": "Pautan",
+ "Hero": "Wira",
+ "Features": "Ciri",
+ "About": "Perihal",
+ "Steps": "Langkah",
+ "Numbers": "Nombor",
+ "Pricing": "Harga",
+ "Testimonials": "Testimoni",
+ "FAQ": "Soalan Lazim",
+ "Call to action": "Seruan bertindak",
+ "Contact": "Hubungi",
+ "Finishing the sign-in…": "Menyelesaikan log masuk…",
+ "You are signed in": "Anda telah log masuk",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Tiada log masuk sedang dijalankan di halaman ini. Mulakannya dari butang akaun dalam Forge.",
+ "Back to Forge": "Kembali ke Forge"
 }

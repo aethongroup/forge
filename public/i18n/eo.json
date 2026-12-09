@@ -350,5 +350,21 @@
  "Free lesson": "Senpaga leciono",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Kreis la apon {s}. Ĝiaj tekstoj estas en la angla en baza reĝimo; uzu Dosieroj, tiam Lingvoj, kun AI aktiva, por aldoni aliajn lingvojn. Vi povas ŝanĝi la titolon, koloron, lumon aŭ mallumon en Babilejo, aŭ redakti la kodon en Dosieroj.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ne eblis apliki tion, kion la AI sendis, do nenio konserviĝis. Via projekto restas ĝuste kia ĝi estis.",
- "Files it tried to write: ": "Dosieroj, kiujn ĝi provis skribi: "
+ "Files it tried to write: ": "Dosieroj, kiujn ĝi provis skribi: ",
+ "Photos": "Fotoj",
+ "Links": "Ligiloj",
+ "Hero": "Heroo",
+ "Features": "Trajtoj",
+ "About": "Pri",
+ "Steps": "Paŝoj",
+ "Numbers": "Nombroj",
+ "Pricing": "Prezoj",
+ "Testimonials": "Atestoj",
+ "FAQ": "Oftaj Demandoj",
+ "Call to action": "Voko al ago",
+ "Contact": "Kontakto",
+ "Finishing the sign-in…": "Finante la ensaluto...",
+ "You are signed in": "Vi estas ensalutinta",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Neniu ensaluto estas en progreso sur ĉi tiu paĝo. Komencu ĝin de la butono de konto en Forge.",
+ "Back to Forge": "Reen al Forĝejo"
 }

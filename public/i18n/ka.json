@@ -350,5 +350,21 @@
  "Free lesson": "უფასო გაკვეთილი",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "შექმნა {s} აპი. მისი ტექსტები არის ინგლისურ ენაზე საბაზისო რეჟიმში; გამოიყენეთ ფაილები, შემდეგ ენები, AI ჩართულით, სხვა ენების დასამატებლად. შეგიძლიათ შეცვალოთ სათაური, ფერი, ღია ან მუქი ჩატში, ან შეცვალოთ კოდი ფაილებში.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI-ის მიერ გამოგზავნილის გამოყენება ვერ მოხერხდა, ამიტომ არაფერი შენახულა. თქვენი პროექტი უცვლელია.",
- "Files it tried to write: ": "ფაილები, რომელთა ჩაწერაც სცადა: "
+ "Files it tried to write: ": "ფაილები, რომელთა ჩაწერაც სცადა: ",
+ "Photos": "ფოტოები",
+ "Links": "ბმულები",
+ "Hero": "გმირი",
+ "Features": "მახასიათებლები",
+ "About": "შესახებ",
+ "Steps": "ნაბიჯები",
+ "Numbers": "ნომრები",
+ "Pricing": "ფასები",
+ "Testimonials": "ჩვენებები",
+ "FAQ": "FAQ",
+ "Call to action": "ქმედებისკენ მოწოდება",
+ "Contact": "კონტაქტი",
+ "Finishing the sign-in…": "შესვლის დასრულება…",
+ "You are signed in": "თქვენ შესული ხართ",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "ამ გვერდზე შესვლა არ მიმდინარეობს. დაიწყეთ ის ანგარიშის ღილაკიდან Forge-ში.",
+ "Back to Forge": "დაუბრუნდით Forge-ს"
 }

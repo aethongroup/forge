@@ -353,5 +353,21 @@
  "Free lesson": "Бесплатный урок",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Создано приложение {s}. Его тексты на английском языке в базовом режиме; используйте «Файлы», затем «Языки» с включенным AI, чтобы добавить другие языки. Вы можете изменить заголовок, цвет, светлый или тёмный цвет в Чате или отредактировать код в Файлах.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Не удалось применить данные от ИИ, поэтому ничего не сохранено. Ваш проект остался без изменений.",
- "Files it tried to write: ": "Файлы, которые пытался записать: "
+ "Files it tried to write: ": "Файлы, которые пытался записать: ",
+ "Photos": "Фотографии",
+ "Links": "Ссылки",
+ "Hero": "Герой",
+ "Features": "Характеристики",
+ "About": "О нас",
+ "Steps": "Шаги",
+ "Numbers": "Цифры",
+ "Pricing": "Цены",
+ "Testimonials": "Отзывы",
+ "FAQ": "Часто задаваемые вопросы",
+ "Call to action": "Призыв к действию",
+ "Contact": "Контакты",
+ "Finishing the sign-in…": "Завершение входа в систему…",
+ "You are signed in": "Вы вошли в систему",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "На этой странице не выполняется вход. Запустите его с кнопки учетной записи в Forge.",
+ "Back to Forge": "Вернуться в Кузницу"
 }

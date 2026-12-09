@@ -350,5 +350,21 @@
  "Free lesson": "Lección de balde",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Creouse a aplicación {s}. Os seus textos están en inglés en modo básico; utiliza Ficheiros, logo Idiomas, coa IA activada, para engadir outros idiomas. Podes cambiar o título, a cor, o claro ou o escuro en Chat ou editar o código en Ficheiros.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Non puiden aplicar o que enviou a IA, polo que non se gardou nada. O teu proxecto está exactamente como estaba.",
- "Files it tried to write: ": "Ficheiros que intentou escribir: "
+ "Files it tried to write: ": "Ficheiros que intentou escribir: ",
+ "Photos": "Fotos",
+ "Links": "Ligazóns",
+ "Hero": "Heroe",
+ "Features": "Funcións",
+ "About": "Acerca de",
+ "Steps": "Pasos",
+ "Numbers": "Números",
+ "Pricing": "Prezos",
+ "Testimonials": "Testemuños",
+ "FAQ": "Preguntas frecuentes",
+ "Call to action": "Chamada á acción",
+ "Contact": "Contacto",
+ "Finishing the sign-in…": "Rematando o inicio de sesión...",
+ "You are signed in": "Iniciaches sesión",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Non hai ningún inicio de sesión en curso nesta páxina. Iníciao desde o botón da conta en Forge.",
+ "Back to Forge": "De volta a Forge"
 }

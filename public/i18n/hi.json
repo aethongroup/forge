@@ -353,5 +353,21 @@
  "Free lesson": "मुफ़्त पाठ",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ऐप बनाया गया. इसके पाठ मूल रूप में अंग्रेजी में हैं; अन्य भाषाओं को जोड़ने के लिए AI चालू करके फ़ाइलें, फिर भाषाओं का उपयोग करें। आप चैट में शीर्षक, रंग, हल्का या गहरा बदल सकते हैं, या फ़ाइलों में कोड संपादित कर सकते हैं।",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI ने जो भेजा मैं उसे लागू नहीं कर सका, इसलिए कुछ भी सहेजा नहीं गया। आपका प्रोजेक्ट बिल्कुल वैसा ही है जैसा था।",
- "Files it tried to write: ": "फ़ाइलें जिन्हें लिखने का प्रयास किया गया था: "
+ "Files it tried to write: ": "फ़ाइलें जिन्हें लिखने का प्रयास किया गया था: ",
+ "Photos": "तस्वीरें",
+ "Links": "लिंक",
+ "Hero": "हीरो",
+ "Features": "विशेषताएँ",
+ "About": "हमारे बारे में",
+ "Steps": "चरण",
+ "Numbers": "संख्याएँ",
+ "Pricing": "मूल्य निर्धारण",
+ "Testimonials": "प्रशंसापत्र",
+ "FAQ": "अक्सर पूछे जाने वाले प्रश्न",
+ "Call to action": "कॉल टू एक्शन",
+ "Contact": "संपर्क करें",
+ "Finishing the sign-in…": "साइन-इन समाप्त हो रहा है...",
+ "You are signed in": "आप साइन इन हैं",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "इस पृष्ठ पर कोई साइन-इन प्रगति पर नहीं है. इसे फोर्ज में अकाउंट बटन से प्रारंभ करें।",
+ "Back to Forge": "फोर्ज को लौटें"
 }

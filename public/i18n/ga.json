@@ -350,5 +350,21 @@
  "Free lesson": "Ceacht saor in aisce",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Cruthaíodh an aip {s}. Tá a théacsanna i mBéarla sa mhodh bunúsach; bain úsáid as Comhaid, ansin Teangacha, agus AI ar siúl, chun teangacha eile a chur leis. Is féidir leat an teideal, an dath, an solas nó an dorchadas a athrú in Chat, nó an cód a chur in eagar i Comhaid.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Níorbh fhéidir liom an méid a sheol an AI a chur i bhfeidhm, mar sin níor sábháladh aon ní. Tá do thionscadal díreach mar a bhí.",
- "Files it tried to write: ": "Comhaid a rinne sé iarracht a scríobh: "
+ "Files it tried to write: ": "Comhaid a rinne sé iarracht a scríobh: ",
+ "Photos": "Grianghraif",
+ "Links": "Naisc",
+ "Hero": "Laoch",
+ "Features": "Gnéithe",
+ "About": "Fúinn",
+ "Steps": "Céimeanna",
+ "Numbers": "Uimhreacha",
+ "Pricing": "Praghsanna",
+ "Testimonials": "Teistiméireachtaí",
+ "FAQ": "Ceisteanna Coitianta",
+ "Call to action": "Glao chun gnímh",
+ "Contact": "Déan teagmháil",
+ "Finishing the sign-in…": "Ag críochnú an síniú isteach…",
+ "You are signed in": "Tá tú sínithe isteach",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Níl aon logáil isteach ar siúl ar an leathanach seo. Tosaigh é ón gcnaipe cuntas i Forge.",
+ "Back to Forge": "Ar ais go Forge"
 }

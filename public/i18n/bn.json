@@ -350,5 +350,21 @@
  "Free lesson": "ফ্রি পাঠ",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} অ্যাপ তৈরি করেছে৷ এর পাঠ্যগুলি মৌলিক মোডে ইংরেজিতে; অন্যান্য ভাষা যোগ করতে AI চালু করে Files, তারপর Languages ব্যবহার করুন। আপনি চ্যাটে শিরোনাম, রঙ, হালকা বা অন্ধকার পরিবর্তন করতে পারেন বা ফাইলে কোডটি সম্পাদনা করতে পারেন।",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI যা পাঠিয়েছে তা প্রয়োগ করা যায়নি, তাই কিছুই সংরক্ষিত হয়নি। আপনার প্রজেক্টটি আগের মতোই আছে।",
- "Files it tried to write: ": "যে ফাইলগুলো লেখার চেষ্টা করা হয়েছিল: "
+ "Files it tried to write: ": "যে ফাইলগুলো লেখার চেষ্টা করা হয়েছিল: ",
+ "Photos": "ছবি",
+ "Links": "লিঙ্ক",
+ "Hero": "হিরো",
+ "Features": "বৈশিষ্ট্য",
+ "About": "সম্বন্ধে",
+ "Steps": "পদক্ষেপ",
+ "Numbers": "সংখ্যা",
+ "Pricing": "মূল্য নির্ধারণ",
+ "Testimonials": "প্রশংসাপত্র",
+ "FAQ": "FAQ",
+ "Call to action": "কল টু অ্যাকশন",
+ "Contact": "যোগাযোগ করুন",
+ "Finishing the sign-in…": "সাইন-ইন শেষ করা হচ্ছে...",
+ "You are signed in": "আপনি সাইন ইন করেছেন",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "এই পৃষ্ঠায় কোনো সাইন-ইন চলছে না। ফোরজে অ্যাকাউন্ট বোতাম থেকে এটি শুরু করুন।",
+ "Back to Forge": "ফরজে ফিরে যান"
 }

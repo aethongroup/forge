@@ -350,5 +350,21 @@
  "Free lesson": "ነፃ ትምህርት",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "የ{s} መተግበሪያን ፈጥሯል። የእሱ ጽሑፎች በመሠረታዊ ሁነታ በእንግሊዝኛ ናቸው; ሌሎች ቋንቋዎችን ለመጨመር ፋይሎችን፣ ከዚያም ቋንቋዎችን፣ ከ AI ጋር ይጠቀሙ። በቻት ውስጥ ርዕሱን፣ ቀለሙን፣ ብርሃንን ወይም ጨለማን መቀየር ወይም በፋይሎች ውስጥ ያለውን ኮድ ማርትዕ ይችላሉ።",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI የላከውን መተግበር አልተቻለም፣ ስለዚህ ምንም ነገር አልተቀመጠም። ፕሮጀክትዎ እንደነበረ ነው።",
- "Files it tried to write: ": "ለመጻፍ የሞከራቸው ፋይሎች: "
+ "Files it tried to write: ": "ለመጻፍ የሞከራቸው ፋይሎች: ",
+ "Photos": "ፎቶዎች",
+ "Links": "አገናኞች",
+ "Hero": "ጀግና",
+ "Features": "ባህሪያት",
+ "About": "ስለ",
+ "Steps": "ደረጃዎች",
+ "Numbers": "ቁጥሮች",
+ "Pricing": "ዋጋ",
+ "Testimonials": "ምስክርነቶች",
+ "FAQ": "በተደጋጋሚ የሚጠየቁ ጥያቄዎች",
+ "Call to action": "ወደ ተግባር ይደውሉ",
+ "Contact": "ያግኙን",
+ "Finishing the sign-in…": "መግቢያውን በማጠናቀቅ ላይ…",
+ "You are signed in": "ገብተሃል",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "በዚህ ገጽ ላይ ምንም በመለያ መግባት በሂደት ላይ አይደለም። በፎርጅ ውስጥ ካለው የመለያ ቁልፍ ጀምር።",
+ "Back to Forge": "ወደ Forge ተመለስ"
 }

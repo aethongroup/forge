@@ -350,5 +350,21 @@
  "Free lesson": "Isifundo samahhala",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Udale uhlelo lokusebenza lwe-{s}. Imibhalo yayo ibhalwe ngesiNgisi ngendlela eyisisekelo; sebenzisa Amafayela, bese Izilimi, ne-AI ivuliwe, ukuze wengeze ezinye izilimi. Ungashintsha isihloko, umbala, ukukhanya noma kumnyama ku-Chat, noma uhlele ikhodi kokuthi Amafayela.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Angikwazanga ukusebenzisa okuthunyelwe i-AI, ngakho-ke akukho okugciniwe. Iphrojekthi yakho injengoba yayinjalo.",
- "Files it tried to write: ": "Amafayela azame ukuwabhala: "
+ "Files it tried to write: ": "Amafayela azame ukuwabhala: ",
+ "Photos": "Izithombe",
+ "Links": "Izixhumanisi",
+ "Hero": "Iqhawe",
+ "Features": "Izici",
+ "About": "Mayelana",
+ "Steps": "Izinyathelo",
+ "Numbers": "Izinombolo",
+ "Pricing": "Amanani",
+ "Testimonials": "Ubufakazi",
+ "FAQ": "I-FAQ",
+ "Call to action": "Bizela esenzweni",
+ "Contact": "Xhumana nathi",
+ "Finishing the sign-in…": "Iqedela ukungena ngemvume...",
+ "You are signed in": "Ungene ngemvume",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Akukho ukungena ngemvume okuqhubekayo kuleli khasi. Iqale kusukela kunkinobho ye-akhawunti ku-Forge.",
+ "Back to Forge": "Emuva kuForge"
 }

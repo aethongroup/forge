@@ -350,5 +350,21 @@
  "Free lesson": "मोफत धडा",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} ॲप तयार केले. त्याचे ग्रंथ मूलभूत मोडमध्ये इंग्रजीत आहेत; इतर भाषा जोडण्यासाठी AI चालू असलेल्या Files, नंतर भाषा वापरा. तुम्ही चॅटमध्ये शीर्षक, रंग, हलका किंवा गडद बदलू शकता किंवा Files मध्ये कोड संपादित करू शकता.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI ने पाठवलेले बदल लागू करता आले नाहीत, त्यामुळे काहीही जतन केले नाही. तुमचा प्रोजेक्ट जसा होता तसाच आहे.",
- "Files it tried to write: ": "लिहिण्याचा प्रयत्न केलेल्या फाईल्स: "
+ "Files it tried to write: ": "लिहिण्याचा प्रयत्न केलेल्या फाईल्स: ",
+ "Photos": "फोटो",
+ "Links": "लिंक्स",
+ "Hero": "हिरो",
+ "Features": "वैशिष्ट्ये",
+ "About": "बद्दल",
+ "Steps": "पायऱ्या",
+ "Numbers": "संख्या",
+ "Pricing": "किंमत",
+ "Testimonials": "प्रशंसापत्र",
+ "FAQ": "वारंवार विचारले जाणारे प्रश्न",
+ "Call to action": "कॉल टू ॲक्शन",
+ "Contact": "संपर्क",
+ "Finishing the sign-in…": "साइन इन पूर्ण करत आहे...",
+ "You are signed in": "तुम्ही साइन इन आहात",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "या पृष्ठावर कोणतेही साइन-इन प्रगतीपथावर नाही. फोर्जमधील खाते बटणापासून ते सुरू करा.",
+ "Back to Forge": "फोर्ज कडे परत जा"
 }

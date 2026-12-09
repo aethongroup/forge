@@ -9,3 +9,5 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+/auth
+  Cache-Control: no-cache

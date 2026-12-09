@@ -350,5 +350,21 @@
  "Free lesson": "Lekce zdarma",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Vytvořil aplikaci {s}. Jeho texty jsou v základním režimu v angličtině; použijte Soubory a poté Jazyky se zapnutou AI a přidejte další jazyky. V Chatu můžete změnit název, barvu, světlou nebo tmavou barvu nebo upravit kód v Souborech.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Nepodařilo se použít to, co AI poslala, takže se nic neuložilo. Váš projekt je přesně tak, jak byl.",
- "Files it tried to write: ": "Soubory, které se pokusila zapsat: "
+ "Files it tried to write: ": "Soubory, které se pokusila zapsat: ",
+ "Photos": "Fotografie",
+ "Links": "Odkazy",
+ "Hero": "Hrdina",
+ "Features": "Funkce",
+ "About": "O nás",
+ "Steps": "Kroky",
+ "Numbers": "Čísla",
+ "Pricing": "Ceny",
+ "Testimonials": "Ohlasy",
+ "FAQ": "FAQ",
+ "Call to action": "Výzva k akci",
+ "Contact": "Kontakt",
+ "Finishing the sign-in…": "Dokončování přihlašování…",
+ "You are signed in": "Jste přihlášeni",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Na této stránce neprobíhá žádné přihlašování. Spusťte jej z tlačítka účtu ve Forge.",
+ "Back to Forge": "Zpět do Forge"
 }

@@ -350,5 +350,21 @@
  "Free lesson": "Үнэгүй сургалт",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} програмыг үүсгэсэн. Түүний бичвэрүүд үндсэн горимд англи хэл дээр байна; Бусад хэл нэмэхийн тулд AI асаалттай Files, дараа нь Languages-ийг ашиглана уу. Та Chat-н гарчиг, өнгө, цайвар эсвэл бараан зэргийг өөрчлөх, файлууд дотроос кодыг засах боломжтой.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Хиймэл интеллектээс илгээснийг ашиглаж чадаагүй тул юу ч хадгалагдаагүй. Таны төсөл яг хэвээрээ байна.",
- "Files it tried to write: ": "Бичихийг оролдсон файлууд: "
+ "Files it tried to write: ": "Бичихийг оролдсон файлууд: ",
+ "Photos": "Зураг",
+ "Links": "Холбоосууд",
+ "Hero": "Баатар",
+ "Features": "Онцлогууд",
+ "About": "Тухай",
+ "Steps": "Алхамууд",
+ "Numbers": "Тоо",
+ "Pricing": "Үнэ",
+ "Testimonials": "Гэрчилгээ",
+ "FAQ": "Түгээмэл асуултууд",
+ "Call to action": "Үйлдэлд уриалах",
+ "Contact": "Холбоо барих",
+ "Finishing the sign-in…": "Нэвтрэлтийг дуусгаж байна...",
+ "You are signed in": "Та нэвтэрсэн байна",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Энэ хуудсанд нэвтэрч хийгээгүй байна. Үүнийг Forge дахь дансны товчлуураас эхлүүлнэ үү.",
+ "Back to Forge": "Forge руу буцах"
 }

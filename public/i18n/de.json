@@ -353,5 +353,21 @@
  "Free lesson": "Kostenlose Lektion",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Erstellt die {s}-App. Die Texte sind im Grundmodus auf Englisch; Verwenden Sie „Dateien“ und dann „Sprachen“ bei aktivierter KI, um weitere Sprachen hinzuzufügen. Sie können den Titel, die Farbe, hell oder dunkel im Chat ändern oder den Code in Dateien bearbeiten.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Die Änderungen der KI konnten nicht angewendet werden, daher wurde nichts gespeichert. Dein Projekt bleibt unverändert.",
- "Files it tried to write: ": "Dateien, die geschrieben werden sollten: "
+ "Files it tried to write: ": "Dateien, die geschrieben werden sollten: ",
+ "Photos": "Fotos",
+ "Links": "Links",
+ "Hero": "Held",
+ "Features": "Funktionen",
+ "About": "Über",
+ "Steps": "Schritte",
+ "Numbers": "Zahlen",
+ "Pricing": "Preise",
+ "Testimonials": "Erfahrungsberichte",
+ "FAQ": "FAQ",
+ "Call to action": "Call-to-Action",
+ "Contact": "Kontakt",
+ "Finishing the sign-in…": "Die Anmeldung wird abgeschlossen…",
+ "You are signed in": "Sie sind angemeldet",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Auf dieser Seite wird keine Anmeldung durchgeführt. Starten Sie es über die Kontoschaltfläche in Forge.",
+ "Back to Forge": "Zurück zur Schmiede"
 }

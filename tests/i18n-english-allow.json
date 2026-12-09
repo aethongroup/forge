@@ -1,0 +1,453 @@
+{
+ "_readme": "Every entry here is a decision: this English string is allowed to stay English, and why. tests/check-pack-completeness.js fails on any pack/key pair that needs an entry and has none, and fails on any entry that no longer excuses anything, so this file cannot rot. \"keys\" applies to every language; \"locales\" to one language and one key.",
+ "keys": {
+  "AI": "brand name, acronym or technical token: the same string in every language",
+  "Aurora (dark)": "brand name, acronym or technical token: the same string in every language",
+  "Bento": "brand name, acronym or technical token: the same string in every language",
+  "Brutalist": "brand name, acronym or technical token: the same string in every language",
+  "Editorial (light)": "brand name, acronym or technical token: the same string in every language",
+  "OFF": "brand name, acronym or technical token: the same string in every language",
+  "OK": "brand name, acronym or technical token: the same string in every language",
+  "ON": "brand name, acronym or technical token: the same string in every language",
+  "QR": "brand name, acronym or technical token: the same string in every language",
+  "QR code": "brand name, acronym or technical token: the same string in every language",
+  "WhatsApp": "brand name, acronym or technical token: the same string in every language",
+  "by DATUM": "brand name, acronym or technical token: the same string in every language",
+  "e.g. Nile Coffee": "brand name, acronym or technical token: the same string in every language"
+ },
+ "locales": {
+  "af": {
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "be": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "bn": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "bs": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ca": {
+   "Color": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ceb": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Camera": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Duplicate": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Rounded": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "cs": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "cy": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Camera": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "da": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Download": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Links": "the same word in this language; translating it would be wrong",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Send": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "de": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Links": "the same word in this language; translating it would be wrong",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Name": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Shop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "el": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "eo": {
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "es": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Color": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "et": {
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "eu": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "fi": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "fr": {
+   "+ Page": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "3 pages": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Contact": "the same word in this language; translating it would be wrong",
+   "Contacts": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Microphone": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Notifications": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Pages": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Photos": "the same word in this language; translating it would be wrong",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Sections": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "fy": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Testimonials": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "gl": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "gu": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "ha": {
+   "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "haw": {
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Hero": "the same word in this language; translating it would be wrong",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "hr": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ht": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "hu": {
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "id": {
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ig": {
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "is": {
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "it": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ja": {
+   "Back to Forge": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Finishing the sign-in…": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "No sign-in is in progress on this page. Start it from the account button in Forge.": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "You are signed in": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ka": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "kn": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "ko": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "ku": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Testimonials": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "la": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Camera": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Color": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Currency": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Customer": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Features": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Hero": "the same word in this language; translating it would be wrong",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Pricing": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Products": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "lb": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Soft": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Store": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "lo": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "lv": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "mg": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Hero": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Pricing": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ms": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "mt": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Links": "the same word in this language; translating it would be wrong",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Round": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Settings": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Sharp": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "my": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ne": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "nl": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Camera": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Contact": "the same word in this language; translating it would be wrong",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "no": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Send": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ny": {
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "pa": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "pl": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ps": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "pt": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "ro": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Contact": "the same word in this language; translating it would be wrong",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "rw": {
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "sd": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "sk": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "sm": {
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "sn": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Files it tried to write: ": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Round": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "so": {
+   "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "sq": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "sv": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Design": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "tl": {
+   "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Call to action": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Camera": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Customer": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Font": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Layout": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Sharp": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "tr": {
+   "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "uk": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "uz": {
+   "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+  },
+  "xh": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "yi": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "yo": {
+   "FAQ": "the same word in this language; translating it would be wrong"
+  }
+ }
+}

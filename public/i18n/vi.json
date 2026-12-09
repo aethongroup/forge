@@ -350,5 +350,21 @@
  "Free lesson": "Bài học miễn phí",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Đã tạo ứng dụng {s}. Văn bản của nó bằng tiếng Anh ở chế độ cơ bản; sử dụng Tệp, sau đó sử dụng Ngôn ngữ, khi bật AI, để thêm các ngôn ngữ khác. Bạn có thể thay đổi tiêu đề, màu sắc, sáng hoặc tối trong Trò chuyện hoặc chỉnh sửa mã trong Tệp.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Không thể áp dụng thay đổi từ AI, vì vậy không có gì được lưu. Dự án của bạn vẫn giữ nguyên.",
- "Files it tried to write: ": "Các tệp đã cố ghi: "
+ "Files it tried to write: ": "Các tệp đã cố ghi: ",
+ "Photos": "Hình ảnh",
+ "Links": "Liên kết",
+ "Hero": "Anh hùng",
+ "Features": "Tính năng",
+ "About": "Giới thiệu",
+ "Steps": "Các bước",
+ "Numbers": "Con số",
+ "Pricing": "Định giá",
+ "Testimonials": "Lời chứng thực",
+ "FAQ": "Câu hỏi thường gặp",
+ "Call to action": "Kêu gọi hành động",
+ "Contact": "Liên hệ",
+ "Finishing the sign-in…": "Đang hoàn tất quá trình đăng nhập…",
+ "You are signed in": "Bạn đã đăng nhập",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Không có đăng nhập nào đang diễn ra trên trang này. Bắt đầu nó từ nút tài khoản trong Forge.",
+ "Back to Forge": "Quay lại lò rèn"
 }

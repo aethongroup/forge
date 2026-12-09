@@ -350,5 +350,21 @@
  "Free lesson": "Tasuta tund",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Lõi rakenduse {s}. Selle tekstid on põhirežiimis inglise keeles; kasutage muude keelte lisamiseks menüüd Failid ja seejärel Keeled, kui tehisintellekt on sisse lülitatud. Saate muuta pealkirja, värvi, heledat või tumedat rakenduses Vestlus või muuta koodi jaotises Failid.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AI saadetut ei saanud rakendada, seega midagi ei salvestatud. Sinu projekt on täpselt selline, nagu see oli.",
- "Files it tried to write: ": "Failid, mida üritati kirjutada: "
+ "Files it tried to write: ": "Failid, mida üritati kirjutada: ",
+ "Photos": "Fotod",
+ "Links": "Lingid",
+ "Hero": "Kangelane",
+ "Features": "Omadused",
+ "About": "Teave",
+ "Steps": "Sammud",
+ "Numbers": "Numbrid",
+ "Pricing": "Hinnakujundus",
+ "Testimonials": "Iseloomustused",
+ "FAQ": "KKK",
+ "Call to action": "Kutse tegevusele",
+ "Contact": "Võtke ühendust",
+ "Finishing the sign-in…": "Sisselogimise lõpetamine…",
+ "You are signed in": "Olete sisse logitud",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Sellel lehel sisselogimine pole pooleli. Käivitage see Forge'i konto nupust.",
+ "Back to Forge": "Tagasi Forge'i"
 }

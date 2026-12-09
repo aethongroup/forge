@@ -1875,37 +1875,25 @@ window.forgeStyle=function(v){try{v?localStorage.setItem("forge-style",v):localS
 /* the disclosure lives in the AI card above; this used to append a second copy of the same
    paragraph below it, so Settings printed it twice */})();
 
-/* optional DATUM account (no gating): shared DATUM auth modal, lazy-loaded, token kept in this browser only */
-(function(){var AU="https://datumhq.pages.dev",APIH="https://datumhq.pages.dev",SRC=APIH+"/auth-modal.v1.js",top=document.querySelector("#cxtop > span"),b=document.createElement("button");b.className="chip";b.id="cxacct";b.style.cssText="max-width:120px;overflow:hidden;text-overflow:ellipsis";top.insertBefore(b,top.firstChild);
+/* optional DATUM account (no gating): DATUM OAuth v1 (PKCE, no secret) through this site's /auth page.
+   The page at /auth is the registered redirect URI for this origin and it owns the code exchange;
+   the token lands in localStorage["aethon_token"], which is the key this app already reads. Nothing
+   is written twice: https://datumhq.pages.dev/datum-oauth.v1.js holds the one copy of the exchange. */
+(function(){var SRC="https://datumhq.pages.dev/datum-oauth.v1.js",top=document.querySelector("#cxtop > span"),b=document.createElement("button");b.className="chip";b.id="cxacct";b.style.cssText="max-width:120px;overflow:hidden;text-overflow:ellipsis";top.insertBefore(b,top.firstChild);
 var em=null,ready=null;
-function tok(){try{return localStorage.getItem("aethon_token")||localStorage.getItem("forge-auth")}catch(e){return null}}
-function draw(){b.innerHTML=ICON.person+"<span id='cxacctl'></span>";document.getElementById("cxacctl").textContent=em?em.split("@")[0]:T2("Sign in","دخول");b.title=em?em+" ("+T2("tap to sign out","دوس للخروج")+")":T2("Optional DATUM account","حساب DATUM (اختياري)")}
-/* datumhq.pages.dev answers /api/auth/* with a 301 to datumhq, and a 301 turns the exchange POST
-   into a GET and kills a CORS preflight outright. The shared modal hardcodes its API base to
-   aethongroup, so its /api/auth/* calls are rewritten to the host that actually answers. The
-   sign-in page itself stays on aethongroup where the account UI lives. No credentials are added:
-   datumhq sends ACAO *, which a credentialed request may not use, and the modal uses Bearer tokens. */
-(function(){try{var of=window.fetch;window.fetch=function(u,o){try{var s=typeof u==="string"?u:((u&&u.url)||"");
- if(s.indexOf(AU+"/api/auth/")===0)return of(APIH+s.slice(AU.length),o)}catch(e){}return of(u,o)}}catch(e){}})();
-/* The modal also navigates to its own page with location.href = API + "/?return=...", and API is
-   aethongroup inside its closure. That page is 301'd to datumhq, and its own relative POSTs become
-   GETs there, so no code is ever issued and sign-in cannot complete. The same page bytes on datumhq
-   are same-origin with the API, so the submit and any provider link are sent to datumhq instead. */
-document.addEventListener("submit",function(e){try{var f=e.target;if(!f||!f.closest||!f.closest(".aam"))return;
- e.preventDefault();e.stopImmediatePropagation();location.href=APIH+"/?return="+encodeURIComponent(location.origin+"/")}catch(x){}},true);
-document.addEventListener("click",function(e){try{var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a)return;
- var h=a.getAttribute("href")||"";if(h.indexOf(AU+"/")===0){e.preventDefault();location.href=APIH+h.slice(AU.length)}}catch(x){}},true);
-function load(){if(ready)return ready;ready=new Promise(function(res,rej){var s=document.createElement("script");s.src=SRC;s.async=true;s.onload=function(){window.AethonAuth?res(window.AethonAuth):rej()};s.onerror=function(){ready=null;rej()};document.head.appendChild(s)});return ready}
-function acLang(){var l=(document.documentElement.lang||"").toLowerCase().replace(/_/g,"-").split("-")[0];if(/^[a-z]{2,3}$/.test(l))return l;var s=(window.S&&S.lang)||"";return s||"en"}
-function acTell(){try{window.postMessage({type:"datum:lang",lang:acLang()},"*")}catch(e){}}
-function init(){return load().then(function(A){return A.init({returnUri:location.origin+"/",lang:acLang(),onAuth:function(u){if(u&&u.email){em=u.email;try{localStorage.setItem("forge-auth-email",u.email)}catch(e){}}else{em=null;try{localStorage.removeItem("forge-auth-email")}catch(e){}}draw()}})})}
-var ls=document.createElement("style");ls.textContent="[data-th=light] .aam{--fg:#12151d;--mut:#5b6477;--bd:#dfe3ee;--card:#f3f5fb;--shadow:0 24px 60px -24px rgba(16,24,60,.3)}[data-th=light] .aam .ambk{background:rgba(238,241,250,.72)}[data-th=light] .aam .amd{background:#fff}";document.head.appendChild(ls);
-b.onclick=function(){if(em){if(!confirm(T2("Sign out of your DATUM account on this device?","تخرج من حساب DATUM على الجهاز ده؟")))return;try{localStorage.removeItem("forge-auth");localStorage.removeItem("forge-auth-email")}catch(e){}em=null;draw();try{window.AethonAuth&&window.AethonAuth.signOut()}catch(e){}chatSay("a",T2("Signed out.","خرجت من الحساب."));return}
-acTell();init().then(function(){acTell();window.AethonAuth.open()}).catch(function(){chatSay("a",T2("Could not open DATUM sign-in (network). Try again.","مش قادر أفتح دخول DATUM (الشبكة). جرب تاني."))})};
-var lo=labels;labels=function(){lo();draw();acTell()};
+function tok(){try{return localStorage.getItem("aethon_token")}catch(e){return null}}
+function draw(){b.innerHTML=ICON.person+"<span id='cxacctl'></span>";document.getElementById('cxacctl').textContent=em?em.split("@")[0]:T2("Sign in","دخول");b.title=em?em+" ("+T2("tap to sign out","دوس للخروج")+")":T2("Optional DATUM account","حساب DATUM (اختياري)")}
+function setEm(v){em=v||null;try{if(em)localStorage.setItem("forge-auth-email",em);else localStorage.removeItem("forge-auth-email")}catch(e){}draw()}
+function load(){if(ready)return ready;ready=new Promise(function(res,rej){var s=document.createElement("script");s.src=SRC;s.async=true;s.onload=function(){window.DATUM_OAUTH?res(window.DATUM_OAUTH):rej()};s.onerror=function(){ready=null;rej()};document.head.appendChild(s)});return ready}
+/* start: DATUM_OAUTH builds the authorize URL with this origin's registered client id and exact
+   redirect_uri. It resolves false when this origin has no client row, and the browser stays put. */
+b.onclick=function(){if(em){if(!confirm(T2("Sign out of your DATUM account on this device?","تخرج من حساب DATUM على الجهاز ده؟")))return;try{window.DATUM_OAUTH&&window.DATUM_OAUTH.signOut()}catch(e){}setEm(null);chatSay("a",T2("Signed out.","خرجت من الحساب."));return}
+load().then(function(O){return O.start("/")}).then(function(ok){if(!ok)chatSay("a",T2("Could not start DATUM sign-in on this address. Try again.","مش قادر أبدأ دخول DATUM على العنوان ده. جرب تاني."))},function(){chatSay("a",T2("Could not start DATUM sign-in on this address. Try again.","مش قادر أبدأ دخول DATUM على العنوان ده. جرب تاني."))})};
+var lo=labels;labels=function(){lo();draw()};
 try{em=localStorage.getItem("forge-auth-email")}catch(e){}draw();
-var hasCode=/[?&]code=/.test(location.search);
-if(hasCode||tok()){init().then(function(){if(hasCode)chatSay("a",em?T2("Signed in as "+em+".","تم الدخول: "+em+"."):T2("Sign-in did not complete. Try again.","الدخول ماكملش. جرب تاني."))}).catch(function(){if(hasCode)chatSay("a",T2("Sign-in did not complete. Try again.","الدخول ماكملش. جرب تاني."))})}
+/* a stored token is checked once on load: only the provider saying 401/403 clears it, a network
+   failure leaves it alone (check() reports checked:false rather than signing anyone out) */
+if(tok()){load().then(function(O){return O.check()}).then(function(r){if(!r)return;if(r.signedIn&&r.email)setEm(r.email);else if(r.signedIn===false&&r.checked)setEm(null)}).catch(function(){})}
 })();
 
 /* basic mode must not silently build a different thing: offer AI (with consent) for anything beyond a plain, known app */

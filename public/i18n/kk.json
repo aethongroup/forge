@@ -350,5 +350,21 @@
  "Free lesson": "Тегін сабақ",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} қолданбасын жасады. Оның мәтіндері негізгі режимде ағылшын тілінде; Басқа тілдерді қосу үшін AI қосулы «Файлдарды», содан кейін Тілдерді пайдаланыңыз. Chat қолданбасында тақырыпты, түсін, ашық немесе күңгірт өзгертуге немесе файлдардағы кодты өңдеуге болады.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "ЖИ жіберген өзгерістерді қолдану мүмкін болмады, сондықтан ештеңе сақталмады. Жобаңыз бұрынғы қалпында қалды.",
- "Files it tried to write: ": "Жазуға әрекет жасалған файлдар: "
+ "Files it tried to write: ": "Жазуға әрекет жасалған файлдар: ",
+ "Photos": "Фотосуреттер",
+ "Links": "Сілтемелер",
+ "Hero": "Батыр",
+ "Features": "Мүмкіндіктер",
+ "About": "Туралы",
+ "Steps": "Қадамдар",
+ "Numbers": "Сандар",
+ "Pricing": "Бағалар",
+ "Testimonials": "Пікірлер",
+ "FAQ": "Жиі қойылатын сұрақтар",
+ "Call to action": "Әрекетке шақыру",
+ "Contact": "Байланыс",
+ "Finishing the sign-in…": "Кіру аяқталуда…",
+ "You are signed in": "Сіз жүйеге кірдіңіз",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Бұл бетте жүйеге кіру орындалмаған. Оны Forge жүйесіндегі тіркелгі түймесінен бастаңыз.",
+ "Back to Forge": "Фордж дегенге қайта келу"
 }

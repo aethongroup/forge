@@ -350,5 +350,21 @@
  "Free lesson": "Безкоштовний урок",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Створено додаток {s}. Його тексти англійською мовою в базовому режимі; використовуйте «Файли», потім «Мови» з увімкненим ШІ, щоб додати інші мови. Ви можете змінити заголовок, колір, світлий або темний у Chat або відредагувати код у Files.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Не вдалося застосувати зміни від ШІ, тому нічого не збережено. Ваш проєкт залишився без змін.",
- "Files it tried to write: ": "Файли, які він намагався записати: "
+ "Files it tried to write: ": "Файли, які він намагався записати: ",
+ "Photos": "Фотографії",
+ "Links": "Посилання",
+ "Hero": "Герой",
+ "Features": "Особливості",
+ "About": "Про нас",
+ "Steps": "Кроки",
+ "Numbers": "Цифри",
+ "Pricing": "Ціни",
+ "Testimonials": "Відгуки",
+ "FAQ": "FAQ",
+ "Call to action": "Заклик до дії",
+ "Contact": "Контакт",
+ "Finishing the sign-in…": "Завершення входу…",
+ "You are signed in": "Ви ввійшли",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "На цій сторінці не виконується вхід. Запустіть його з кнопки облікового запису в Forge.",
+ "Back to Forge": "Назад до Forge"
 }

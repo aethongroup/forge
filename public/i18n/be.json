@@ -350,5 +350,21 @@
  "Free lesson": "Бясплатны ўрок",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Створана праграма {s}. Яго тэксты на англійскай мове ў базавым рэжыме; выкарыстоўвайце Файлы, затым Мовы, з уключаным штучным інтэлектам, каб дадаць іншыя мовы. Вы можаце змяніць загаловак, колер, светлы або цёмны ў Chat або адрэдагаваць код у Files.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Не ўдалося прымяніць тое, што даслаў ШІ, таму нічога не захавана. Ваш праект застаўся такім, якім і быў.",
- "Files it tried to write: ": "Файлы, якія ён спрабаваў запісаць: "
+ "Files it tried to write: ": "Файлы, якія ён спрабаваў запісаць: ",
+ "Photos": "Фотаздымкі",
+ "Links": "Спасылкі",
+ "Hero": "Герой",
+ "Features": "Характарыстыкі",
+ "About": "Аб",
+ "Steps": "Крокі",
+ "Numbers": "Лічбы",
+ "Pricing": "Цэны",
+ "Testimonials": "Водгукі",
+ "FAQ": "FAQ",
+ "Call to action": "Заклік да дзеяння",
+ "Contact": "Кантакт",
+ "Finishing the sign-in…": "Завяршэнне ўваходу…",
+ "You are signed in": "Вы ўвайшлі ў сістэму",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Уваход на гэтай старонцы не выконваецца. Запусціце яго з кнопкі ўліковага запісу ў Forge.",
+ "Back to Forge": "Вярнуцца да Forge"
 }

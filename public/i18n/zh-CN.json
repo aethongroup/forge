@@ -353,5 +353,21 @@
  "Free lesson": "免费课时",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "创建了 {s} 应用。其文本在基本模式下为英文；使用“文件”，然后使用“语言”，并启用人工智能来添加其他语言。您可以在聊天中更改标题、颜色、浅色或深色，或在文件中编辑代码。",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "无法应用 AI 发送的内容，因此未保存任何更改。您的项目保持原样。",
- "Files it tried to write: ": "尝试写入的文件： "
+ "Files it tried to write: ": "尝试写入的文件： ",
+ "Photos": "照片",
+ "Links": "链接",
+ "Hero": "英雄",
+ "Features": "特点",
+ "About": "关于",
+ "Steps": "步骤",
+ "Numbers": "数字",
+ "Pricing": "定价",
+ "Testimonials": "推荐",
+ "FAQ": "常问问题",
+ "Call to action": "号召性用语",
+ "Contact": "联系方式",
+ "Finishing the sign-in…": "完成登录...",
+ "You are signed in": "您已登录",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "此页面上没有进行任何登录。从 Forge 中的帐户按钮启动它。",
+ "Back to Forge": "回到锻造"
 }

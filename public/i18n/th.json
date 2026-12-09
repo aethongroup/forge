@@ -350,5 +350,21 @@
  "Free lesson": "บทเรียนฟรี",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "สร้างแอป {s} ข้อความเป็นภาษาอังกฤษในโหมดพื้นฐาน ใช้ไฟล์ จากนั้นใช้ภาษา โดยเปิด AI เพื่อเพิ่มภาษาอื่นๆ คุณสามารถเปลี่ยนชื่อ สี สว่างหรือมืดได้ใน Chat หรือแก้ไขโค้ดใน Files",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "ไม่สามารถใช้สิ่งที่ AI ส่งมาได้ จึงไม่มีการบันทึกใดๆ โปรเจกต์ของคุณยังคงเดิมทุกประการ",
- "Files it tried to write: ": "ไฟล์ที่พยายามเขียน: "
+ "Files it tried to write: ": "ไฟล์ที่พยายามเขียน: ",
+ "Photos": "ภาพถ่าย",
+ "Links": "ลิงค์",
+ "Hero": "ฮีโร่",
+ "Features": "คุณสมบัติ",
+ "About": "เกี่ยวกับ",
+ "Steps": "ขั้นตอน",
+ "Numbers": "ตัวเลข",
+ "Pricing": "ราคา",
+ "Testimonials": "คำรับรอง",
+ "FAQ": "คำถามที่พบบ่อย",
+ "Call to action": "คำกระตุ้นการตัดสินใจ",
+ "Contact": "ติดต่อ",
+ "Finishing the sign-in…": "สิ้นสุดการลงชื่อเข้าใช้...",
+ "You are signed in": "คุณลงชื่อเข้าใช้แล้ว",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "ไม่มีการลงชื่อเข้าใช้ในหน้านี้ เริ่มจากปุ่มบัญชีใน Forge",
+ "Back to Forge": "กลับไปที่ฟอร์จ"
 }

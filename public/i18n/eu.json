@@ -350,5 +350,21 @@
  "Free lesson": "Doako ikasgaia",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} aplikazioa sortu du. Bere testuak ingelesez daude oinarrizko moduan; Erabili Fitxategiak, gero Hizkuntzak, AI aktibatuta, beste hizkuntza batzuk gehitzeko. Izenburua, kolorea, argia edo iluna alda ditzakezu Chat-en, edo kodea Fitxategietan edita dezakezu.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ezin izan da AIak bidalitakoa aplikatu, beraz ez da ezer gorde. Zure proiektua lehen bezala dago.",
- "Files it tried to write: ": "Idazten saiatu den fitxategiak: "
+ "Files it tried to write: ": "Idazten saiatu den fitxategiak: ",
+ "Photos": "Argazkiak",
+ "Links": "Estekak",
+ "Hero": "Heroia",
+ "Features": "Ezaugarriak",
+ "About": "Buruz",
+ "Steps": "Urratsak",
+ "Numbers": "Zenbakiak",
+ "Pricing": "Prezioak",
+ "Testimonials": "Testigantza",
+ "FAQ": "Ohiko galderak",
+ "Call to action": "Ekintzarako deia",
+ "Contact": "Kontaktua",
+ "Finishing the sign-in…": "Saioa hasten amaitzen…",
+ "You are signed in": "Saioa hasi duzu",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Ez dago saio-hasierarik orri honetan. Hasi Forge-ko kontu-botoitik.",
+ "Back to Forge": "Itzuli Forgera"
 }

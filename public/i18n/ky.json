@@ -350,5 +350,21 @@
  "Free lesson": "Акысыз сабак",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} колдонмосун түздү. Анын тексттери негизги режимде англис тилинде; Башка тилдерди кошуу үчүн AI күйгүзүлгөн Files, андан кийин Languages колдонуңуз. Chat'та аталышты, түстү, ачык же караңгылыкты өзгөртө аласыз же кодду Файлдардан өзгөртө аласыз.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "ИИ жөнөткөн нерсени колдоно албадым, ошондуктан эч нерсе сакталган жок. Долбооруңуз мурдагыдай эле калды.",
- "Files it tried to write: ": "Жазууга аракет кылган файлдар: "
+ "Files it tried to write: ": "Жазууга аракет кылган файлдар: ",
+ "Photos": "Сүрөттөр",
+ "Links": "Шилтемелер",
+ "Hero": "Баатыр",
+ "Features": "Өзгөчөлүктөрү",
+ "About": "Жөнүндө",
+ "Steps": "Кадамдар",
+ "Numbers": "Сандар",
+ "Pricing": "Баалар",
+ "Testimonials": "Күбөлөр",
+ "FAQ": "Көп берилүүчү суроолор",
+ "Call to action": "Аракетке чакыруу",
+ "Contact": "Байланыш",
+ "Finishing the sign-in…": "Кирүү бүтүүдө…",
+ "You are signed in": "Сиз кирдиңиз",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Бул бетте эч кандай кирүү жүрүп жатат. Аны Forgeдеги эсеп баскычынан баштаңыз.",
+ "Back to Forge": "Forge'ге кайтуу"
 }

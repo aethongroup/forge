@@ -350,5 +350,21 @@
  "Free lesson": "Бесплатна лекција",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Создадена е апликацијата {s}. Неговите текстови се на англиски јазик во основен режим; користете Датотеки, потоа Јазици, со вклучена вештачка интелигенција, за да додадете други јазици. Можете да го промените насловот, бојата, светло или темно во Chat или да го уредувате кодот во Files.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Не можев да го применам тоа што го испрати ВИ, па ништо не е зачувано. Вашиот проект е ист како што беше.",
- "Files it tried to write: ": "Датотеки кои се обиде да ги запише: "
+ "Files it tried to write: ": "Датотеки кои се обиде да ги запише: ",
+ "Photos": "Фотографии",
+ "Links": "Врски",
+ "Hero": "Херој",
+ "Features": "Карактеристики",
+ "About": "За",
+ "Steps": "Чекори",
+ "Numbers": "Броеви",
+ "Pricing": "Цени",
+ "Testimonials": "Сведоштва",
+ "FAQ": "Најчесто поставувани прашања",
+ "Call to action": "Повик за акција",
+ "Contact": "Контакт",
+ "Finishing the sign-in…": "Се завршува најавувањето…",
+ "You are signed in": "Најавени сте",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Не е во тек најавување на оваа страница. Започнете го од копчето за сметка во Forge.",
+ "Back to Forge": "Назад на Форџ"
 }

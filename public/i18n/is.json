@@ -350,5 +350,21 @@
  "Free lesson": "Ókeypis kennslustund",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "Bjó til {s} appið. Textar þess eru á ensku í grunnham; notaðu Files, síðan Languages, með AI á, til að bæta við öðrum tungumálum. Þú getur breytt titli, lit, ljósu eða dökku í Chat, eða breytt kóðanum í Files.",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "Ég get ekki beitt því sem gervigreindin sendi, svo ekkert var vistað. Verkefnið þitt er nákvæmlega eins og það var.",
- "Files it tried to write: ": "Skrár sem reynt var að skrifa: "
+ "Files it tried to write: ": "Skrár sem reynt var að skrifa: ",
+ "Photos": "Myndir",
+ "Links": "Tenglar",
+ "Hero": "Hetja",
+ "Features": "Eiginleikar",
+ "About": "Um",
+ "Steps": "Skref",
+ "Numbers": "Tölur",
+ "Pricing": "Verðlagning",
+ "Testimonials": "Vitnisburður",
+ "FAQ": "Algengar spurningar",
+ "Call to action": "Ákall til aðgerða",
+ "Contact": "Hafðu samband",
+ "Finishing the sign-in…": "Klárar innskráningu...",
+ "You are signed in": "Þú ert skráður inn",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "Engin innskráning er í gangi á þessari síðu. Byrjaðu það með reikningshnappnum í Forge.",
+ "Back to Forge": "Aftur á: Forge"
 }

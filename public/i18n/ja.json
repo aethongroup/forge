@@ -353,5 +353,17 @@
  "Free lesson": "無料レッスン",
  "Created the {s} app. Its texts are in English in basic mode; use Files, then Languages, with AI on, to add other languages. You can change the title, color, light or dark in Chat, or edit the code in Files.": "{s} アプリを作成しました。基本モードではテキストは英語です。他の言語を追加するには、AI をオンにして [ファイル]、[言語] の順に使用します。チャットでタイトル、色、明暗を変更したり、ファイルでコードを編集したりできます。",
  "I could not apply what the AI sent, so nothing was saved. Your project is exactly as it was.": "AIからの提案を適用できなかったため、何も保存されませんでした。プロジェクトは以前のままです。",
- "Files it tried to write: ": "書き込みを試みたファイル: "
+ "Files it tried to write: ": "書き込みを試みたファイル: ",
+ "Photos": "写真",
+ "Links": "リンク",
+ "Hero": "ヒーロー",
+ "Features": "特徴",
+ "About": "概要",
+ "Steps": "ステップ",
+ "Numbers": "数字",
+ "Pricing": "価格設定",
+ "Testimonials": "お客様の声",
+ "FAQ": "よくある質問",
+ "Call to action": "行動喚起",
+ "Contact": "お問い合わせ"
 }
