@@ -10,6 +10,19 @@ FAILED=0
 SKIP_GATES=${SKIP_GATES:-0}
 STAMP_A=/tmp/forge/gate-a
 STAMP_B=/tmp/forge/gate-b
+# The half-A browser gates load the app from 127.0.0.1:8099. The workflow starts that server in its Ship step;
+# a fresh checkout does not have one, and the chain used to die at check-glass with ERR_CONNECTION_REFUSED. The
+# deployer brings its own stage and takes it down again, so nothing outside has to know to bring one up first.
+SRV_PID=""
+if ! curl -sf -o /dev/null "http://127.0.0.1:8099/" 2>/dev/null; then
+  ( cd public && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/forge-srv.log 2>&1 & echo $! > /tmp/forge-srv.pid )
+  sleep 2
+  SRV_PID=$(cat /tmp/forge-srv.pid 2>/dev/null || true)
+  curl -sf -o /dev/null "http://127.0.0.1:8099/" || { echo "SHIP BLOCKED: could not start the static server the gates need on 127.0.0.1:8099"; exit 1; }
+  echo "started the static server the gates need (pid ${SRV_PID:-unknown})"
+fi
+cleanup_srv(){ if [ -n "$SRV_PID" ]; then kill "$SRV_PID" 2>/dev/null || true; fi; }
+trap cleanup_srv EXIT
 STAMP_RED=/tmp/forge/gate-red
 # ALLOW_RED names gates that may be red for THIS ship without blocking it (space separated), for a known,
 # named, reported gap: the gate still runs and still prints GATE RED, and the stamp records what was allowed.
