@@ -27,6 +27,10 @@ if (argFile) {
   remote = readFileSync(argFile);
   how = 'file ' + argFile;
 } else {
+  // This token lives in two places: the vault copy the CI agent pushes with, and the repo secret
+  // FORGE_ORG_READ_TOKEN that supplies this env var. Renewing it in one place leaves the other silently
+  // dead, and the symptom here is NOT RUN, which everyone reads as "the gate is broken" rather than
+  // "the token expired". The user's PAT renews on 1 January: re-set the repo secret in the same sitting.
   const tok = process.env.GITHUB_TOKEN || '';
   if (!tok) {
     console.log('NOT RUN: no GITHUB_TOKEN, and the desktop repo is private, so the copy cannot be read');

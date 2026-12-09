@@ -54,8 +54,10 @@ jobs:
 
       - name: Ship
         env:
-          # the desktop-copy gate reads aethon-desktop to prove the two copies match; the default token
-          # cannot see another repo, so without a PAT with access to it the gate reports NOT RUN (78)
+          # The desktop-copy gate reads aethon-desktop to prove the two copies match. The default token
+          # cannot see another repo, so without a PAT with org read access the gate reports NOT RUN (78).
+          # That PAT also lives in the vault, and renewing it there leaves this secret silently dead:
+          # re-set FORGE_ORG_READ_TOKEN in the same sitting (the user's PAT renews on 1 January).
           GITHUB_TOKEN: ${{ secrets.FORGE_ORG_READ_TOKEN || secrets.GITHUB_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
