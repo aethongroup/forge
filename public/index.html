@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- the app translates itself, so the browser must not offer to translate it -->
-<meta name="build" content="forge-v143"><meta name="google" content="notranslate">
+<meta name="build" content="forge-v144"><meta name="google" content="notranslate">
 <!-- the first bytes carry the opening screen's own colour, so the very first paint is the splash
      background rather than the browser's white default. Nothing can be painted before this. -->
 <style id="bootbg">html,body{background:#121413;margin:0}</style>
@@ -33,7 +33,10 @@ var tlStored='';try{tlStored=localStorage.getItem('forge-tl')||''}catch(e){}
 var lg=canon(tlStored)||canon(u.lang)||detect()||'en';if(!has(lg))lg='en';window.__lang0=lg;
 /* Arabic used to be the one language with its strings inside this document, so nothing ever loaded its pack.
    The request starts here, in the head, before a single frame is painted; the boot waits for it. */
-if(lg==='ar'){try{window.__arP=fetch('i18n/ar.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){window.__arP=null}}
+/* One place loads the pack, merges it and announces it. The app renders [data-i] from t(), which reads
+   window.TLD, so a render that happens before this lands writes English and nothing used to re-run it: the
+   Arabic first paint was correct and the app then overwrote it with English. */
+if(lg==='ar'){try{window.__arP=fetch('i18n/ar.json').then(function(r){return r.ok?r.json():null}).then(function(p){if(p){window.TLD=Object.assign(window.TLD||{},p)}try{window.dispatchEvent(new Event('forge-pack'))}catch(e){}return p}).catch(function(){return null})}catch(e){window.__arP=null}}
 try{var changed=!has(u.lang);if(!tlStored)u.lang=lg;
  if(lg!=='en'&&lg!=='ar'){u.tl=lg;localStorage.setItem('forge-tl',lg)}else{u.tl='';localStorage.removeItem('forge-tl')}
  if(changed)localStorage.setItem('forge-ui',JSON.stringify(u))}catch(e){}
@@ -3815,4 +3818,12 @@ window.__forgeStore={open:draw,products:prods,orders:orders};
  if(typeof prev==="function")window.drawChat=function(){var r=prev.apply(this,arguments);try{build()}catch(e){}return r};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(build,260)});else setTimeout(build,260);
 })();</script>
+<script>/* The pack can land after the first render. When it does, render again, so what the reader sees is the
+   pack's Arabic and never the English the early render wrote. */
+(function(){function go(){try{if(typeof ui==='function')ui()}catch(e){}}
+ window.addEventListener('forge-pack',go);
+ /* the pack can land before this line is even parsed, so waiting for the event alone is a race: render once
+    when the fetch settles, and once more after load, whatever order they arrive in. */
+ if(window.__arP&&window.__arP.then){window.__arP.then(function(){go()},function(){})}
+ if(document.readyState==='complete'){go()}else{window.addEventListener('load',function(){go()})}})();</script>
 </body></html>
