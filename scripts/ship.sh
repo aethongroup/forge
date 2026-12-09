@@ -255,6 +255,11 @@ case "$HBODY" in
   *"\"build\":\"${NEW#forge-}\""*) echo "health: $HBODY ($HCODE)";;
   *) echo "HEALTH CHECK FAILED: build id in /api/health does not match $NEW ($HBODY)"; exit 1;;
 esac
+# The shared check for "a Pages deploy without its Functions bundle answers /api/* with the shell page".
+# It lives in aethon-desktop; a missing copy is a failed deploy check, never a skipped one.
+ASSERT_API=${ASSERT_API:-/tmp/desk/tools/release/assert-pages-api.sh}
+if [ ! -f "$ASSERT_API" ]; then echo "API SHAPE CHECK NOT RUN: $ASSERT_API is missing"; exit 78; fi
+bash "$ASSERT_API" https://aethonforge.pages.dev /api/health --expect-json || { echo "API SHAPE CHECK FAILED after deploy"; exit 1; }
 # the AI route must answer JSON from the deployed functions, not the SPA's HTML
 AIST=$(curl -s -w '\n%{http_code}' https://aethonforge.pages.dev/api/ai-status)
 AIBODY=$(echo "$AIST" | head -1); AICODE=$(echo "$AIST" | tail -1)
