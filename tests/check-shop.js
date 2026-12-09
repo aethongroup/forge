@@ -86,7 +86,16 @@ const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
     document.getElementById('fnm').value = 'Mona';
     document.getElementById('fph').value = '+20 100 000 0000';
     document.getElementById('fgo').click();
-    return { cards: cards.length, barText, chipText, totText, opened: window.__opened };
+    /* the order now asks the worker whether the store is still live before it sends, so the WhatsApp
+       window opens a moment after the click, not during it. Wait for it - a file:// page cannot reach
+       the worker, and the store must stay open in that case, which is what this also proves. */
+    return new Promise(res => {
+      let n = 0;
+      (function poll() {
+        if (window.__opened || n++ > 60) return res({ cards: cards.length, barText, chipText, totText, opened: window.__opened });
+        setTimeout(poll, 50);
+      })();
+    });
   });
   chk(fileRun.cards === 3, 'the exported file opens from a plain file path and renders its products (' + fileRun.cards + ')');
   chk(/\(2\)/.test(fileRun.chipText) && /90/.test(fileRun.chipText), 'the banner cart button carries the count and the total: ' + JSON.stringify(fileRun.chipText));
