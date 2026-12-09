@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- the app translates itself, so the browser must not offer to translate it -->
-<meta name="build" content="forge-v140"><meta name="google" content="notranslate">
+<meta name="build" content="forge-v141"><meta name="google" content="notranslate">
 <!-- the first bytes carry the opening screen's own colour, so the very first paint is the splash
      background rather than the browser's white default. Nothing can be painted before this. -->
 <style id="bootbg">html,body{background:#121413;margin:0}</style>
@@ -460,7 +460,7 @@ function aiConsentDialog(msg,target){
  r.appendChild(btn(T2("Cancel","إلغاء"),false,close));
  c.append(p,r);d.appendChild(c);document.body.appendChild(d)}
 var site=null,cur=0,hist=[],committed="",aiOK=false,lastHtml="";
-function t(k){var en=UI.en[k];var a=S.lang==="ar"?UI.ar[k]:null;var v=(a==null?en:a);return (window.TLD&&TLD[v])||v}
+function t(k){var en=UI.en[k];var a=S.lang==="ar"?UI.ar[k]:null;var v=(a==null?en:a);var d=window.TLD;if(d&&typeof d[en]==="string"&&d[en].trim())return d[en];return v}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function uid(){return Math.random().toString(36).slice(2,8)}
 function cap(p){p=p.trim();return p.charAt(0).toUpperCase()+p.slice(1)}
