@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- the app translates itself, so the browser must not offer to translate it -->
-<meta name="build" content="forge-v147"><meta name="google" content="notranslate">
+<meta name="build" content="forge-v147">
+<link rel="canonical" href="https://aethonforge.pages.dev/"><meta name="google" content="notranslate">
 <!-- the first bytes carry the opening screen's own colour, so the very first paint is the splash
      background rather than the browser's white default. Nothing can be painted before this. -->
 <style id="bootbg">html,body{background:#121413;margin:0}</style>
@@ -3494,6 +3495,8 @@ var JS=[
 " if(ph)lines.push(S.t.phone+': '+ph);",
 " if(nt)lines.push(S.t.note+': '+nt);",
 " var txt=lines.join('\\n');",
+" try{var pm=location.pathname.match(/\\/s\\/([0-9a-f]{10})\\//);if(pm){var oi=[];C.forEach(function(l){var p=byId(l.id);oi.push(l.q+' x '+(p?p.name:''))});",
+" fetch(location.origin+'/order',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({id:pm[1],customer:nm,items:oi.join(', '),total:total()})}).catch(function(){})}}catch(e){}",
 " if(digits){window.open('https://wa.me/'+digits+'?text='+encodeURIComponent(txt),'_blank','noopener')}",
 " else{var a=document.createElement('a');a.href='mailto:'+encodeURIComponent(S.mail||'')+'?subject='+encodeURIComponent(S.t.order+' - '+S.name)+'&body='+encodeURIComponent(txt);a.click()}",
 " close()}",
@@ -3672,6 +3675,9 @@ function tabBar(cur){
  TABS.forEach(function(p){
   var b=btn(p[1],function(){draw(p[0])});
   b.id="fvstt_"+p[0];
+  if(p[0]==="orders"){b.textContent="";var lb=document.createElement("span");lb.id="fvstt_orders_lb";lb.textContent=p[1];
+   var ct=document.createElement("span");ct.id="fvstt_orders_n";ct.style.cssText="margin-inline-start:6px;font-variant-numeric:tabular-nums";
+   b.appendChild(lb);b.appendChild(ct)}
   if(p[0]===cur){b.style.setProperty("background","#a3e635","important");b.style.setProperty("color","#121413","important");b.style.setProperty("border-color","#a3e635","important");b.style.fontWeight="800";}else{b.style.setProperty("background","transparent","important");b.style.setProperty("color","#a3e635","important");b.style.setProperty("border-color","rgba(163,230,53,.5)","important");b.style.fontWeight="600";}
   tb.appendChild(b);
  });
@@ -3686,6 +3692,7 @@ function draw(which){
  else if(which==="settings")drawSettings(b);
  else if(which==="course")drawCourse(b);
  else drawOrders(b);
+ orderBadge();
 }
 function drawProducts(b){
  var P=prods();
@@ -3805,7 +3812,46 @@ function drawCourse(b){
  });
  ab.id="fvstf_addlesson";b.appendChild(ab);
 }
+/* The publish key and server address live in the same localStorage the publish flow writes, and this
+   panel block cannot reach the builder's own helpers, so it reads them itself. */
+function pubBase(){try{return (localStorage.getItem("forge-pub-url")||"").trim().replace(/\/+$/,"")}catch(e){return ""}}
+function pubKey(id){try{return (JSON.parse(localStorage.getItem("forge-pub-keys")||"{}")||{})[id]||""}catch(e){return ""}}
+/* How many orders are waiting, asked once when the panel opens so the tab itself carries the number.
+   A count that only appears after you open the list is a count you have to remember to look for. */
+function orderBadge(){
+ var b=document.getElementById("fvstt_orders");if(!b)return;
+ var id=site&&site.pubId,key=id&&pubKey(id),bs=pubBase();
+ if(!id||!key||!bs)return;
+ fetch(bs+"/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,key:key})})
+ .then(function(r){return r.json()}).then(function(j){
+  if(!j.ok)return;var n=document.getElementById("fvstt_orders_n");if(!n)return;
+  n.textContent=(j.new||0)?("\u00b7 "+j.new):"";
+ }).catch(function(){});
+}
+function drawLiveOrders(b){
+ var id=site&&site.pubId,key=id&&pubKey(id),bs=pubBase();
+ if(!id||!key||!bs)return;
+ fetch(bs+"/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,key:key})})
+ .then(function(r){return r.json()}).then(function(j){
+  if(!j.ok||!j.orders||!j.orders.length)return;
+  var box=el("div","");box.id="fvstlive";
+  box.appendChild(el("b","font-size:14px;display:block;margin:4px 0 6px",tx("Orders that came through the store","الطلبات اللي جت من المتجر")));
+  var fresh=[];
+  j.orders.forEach(function(o){
+   if(!o.seen)fresh.push(o.oid);
+   var row=el("div","background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0");
+   row.appendChild(el("div","font-size:14px;font-weight:600",(o.customer||tx("Customer","عميل"))+" \u00b7 "+money(Number(o.total||0),(st().currency||"EGP"),(st().lang||"en"))));
+   row.appendChild(el("div","font-size:12px;color:var(--mut)",String(o.items||"").slice(0,120)));
+   box.appendChild(row);
+  });
+  var first=b.firstChild;if(first)b.insertBefore(box,first);else b.appendChild(box);
+  /* shown, so they are no longer new: the count and the tab agree from here on. */
+  if(fresh.length)fetch(bs+"/orders-seen",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:id,key:key,oids:fresh})})
+   .then(function(){orderBadge()}).catch(function(){});
+ }).catch(function(){});
+}
 function drawOrders(b){
+ drawLiveOrders(b);
  var O=orders();
  b.appendChild(el("b","font-size:15px;display:block;margin:4px 0 6px",tx("Orders","الطلبات")+" ("+O.length+")"));
  b.appendChild(el("div","font-size:12.5px;color:var(--mut);margin-bottom:10px",tx("Orders arrive on your WhatsApp as a finished message. Record one here to keep the count and the customer.","الطلبات بتوصلك على واتساب رسالة جاهزة. سجّلها هنا عشان تحفظ العدد والعميل.")));

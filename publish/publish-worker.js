@@ -29,7 +29,11 @@ export class Store{
   this.sql.exec("CREATE TABLE IF NOT EXISTS rl(ip TEXT,hour INTEGER,n INTEGER,PRIMARY KEY(ip,hour))");
   /* one row per published store: the hash of its recovery code, and how many codes have been tried
      against it in the current hour. The code itself is never stored. */
-  this.sql.exec("CREATE TABLE IF NOT EXISTS rec(id TEXT PRIMARY KEY,hash TEXT,n INTEGER,hour INTEGER)")}
+  this.sql.exec("CREATE TABLE IF NOT EXISTS rec(id TEXT PRIMARY KEY,hash TEXT,n INTEGER,hour INTEGER)");
+  /* one row per order placed on a storefront. Anyone may write one (that is what a storefront is);
+     only the owner's key may read them, and reading never deletes: an order stays until the owner
+     opens the list, which marks it seen. */
+  this.sql.exec("CREATE TABLE IF NOT EXISTS orders(oid TEXT PRIMARY KEY,id TEXT,at INTEGER,customer TEXT,items TEXT,total REAL,seen INTEGER)")}
  async fetch(req){const q=await req.json();const f=this[q.op];return f?Response.json(await f.call(this,q)):Response.json({ok:false,error:"bad op"},{status:400})}
  rate(q){const lim=parseInt(this.env.RL_LIMIT||"0",10);if(!lim)return true;const h=Math.floor(Date.now()/3600000);
   this.sql.exec("DELETE FROM rl WHERE hour<?",h-1);const r=[...this.sql.exec("SELECT n FROM rl WHERE ip=? AND hour=?",q.ip,h)][0];
@@ -70,6 +74,32 @@ export class Store{
  async unpublish(q){const r=[...this.sql.exec("SELECT keyhash FROM sites WHERE id=?",q.id)][0];
   if(!r||!q.key||r.keyhash!==await sha(q.key))return{ok:false,error:"Not allowed.",status:403};
   this.sql.exec("DELETE FROM files WHERE id=?",q.id);this.sql.exec("DELETE FROM sites WHERE id=?",q.id);return{ok:true}}
+ /* A customer's order, from the storefront page. Public on purpose: the page that places it is served
+    to anyone. Capped per store, rate limited per connection, and it can only ever add a row. */
+ async order(q){
+  const id=String(q.id||"");
+  const s=[...this.sql.exec("SELECT id FROM sites WHERE id=?",id)][0];
+  if(!s)return{ok:false,error:"No store with that id.",status:404};
+  if(!this.rate(q))return{ok:false,error:"Too many orders from this connection. Try again in an hour.",status:429};
+  const n=[...this.sql.exec("SELECT count(*) AS n FROM orders WHERE id=?",id)][0];
+  if(((n&&n.n)||0)>=500)return{ok:false,error:"This store has 500 orders waiting. Open them in the panel first.",status:429};
+  this.sql.exec("INSERT INTO orders(oid,id,at,customer,items,total,seen) VALUES(?,?,?,?,?,?,0)",
+   rnd(6),id,Date.now(),String(q.customer||"").slice(0,80),String(q.items||"").slice(0,600),Number(q.total)||0);
+  return{ok:true}}
+ /* The owner's read: the key that published the store, nothing else. */
+ async orders(q){
+  const id=String(q.id||""),r=[...this.sql.exec("SELECT keyhash FROM sites WHERE id=?",id)][0];
+  if(!r||!q.key||r.keyhash!==await sha(String(q.key)))return{ok:false,error:"Not allowed.",status:403};
+  const rows=[...this.sql.exec("SELECT oid,at,customer,items,total,seen FROM orders WHERE id=? ORDER BY at DESC, rowid DESC LIMIT 200",id)]
+   .map(r=>({oid:r.oid,at:r.at,customer:r.customer,items:r.items,total:r.total,seen:!!r.seen}));
+  return{ok:true,orders:rows,new:rows.filter(r=>!r.seen).length}}
+ /* Opened: the ones the panel actually showed stop counting as new. */
+ async ordersSeen(q){
+  const id=String(q.id||""),r=[...this.sql.exec("SELECT keyhash FROM sites WHERE id=?",id)][0];
+  if(!r||!q.key||r.keyhash!==await sha(String(q.key)))return{ok:false,error:"Not allowed.",status:403};
+  const oids=Array.isArray(q.oids)?q.oids.slice(0,200):[];
+  for(const o of oids)this.sql.exec("UPDATE orders SET seen=1 WHERE id=? AND oid=?",id,String(o));
+  return{ok:true,marked:oids.length}}
  // ONE-TIME MAINTENANCE (remove before the final redeploy): delete exactly two ids, by equality.
  async list(){return{ok:true,ids:[...this.sql.exec("SELECT id FROM sites ORDER BY id")].map(r=>r.id)}}
  async purge2(){const ids=["33074097b4","9ce1ccbedb"];const b=(await this.list()).ids;
@@ -87,6 +117,20 @@ export default{
   if(u.pathname==="/__list")return json(env,req,await call({op:"list"}));
   if(req.method==="POST"&&u.pathname==="/__purge")return json(env,req,await call({op:"purge2"}));
   if(u.pathname==="/health")return json(env,req,{ok:true,service:"forge-publish"});
+  /* Orders arrive from the published page itself, which is served from this same worker, so no origin
+     allow-list applies to a write anyone on the internet may make. The read and the mark-seen are the
+     owner's, proved by the store key, and go through the same allow-list as publishing. */
+  if(req.method==="POST"&&u.pathname==="/order"){
+   let b;try{b=await req.json()}catch(e){return json(env,req,{ok:false,error:"Bad request."},400)}
+   const r=await call({op:"order",ip:req.headers.get("cf-connecting-ip")||"x",id:String(b.id||""),
+    customer:b.customer,items:b.items,total:b.total});
+   return json(env,req,r,r.status||200)}
+  if(req.method==="POST"&&(u.pathname==="/orders"||u.pathname==="/orders-seen")){
+   if(o&&!allowed(env,o))return json(env,req,{ok:false,error:"This site is not allowed here."},403);
+   let b;try{b=await req.json()}catch(e){return json(env,req,{ok:false,error:"Bad request."},400)}
+   const op=u.pathname==="/orders"?"orders":"ordersSeen";
+   const r=await call({op,id:String(b.id||""),key:String(b.key||""),oids:b.oids});
+   return json(env,req,r,r.status||200)}
   if(req.method==="POST"&&(u.pathname==="/publish"||u.pathname==="/unpublish"||u.pathname==="/recover"||u.pathname==="/rekey")){
    if(o&&!allowed(env,o))return json(env,req,{ok:false,error:"This site is not allowed to publish here."},403);
    let b;try{b=await req.json()}catch(e){return json(env,req,{ok:false,error:"Bad request."},400)}
