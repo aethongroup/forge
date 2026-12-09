@@ -29,3 +29,5 @@ data-style=c  variant of the above
 data-s=on  attribute written by app JS, not reached offline
 data-s=blocked  attribute written by app JS, not reached offline
 data-i18n=wait  transient boot guard: hides the app for the one paint before the dictionary arrives, removed on load, so it never appears in a built state
+aam  declared in the stylesheet only: no element or script assigns it in this build, and it is kept while the answer-area styling is reworked; remove it with that work
+btn  declared in the stylesheet only: every button is created by the btn() helpers with class chip and inline styles, so no element carries this class in any state this gate builds

@@ -47,7 +47,7 @@ for(const [lang,say] of [['en',['a website for my coffee shop','Bean Co']],['ar'
  ok(await pg.evaluate(()=>!!document.getElementById('tbpb')&&document.getElementById('tbpb').offsetWidth>0),lang+' toolbar Publish button visible');
  await pg.evaluate(p=>{try{localStorage.setItem('forge-pub-url',p)}catch(e){}}, 'http://127.0.0.1:'+srv.address().port);
  await pg.evaluate(()=>document.getElementById('tbpb').click());await sleep(3500);
- const url=await pg.evaluate(()=>{const i=document.querySelector('#pubdlg input');return i?i.value:''});
+ const url=await pg.evaluate(()=>{const i=document.querySelector('#pubdlg input');if(i)return i.value;const d=document.getElementById('fvpub_link');return d?d.innerText.trim():''});
  const limited=await pg.evaluate(()=>{const d=document.querySelector('#pubdlg');return !!d&&/Too many publishes/i.test(d.innerText)});
  if(limited){const age=stampAge();const stale=age===null||age>24;
    /* A rate limit is not a pass and not a failure: it is this gate not having run. It must never read

@@ -93,5 +93,7 @@ if(stale.length)console.log('allowlist entries that no longer orphan (remove the
 await b.close();srv.close();
 const attrUnexplained=attrOrphans.filter(a=>!allow.has(a));const attrStale=[...allow].filter(a=>isAttr(a)&&!attrOrphans.includes(a));
 if(attrStale.length)console.log('allowlist attribute entries that no longer orphan:',attrStale.join(' '));
+if(unexplained.length)console.log('unexplained classes:',unexplained.join(' '));
+if(attrUnexplained.length)console.log('unexplained attributes:',attrUnexplained.join(' '));
 if(unexplained.length||stale.length||attrUnexplained.length||attrStale.length){console.log(`ORPHAN CHECK FAILED (${unexplained.length} unexplained, ${stale.length} stale, ${attrUnexplained.length} attribute orphans)`);process.exit(1)}
 console.log('ORPHAN CHECK PASSED');process.exit(0)})();
