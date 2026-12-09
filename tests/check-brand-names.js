@@ -53,7 +53,22 @@ const bad = [];
       }
     }
   }
-  ok(inlineEntries > 100, `inline blocks compared: ${inlineEntries} keys (a corpus this small cannot pass)`);
+  /* The chrome moved to i18n/ar.json, so the inline blocks now hold only the twelve section labels that
+     stay in the document by decision. The floor follows the corpus: ten inline keys, and the chrome is
+     measured where it lives, with a 300-key floor on the Arabic pack so a shrunken pack cannot pass either. */
+  ok(inlineEntries >= 10, `inline blocks compared: ${inlineEntries} keys (the section labels that stay inline)`);
+  try {
+    const arPack = JSON.parse(fs.readFileSync(path.join(DIR, 'ar.json'), 'utf8'));
+    const n = Object.keys(arPack).length;
+    ok(n >= 300, `i18n/ar.json carries the chrome: ${n} keys (floor 300)`);
+    for (const [k, v] of Object.entries(arPack)) {
+      for (const name of NAMES) {
+        if (!new RegExp('(^|[^A-Za-z])' + name + '([^A-Za-z]|$)', 'i').test(k)) continue;
+        if (!new RegExp('(^|[^A-Za-z])' + name + '([^A-Za-z]|$)', 'i').test(String(v))) bad.push('ar.json ' + k + ' lost "' + name + '"');
+      }
+    }
+    ok(bad.length === 0, `the Arabic pack keeps every product name in Latin (${bad.length} value(s) did not)` + (bad.length ? ': ' + bad.slice(0, 3).join('; ') : ''));
+  } catch (e) { ok(false, 'i18n/ar.json could not be read: ' + e.message); }
 })();
 
 
