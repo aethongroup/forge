@@ -136,7 +136,7 @@
  "Translating... ": "ಅನುವಾದಿಸಲಾಗುತ್ತಿದೆ... ",
  "The translation service did not answer (free quota or network). Nothing was changed. Try again later.": "ಅನುವಾದ ಸೇವೆಯು ಉತ್ತರಿಸಿಲ್ಲ (ಉಚಿತ ಕೋಟಾ ಅಥವಾ ನೆಟ್‌ವರ್ಕ್). ಏನನ್ನೂ ಬದಲಾಯಿಸಲಾಗಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
  "Languages": "ಭಾಷೆಗಳು",
- "Privacy: Files stay on your device. With Forge AI on, what you type and attached text files (never images) are sent to the cloud AI services DATUM connects Forge to and processed under their own terms. Optional DATUM sign-in sends only the sign-in code and your token to DATUM's own site (datumhq.pages.dev). Do not send private data or secrets.": "ಗೌಪ್ಯತೆ: ಫೈಲ್ಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. Forge AI ಆನ್ನೊಂದಿಗೆ, ನೀವು ಟೈಪ್ ಮಾಡುವ ಮತ್ತು ಲಗತ್ತಿಸಲಾದ ಪಠ್ಯ ಫೈಲ್ಗಳನ್ನು",
+ "Privacy: Files stay on your device. With Forge AI on, what you type and attached text files (never images) are sent to the cloud AI services DATUM connects Forge to and processed under their own terms. Optional DATUM sign-in sends only the sign-in code and your token to DATUM's own site (datumhq.pages.dev). Do not send private data or secrets.": "ಗೌಪ್ಯತೆ: ಫೈಲ್ಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಉಳಿಯುತ್ತವೆ. Forge AI ಆನ್ನೊಂದಿಗೆ, ನೀವು ಟೈಪ್ ಮಾಡುವ ಮತ್ತು ಲಗತ್ತಿಸಲಾದ ಪಠ್ಯ ಫೈಲ್ಗಳನ್ನು (ಎಂದಿಗೂ ಚಿತ್ರಗಳಿಲ್ಲ) ಕ್ಲೌಡ್ AI ಸೇವೆಗಳಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ DATUM ಫೋರ್ಜ್ ಅನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ ಮತ್ತು ಅವರ ಸ್ವಂತ ನಿಯಮಗಳ ಅಡಿಯಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತದೆ. ಐಚ್ಛಿಕ DATUM ಸೈನ್-ಇನ್ ಸೈನ್-ಇನ್ ಕೋಡ್ ಮತ್ತು ನಿಮ್ಮ ಟೋಕನ್ ಅನ್ನು DATUM ಅವರ ಸ್ವಂತ ಸೈಟ್ಗೆ (datumhq.pages.dev) ಕಳುಹಿಸುತ್ತದೆ. ಖಾಸಗಿ ಡೇಟಾ ಅಥವಾ ರಹಸ್ಯಗಳನ್ನು ಕಳುಹಿಸಬೇಡಿ.",
  "Sign in": "ಸೈನ್ ಇನ್",
  "tap to sign out": "ಸೈನ್ ಔಟ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
  "Optional DATUM account": "ಐಚ್ಛಿಕ DATUM ಖಾತೆ",

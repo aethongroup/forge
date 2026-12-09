@@ -368,8 +368,8 @@
  "Contact": "संपर्क करें",
  "Finishing the sign-in…": "साइन-इन समाप्त हो रहा है...",
  "You are signed in": "आप साइन इन हैं",
- "No sign-in is in progress on this page. Start it from the account button in Forge.": "इस पृष्ठ पर कोई साइन-इन प्रगति पर नहीं है. इसे फोर्ज में अकाउंट बटन से प्रारंभ करें।",
- "Back to Forge": "फोर्ज को लौटें",
+ "No sign-in is in progress on this page. Start it from the account button in Forge.": "इस पृष्ठ पर कोई साइन-इन प्रगति पर नहीं है. इसे FORGE में अकाउंट बटन से प्रारंभ करें।",
+ "Back to Forge": "FORGE को लौटें",
  "Tracking": "ट्रैकिंग सेटिंग्स",
  "Facebook pixel ID (optional)": "फेसबुक पिक्सेल आईडी (वैकल्पिक)",
  "Google Analytics ID (optional)": "Google Analytics आईडी (वैकल्पिक)"

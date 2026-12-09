@@ -142,7 +142,7 @@
  "Optional DATUM account": "Volitelný účet DATUM",
  "Sign out of your DATUM account on this device?": "Odhlásit se z účtu DATUM na tomto zařízení?",
  "Signed out.": "Odhlášeno.",
- "Could not open DATUM sign-in (network). Try again.": "Nepodařilo se otevřít přihlášení k DATUMu (síť). Zkus to znovu.",
+ "Could not open DATUM sign-in (network). Try again.": "Nelze otevřít DATUM přihlášení (síť). Zkuste to znovu.",
  "Sign-in did not complete. Try again.": "Přihlášení se nezdařilo. Zkus to znovu.",
  "Basic mode builds from fixed templates, so it cannot follow a description like this exactly and would build something different. For real generation of what you described, turn on Forge AI (with your consent). Or I can build the basic template version.": "Základní režim staví z pevných šablon, takže nemůže přesně následovat takový popis a vytvořil by něco jiného. Pro skutečné generování podle tvého popisu zapni Forge AI (se svým souhlasem). Nebo mohu vytvořit verzi ze základní šablony.",
  "✨ Turn on AI and build it": "✨ Zapnout AI a vytvořit",

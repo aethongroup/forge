@@ -138,7 +138,7 @@
  "Translating... ": "ກຳລັງແປ... ",
  "The translation service did not answer (free quota or network). Nothing was changed. Try again later.": "ບໍລິການແປພາສາບໍ່ໄດ້ຕອບ",
  "Languages": "ພາສາ",
- "Privacy: Files stay on your device. With Forge AI on, what you type and attached text files (never images) are sent to the cloud AI services DATUM connects Forge to and processed under their own terms. Optional DATUM sign-in sends only the sign-in code and your token to DATUM's own site (datumhq.pages.dev). Do not send private data or secrets.": "ຄວາມເປັນສ່ວນຕົວ: ໄຟລ໌ຢູ່ໃນອຸປະກອນຂອງທ່ານ. ດ້ວຍການເປີດ Forge AI, ສິ່ງທີ່ທ່ານພິມ ແລະໄຟລ໌ທີ່ແນບມາ",
+ "Privacy: Files stay on your device. With Forge AI on, what you type and attached text files (never images) are sent to the cloud AI services DATUM connects Forge to and processed under their own terms. Optional DATUM sign-in sends only the sign-in code and your token to DATUM's own site (datumhq.pages.dev). Do not send private data or secrets.": "ຄວາມເປັນສ່ວນຕົວ: ໄຟລ໌ຢູ່ໃນອຸປະກອນຂອງທ່ານ. ເມື່ອເປີດໃຊ້ AI Forge, ສິ່ງທີ່ທ່ານພິມ ແລະໄຟລ໌ທີ່ແນບມາ (ບໍ່ເຄີຍມີຮູບ) ຈະຖືກສົ່ງໄປໃຫ້ການບໍລິການ AI cloud DATUM ເຊື່ອມຕໍ່ Forge ກັບ ແລະປະມວນຜົນພາຍໃຕ້ເງື່ອນໄຂຂອງຕົນເອງ. ການເຂົ້າສູ່ລະບົບທາງເລືອກ DATUM ຈະສົ່ງພຽງແຕ່ລະຫັດການເຂົ້າສູ່ລະບົບ ແລະໂທເຄັນຂອງທ່ານໄປຫາເວັບໄຊຂອງ DATUM (datumhq.pages.dev). ຢ່າສົ່ງຂໍ້ມູນສ່ວນຕົວຫຼືຄວາມລັບ.",
  "Sign in": "ລົງຊື່ເຂົ້າໃຊ້",
  "tap to sign out": "ແຕະເພື່ອອອກຈາກລະບົບ",
  "Optional DATUM account": "ບັນຊີ DATUM ເພີ່ມເຕີມ",
