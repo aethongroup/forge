@@ -76,6 +76,9 @@ jobs:
       - name: Ship log
         if: always()
         uses: actions/upload-artifact@v4
+        # the org's artifact storage is full; a log upload that fails must not paint a green gate run red,
+        # or the next person cannot tell a storage quota apart from a broken gate
+        continue-on-error: true
         with:
           name: ship-log
           path: /tmp/ship.log
