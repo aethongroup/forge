@@ -3576,7 +3576,7 @@ window.__forgeCourse={html:window.courseHtml};
 (function(){
 function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function ar(){return (document.documentElement.lang||"").slice(0,2)==="ar"}
-function tx(en,a){return ar()?a:en}
+function tx(en,a){var l="";try{l=(document.documentElement.lang||"").slice(0,2)}catch(e){}if(l==="ar")return a;var d=window.TLD;return (d&&typeof d[en]==="string"&&d[en].trim())?d[en]:en}
 function st(){return window.site||null}
 function prods(){var s=st();if(!s)return null;if(!Array.isArray(s.products))s.products=[];return s.products}
 function orders(){var s=st();if(!s)return null;if(!Array.isArray(s.orders))s.orders=[];return s.orders}
