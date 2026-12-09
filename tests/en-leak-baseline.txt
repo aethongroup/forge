@@ -1,9 +1,6 @@
 ceb	Tell me the real text, e.g. "change the text of the 
-ceb	e.g. change the title to My Shop, make it blue, add a pricing section with 3 plans
 fa	Tell me the real text, e.g. "change the text of the 
 he	Tell me the real text, e.g. "change the text of the 
-he	e.g. change the title to My Shop, make it blue, add a pricing section with 3 plans
 km	Tell me the real text, e.g. "change the text of the 
 ny	Tell me the real text, e.g. "change the text of the 
-sq	Could not open DATUM sign-in (network). Try again.
 tl	Tell me the real text, e.g. "change the text of the 

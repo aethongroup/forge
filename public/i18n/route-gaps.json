@@ -1,0 +1,26 @@
+[
+ {
+  "locale": "he",
+  "key": "e.g. change the title to My Shop, make it blue, add a pricing section with 3 plans",
+  "fell_back_to": "English",
+  "reason": "only \"e.g.\" was translated; the rest of the sentence stayed English",
+  "was": "למשל change the title to My Shop, make it blue, add a pricing section with 3 plans",
+  "recorded": "2026-12-09"
+ },
+ {
+  "locale": "sq",
+  "key": "Could not open DATUM sign-in (network). Try again.",
+  "fell_back_to": "English",
+  "reason": "value read \"Nuk u the hyrja ...\": an English word left inside the Albanian sentence",
+  "was": "Nuk u the hyrja në DATUM (rrjeti). Provoni përsëri.",
+  "recorded": "2026-12-09"
+ },
+ {
+  "locale": "ceb",
+  "key": "e.g. change the title to My Shop, make it blue, add a pricing section with 3 plans",
+  "fell_back_to": "English",
+  "reason": "only \"e.g.\" was translated; the rest of the sentence stayed English",
+  "was": "pananglitan change the title to My Shop, make it blue, add a pricing section with 3 plans",
+  "recorded": "2026-12-09"
+ }
+]

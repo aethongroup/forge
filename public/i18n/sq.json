@@ -142,7 +142,7 @@
  "Optional DATUM account": "Llogari opsionale DATUM",
  "Sign out of your DATUM account on this device?": "Dëshironi të dilni nga llogaria juaj DATUM në këtë pajisje?",
  "Signed out.": "U çidentifikua.",
- "Could not open DATUM sign-in (network). Try again.": "Nuk u the hyrja në DATUM (rrjeti). Provoni përsëri.",
+ "Could not open DATUM sign-in (network). Try again.": "Could not open DATUM sign-in (network). Try again.",
  "Sign-in did not complete. Try again.": "Hyrja nuk u plotësua. Provoni përsëri.",
  "Basic mode builds from fixed templates, so it cannot follow a description like this exactly and would build something different. For real generation of what you described, turn on Forge AI (with your consent). Or I can build the basic template version.": "Modaliteti bazë ndërtohet nga shabllone fikse, kështu që nuk mund të ndjekë saktësisht një përshkrim si ky dhe do të ndërtonte diçka ndryshe. Për gjenerim real të asaj që përshkruat, aktivizoni Forge AI (me pëlqimin tuaj). Ose mund të ndërtoj versionin e shabllonit bazë.",
  "✨ Turn on AI and build it": "✨ Aktivizo AI dhe ndërtoje",
