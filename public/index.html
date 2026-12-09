@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- the app translates itself, so the browser must not offer to translate it -->
-<meta name="build" content="forge-v142"><meta name="google" content="notranslate">
+<meta name="build" content="forge-v143"><meta name="google" content="notranslate">
 <!-- the first bytes carry the opening screen's own colour, so the very first paint is the splash
      background rather than the browser's white default. Nothing can be painted before this. -->
 <style id="bootbg">html,body{background:#121413;margin:0}</style>
@@ -38,7 +38,12 @@ try{var changed=!has(u.lang);if(!tlStored)u.lang=lg;
  if(lg!=='en'&&lg!=='ar'){u.tl=lg;localStorage.setItem('forge-tl',lg)}else{u.tl='';localStorage.removeItem('forge-tl')}
  if(changed)localStorage.setItem('forge-ui',JSON.stringify(u))}catch(e){}
 d.setAttribute('data-th',th);var RT0='ar,he,fa,ur,ps,ku,sd,yi'.split(',');
-d.setAttribute('lang',lg);d.setAttribute('dir',RT0.indexOf(lg)>=0?'rtl':'ltr');
+/* The first painted frame must not show one language's words in another language's direction: an
+   English frame with dir=rtl puts every full stop at the wrong end of the line and reads as a broken page,
+   not as English waiting for Arabic. So the head sets English and ltr, and the block below the markup
+   (id="firstpaint") writes the Arabic the first frame shows and sets lang and dir in the same step. Every
+   other language flips when its pack arrives, and the app sets its own direction then. */
+d.setAttribute('lang',lg==='ar'?'en':lg);d.setAttribute('dir','ltr');
 d.style.colorScheme=(th==='light')?'light':'dark';
 d.style.backgroundColor=(th==='light')?'#f5f6f2':'#121413';
 d.className+=' preboot';var tl0=localStorage.getItem('forge-tl');if(tl0&&tl0!=='en'&&tl0!=='ar'){d.setAttribute('data-i18n','wait');setTimeout(function(){d.removeAttribute('data-i18n')},2500)}
@@ -360,6 +365,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 </div>
 <footer><img class='dmk dmk-m' src='datum-mark.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>© DATUM Technology Group · <a href="https://datumhq.pages.dev" data-i="home">Back to DATUM</a> · <a href="https://datum-legal.pages.dev/forge/privacy" rel="noopener"><span class="lonly-ar">الخصوصية</span><span class="lonly-en">Privacy</span></a> · <a href="https://datum-legal.pages.dev/forge/terms" rel="noopener"><span class="lonly-ar">الشروط</span><span class="lonly-en">Terms</span></a></footer>
+<script id="firstpaint">/* The Arabic the first frame shows, and the direction that belongs to it, written in one step as the
+   last thing parsed before the app's own scripts. Without this the first frame was English text in an rtl
+   document. Every value here is checked against i18n/ar.json by tests/check-first-paint-ar.js (NFC-normalised),
+   so this is a cache of the pack, not a second copy of the truth. */
+(function(){try{
+ if(window.__lang0!=='ar')return;
+ var AR={"by":"من DATUM","beta":"مجاني · الوضع الأساسي بيشتغل على جهازك · وضع Forge AI الاختياري بيشتغل في السحابة","h1a":"اوصف فكرتك.","h1b":"Forge يبنيها.","sub":"اكتب مشروعك عن إيه. هتاخد موقع بعدة صفحات تقدر تعدله وتشوفه على الموبايل وتنزّله.","lname":"اسم المشروع","ldesc":"المشروع عن إيه؟ (فكرة في كل سطر أو جملة)","ltype":"النوع","lemail":"إيميل أو رقم واتساب للتواصل (اختياري)","lpages":"الصفحات","lout":"لغة الموقع","olangx":"لغات أخرى (كتابة بالذكاء الاصطناعي)","lcol":"اللون","lstyle":"الشكل"};
+ var els=document.querySelectorAll('[data-i]');
+ for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-i');if(AR[k]!=null)els[i].textContent=AR[k]}
+ var d=document.documentElement;d.setAttribute('lang','ar');d.setAttribute('dir','rtl');
+}catch(e){}})();</script>
 <script>
 function pvShim(h,ns,seed){h=h||"";if(ns===undefined){try{if(window.site&&site.kind==="app"&&site.app&&site.app.id){ns=site.app.id;seed=fgSnap(ns)}}catch(e){}}
  var J=JSON.stringify(seed||{});if(J.length>140000)J="null";
