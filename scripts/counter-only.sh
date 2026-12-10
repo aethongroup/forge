@@ -1,25 +1,38 @@
 #!/usr/bin/env bash
 # Is the counter the ONLY thing this tree changes?
 #
-# A ship that always increments turns every deploy into a version whose only difference is its own
-# number, and after a few of those the number stops saying anything about what is live. This answers one
-# question, and the ship refuses to deploy when the answer is yes: if nothing under public/ or functions/
-# has changed since the last deploy commit except the three files that carry the build id, there is
-# nothing to ship.
+# A ship that always increments turns every deploy into a version whose only difference is its own number,
+# and after a few of those the number stops saying anything about what is live. So the ship refuses to deploy
+# when nothing has changed.
 #
-# Exit codes: 0 = only the counter differs, 1 = real changes are present, 78 = cannot tell (no git, or no
-# deploy commit to compare against). The ship treats 78 as "carry on": refusing to deploy because the
-# history is unfamiliar would block every first ship from a fresh checkout.
+# It used to answer that from git alone: if the last commit's subject was "build: ..." and nothing under
+# public/ or functions/ was dirty, it said "only the counter" and refused. That is wrong in one direction that
+# matters. The deploy guard commits BEFORE the upload, on purpose, so the deployment can name a commit - which
+# means a ship killed between the commit and the upload leaves a deploy commit whose content never reached the
+# host. The next run then read that commit, concluded there was nothing to ship, and refused forever: a page
+# that is not live, reported as a page that needs no deploying. It happened on 10 Dec with forge-v6cec560.
+#
+# So the question is answered from the host, not from the history: the tree carries an id, the live site serves
+# an id, and those two are the same thing only when the content is the same content. The git check stays as a
+# second signal (uncommitted changes under the shipped tree are always a real change).
+#
+# Exit codes: 0 = what is here is already live, 1 = there is something to ship, 78 = cannot tell (no git, or the
+# live id could not be read). The ship treats 78 as "carry on": refusing because the host did not answer would
+# block every ship during an outage.
 set -uo pipefail
 cd "${1:-.}" 2>/dev/null || exit 78
-git rev-parse --git-dir >/dev/null 2>&1 || exit 78
-SUBJ=$(git log -1 --format=%s 2>/dev/null || true)
-case "$SUBJ" in
-  build:\ *) : ;;                 # the last commit was a deploy: its tree is what is serving
-  *) exit 1 ;;                    # a normal commit: there is something to ship
-esac
-# Anything dirty under the shipped tree, other than the three files that carry the id, is a real change.
-DIRTY=$(git status --porcelain -- public functions 2>/dev/null \
-  | grep -v -E 'public/(sw\.js|index\.html|version\.json)$' || true)
-[ -n "$DIRTY" ] && exit 1
+LIVE_SW=${LIVE_SW:-https://aethonforge.pages.dev/sw.js}
+TREE_ID=$(grep -o 'forge-v[0-9a-z]*' public/sw.js 2>/dev/null | head -1)
+[ -n "$TREE_ID" ] || exit 78
+LIVE_ID=$(curl -sf --max-time 10 "$LIVE_SW" 2>/dev/null | grep -o 'forge-v[0-9a-z]*' | head -1 || true)
+[ -n "$LIVE_ID" ] || { echo "cannot tell: the live sw.js did not answer, so this cannot say whether the tree is already live"; exit 78; }
+if [ "$TREE_ID" != "$LIVE_ID" ]; then
+  echo "the tree carries $TREE_ID and live serves $LIVE_ID, so this tree is not what is live"
+  exit 1
+fi
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  DIRTY=$(git status --porcelain -- public functions 2>/dev/null | grep -v -E 'public/(sw\.js|index\.html|version\.json)$' || true)
+  [ -n "$DIRTY" ] && { echo "uncommitted changes under the shipped tree"; exit 1; }
+fi
+echo "the tree carries $TREE_ID and live serves $LIVE_ID: nothing here is new"
 exit 0
