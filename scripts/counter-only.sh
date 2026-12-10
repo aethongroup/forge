@@ -22,9 +22,12 @@
 # live id could not be read). The ship treats 78 as "carry on": refusing because the host did not answer would
 # block every ship during an outage.
 set -uo pipefail
+# The id tool is resolved before the cd, so the guard does not stop guarding when it is called by a
+# relative path with a tree argument: that resolved $0 against the tree instead of the repo and the
+# guard answered "cannot tell", which the ship carries on past.
+IDTOOL="$(cd "$(dirname "$0")" && pwd)/build-id.sh"
 cd "${1:-.}" 2>/dev/null || exit 78
 LIVE_SW=${LIVE_SW:-https://aethonforge.pages.dev/sw.js}
-IDTOOL="$(cd "$(dirname "$0")" && pwd)/build-id.sh"
 [ -f "$IDTOOL" ] || { echo "cannot tell: $IDTOOL is missing, so the tree cannot be hashed"; exit 78; }
 TREE_ID=$(bash "$IDTOOL" "$(pwd)" 2>/dev/null | awk '/^build /{print "forge-"$2}')
 [ ${#TREE_ID} -eq 14 ] || { echo "cannot tell: the tree could not be hashed"; exit 78; }
