@@ -6,9 +6,16 @@
 # for the served bytes, and a merged hash said something else again. The tool lives in aethon-desktop with the
 # products.json that declares each product's roles, and it is read here at a commit that cannot change under us.
 #
-# Usage: scripts/build-id.sh <repo-root>   -> prints "build <id>", "server <id>", "deploy <id>"
+# Usage: scripts/build-id.sh <repo-root>   -> prints "build <id>", "server <id>", "deploy <id>",
+#                                           and "tree <sha>" - the commit the bytes came from.
+#
+# Pinned at c0e0e951, not at the tool's last own commit (55e318a2): the tool prints the commit it read from
+# that revision, and products.json at c0e0e951 is the one where every product declares the repo that owns its
+# tree, so a path without an owner cannot happen again. Measured on one tree, all four ids unchanged:
+# 8c682c54 printed build v1964d28 / server v8b2c381 / deploy v3cbee95 with no tree line, and this pin prints
+# the same three plus tree 73f4f457 - a reporting change, not a new derivation.
 set -uo pipefail
-PIN=8c682c54
+PIN=c0e0e951
 TOKEN=${GITHUB_TOKEN:-$(cat /home/sandbox/.vault/github-pat-aethon-ci-agent-b4ca71/password 2>/dev/null)}
 DIR=/tmp/forge-build-id-$PIN
 OUT=$DIR/build-id.py
