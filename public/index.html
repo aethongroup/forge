@@ -557,12 +557,25 @@ function build(o){
 }
 
 /* ---------- rendering ---------- */
+/* WhatsApp numbers arrive as people write them: 01012345678, +20 101 234 5678, 1012345678, 00201012345678.
+   wa.me needs a country code and no leading zero, so one rule normalises all of them: 00 becomes nothing,
+   a leading 0 is dropped and the project's country code goes in front (cc, default 20 - Egypt, where these
+   sites are made), a number that already starts with the country code is left alone, and anything longer
+   than a national number is assumed to carry its own country code already. */
+function waNum(c,cc){
+ var d=String(c||"").replace(/\D/g,"");if(!d)return "";
+ if(d.slice(0,2)==="00")d=d.slice(2);
+ var K=String(cc||"20").replace(/\D/g,"")||"20";
+ if(d.charAt(0)==="0")return K+d.slice(1);
+ if(d.length<=10&&d.indexOf(K)!==0)return K+d;
+ return d;
+}
 function href(link,s){
  link=(link||"").trim();
  if(!link){var c=(s.contact||"").trim(),ci=s.pages.length>1?"contact.html":"#contact";
-  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))return "mailto:"+c;var d=c.replace(/[^\d]/g,"");if(d.length>=8)return "https://wa.me/"+d;return ci}
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))return "mailto:"+c;var d=waNum(c,s.cc);if(d.length>=8)return "https://wa.me/"+d;return ci}
  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(link))return "mailto:"+link;
- if(/^\+?[\d\s-]{8,}$/.test(link))return "https://wa.me/"+link.replace(/\D/g,"");
+ if(/^\+?[\d\s-]{8,}$/.test(link))return "https://wa.me/"+waNum(link,s.cc);
  if(/^(https?:|mailto:|tel:|#|\/|[\w-]+\.html)/i.test(link))return link;
  return "https://"+link;
 }
@@ -3420,7 +3433,8 @@ setTimeout(labelQr,1200);
 function ar(){return (document.documentElement.lang||"").slice(0,2)==="ar"}
 function tx(en,a){return ar()?a:en}
 function digits(c){return String(c||"").replace(/\D/g,"")}
-function waLink(s){var d=digits(s&&s.contact);return d.length>=8?("https://wa.me/"+d):""}
+/* the same rule the page builder uses, so the floating button and the contact button cannot disagree */
+function waLink(s){var d=(typeof waNum==="function")?waNum(s&&s.contact,s&&s.cc):digits(s&&s.contact);return d.length>=8?("https://wa.me/"+d):""}
 function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/'/g,"&#39;").replace(/"/g,"&quot;")}
 var CSS=".fwa{position:fixed;inset-inline-end:16px;bottom:16px;width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:40;transition:transform .2s}.fwa:hover{transform:scale(1.08)}.fwa:focus-visible{outline:3px solid #0b6b52;outline-offset:3px}@media (prefers-reduced-motion:reduce){.fwa{transition:none}}@media print{.fwa{display:none}}";
 var ICON="<svg width='30' height='30' viewBox='0 0 24 24' aria-hidden='true'><path fill='#fff' d='M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8z'/><path fill='#fff' d='M16.5 14.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8.9c-.2.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.7-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.6 4.1 3.6 2 .8 2.4.7 2.9.6.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1 0-.1-.1-.2-.3-.3z'/></svg>";
