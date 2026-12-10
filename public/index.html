@@ -781,14 +781,27 @@ function inkFor(bgs){var inks=["#121413","#ffffff"],best="#ffffff",bv=0;inks.for
    on a light card or page it is darkened until it clears 4.5:1: the fill colour the user picked does not
    change, only the letters. Measured by tests/check-theme-contrast.js. */
 function crHex(a,b){var x=lumHex(a),y=lumHex(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
+/* Darkened by taking LIGHTNESS down and leaving the hue and the saturation alone. Mixing toward black
+   also drains the saturation, which turned the orange price into a brown one; keeping the hue means the
+   letters stay the colour he picked, just deep enough to read. */
+function rgb2hsl(h){
+ var n=parseInt(h.slice(1),16),r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255;
+ var mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/2,H=0,S=0;
+ if(d){S=d/(1-Math.abs(2*l-1));H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}
+ return [H,S,l];
+}
+function hsl2hex(H,S,L){
+ var c=(1-Math.abs(2*L-1))*S,x=c*(1-Math.abs(((H/60)%2)-1)),m=L-c/2,rgb=H<60?[c,x,0]:H<120?[x,c,0]:H<180?[0,c,x]:H<240?[0,x,c]:H<300?[x,0,c]:[c,0,x];
+ return "#"+rgb.map(function(v){return ("0"+Math.round((v+m)*255).toString(16)).slice(-2)}).join("");
+}
 function textAcc(ac,bgs,floor){
- var f=floor||4.5,i,c,ok,k;
- for(i=0;i<=20;i++){
-  c=mix(ac,"#000000",i/20);ok=true;
+ var f=floor||4.5,h=rgb2hsl(ac),L=h[2],c,ok,k,i;
+ for(i=0;i<=30;i++){
+  c=hsl2hex(h[0],h[1],Math.max(0.06,L-(L-0.06)*i/30));ok=true;
   for(k=0;k<bgs.length;k++)if(crHex(c,bgs[k])<f)ok=false;
   if(ok)return c;
  }
- return mix(ac,"#000000",1);
+ return hsl2hex(h[0],h[1],0.06);
 }
 function hue2(h){var n=parseInt(h.slice(1),16),r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,H=0;if(d){H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360}
  var h2=(H+40)%360,c=.78*.55,x=c*(1-Math.abs((h2/60)%2-1)),m=.55-c/2,rgb=h2<60?[c,x,0]:h2<120?[x,c,0]:h2<180?[0,c,x]:h2<240?[0,x,c]:h2<300?[x,0,c]:[c,0,x];
