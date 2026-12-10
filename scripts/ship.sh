@@ -72,7 +72,7 @@ if [ "${1:-}" = "--gates" ]; then
 fi
 if [ "${1:-}" = "--gates-a" ]; then
   run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-pack-completeness.js; run node tests/check-seo.js; run node tests/check-orders.js; run node tests/check-counter.js; run node tests/check-counter-only.js; run node tests/check-worker-routing.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
-  run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-arabic-tracking.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-open-mark.js
+  run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-arabic-tracking.js; run node tests/check-no-ai-site.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-open-mark.js
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed."; exit 1; fi
   tree_hash > "$STAMP_A"; echo "half A passed and stamped: $(cat "$STAMP_A")"
   if [ -n "${RED_NOTE:-}" ]; then printf '%s %s\n' "$(cat "$STAMP_A")" "$RED_NOTE" > "$STAMP_RED"; echo "ALLOWED RED recorded for this stamp: $RED_NOTE"; else rm -f "$STAMP_RED"; fi
@@ -165,6 +165,13 @@ PARSE_BAD=0
 while IFS= read -r f; do node --check "$f" >/dev/null 2>&1 || { echo "PARSE FAIL: $f"; PARSE_BAD=1; }; done < <(find public functions -name '*.js' -not -path '*/i18n/*')
 [ "$PARSE_BAD" = "0" ] || { echo "SHIP BLOCKED: a shipped script does not parse."; exit 1; }
 echo "every shipped script parses"
+# A run that gates and then deploys must stamp its own work. This path used to run the gates and write no
+# stamp, so the tail compared the tree against stamps left by some earlier run - which is why a stale stamp
+# read as "the tree changed under the gates" while nothing had written to the tree.
+GATES_STAMPED_HERE=0
+if [ "${SKIP_GATES:-0}" != "1" ]; then
+  tree_hash > "$STAMP_A"; tree_hash > "$STAMP_B"; GATES_STAMPED_HERE=1
+fi
 NOW_HASH=$(tree_hash)
 for f in "$STAMP_A" "$STAMP_B"; do
   [ -f "$f" ] || { echo "SHIP BLOCKED: no gate stamp at $f. Run --gates-a and --gates-b first: the gates have not run on this tree."; exit 1; }
@@ -178,12 +185,16 @@ if [ "$HASH_A" != "$NOW_HASH" ] || [ "$HASH_B" != "$NOW_HASH" ]; then
   echo "     half A stamp ($STAMP_A): ${HASH_A:0:16}"
   echo "     half B stamp ($STAMP_B): ${HASH_B:0:16}"
   echo "     this tree now:               ${NOW_HASH:0:16}"
+  echo "     both stamps, and the tree, so the reader can tell the two cases apart:"
   if [ "$HASH_A" != "$HASH_B" ]; then
     echo "     STALE STAMP: the two halves stamped different trees, so at least one half is older than the other."
     echo "     Nothing here says the code is wrong. Re-run both halves in order: --gates-a then --gates-b."
+  elif [ "${GATES_STAMPED_HERE:-0}" = "1" ]; then
+    echo "     TREE CHANGED: this run stamped ${HASH_A:0:16} after its own gates and the tree is ${NOW_HASH:0:16} now,"
+    echo "     so something wrote to the tree after the gates ran. Find what changed, then run the gates again."
   else
-    echo "     TREE CHANGED: both halves stamped the same tree and this is a different one, so something wrote to the"
-    echo "     tree after the gates ran. The gates were right about the old tree. Find what changed, then re-run both halves."
+    echo "     STALE STAMP: the gates were skipped in this run (SKIP_GATES=1), so these stamps are from an earlier"
+    echo "     tree and nothing here says the code is wrong. Run --gates, then this ship with SKIP_GATES=1."
   fi
   exit 1
 fi

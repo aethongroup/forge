@@ -909,13 +909,13 @@ function blankSec(type,n,items,lang){
   while(out.length<N){var i=out.length+1,b=P[type];ph++;out.push(type==="pricing"?[b[0]+" "+i,b[1],b[2]]:type==="stats"?[b[0],b[1]]:type==="testimonials"?[b[0],b[1],""]:[b[0]+" "+i,b[1],""]);}
   return out}
  switch(type){
-  case "hero":d={img:"",title:ttl,sub:L==="ar"?"اكتب نصك هنا":"Your text here",cta:"",link:"",layout:"left"};ph=2;break;
-  case "about":d={title:ttl,text:L==="ar"?"اكتب عن مشروعك هنا.":"Write about your project here."};ph=1;break;
-  case "cta":d={title:ttl,sub:"",cta:L==="ar"?"تواصل معنا":"Contact us",link:""};ph=1;break;
-  case "contact":d={title:ttl,text:"",contact:site.contact||""};break;
-  case "gallery":d={title:ttl,imgs:[]};break;
-  case "links":d={title:ttl,items:(items||[]).map(function(x){return itemFrom(x,"links")})};break;
-  default:d={title:type==="stats"?"":ttl,items:mkItems()};
+  case "hero":d={img:"",title:ttl.hero,sub:L==="ar"?"اكتب نصك هنا":"Your text here",cta:"",link:"",layout:"left"};ph=2;break;
+  case "about":d={title:ttl.about,text:L==="ar"?"اكتب عن مشروعك هنا.":"Write about your project here."};ph=1;break;
+  case "cta":d={title:ttl.cta,sub:"",cta:L==="ar"?"تواصل معنا":"Contact us",link:""};ph=1;break;
+  case "contact":d={title:ttl.contact,text:"",contact:site.contact||""};break;
+  case "gallery":d={title:ttl.gallery,imgs:[]};break;
+  case "links":d={title:ttl.links,items:(items||[]).map(function(x){return itemFrom(x,"links")})};break;
+  default:d={title:type==="stats"?"":(ttl[type]||ttl.features),items:mkItems()};
  }
  return {sec:{id:uid(),type:type,d:d},ph:ph}}
 function findSec(type,pageHint){
