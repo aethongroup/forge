@@ -22,9 +22,9 @@
 tree_hash(){ { find public functions -type f ! -name sw.js ! -name index.html ! -name version.json -print0 2>/dev/null | sort -z | xargs -0 sha256sum;
   sed "s/forge-v[0-9a-z]*/forge-vX/g" public/sw.js | sha256sum
   sed "s/forge-v[0-9a-z]*/forge-vX/g" public/index.html | sha256sum
-  sed "s/forge-v[0-9a-z]*/forge-vX/g" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
+  sed -e "s/forge-v[0-9a-z]*/forge-vX/g" -e "s/\"deploy\":\"[^\"]*\"/\"deploy\":\"vID\"/" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
 
 stage_hash(){ { cd "$STAGE" && find public functions -type f ! -name sw.js ! -name index.html ! -name version.json -print0 2>/dev/null | sort -z | xargs -0 sha256sum;
   sed "s/forge-v[0-9a-z]*/forge-vX/g" public/sw.js | sha256sum
   sed "s/forge-v[0-9a-z]*/forge-vX/g" public/index.html | sha256sum
-  sed "s/forge-v[0-9a-z]*/forge-vX/g" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
+  sed -e "s/forge-v[0-9a-z]*/forge-vX/g" -e "s/\"deploy\":\"[^\"]*\"/\"deploy\":\"vID\"/" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
