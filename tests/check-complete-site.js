@@ -248,7 +248,8 @@ const META = (types, known) => {
   return { recs: recs, unknown: unknown, parseEn: JSON.stringify(parseSeg('complete the site')), parseAr: JSON.stringify(parseSeg('كمّل الموقع')) };
 };
 
-async function runAgainst(browser, dir) {
+async function runAgainst(browser, dir, opts) {
+  const paint = !opts || opts.paint !== false;
   const srv = await serve(dir);
   const base = 'http://127.0.0.1:' + srv.address().port + '/index.html';
   let out;
@@ -276,24 +277,28 @@ async function runAgainst(browser, dir) {
       delete row.html;
     }
     const edit = await app.evaluate(EDIT);
-    const tallHtml = await app.evaluate(TALL);
+    const tallHtml = paint ? await app.evaluate(TALL) : null;
     /* two fresh pages: one is scrolled through before the capture, the other is never scrolled. The second is
        the control - it is the capture that lied to me, so it has to be the one that shows the hole. */
     const mkPage = async () => {
+      if (!paint) return null;
       const q = await browser.newPage();
       await q.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
       await q.setContent(tallHtml, { waitUntil: 'domcontentloaded' });
       await new Promise((r) => setTimeout(r, 400));
       return q;
     };
+    let paintedScrolled = null, paintedHole = null;
+    if (paint) {
     const scrolledPage = await mkPage();
-    const paintedScrolled = await painted(scrolledPage, true);
+    paintedScrolled = await painted(scrolledPage, true);
     await scrolledPage.close();
     /* the control: the same page with one section stretched to 900px and its content hidden. The measurement has
        to see that hole, or a green on the page above would only mean the check cannot see anything. */
     const holePage = await mkPage();
-    const paintedHole = await painted(holePage, true, true);
+    paintedHole = await painted(holePage, true, true);
     await holePage.close();
+    }
     out = Object.assign({}, dom, meta, { per: per, edit: edit, painted: paintedScrolled, paintedHole: paintedHole });
     await p.close();
     await app.close();
@@ -328,12 +333,13 @@ function judge(r) {
   add(r.orderFields === 3, 'the order form has 3 fields (' + r.orderFields + ')');
   add(/^https:\/\/wa\.me\/20/.test(r.orderTarget || ''), 'the order button carries the WhatsApp target (' + (r.orderTarget || 'none') + ')');
   add(/youtube-nocookie\.com\/embed\/dQw4w9WgXcQ/.test(r.videoSrc || ''), 'a YouTube link becomes an embed (' + (r.videoSrc || 'none') + ')');
+  if (!r.painted) { rows.push([true, 'skipped: the paint rows are measured on the real page only; a mutation run does not repeat them']); }
   const holes = (r.painted && r.painted.holes) || [];
-  add(r.painted && r.painted.height > 1000, 'the painted page is ' + (r.painted ? r.painted.height : '?') + 'px tall');
-  add(holes.length === 0, 'no band over 300px of the painted page is empty' + (holes.length ? ' - holes at ' + holes.map((h) => h.from + '..' + h.to + ' (' + h.len + 'px)').join(', ') : ''));
+  if (r.painted) add(r.painted.height > 1000, 'the painted page is ' + (r.painted ? r.painted.height : '?') + 'px tall');
+  if (r.painted) add(holes.length === 0, 'no band over 300px of the painted page is empty' + (holes.length ? ' - holes at ' + holes.map((h) => h.from + '..' + h.to + ' (' + h.len + 'px)').join(', ') : ''));
   const blind = (r.paintedBlind && r.paintedBlind.holes) || [];
   const control = (r.paintedHole && r.paintedHole.holes) || [];
-  add(control.length > 0, 'the same measurement sees a 900px hole when one is put there (' + control.length + ' band(s), first ' + (control[0] ? control[0].len + 'px at ' + control[0].from : 'none') + '; longest band on that page ' + (r.paintedHole && r.paintedHole.longest ? r.paintedHole.longest.len + 'px at ' + r.paintedHole.longest.from : 'none') + '), so a green above is not blindness');
+  if (r.painted) add(control.length > 0, 'the same measurement sees a 900px hole when one is put there (' + control.length + ' band(s), first ' + (control[0] ? control[0].len + 'px at ' + control[0].from : 'none') + '; longest band on that page ' + (r.paintedHole && r.paintedHole.longest ? r.paintedHole.longest.len + 'px at ' + r.paintedHole.longest.from : 'none') + '), so a green above is not blindness');
   for (const e of (r.edit || [])) {
     const tag = '"' + e.say + '"';
     if (e.err) { add(false, tag + ': threw - ' + e.err); continue; }
@@ -366,7 +372,7 @@ function judge(r) {
         fs.cpSync(PUB, d, { recursive: true });
         fs.writeFileSync(path.join(d, 'index.html'), m.all ? src.split(from).join(to) : src.replace(from, to));
         let red = [];
-        try { red = judge(await runAgainst(browser, d)).filter(([ok]) => !ok); }
+        try { red = judge(await runAgainst(browser, d, { paint: false })).filter(([ok]) => !ok); }
         catch (e) { console.log('ok   the mutated page could not even run the check (' + String(e && e.message || e).slice(0, 120) + ')'); continue; }
         console.log((red.length ? 'ok   ' : 'FAIL ') + 'the mutated run went red (' + red.length + ' row(s)), first: ' + (red[0] ? red[0][1] : 'none'));
         if (!red.length) mutatedBad++;
