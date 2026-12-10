@@ -10,9 +10,12 @@
 //    crashes cannot say which step broke.
 const p = require(process.env.PPT || 'puppeteer-core');
 const fs = require('fs');
+const path = require('path');
 const crypto = require('crypto');
 const BASE = process.env.BASE || 'https://aethonforge.pages.dev/';
-const LOCAL_DOC = process.env.LOCAL_DOC || '/home/sandbox/forge-src/public/index.html';
+/* the reference document lives in the repo this check ships with, never at a path outside it: a gate whose
+   reference can be absent is not a gate */
+const LOCAL_DOC = process.env.LOCAL_DOC || path.join(__dirname, '..', 'public', 'index.html');
 const WAIT_MS = Number(process.env.WAIT_MS || 120000);
 const sleep = (t) => new Promise((r) => setTimeout(r, t));
 
@@ -51,8 +54,14 @@ const hash = (s) => crypto.createHash('sha256').update(norm(s)).digest('hex').sl
       } catch (e) { got = null; }
       await sleep(3000);
     }
-    const matched = !want || got === want;
-    row('served document is the committed one', matched, 'served ' + got + ' want ' + (want || 'unknown') + ' after ' + Math.round((Date.now() - t0) / 1000) + 's');
+    if (!want) {
+      /* an unreadable reference is the same verdict as a mismatch: nothing below judges the product */
+      console.log('verdict: the committed document could not be read at ' + LOCAL_DOC + ', so there is nothing to compare against; nothing below judges the product, so it did not run');
+      process.exitCode = 78;
+      return;
+    }
+    const matched = got === want;
+    row('served document is the committed one', matched, 'served ' + got + ' want ' + want + ' after ' + Math.round((Date.now() - t0) / 1000) + 's');
     if (!matched) {
       console.log('verdict: the deploy had not propagated; nothing below judges the product, so it did not run');
       console.log('  This is a fact about the deploy, not the product. Once is a clock. Twice on the same commit is the finding:');
