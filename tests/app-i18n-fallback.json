@@ -1,0 +1,5 @@
+{
+ "ceb": "The fleet translator returns English for Cebuano above its 10% echo floor (10.1%) and I am not confident enough to hand-write it. English is shown rather than invented.",
+ "fy": "The fleet translator returns English for Frisian above its 10% echo floor (12.1%) and I am not confident enough to hand-write it. English is shown rather than invented.",
+ "ku": "The fleet translator returns English for Kurdish above its 10% echo floor (11.1%) and I am not confident enough to hand-write it. English is shown rather than invented."
+}

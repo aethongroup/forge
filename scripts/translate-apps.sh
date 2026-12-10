@@ -25,7 +25,15 @@ const pup=require("/tmp/forge/t/node_modules/puppeteer-core");
  const p=await b.newPage();
  await p.goto(process.argv[1],{waitUntil:"domcontentloaded"});
  await new Promise(r=>setTimeout(r,1200));
- const keys=await p.evaluate(()=>{const o=[];Object.keys(window.APPS).forEach(k=>{const t=window.APPS[k];if(t.n)o.push(t.n);if(t.d)o.push(t.d)});return o});
+ const keys=await p.evaluate(()=>{const o=[];Object.keys(window.APPS).forEach(k=>{const t=window.APPS[k];if(t.n)o.push(t.n);if(t.d)o.push(t.d);
+   /* A template carries its own UI strings in the S.en table and genApp looks them up in the same dictionary at
+      run time, so a key list built from names and descriptions alone leaves every button label untranslated
+      while the gate stays green: it only asks for a name and a description. */
+   const S=(window.APPD&&window.APPD[k]&&window.APPD[k].S&&window.APPD[k].S.en)||null;
+   /* A value with no letter in it ("-1", "0") is a default, not a string a buyer reads: asking for a translation
+      of it writes a junk key into 96 dictionaries and then a gate demands it back. */
+   var ok=function(y){return typeof y==="string"&&y&&/[\p{L}]/u.test(y)};
+   if(S)Object.keys(S).forEach(x=>{var v=S[x];if(ok(v))o.push(v);else if(Array.isArray(v))v.forEach(function(y){if(ok(y))o.push(y)})})});return o});
  await b.close();
  fs.writeFileSync(process.argv[2],JSON.stringify([...new Set(keys)],null,1));
  console.log("translate-apps: "+new Set(keys).size+" English strings from the app registry");

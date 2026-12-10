@@ -2625,6 +2625,84 @@ APPD.habit={n:["Habits","العادات"],d:["Daily habits with streaks.","عا�
   function draw(){var l=$('l');l.innerHTML='';D.forEach(function(h,i){h.days=ok(h.days);var li=el('li');var b=el('button');var on=h.days.indexOf(day(0))>=0;b.textContent=on?'\u2713':'\u25cb';b.className=on?'':'ghost';b.onclick=function(){var k=h.days.indexOf(day(0));if(k>=0)h.days.splice(k,1);else h.days.push(day(0));save()};var s=el('span','',h.n+' \u00b7 '+streak(h)+' '+S.streak);var x=el('button','ghost','\u2715');x.onclick=function(){D.splice(i,1);save()};li.append(b,s,x);l.appendChild(li)})}
   $('f').onsubmit=function(e){e.preventDefault();var v=$('i');if(v.value.trim()){D.push({n:v.value.trim(),days:[]});v.value='';save()}};draw()}};
 
+APPD.store={n:["Store","المتجر"],
+ d:["A working shop: a real catalogue, a cart, delivery details, orders saved on the device, and an admin screen that adds and edits products.","متجر شغّال: كتالوج حقيقي وسلة وبيانات توصيل وطلبات محفوظة على جهازك، وشاشة إدارة تضيف وتعدّل المنتجات."],
+ S:{en:{shop:"Shop",cart:"Cart",orders:"Orders",admin:"Admin",add:"Add",name:"Product name",price:"Price",cat:"Category",save:"Save",del:"Delete",total:"Total",qty:"Qty",addcart:"Add to cart",checkout:"Checkout",yourname:"Your name",phone:"Phone",address:"Address",send:"Send order",copy:"Copy order",empty:"Nothing here yet.",emptycart:"Your cart is empty.",emptyorders:"No orders yet. Place one and it shows here.",placed:"Order saved",back:"Back",remove:"Remove",items:"items",subtotal:"Subtotal",delivery:"Delivery",cod:"Cash on delivery",order:"Order",newp:"New product",edit:"Edit",all:"All",search:"Search products",outofstock:"Out of stock",in_stock:"In stock",thanks:"Thank you, we will call you to confirm."},
+  ar:{shop:"المتجر",cart:"السلة",orders:"الطلبات",admin:"الإدارة",add:"إضافة",name:"اسم المنتج",price:"السعر",cat:"الفئة",save:"حفظ",del:"حذف",total:"الإجمالي",qty:"الكمية",addcart:"ضيف للسلة",checkout:"إتمام الطلب",yourname:"اسمك",phone:"التليفون",address:"العنوان",send:"ابعت الطلب",copy:"انسخ الطلب",empty:"مفيش حاجة هنا لسه.",emptycart:"السلة فاضية.",emptyorders:"مفيش طلبات لسه. اعمل طلب وهيتسجل هنا.",placed:"الطلب اتسجل",back:"رجوع",remove:"شيل",items:"منتجات",subtotal:"المجموع",delivery:"التوصيل",cod:"الدفع عند الاستلام",order:"طلب",newp:"منتج جديد",edit:"تعديل",all:"الكل",search:"ابحث في المنتجات",outofstock:"خلص من المخزن",in_stock:"متوفر",thanks:"شكراً، هنكلمك لتأكيد الطلب."}},
+ body:function(S){return "<div class='row wrap' id='nav'></div><div id='v'></div>"},
+ js:function(){
+  var SEED=[
+   {id:'p1',n:{en:'Cotton shirt',ar:'قميص قطن'},c:{en:'Clothing',ar:'ملابس'},p:450,q:12},
+   {id:'p2',n:{en:'Leather wallet',ar:'محفظة جلد'},c:{en:'Accessories',ar:'إكسسوار'},p:320,q:7},
+   {id:'p3',n:{en:'Ceramic mug',ar:'كوب سيراميك'},c:{en:'Kitchen',ar:'مطبخ'},p:180,q:24},
+   {id:'p4',n:{en:'Desk lamp',ar:'أباجورة مكتب'},c:{en:'Home',ar:'البيت'},p:640,q:5},
+   {id:'p5',n:{en:'Notebook set',ar:'طقم نوت بوك'},c:{en:'Stationery',ar:'أدوات مكتبية'},p:120,q:40},
+   {id:'p6',n:{en:'Canvas tote',ar:'شنطة كتان'},c:{en:'Accessories',ar:'إكسسوار'},p:260,q:9},
+   {id:'p7',n:{en:'Steel water bottle',ar:'زمزمية ستانلس'},c:{en:'Kitchen',ar:'مطبخ'},p:390,q:0},
+   {id:'p8',n:{en:'Wireless earbuds',ar:'سماعات بلوتوث'},c:{en:'Electronics',ar:'إلكترونيات'},p:1200,q:3}];
+  var P=ok(ls('p',null))||SEED,C=ok(ls('c',[])),O=ok(ls('o',[])),cur='shop',pid=null,filter='';
+  function save(){st('p',P);st('c',C);st('o',O)}
+  function tx(v){return (v&&typeof v==='object')?(v[S.lang]||v.en||''):(v||'')}
+  function money(x){return (Math.round(x*100)/100).toLocaleString(S.lang==='ar'?'ar-EG':'en-US')+' '+(S.lang==='ar'?'ج.م':'EGP')}
+  function cartCount(){var n=0;C.forEach(function(l){n+=l.q});return n}
+  function cartTotal(){var t=0;C.forEach(function(l){var p=byId(l.id);if(p)t+=p.p*l.q});return t}
+  function byId(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
+  function nav(){var n=$('nav');n.innerHTML='';[['shop',S.shop],['cart',S.cart+(cartCount()?' ('+cartCount()+')':'')],['orders',S.orders],['admin',S.admin]].forEach(function(x){var b=el('button','ghost'+(cur===x[0]?' sel':''),x[1]);b.onclick=function(){cur=x[0];pid=null;draw()};n.appendChild(b)})}
+  function shop(){var v=$('v');v.innerHTML='';
+   var row=el('div','row');var q=el('input');q.placeholder=S.search;q.value=filter;q.oninput=function(){filter=q.value;shop()};row.appendChild(q);v.appendChild(row);
+   var cats={};P.forEach(function(p){cats[tx(p.c)]=1});
+   var cr=el('div','row wrap');[S.all].concat(Object.keys(cats)).forEach(function(c){var b=el('button','ghost'+(filter===c||(c===S.all&&!filter)?' sel':''),c);b.onclick=function(){filter=c===S.all?'':c;shop()};cr.appendChild(b)});v.appendChild(cr);
+   var g=el('div','grid');g.style.gridTemplateColumns='1fr 1fr';
+   P.forEach(function(p){var nm=tx(p.n);if(filter&&tx(p.c)!==filter&&nm.toLowerCase().indexOf(filter.toLowerCase())<0)return;
+    var c=el('div','card');var t=el('div','',nm);t.style.fontWeight='700';var cc=el('div','',tx(p.c));cc.style.cssText='font-size:12px;color:var(--mut)';
+    var pr=el('div','',money(p.p));pr.style.fontWeight='800';var stock=el('div','',p.q>0?S.in_stock:S.outofstock);stock.style.cssText='font-size:12px;color:'+(p.q>0?'#22a06b':'#e5484d');
+    var b=el('button','',p.q>0?S.addcart:S.outofstock);b.disabled=p.q<=0;b.onclick=function(){addCart(p.id)};c.append(t,cc,pr,stock,b);c.onclick=function(e){if(e.target!==b){pid=p.id;cur='product';draw()}};g.appendChild(c)});
+   if(!g.children.length)g.appendChild(el('div','note',S.empty));v.appendChild(g)}
+  function product(){var p=byId(pid);var v=$('v');v.innerHTML='';if(!p){cur='shop';return shop()}
+   var b=el('button','ghost',S.back);b.onclick=function(){cur='shop';draw()};v.appendChild(b);
+   var c=el('div','card');var t=el('div','',tx(p.n));t.style.cssText='font-size:22px;font-weight:800';var cc=el('div','',tx(p.c));cc.style.cssText='font-size:12px;color:var(--mut)';
+   var pr=el('div','',money(p.p));pr.style.cssText='font-size:20px;font-weight:800;color:var(--a)';
+   var q=el('input');q.type='number';q.min='1';q.max=String(Math.max(1,p.q));q.value='1';
+   var add=el('button','',S.addcart);add.disabled=p.q<=0;add.onclick=function(){addCart(p.id,parseInt(q.value,10)||1)};
+   c.append(t,cc,pr,q,add);v.appendChild(c)}
+  function addCart(id,n){var p=byId(id);if(!p)return;var line=null;C.forEach(function(l){if(l.id===id)line=l});
+   if(!line){line={id:id,q:0};C.push(line)}line.q=Math.min(p.q,line.q+(n||1));save();cur='cart';draw()}
+  function cart(){var v=$('v');v.innerHTML='';
+   if(!C.length){v.appendChild(el('div','note',S.emptycart));return}
+   C.forEach(function(l,i){var p=byId(l.id);if(!p)return;var li=el('li');var s=el('span','',tx(p.n)+' × '+l.q+'  '+money(p.p*l.q));
+    var x=el('button','ghost',S.remove);x.onclick=function(){C.splice(i,1);save();draw()};li.append(s,x);v.appendChild(li)});
+   var t=el('div','out sm',money(cartTotal()));v.appendChild(t);
+   var go=el('button','',S.checkout);go.onclick=function(){cur='checkout';draw()};v.appendChild(go)}
+  function checkout(){var v=$('v');v.innerHTML='';
+   var nm=el('input');nm.placeholder=S.yourname;nm.value=ok(ls('nm',''))||'';
+   var ph=el('input');ph.placeholder=S.phone;ph.type='tel';ph.value=ok(ls('ph',''))||'';
+   var ad=el('input');ad.placeholder=S.address;ad.value=ok(ls('ad',''))||'';
+   v.append(nm,ph,ad);
+   var t=el('div','out sm',money(cartTotal()));v.appendChild(t);
+   var b=el('button','',S.send);b.onclick=function(){if(!C.length)return;st('nm',nm.value);st('ph',ph.value);st('ad',ad.value);
+    var lines=C.map(function(l){var p=byId(l.id);return (p?tx(p.n):l.id)+' × '+l.q+' = '+money(p?p.p*l.q:0)});
+    var o={id:'o'+Date.now(),at:new Date().toISOString().slice(0,10),lines:lines,total:cartTotal(),name:nm.value,phone:ph.value,addr:ad.value,done:0};
+    O.unshift(o);C=[];save();cur='orders';draw();flash(b,S.placed)};
+   v.appendChild(b)}
+  function orders(){var v=$('v');v.innerHTML='';if(!O.length){v.appendChild(el('div','note',S.emptyorders));return}
+   O.forEach(function(o){var c=el('div','card');var h=el('div','',S.order+' '+o.id.slice(-6)+' · '+o.at);h.style.fontWeight='700';
+    var l=el('div','',o.lines.join('\n'));l.style.cssText='white-space:pre-wrap;font-size:13px';
+    var t=el('div','',money(o.total));t.style.fontWeight='800';
+    var cp=el('button','ghost',S.copy);cp.onclick=function(){var txt=(o.name?o.name+'\n':'')+(o.phone?o.phone+'\n':'')+(o.addr?o.addr+'\n':'')+o.lines.join('\n')+'\n'+S.total+': '+money(o.total)+'\n'+S.cod;
+     try{navigator.clipboard.writeText(txt);flash(cp,'✓')}catch(e){alert(txt)}};
+    var wa=el('button','ghost','WhatsApp');wa.onclick=function(){var txt=(o.name?'\n':'')+o.lines.join('\n')+'\n'+S.total+': '+money(o.total);
+     window.open('https://wa.me/'+String(o.phone||'').replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(txt),'_blank')};
+    c.append(h,l,t,cp,wa);v.appendChild(c)})}
+  function admin(){var v=$('v');v.innerHTML='';
+   var nm=el('input');nm.placeholder=S.name;var pr=el('input');pr.placeholder=S.price;pr.type='number';pr.step='0.01';var ct=el('input');ct.placeholder=S.cat;
+   var add=el('button','',S.add);add.onclick=function(){if(!nm.value.trim())return;P.push({id:'p'+Date.now(),n:nm.value.trim(),c:ct.value.trim()||S.all,p:parseFloat(pr.value)||0,q:99});save();draw()};
+   v.append(nm,pr,ct,add);
+   P.forEach(function(p,i){var li=el('li');var s=el('span','',tx(p.n)+' · '+money(p.p)+' · '+p.q);
+    var q=el('input');q.type='number';q.value=String(p.q);q.style.cssText='width:74px';q.onchange=function(){p.q=parseInt(q.value,10)||0;save();draw()};
+    var x=el('button','ghost',S.del);x.onclick=function(){P.splice(i,1);save();draw()};li.append(s,q,x);v.appendChild(li)})}
+  function draw(){nav();if(cur==='shop')shop();else if(cur==='product')product();else if(cur==='cart')cart();else if(cur==='checkout')checkout();else if(cur==='orders')orders();else admin()}
+  draw()}};
+
 APPD.book={n:["Bookings","الحجوزات والمواعيد"],d:["Book appointments, see what is coming, cancel or reopen.","احجز مواعيد وشوف الجاي وألغِ أو رجّع أي حجز."],
  S:{en:{name:"Client name",note:"Note (optional)",add:"Book",up:"Upcoming",all:"All",cancel:"Cancel",reopen:"Reopen",sure:"Delete this booking?",clash:"There is already a booking at this time. Book anyway?",none:"No bookings yet"},ar:{name:"اسم العميل",note:"ملاحظة (اختياري)",add:"احجز",up:"القادمة",all:"الكل",cancel:"إلغاء",reopen:"رجّع",sure:"تمسح الحجز ده؟",clash:"في حجز تاني في نفس الوقت. تحجز برضه؟",none:"مفيش حجوزات لسه"}},
  body:function(S){return "<form id='f' class='col'><input id='n' placeholder='"+X(S.name)+"' required><div class='row'><input id='d' type='date' required><input id='h' type='time' required></div><input id='x' placeholder='"+X(S.note)+"'><button>"+X(S.add)+"</button></form><div class='row'><button class='ghost' id='u'>"+X(S.up)+"</button><button class='ghost' id='al'>"+X(S.all)+"</button></div><ul id='l'></ul>"},
@@ -2931,6 +3009,7 @@ function genApp(tpl,lang,pfx){var D=APPD[tpl];if(!D)return null;
  var li=lang==="ar"?1:0,S=D.S[lang==="ar"?"ar":"en"];
  var env=JSON.parse(JSON.stringify(S));env.k=pfx;env.dir=lang==="ar"?"rtl":"ltr";
  return {n:D.n[li],d:D.d[li],body:D.body(S),js:"var S="+JSON.stringify(env)+";\n"+dfPrelude(lang)+PRELUDE+"\n("+String(D.js)+")();"}}
+window.APPD=APPD; /* the template registry, exposed so the translation runner reads each template own S table instead of guessing its strings from rendered markup */
 Object.keys(APPD).forEach(function(k){var g=genApp(k,"en","fg:"+k+":");APPS[k]={n:g.n,d:g.d,body:g.body,js:g.js,ar:{n:APPD[k].n[1],d:APPD[k].d[1]}}});
 Object.keys(APPD).forEach(function(k){var D=APPD[k];if(D&&D.S&&D.S.en&&!D.S.en.open){D.S.en.open="Open";D.S.ar.open="افتح"}});
 window.genApp=genApp;window.loadAppDict=loadAppDict;

@@ -170,6 +170,9 @@ if [ "$SKIP_GATES" != "1" ]; then
   sleep 1
   run env BASE=http://127.0.0.1:8099/ node tests/check-theme-flash.js
   run env BASE=http://127.0.0.1:8099/ node tests/check-lsw.js
+  # A template added next month without its strings has to fail where it would ship, not only where it is built:
+  # the build gate runs this against a served copy, and so does the deploy path, on the same server window.
+  run env BASE=http://127.0.0.1:8099/ node tests/check-app-i18n.js
   kill $(cat /tmp/ship-srv.pid) 2>/dev/null || true
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed. Nothing was deployed."; exit 1; fi
 else
