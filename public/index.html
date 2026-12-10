@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- the app translates itself, so the browser must not offer to translate it -->
-<meta name="build" content="forge-v159">
+<meta name="build" content="forge-v161">
 <link rel="canonical" href="https://aethonforge.pages.dev/"><meta name="google" content="notranslate">
 <!-- the first bytes carry the opening screen's own colour, so the very first paint is the splash
      background rather than the browser's white default. Nothing can be painted before this. -->
@@ -956,9 +956,9 @@ var SEC_RX=[
  ["contact",/\bcontact\b|تواصل|اتصال|التواصل/],
  ["about",/\babout\b|من نحن|عنا\b|عنّا|نبذة/],
  ["team",/\b(team|staff|doctors?|chefs?|employees?|crew)\b|فريق|الفريق|اطباء|أطباء|طاقم/],
- ["map",/\b(map|location|address|hours|opening times|directions)\b|خريطة|الموقع|العنوان|مواعيد|المواعيد|فروع/],
- ["order",/\b(order form|order|book now|reserve|request)\b|اطلب|أطلب|نموذج طلب|احجز/],
- ["video",/\b(video|youtube|clip)\b|فيديو|يوتيوب/]
+ ["map",/\b(map|location|address|hours|opening times|directions)\b|خريطة|الخريطة|الموقع|العنوان|مواعيد|المواعيد|فروع/],
+ ["order",/\b(order form|order|book now|reserve|request)\b|اطلب|أطلب|الطلب|طلب|نموذج طلب|احجز/],
+ ["video",/\b(video|youtube|clip)\b|فيديو|الفيديو|يوتيوب/]
 ];
 var COLN={red:"#ef4444",blue:"#3b82f6",green:"#10b981",purple:"#a855f7",orange:"#ff7a3d",yellow:"#eab308",pink:"#ec4899",teal:"#14b8a6",gold:"#d4a017",navy:"#1e3a8a",brown:"#8b5a2b",cyan:"#06b6d4",lime:"#84cc16",gray:"#6b7280",grey:"#6b7280",maroon:"#9f1239",
  "أحمر":"#ef4444","احمر":"#ef4444","أزرق":"#3b82f6","ازرق":"#3b82f6","أخضر":"#10b981","اخضر":"#10b981","بنفسجي":"#a855f7","موف":"#a855f7","برتقالي":"#ff7a3d","أصفر":"#eab308","اصفر":"#eab308","وردي":"#ec4899","تركواز":"#14b8a6","فيروزي":"#14b8a6","كحلي":"#1e3a8a","سماوي":"#0ea5e9","ذهبي":"#d4a017","رمادي":"#6b7280","عنابي":"#9f1239","نبيتي":"#9f1239","ليموني":"#84cc16","زهري":"#ec4899"};
@@ -1024,18 +1024,27 @@ function parseSeg(raw){
  if(/^(redo|go forward|do it again)\b|^اعد(?:ها)?$|^[إا]عادة|^(?:اعمل|اعملها)\s+[إا]عادة/.test(l))return [{op:"redo"}];
  var hex=l.match(/#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/);
  var sec=secOf(l);
- // set item N
- if((m=s.match(/(?:change|set|update|edit|replace|write|غير|غيّر|عدل|عدّل)\s+(?:the\s+)?(?:(?:features?|steps?|plans?|questions?|reviews?|stats?|links?|faq|ميزة|خطوة|باقة|سؤال|رأي|رابط)\s*)(\d+)\s*(title|name|text|price|answer|question|description|عنوان|اسم|نص|سعر|إجابة|وصف)?\s*(?:to|into|as|:|إلى|الى)\s*(.+)$/i))){
-  var part=(m[2]||"title").toLowerCase(),ty=sec||"features",idx=+m[1]-1;
-  var pi=/price|سعر/.test(part)?1:/text|answer|description|نص|إجابة|وصف/.test(part)?(ty==="pricing"?2:1):0;
+ // set item N. A team member and an hour row are items too, and people say "the first one" as often as "1",
+ // so an ordinal counts as the index here. Without this a team section could be added and never edited.
+ var ORD={first:0,second:1,third:2,fourth:3,"1st":0,"2nd":1,"3rd":2,"4th":3,"أول":0,"الاول":0,"الأول":0,"اول":0,"تاني":1,"التاني":1,"ثاني":1,"الثاني":1,"ثالث":2,"الثالث":2,"رابع":3,"الرابع":3};
+ if((m=s.match(/(?:change|set|update|edit|replace|write|غير|غيّر|عدل|عدّل)\s+(?:the\s+)?(?:(?:features?|steps?|plans?|questions?|reviews?|stats?|links?|faq|team|members?|people|hours?|فريق|الفريق|عضو|أعضاء|موظف|مواعيد|ساعات|ميزة|خطوة|باقة|سؤال|رأي|رابط)\s*)*(\d+|first|second|third|fourth|1st|2nd|3rd|4th|الأول|الاول|أول|اول|التاني|تاني|الثاني|ثاني|الثالث|ثالث|الرابع|رابع)\s*(?:(?:features?|steps?|plans?|questions?|reviews?|stats?|links?|faq|team|members?|people|hours?|فريق|الفريق|عضو|أعضاء|موظف|مواعيد|ساعات|ميزة|خطوة|باقة|سؤال|رأي|رابط)\s*)*(title|name|text|price|answer|question|description|role|job|hours|عنوان|اسم|نص|سعر|إجابة|وصف|وظيفة|مسمى)?\s*(?:to|into|as|:|إلى|الى|لـ|ل)\s*(.+)$/i))){
+  var part=(m[2]||"title").toLowerCase(),ty=sec||"features",idx=ORD[m[1].toLowerCase()]!==undefined?ORD[m[1].toLowerCase()]:+m[1]-1;
+  if(idx<0||!isFinite(idx))idx=0;
+  var pi=/price|سعر/.test(part)?1:/role|job|وظيفة|مسمى/.test(part)?1:/text|answer|description|hours|نص|إجابة|وصف/.test(part)?(ty==="pricing"?2:1):0;
   return [{op:"setItem",section:ty,index:idx,part:pi,value:clean(q||m[3])}]}
+ // Arabic: "غير اسم أول واحد في الفريق لسارة" - a team member, before the project-name rule can read it as the site
+ if((m=s.match(/(?:غير|غيّر|عدل|عدّل)\s+(?:اسم|مسمى|وظيفة)\s+(أول|اول|تاني|ثاني|تالت|ثالث|رابع)\s*(?:واحد|عضو|فرد|شخص)?\s*(?:في|من|على)?\s*(?:ال)?فريق\s*(?:إلى|الى|لـ|ل|بـ)\s*(.+)$/))){
+  var oi=ORD[m[1]];if(oi===undefined)oi=0;
+  var op2=/وظيفة|مسمى/.test(s)?1:0;
+  return [{op:"setItem",section:"team",index:oi,part:op2,value:clean(q||m[2])}]}
  // text set
- var fld=l.match(/\b(title|heading|headline|subtitle|sub-title|description|button text|button label|button|link|text|paragraph)\b|عنوان|العنوان|نص|النص|وصف|الوصف|الزر|زر|رابط/);
+ var fld=l.match(/\b(title|heading|headline|subtitle|sub-title|description|button text|button label|button|link|text|paragraph|address|location)\b|عنوان|العنوان|نص|النص|وصف|الوصف|الزر|زر|رابط|العنوان|عنوان المكان|مكان/);
  var dm=s.match(/\s(?:to|into|as|saying|says?|with)\s+(.+)$/i)||s.match(/\s*[:：]\s*(.+)$/)||s.match(/\s(?:إلى|الى|ليكون|يكون|بـ|ل)\s+(.+)$/);
  if(fld&&dm&&(/^(?:change|set|make|update|edit|replace|write|rename|put|غير|غيّر|عدل|عدّل|اجعل|خلي|حط|اكتب)/i.test(s)||(/^(?:add|اضف|أضف|ضيف)(?=\s)/i.test(s)&&/\b(title|heading|headline|subtitle|button)\b|عنوان|الزر/.test(l)&&!/section|قسم/.test(l)))&&!/\b(color|colour)\b|لون/.test(l)&&!/\b(language|font|corners?|theme|mode)\b|لغة|خط/.test(l)&&!/\b(project|site|website|brand|business|company)\s*(?:name)?\b/.test(l.replace(/^(change|set)\s+/,"").slice(0,12))){
   var f=fld[0],field=(/subtitle|sub-title|description|paragraph|^text$|^نص|^النص|وصف/.test(f)||/فرعي|فرعى/.test(l))?"sub":/button|الزر|^زر/.test(f)?"cta":/^link|رابط/.test(f)?"link":"title";
   var type=sec||"hero";var val=clean(q||dm[1]);
-  if(type==="about"||type==="contact"){if(field==="sub")field="text"}
+  if(type==="about"||type==="contact"||type==="map"||type==="order"||type==="video"){if(field==="sub")field="text"}
+  if(type==="map"&&/address|عنوان|العنوان/.test(f))field="text";
   return [{op:"setText",section:type,field:field,value:val}]}
  // rename a page (Arabic)
  if((m=s.match(/(?:غير|غيّر|عدل|عدّل|سمي|سمّي)\s+(?:اسم\s+)?صفحة\s+(.+?)\s+(?:إلى|الى|ل|لـ)\s+(.+)$/)))return [{op:"renamePage",from:m[1].trim(),to:clean(q||m[2])}];
