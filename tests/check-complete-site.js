@@ -237,6 +237,14 @@ const HINT = () => {
   return { light: mk('light'), dark: mk('dark') };
 };
 
+/* The nav has to be opaque: a 60%-white bar over scrolling text shows a heading through itself, which reads
+ * as a rendering fault in a still. And a section has to earn its place: an empty band is an empty screen. */
+const BANDS = (mode, contact, text) => {
+  const secs = [blankSec('hero', 0, null, 'en').sec, blankSec('contact', 0, null, 'en').sec];
+  secs[1].d.contact = contact; secs[1].d.text = text || '';
+  return window.pageHtml({ name: 'N', lang: 'en', col: '#ff7a3d', style: mode, font: 'sans', rad: 'md', contact: contact, cc: '20', type: 'food', desc: 'd', wab: true, pages: [{ title: 'Home', slug: 'index', secs: secs }] }, 0, false);
+};
+
 /* what the reader actually sees: how many sections are on the page, and whether any of them is a shell */
 const MEASURE = () => {
   const els = Array.prototype.slice.call(document.querySelectorAll('section, header'));
@@ -330,6 +338,19 @@ async function runAgainst(browser, dir, opts) {
     };
     hint.lightOn = await hintColour(hint.light);
     hint.darkOn = await hintColour(hint.dark);
+    /* read the nav off a real page, and the bands off a page whose contact section has nothing to say */
+    const inspect = async (html, fn) => {
+      const hp = await browser.newPage();
+      await hp.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+      try { await hp.setContent(html, { waitUntil: 'domcontentloaded' }); await new Promise((r) => setTimeout(r, 120)); return await hp.evaluate(fn); }
+      finally { await hp.close(); }
+    };
+    const NAVS = () => { const n = document.querySelector('nav'); if (!n) return 'NO NAV'; const c = getComputedStyle(n); return c.backgroundColor + ' / ' + c.position + ' / ' + c.borderBottomWidth; };
+    const BANDINFO = () => [].map.call(document.querySelectorAll('.band'), (e) => ({ text: e.innerText.replace(/\s+/g, ' ').trim(), links: e.querySelectorAll('a').length }));
+    hint.navLight = await inspect(await app.evaluate(BANDS, 'light', '01012345678', ''), NAVS);
+    hint.navDark = await inspect(await app.evaluate(BANDS, 'dark', '01012345678', ''), NAVS);
+    hint.bandsEmpty = await inspect(await app.evaluate(BANDS, 'light', '', ''), BANDINFO);
+    hint.bandsFilled = await inspect(await app.evaluate(BANDS, 'light', '01012345678', ''), BANDINFO);
     const tallHtml = paint ? await app.evaluate(TALL) : null;
     /* two fresh pages: one is scrolled through before the capture, the other is never scrolled. The second is
        the control - it is the capture that lied to me, so it has to be the one that shows the hole. */
@@ -398,6 +419,11 @@ function judge(r) {
   add(/#ff9b9b/.test(r.hint && r.hint.dark || ''), 'and a readable red on a dark page (#ff9b9b)');
   add(r.hint && r.hint.lightOn === 'rgb(180, 35, 24) / block / on screen', 'pressing order with no number shows the hint in rgb(180, 35, 24) on a light page (got ' + (r.hint && r.hint.lightOn) + ')');
   add(r.hint && r.hint.darkOn === 'rgb(255, 155, 155) / block / on screen', 'and in rgb(255, 155, 155) on a dark page (got ' + (r.hint && r.hint.darkOn) + ')');
+  add(r.hint && r.hint.navLight === 'rgb(255, 255, 255) / sticky / 1px', 'the nav is opaque paper white with a hairline rule on a light page (got ' + (r.hint && r.hint.navLight) + ')');
+  add(r.hint && r.hint.navDark === 'rgb(7, 8, 13) / sticky / 1px', 'and opaque on a dark page (got ' + (r.hint && r.hint.navDark) + ')');
+  const be = (r.hint && r.hint.bandsEmpty) || [], bf = (r.hint && r.hint.bandsFilled) || [];
+  add(be.length === 0, 'a contact section with no number and no text renders no band at all (got ' + JSON.stringify(be).slice(0, 120) + ')');
+  add(bf.length === 1 && /01012345678/.test(bf[0].text) && bf[0].links >= 1, 'and the same section with a number renders one band carrying it and a link (got ' + JSON.stringify(bf).slice(0, 140) + ')');
   for (const e of (r.edit || [])) {
     const tag = '"' + e.say + '"';
     if (e.err) { add(false, tag + ': threw - ' + e.err); continue; }
