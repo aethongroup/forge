@@ -1,0 +1,87 @@
+name: FORGE web artifact, named by the build id
+
+# The payload lane used to pack a scrape of the live site, and on 10 Dec that refused with the right answer:
+# the scrape carried forge-v1964d28 and its own bytes derived v983ad57, because the scrape is 111 files and the
+# deployed tree is 244. A payload packed from it would have shipped a shell missing fonts, films, auth.html,
+# 404.html, _redirects and most of the icons. This job publishes the bytes the deploy actually serves, from the
+# tree that produced them, under a name that is the id those bytes derive. The payload packs this, and refuses
+# when the artifact's name and the id derived from the artifact's own bytes disagree.
+#
+# It publishes; it does not deploy. Nothing here touches the site or the counter.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: The commit to pack. Empty means the head of the branch this runs on.
+        required: false
+        default: ''
+  workflow_call:
+    inputs:
+      ref:
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          fetch-depth: 0
+
+      - name: The tree must derive the id it carries, or nothing is published
+        shell: bash
+        run: |
+          set -e
+          git rev-parse HEAD
+          echo "tree under pack: $(git rev-parse --short HEAD)"
+          IDS=$(bash scripts/build-id.sh .) || { echo "FAIL: the pinned build-id tool could not derive an id for this tree"; exit 1; }
+          echo "$IDS"
+          DERIVED=$(printf '%s\n' "$IDS" | awk '/^build /{print substr($2,2)}')
+          [ -n "$DERIVED" ] || { echo "FAIL: the derivation printed no build id"; exit 1; }
+          CARRIED=$(grep -o 'forge-v[0-9a-z]*' public/sw.js | head -1)
+          [ -n "$CARRIED" ] || { echo "FAIL: public/sw.js carries no build id"; exit 1; }
+          # The stamp in the tree and the id the tree derives have to be the same claim. A tree that carries one
+          # id and derives another is the exact defect this artifact exists to stop propagating.
+          test "forge-v$DERIVED" = "$CARRIED" || {
+            echo "FAIL: public/sw.js carries $CARRIED and this tree's own bytes derive forge-v$DERIVED."
+            echo "      Publishing it would hand the payload a tree that names a build it is not."
+            echo "      Stamp with: node tools/release/stamp-build.mjs --src public, commit, then publish."
+            exit 1; }
+          test -f public/index.html || { echo "FAIL: public/index.html is not in the tree"; exit 1; }
+          N=$(find public -type f | wc -l)
+          echo "files in public/: $N"
+          [ "$N" -gt 0 ] || { echo "FAIL: public/ holds no files"; exit 1; }
+          echo "BUILD_ID=$DERIVED" >> "$GITHUB_ENV"
+
+      - name: Pack the whole deployed tree, not a subset of it
+        shell: bash
+        run: |
+          set -e
+          # public/ is what the deploy serves. Tarred as it stands, so a file the site serves cannot be missing
+          # from the payload for any reason but the tree not having it.
+          tar -czf "forge-web-v$BUILD_ID.tar.gz" public
+          tar -tzf "forge-web-v$BUILD_ID.tar.gz" | wc -l
+          tar -tzf "forge-web-v$BUILD_ID.tar.gz" | grep -qx 'public/index.html' || { echo "FAIL: the archive has no public/index.html"; exit 1; }
+          tar -tzf "forge-web-v$BUILD_ID.tar.gz" | grep -qx 'public/sw.js' || { echo "FAIL: the archive has no public/sw.js"; exit 1; }
+          # The count inside the archive must be the count in the tree: an archive that quietly dropped files
+          # is the scrape's defect wearing a different hat.
+          IN=$(tar -tzf "forge-web-v$BUILD_ID.tar.gz" | grep -vc '/$' || true)
+          OUT=$(find public -type f | wc -l)
+          test "$IN" = "$OUT" || { echo "FAIL: the archive holds $IN files and public/ holds $OUT"; exit 1; }
+          echo "archive holds $IN files, matching public/"
+          sha256sum "forge-web-v$BUILD_ID.tar.gz"
+
+      - name: Publish it under the id it derives
+        uses: actions/upload-artifact@v4
+        with:
+          name: forge-web-v${{ env.BUILD_ID }}
+          path: forge-web-v${{ env.BUILD_ID }}.tar.gz
+          if-no-files-found: error
+          retention-days: 30
