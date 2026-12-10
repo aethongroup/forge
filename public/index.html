@@ -2640,10 +2640,19 @@ APPD.store={n:["Store","المتجر"],
    {id:'p6',n:{en:'Canvas tote',ar:'شنطة كتان'},c:{en:'Accessories',ar:'إكسسوار'},p:260,q:9},
    {id:'p7',n:{en:'Steel water bottle',ar:'قارورة ستانلس'},c:{en:'Kitchen',ar:'مطبخ'},p:390,q:0},
    {id:'p8',n:{en:'Wireless earbuds',ar:'سماعات بلوتوث'},c:{en:'Electronics',ar:'إلكترونيات'},p:1200,q:3}];
-  var P=ok(ls('p',null))||SEED,C=ok(ls('c',[])),O=ok(ls('o',[])),cur='shop',pid=null,filter='';
+  /* An empty stored list is not a shop: a device that saved "[]" once (an admin deleted the last product, or a
+     first run that persisted before the seed loaded) would open to "Nothing here yet." forever. Only a non-empty
+     stored list beats the seed, and a fresh device starts with products on screen. */
+  var P0=ok(ls('p',null)),P=(P0&&P0.length?P0:SEED.slice()),C=ok(ls('c',[])),O=ok(ls('o',[])),cur='shop',pid=null,filter='';
   function save(){st('p',P);st('c',C);st('o',O)}
-  function tx(v){return (v&&typeof v==='object')?(v[S.lang]||v.en||''):(v||'')}
-  function money(x){return (Math.round(x*100)/100).toLocaleString(S.lang==='ar'?'ar-EG':'en-US')+' '+(S.lang==='ar'?'ج.م':'EGP')}
+  /* The string table carries no lang field: the generated app reads its language from DF.lang, which the
+     prelude sets. Reading S.lang here made every Arabic buyer see English product names and "EGP". */
+  function LANG(){return (typeof DF!=='undefined'&&DF.lang)?DF.lang:((S&&S.lang)||'en')}
+  /* flash() was called twice and defined nowhere, so placing an order and copying one threw
+     "flash is not defined" after the work was done: the order was saved, then the screen broke. */
+  function flash(btn,m){if(!btn)return;var old=btn.textContent;btn.textContent=m;btn.disabled=true;setTimeout(function(){btn.textContent=old;btn.disabled=false},1400)}
+  function tx(v){return (v&&typeof v==='object')?(v[LANG()]||v.en||''):(v||'')}
+  function money(x){return (Math.round(x*100)/100).toLocaleString(LANG()==='ar'?'ar-EG':'en-US')+' '+(LANG()==='ar'?'ج.م':'EGP')}
   function cartCount(){var n=0;C.forEach(function(l){n+=l.q});return n}
   function cartTotal(){var t=0;C.forEach(function(l){var p=byId(l.id);if(p)t+=p.p*l.q});return t}
   function byId(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
