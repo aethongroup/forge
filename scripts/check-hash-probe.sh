@@ -22,9 +22,10 @@ BASE=$(cd "$ROOT" && tree_hash) || { echo "HASH PROBE FAILED: could not hash the
 
 A="$PROBE/bump"; copy_tree "$A" || exit 1
 for f in public/sw.js public/index.html public/version.json; do
-  cur=$(grep -o 'forge-v[0-9]*' "$A/$f" | head -1); [ -n "$cur" ] || { echo "HASH PROBE FAILED: no build id in $f"; exit 1; }
-  n=$(( ${cur#forge-v} + 1 ))
-  sed -i "s/$cur/forge-v$n/g" "$A/$f" || { echo "HASH PROBE FAILED: could not bump $f"; exit 1; }
+  cur=$(grep -o 'forge-v[0-9a-z]*' "$A/$f" | head -1); [ -n "$cur" ] || { echo "HASH PROBE FAILED: no build id in $f"; exit 1; }
+  # The id is a hash, not a counter, so this case moves it by text rather than by arithmetic: a derived id
+  # has letters in it and $(( )) would refuse it. A different id must still hash equal.
+  sed -i "s/$cur/${cur}z/g" "$A/$f" || { echo "HASH PROBE FAILED: could not change $f"; exit 1; }
 done
 BUMPED=$(cd "$A" && tree_hash) || exit 1
 if [ "$BUMPED" != "$BASE" ]; then

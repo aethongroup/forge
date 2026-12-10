@@ -228,24 +228,23 @@ if [ "${SKIP_COUNTER_ONLY:-0}" != "1" ]; then
     exit 1
   fi
 fi
-CUR=$(grep -o 'forge-v[0-9]*' public/sw.js | head -1); CUR_N=${CUR#forge-v}
-# The cache counter has to move forward, and this is checked against live rather than trusted. It was silently
-# ten builds behind once (tree at v121, live at v132), so the bump produced v122 and the build id stopped meaning
-# "which build is live" - the same class as a splash hold nobody can see. Refuse, and print both numbers.
-LIVE_ID=$(curl -sf --max-time 10 "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9]*' | head -1 || true)
-if [ -z "$LIVE_ID" ]; then
-  echo "WARNING: could not read the live build id, so the cache counter was not checked against it."
-else
-  LIVE_N=${LIVE_ID#forge-v}
-  if [ "$CUR_N" -lt "$LIVE_N" ]; then
-    echo "SHIP BLOCKED: the tree's cache counter is $CUR but live is $LIVE_ID."
-    echo "A counter below live makes the next build id a number that no longer means newer. Set public/sw.js to $LIVE_ID (and the build meta to match), then ship."
-    exit 1
-  fi
-  echo "cache counter: tree $CUR vs live $LIVE_ID, so the bump moves forward"
+# The build id is the tree's own hash, not a counter. A counter says "newer", which is a claim about order; a
+# hash says "this", which is a claim about content, and only the second one can be checked from outside. The
+# recipe is the same tree_hash the gates use, with the id-bearing fields normalised, so stamping the id cannot
+# change it and one byte anywhere in the tree always does. Definition 1 of the fleet rule; other products call
+# build-id.py --from-tree, which is the same derivation.
+DERIVED=$(tree_hash | cut -c1-7)
+CUR=$(grep -o 'forge-v[0-9a-z]*' public/sw.js | head -1)
+NEW="forge-v$DERIVED"
+LIVE_ID=$(curl -sf --max-time 10 "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9a-z]*' | head -1 || true)
+if [ "$NEW" = "$LIVE_ID" ]; then
+  echo "SHIP REFUSED: this tree derives $NEW and live is already $NEW, so there is nothing here to deploy."
+  exit 1
 fi
-N=$(( CUR_N + 1 )); NEW="forge-v$N"
-sed -i "s/$CUR/$NEW/" public/sw.js || { echo "could not bump $CUR"; exit 1; }
+echo "build id: derived $NEW from the tree (live is ${LIVE_ID:-unknown})"
+if [ "$CUR" != "$NEW" ]; then
+  sed -i "s/$CUR/$NEW/" public/sw.js || { echo "could not stamp $NEW"; exit 1; }
+fi
 # the build stamp is written from the build id, never typed: one source, the same one the cache name uses
 sed -i "s|<meta name=\"build\" content=\"[^\"]*\">|<meta name=\"build\" content=\"$NEW\">|" public/index.html || { echo "could not write the build stamp"; exit 1; }
 grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build stamp not written"; exit 1; }
@@ -254,7 +253,10 @@ grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build sta
 # Written from the same $NEW as the cache name and the stamp, so there is still one source.
 printf '{"build":"%s","product":"FORGE"}\n' "$NEW" > public/version.json || { echo "could not write version.json"; exit 1; }
 python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
-grep -q "$NEW" public/sw.js || { echo "sw bump not applied"; exit 1; }
+grep -q "$NEW" public/sw.js || { echo "sw stamp not applied"; exit 1; }
+# The id must not depend on itself: hashing the stamped tree has to give the same id it was stamped with.
+AGAIN=$(tree_hash | cut -c1-7)
+[ "$AGAIN" = "$DERIVED" ] || { echo "SHIP BLOCKED: stamping the id changed the tree hash ($DERIVED -> $AGAIN), so the id would describe bytes it no longer has."; exit 1; }
 # Prove the comparison below can still fail before trusting it: a tree one build id newer must hash equal,
 # a real content change must hash different, and a non-id change inside version.json must hash different.
 bash "$(dirname "$0")/check-hash-probe.sh" || { echo "SHIP BLOCKED: the tree hash cannot be trusted tonight."; exit 1; }
