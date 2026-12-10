@@ -12,9 +12,11 @@
 # host. The next run then read that commit, concluded there was nothing to ship, and refused forever: a page
 # that is not live, reported as a page that needs no deploying. It happened on 10 Dec with forge-v6cec560.
 #
-# So the question is answered from the host, not from the history: the tree carries an id, the live site serves
-# an id, and those two are the same thing only when the content is the same content. The git check stays as a
-# second signal (uncommitted changes under the shipped tree are always a real change).
+# So the question is answered from the host, not from the history: the tree is hashed the way the ship hashes
+# it, the live site serves an id, and those two are the same thing only when the content is the same content.
+# The hash is derived here rather than read out of sw.js, because the literal in sw.js is the LAST deploy's id,
+# not the id of these bytes: reading it made every ship after a content change refuse itself as "already live".
+# The git check stays as a second signal (uncommitted changes under the shipped tree are always a real change).
 #
 # Exit codes: 0 = what is here is already live, 1 = there is something to ship, 78 = cannot tell (no git, or the
 # live id could not be read). The ship treats 78 as "carry on": refusing because the host did not answer would
@@ -22,8 +24,11 @@
 set -uo pipefail
 cd "${1:-.}" 2>/dev/null || exit 78
 LIVE_SW=${LIVE_SW:-https://aethonforge.pages.dev/sw.js}
-TREE_ID=$(grep -o 'forge-v[0-9a-z]*' public/sw.js 2>/dev/null | head -1)
-[ -n "$TREE_ID" ] || exit 78
+LIB="$(cd "$(dirname "$0")" && pwd)/hash-lib.sh"
+[ -f "$LIB" ] || { echo "cannot tell: $LIB is missing, so the tree cannot be hashed"; exit 78; }
+. "$LIB"
+TREE_ID="forge-v$(tree_hash 2>/dev/null | cut -c1-7)"
+[ ${#TREE_ID} -eq 14 ] || { echo "cannot tell: the tree could not be hashed"; exit 78; }
 LIVE_ID=$(curl -sf --max-time 10 "$LIVE_SW" 2>/dev/null | grep -o 'forge-v[0-9a-z]*' | head -1 || true)
 [ -n "$LIVE_ID" ] || { echo "cannot tell: the live sw.js did not answer, so this cannot say whether the tree is already live"; exit 78; }
 if [ "$TREE_ID" != "$LIVE_ID" ]; then
