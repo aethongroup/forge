@@ -11,8 +11,17 @@
  *      says so, and the result renders that many sections with text in them; running it twice adds nothing
  *   4  team, map, order and video render: cards with names, an hours table with a Maps link, an order form
  *      whose button carries the WhatsApp target, and a YouTube link that becomes an embed
- * then it repeats the whole run against copies whose RECS is empty and whose team renderer returns nothing,
- * which must both go red - a green from a check that cannot fail would say nothing about a bakery's site.
+ *   5  the chat can edit what it added: a team member by number and by ordinal, in EN and AR, the map address
+ *      and the order paragraph. A section you can add but never change is a dead end, so each phrasing must
+ *      land in the data AND in the rendered page, and the Arabic team phrase must not be read as the site name.
+ *   6  the page a person looks at: the capture is taken after scrolling the whole page, then every row of it
+ *      is read back and a band longer than 300px with no ink in it fails. A full-page capture paints what has
+ *      been on screen, so a capture without scrolling showed me a page that was complete and looked empty -
+ *      which is why the capture scrolls first. The control puts a 900px empty section in the same page and the
+ *      measurement has to find it, or a green above would only mean the check cannot see a hole at all.
+ * then it repeats the whole run against copies whose RECS is empty, whose team renderer returns nothing, whose
+ * order/address field writes the wrong key and whose team noun is gone, which must all go red - a green from a
+ * check that cannot fail would say nothing about a bakery's site.
  *
  * Exit 0 pass, 1 fail, 78 cannot run.
  */
@@ -32,7 +41,9 @@ const KNOWN = ['hero', 'features', 'about', 'gallery', 'steps', 'stats', 'pricin
 
 const MUTATIONS = [
   { name: 'RECS emptied', from: 'var RECS={food:', to: 'var RECS={food:[]};var __unused={food:' },
-  { name: 'team renderer returns nothing', from: 'case "team":return "<section', to: 'case "team":return "";case "teamOff":return "<section' }
+  { name: 'team renderer returns nothing', from: 'case "team":return "<section', to: 'case "team":return "";case "teamOff":return "<section' },
+  { name: 'the address and order text write d.sub again', from: 'if(type==="about"||type==="contact"||type==="map"||type==="order"||type==="video")', to: 'if(type==="about"||type==="contact")' },
+  { name: 'team is not an item noun', from: '|faq|team|members?|people|hours?|', to: '|faq|hours?|', all: true }
 ];
 
 function notRun(why) { console.log('NOT RUN: ' + why); process.exit(78); }
@@ -68,6 +79,21 @@ const BUILD = () => {
     contact: '01012345678', cc: '20', type: 'food', desc: 'A bakery', wab: true,
     pages: [{ title: 'Home', slug: 'index', secs: [hero, team, map, order, video] }]
   }, 0, false);
+};
+
+/* a whole generated site, the thing a customer ends up with: hero plus everything "complete the site" adds */
+const TALL = () => {
+  const hero = blankSec('hero', 0, null, 'en').sec;
+  hero.d.title = 'Nour Bakery';
+  window.site = {
+    name: 'Nour Bakery', lang: 'en', col: '#ff7a3d', style: 'light', font: 'sans', rad: 'md',
+    contact: '01012345678', cc: '20', type: 'food', desc: 'A bakery', wab: true,
+    pages: [{ title: 'Home', slug: 'index', secs: [hero] }]
+  };
+  applyOps([{ op: 'completeSite' }], false, [], {});
+  ['team', 'video'].forEach((t) => { if (!window.site.pages[0].secs.some((x) => x.type === t)) applyOps([{ op: 'addSection', section: t, count: 0, items: null, page: null }], false, [], {}); });
+  ['change team member 1 to Sara Adel', 'set the address to 12 Nile Street, Cairo', 'set the order text to Write your order'].forEach((x) => { const o = parseSeg(x); if (o) applyOps(o, false, [], {}); });
+  return window.pageHtml(window.site, 0, false);
 };
 
 /* the op itself, once per business type and language, on a page that has only a hero */
@@ -108,6 +134,84 @@ const COMPLETE = (types) => {
   });
   return out;
 };
+
+/* the chat has to be able to edit what it added */
+const EDIT = () => {
+  const cases = [
+    { say: 'change team member 1 to Sara Adel', want: 'Sara Adel', f: (s) => s.pages[0].secs[1].d.items[0][0] },
+    { say: 'change the second team member role to Baker', want: 'Baker', f: (s) => s.pages[0].secs[1].d.items[1][1] },
+    { say: 'غير اسم أول واحد في الفريق لسارة', want: 'سارة', f: (s) => s.pages[0].secs[1].d.items[0][0] },
+    { say: 'set the address to 12 Nile Street, Cairo', want: '12 Nile Street, Cairo', f: (s) => s.pages[0].secs[2].d.text },
+    { say: 'set the order text to Write your order', want: 'Write your order', f: (s) => s.pages[0].secs[3].d.text },
+    { say: 'غير نص الطلب إلى اكتب طلبك', want: 'اكتب طلبك', f: (s) => s.pages[0].secs[3].d.text },
+    { say: 'غير العنوان إلى 12 شارع النيل', want: '12 شارع النيل', f: (s) => s.pages[0].secs[2].d.text }
+  ];
+  return cases.map((c) => {
+    const hero = blankSec('hero', 0, null, 'en').sec;
+    window.site = {
+      name: 'Nour', lang: 'en', col: '#ff7a3d', style: 'light', font: 'sans', rad: 'md',
+      contact: '01012345678', cc: '20', type: 'food', desc: 'd', wab: true,
+      pages: [{ title: 'Home', slug: 'index', secs: [hero, blankSec('team', 3, null, 'en').sec, blankSec('map', 2, null, 'en').sec, blankSec('order', 0, null, 'en').sec] }]
+    };
+    const o = parseSeg(c.say);
+    let got = '', err = '';
+    try { applyOps(o || [], false, [], {}); got = String(c.f(window.site) || ''); } catch (e) { err = String(e && e.message || e); }
+    const html = window.pageHtml(window.site, 0, false);
+    return { say: c.say, ops: JSON.stringify(o), got: got, want: c.want, rendered: html.indexOf(c.want) >= 0, name: window.site.name, err: err };
+  });
+};
+
+/* Paint, not layout. A full-page screenshot of a tall page only contains what the browser has painted, and an
+ * off-screen section is laid out but blank in the capture. So this scrolls the page first, then reads every row
+ * of the resulting image back through a canvas and reports bands with no ink. */
+async function painted(p, scroll, hole) {
+  if (hole) await p.evaluate(() => {
+    const sec = document.querySelectorAll('section')[1] || document.querySelector('section');
+    sec.style.minHeight = '900px';
+    Array.prototype.forEach.call(sec.children, (c) => { c.style.visibility = 'hidden'; });
+  });
+  const h = await p.evaluate(() => document.body.scrollHeight);
+  if (scroll) {
+    for (let y = 0; y < h; y += 500) { await p.evaluate((y) => window.scrollTo(0, y), y); await new Promise((r) => setTimeout(r, 60)); }
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  const buf = await p.screenshot({ fullPage: true });
+  return await p.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + b64;
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d');
+    x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, img.width, img.height).data;
+    /* ink = pixels clearly darker than the page's own background. A row with fewer than four of them carries
+       no text, rule or picture. Comparing against the top-left pixel instead made a page-wide gradient read as
+       ink on every row, which would have called every hole clean. */
+    const bgL = 0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2];
+    const blank = new Array(img.height).fill(true);
+    for (let row = 0; row < img.height; row++) {
+      let ink = 0;
+      for (let col = 0; col < img.width; col++) {
+        const i = (row * img.width + col) * 4;
+        const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        if (l < bgL - 18) { ink++; if (ink >= 4) break; }
+      }
+      blank[row] = ink < 4;
+    }
+    const runs = []; let st = null;
+    for (let i = 0; i < blank.length; i++) {
+      if (blank[i] && st === null) st = i;
+      if (!blank[i] && st !== null) { runs.push([st, i - 1]); st = null; }
+    }
+    if (st !== null) runs.push([st, blank.length - 1]);
+    const dpr = img.height / document.body.scrollHeight;
+    const bands = runs.map(([a, b]) => ({ from: Math.round(a / dpr), to: Math.round(b / dpr), len: Math.round((b - a + 1) / dpr) }));
+    const inner = bands.filter((b) => b.from > 20 && b.to < document.body.scrollHeight - 20);
+    return { height: Math.round(img.height / dpr), holes: inner.filter((b) => b.len > 300), longest: inner.slice().sort((a, b) => b.len - a.len)[0] || null };
+  }, buf.toString('base64'));
+}
 
 /* what the reader actually sees: how many sections are on the page, and whether any of them is a shell */
 const MEASURE = () => {
@@ -171,7 +275,26 @@ async function runAgainst(browser, dir) {
       row.emptyIds = m.emptyIds;
       delete row.html;
     }
-    out = Object.assign({}, dom, meta, { per: per });
+    const edit = await app.evaluate(EDIT);
+    const tallHtml = await app.evaluate(TALL);
+    /* two fresh pages: one is scrolled through before the capture, the other is never scrolled. The second is
+       the control - it is the capture that lied to me, so it has to be the one that shows the hole. */
+    const mkPage = async () => {
+      const q = await browser.newPage();
+      await q.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+      await q.setContent(tallHtml, { waitUntil: 'domcontentloaded' });
+      await new Promise((r) => setTimeout(r, 400));
+      return q;
+    };
+    const scrolledPage = await mkPage();
+    const paintedScrolled = await painted(scrolledPage, true);
+    await scrolledPage.close();
+    /* the control: the same page with one section stretched to 900px and its content hidden. The measurement has
+       to see that hole, or a green on the page above would only mean the check cannot see anything. */
+    const holePage = await mkPage();
+    const paintedHole = await painted(holePage, true, true);
+    await holePage.close();
+    out = Object.assign({}, dom, meta, { per: per, edit: edit, painted: paintedScrolled, paintedHole: paintedHole });
     await p.close();
     await app.close();
   } finally {
@@ -205,6 +328,20 @@ function judge(r) {
   add(r.orderFields === 3, 'the order form has 3 fields (' + r.orderFields + ')');
   add(/^https:\/\/wa\.me\/20/.test(r.orderTarget || ''), 'the order button carries the WhatsApp target (' + (r.orderTarget || 'none') + ')');
   add(/youtube-nocookie\.com\/embed\/dQw4w9WgXcQ/.test(r.videoSrc || ''), 'a YouTube link becomes an embed (' + (r.videoSrc || 'none') + ')');
+  const holes = (r.painted && r.painted.holes) || [];
+  add(r.painted && r.painted.height > 1000, 'the painted page is ' + (r.painted ? r.painted.height : '?') + 'px tall');
+  add(holes.length === 0, 'no band over 300px of the painted page is empty' + (holes.length ? ' - holes at ' + holes.map((h) => h.from + '..' + h.to + ' (' + h.len + 'px)').join(', ') : ''));
+  const blind = (r.paintedBlind && r.paintedBlind.holes) || [];
+  const control = (r.paintedHole && r.paintedHole.holes) || [];
+  add(control.length > 0, 'the same measurement sees a 900px hole when one is put there (' + control.length + ' band(s), first ' + (control[0] ? control[0].len + 'px at ' + control[0].from : 'none') + '; longest band on that page ' + (r.paintedHole && r.paintedHole.longest ? r.paintedHole.longest.len + 'px at ' + r.paintedHole.longest.from : 'none') + '), so a green above is not blindness');
+  for (const e of (r.edit || [])) {
+    const tag = '"' + e.say + '"';
+    if (e.err) { add(false, tag + ': threw - ' + e.err); continue; }
+    add(e.ops && e.ops !== '[]' && e.ops !== 'null', tag + ': the chat understood it (' + e.ops + ')');
+    add(e.got === e.want, tag + ': the data now holds "' + e.want + '" (got "' + e.got + '")');
+    add(e.rendered, tag + ': the page shows it');
+    add(e.name === 'Nour', tag + ': it did not touch the site name (still ' + e.name + ')');
+  }
   return rows;
 }
 
@@ -223,10 +360,11 @@ function judge(r) {
       for (const m of MUTATIONS) {
         console.log('\n---- can this gate fail? ' + m.name);
         if (src.indexOf(m.from) < 0) { console.log('NOT RUN: the page no longer contains the text this mutation edits'); mutatedBad++; continue; }
+        const from = m.from, to = m.to;
         const d = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-mut-'));
         dirs.push(d);
         fs.cpSync(PUB, d, { recursive: true });
-        fs.writeFileSync(path.join(d, 'index.html'), src.replace(m.from, m.to));
+        fs.writeFileSync(path.join(d, 'index.html'), m.all ? src.split(from).join(to) : src.replace(from, to));
         let red = [];
         try { red = judge(await runAgainst(browser, d)).filter(([ok]) => !ok); }
         catch (e) { console.log('ok   the mutated page could not even run the check (' + String(e && e.message || e).slice(0, 120) + ')'); continue; }
