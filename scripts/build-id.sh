@@ -8,7 +8,7 @@
 #
 # Usage: scripts/build-id.sh <repo-root>   -> prints "build <id>", "server <id>", "deploy <id>"
 set -uo pipefail
-PIN=245ff3fc
+PIN=8c682c54
 TOKEN=${GITHUB_TOKEN:-$(cat /home/sandbox/.vault/github-pat-aethon-ci-agent-b4ca71/password 2>/dev/null)}
 DIR=/tmp/forge-build-id-$PIN
 OUT=$DIR/build-id.py
