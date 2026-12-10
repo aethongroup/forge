@@ -233,7 +233,15 @@ fi
 # recipe is the same tree_hash the gates use, with the id-bearing fields normalised, so stamping the id cannot
 # change it and one byte anywhere in the tree always does. Definition 1 of the fleet rule; other products call
 # build-id.py --from-tree, which is the same derivation.
-DERIVED=$(tree_hash | cut -c1-7)
+# The id comes from the fleet tool at a pinned commit, not from a hash function in this repository. Two
+# functions deriving "the id" from the same bytes is how forge-v77a5a69 and vedaac4e both called themselves
+# FORGE's build id this afternoon. tree_hash stays, and it is only what the gates stamp on.
+TREE_BEFORE=$(tree_hash)
+IDS=$(bash "$(dirname "$0")/build-id.sh" "$(pwd)") || { echo "SHIP BLOCKED: the pinned build-id.py could not derive an id for this tree"; exit 1; }
+DERIVED=$(printf '%s\n' "$IDS" | awk '/^build /{print substr($2,2)}')
+DEPLOY=$(printf '%s\n' "$IDS" | awk '/^deploy /{print $2}')
+[ -n "$DERIVED" ] || { echo "SHIP BLOCKED: the derivation printed no build id"; exit 1; }
+[ -n "$DEPLOY" ] || { echo "SHIP BLOCKED: the derivation printed no deploy id"; exit 1; }
 CUR=$(grep -o 'forge-v[0-9a-z]*' public/sw.js | head -1)
 NEW="forge-v$DERIVED"
 LIVE_ID=$(curl -sf --max-time 10 "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9a-z]*' | head -1 || true)
@@ -251,12 +259,12 @@ grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build sta
 # /version.json is the build id in the one shape a drift job can read: the page carries it in a meta tag, and
 # asking another product's job to scrape HTML is how the Android package fell 17 builds behind unnoticed.
 # Written from the same $NEW as the cache name and the stamp, so there is still one source.
-printf '{"build":"%s","product":"FORGE"}\n' "$NEW" > public/version.json || { echo "could not write version.json"; exit 1; }
+printf '{"build":"%s","deploy":"%s","product":"FORGE"}\n' "$NEW" "$DEPLOY" > public/version.json || { echo "could not write version.json"; exit 1; }
 python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
 grep -q "$NEW" public/sw.js || { echo "sw stamp not applied"; exit 1; }
 # The id must not depend on itself: hashing the stamped tree has to give the same id it was stamped with.
-AGAIN=$(tree_hash | cut -c1-7)
-[ "$AGAIN" = "$DERIVED" ] || { echo "SHIP BLOCKED: stamping the id changed the tree hash ($DERIVED -> $AGAIN), so the id would describe bytes it no longer has."; exit 1; }
+AGAIN=$(tree_hash)
+[ "$AGAIN" = "$TREE_BEFORE" ] || { echo "SHIP BLOCKED: stamping the id changed the tree hash ($TREE_BEFORE -> $AGAIN), so the id would describe bytes it no longer has."; exit 1; }
 # Prove the comparison below can still fail before trusting it: a tree one build id newer must hash equal,
 # a real content change must hash different, and a non-id change inside version.json must hash different.
 bash "$(dirname "$0")/check-hash-probe.sh" || { echo "SHIP BLOCKED: the tree hash cannot be trusted tonight."; exit 1; }

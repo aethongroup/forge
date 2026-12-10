@@ -24,10 +24,9 @@
 set -uo pipefail
 cd "${1:-.}" 2>/dev/null || exit 78
 LIVE_SW=${LIVE_SW:-https://aethonforge.pages.dev/sw.js}
-LIB="$(cd "$(dirname "$0")" && pwd)/hash-lib.sh"
-[ -f "$LIB" ] || { echo "cannot tell: $LIB is missing, so the tree cannot be hashed"; exit 78; }
-. "$LIB"
-TREE_ID="forge-v$(tree_hash 2>/dev/null | cut -c1-7)"
+IDTOOL="$(cd "$(dirname "$0")" && pwd)/build-id.sh"
+[ -f "$IDTOOL" ] || { echo "cannot tell: $IDTOOL is missing, so the tree cannot be hashed"; exit 78; }
+TREE_ID=$(bash "$IDTOOL" "$(pwd)" 2>/dev/null | awk '/^build /{print "forge-"$2}')
 [ ${#TREE_ID} -eq 14 ] || { echo "cannot tell: the tree could not be hashed"; exit 78; }
 LIVE_ID=$(curl -sf --max-time 10 "$LIVE_SW" 2>/dev/null | grep -o 'forge-v[0-9a-z]*' | head -1 || true)
 [ -n "$LIVE_ID" ] || { echo "cannot tell: the live sw.js did not answer, so this cannot say whether the tree is already live"; exit 78; }

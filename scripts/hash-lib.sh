@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
-# One source of truth for the two tree hashes. ship.sh gates on these numbers and
+# The gate stamp hash, and nothing else. This file used to call tree_hash "the build id"; it does not any
+# more, because a second derivation of the id is how the same bytes came to have two ids at once. The id is
+# derived by build-id.py at a pinned commit (scripts/build-id.sh); what is here only tells the gates whether
+# the tree changed under them. ship.sh gates on these numbers and
 # scripts/check-hash-probe.sh proves they can still tell one build from another, so both call these
 # functions instead of each carrying a copy. A probe that tests a copy tests the copy.
 #
