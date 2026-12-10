@@ -209,11 +209,11 @@
  "Lessons": "دروس",
  "Progress": "التقدم",
  "Done": "خلصت",
- "Mark done": "علّمه كإنه خلص",
- "Mark not done": "شيل علامة الخلاص",
+ "Mark done": "خلصت الدرس",
+ "Mark not done": "شيل العلامة",
  "Lesson": "درس",
  "of": "من",
- "completed": "خلصت",
+ "completed": "مكتمل",
  "Next lesson": "الدرس اللي بعده",
  "Sample course": "دورة جاهزة",
  "Your progress": "تقدمك",
@@ -225,7 +225,7 @@
  "Course finished": "خلصت الدورة",
  "Continue": "كمّل",
  "Contents": "المحتوى",
- "lessons done": "دروس خلصت",
+ "lessons done": "مكتمل",
  "-1": "-١",
  "A course platform: lessons with real content, progress saved on the device, and a sample course you can open right away.": "منصة دورات: دروس بمحتوى حقيقي، وتقدّم محفوظ على جهازك، ودورة جاهزة تفتحها على طول."
 }
