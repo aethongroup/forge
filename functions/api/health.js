@@ -8,7 +8,7 @@ export async function onRequestGet({env,request}){
   try{
     const r=await env.ASSETS.fetch(new URL("/sw.js",request.url));
     assets=r.ok;
-    const m=/forge-v(\d+)/.exec(await r.text());
+    const m=/forge-v([0-9a-z]+)/.exec(await r.text());
     build=m?("v"+m[1]):"";
   }catch(e){}
   const body={ok:!!build,service:"forge",build};
