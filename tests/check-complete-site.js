@@ -213,6 +213,30 @@ async function painted(p, scroll, hole) {
   }, buf.toString('base64'));
 }
 
+/* the video link, which v9 got right and this did not: an id is eleven characters, and the share links
+ * YouTube actually hands out put v= after other parameters */
+const VID = () => {
+  const cases = [
+    ['https://youtu.be/dQw4w9WgXcQ', 'dQw4w9WgXcQ'],
+    ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'dQw4w9WgXcQ'],
+    ['https://www.youtube.com/watch?feature=share&v=dQw4w9WgXcQ', 'dQw4w9WgXcQ'],
+    ['https://m.youtube.com/watch?app=desktop&v=dQw4w9WgXcQ&t=9', 'dQw4w9WgXcQ'],
+    ['https://www.youtube.com/embed/dQw4w9WgXcQ?start=3', 'dQw4w9WgXcQ'],
+    ['https://youtu.be/dQw4w9WgXc', ''],
+    ['https://example.com/clip.mp4', '']
+  ];
+  return cases.map((c) => ({ u: c[0], want: c[1], got: (typeof window.vidId === 'function' ? window.vidId(c[0]) : 'NO HELPER') }));
+};
+
+/* the "no number yet" hint has to read as a problem on both grounds */
+const HINT = () => {
+  const mk = (mode) => {
+    const hero = blankSec('hero', 0, null, 'en').sec;
+    return window.pageHtml({ name: 'N', lang: 'en', col: '#ff7a3d', style: mode, font: 'sans', rad: 'md', contact: '', cc: '20', type: 'food', desc: 'd', wab: true, pages: [{ title: 'Home', slug: 'index', secs: [hero, blankSec('order', 0, null, 'en').sec] }] }, 0, false);
+  };
+  return { light: mk('light'), dark: mk('dark') };
+};
+
 /* what the reader actually sees: how many sections are on the page, and whether any of them is a shell */
 const MEASURE = () => {
   const els = Array.prototype.slice.call(document.querySelectorAll('section, header'));
@@ -277,6 +301,35 @@ async function runAgainst(browser, dir, opts) {
       delete row.html;
     }
     const edit = await app.evaluate(EDIT);
+    const vid = await app.evaluate(VID);
+    const hint = await app.evaluate(HINT);
+    /* the stylesheet can carry a red and the hint still render grey, so read the colour off the element itself */
+    /* the hint is display:none until the order button is pressed with no number behind it, so press it and
+       read the colour the reader would actually get - a stylesheet with the right hex is not the same thing */
+    const hintColour = async (h) => {
+      if (!h) return 'NO PAGE';
+      /* a fresh page per case: setContent reuses the window, so the order script's once-only flag survives a
+         rewrite and the second document never attaches its click handler */
+      const hp = await browser.newPage();
+      await hp.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+      try {
+      await hp.setContent(h, { waitUntil: 'domcontentloaded' });
+      await new Promise((r) => setTimeout(r, 150));
+      return await hp.evaluate(async () => {
+        const btn = document.querySelector('a[data-xo]');
+        if (!btn) return 'NO ORDER BUTTON';
+        if (btn.getAttribute('data-t')) return 'BUTTON HAD A TARGET';
+        btn.click();
+        await new Promise((r) => setTimeout(r, 100));
+        const el = btn.closest('.xo').querySelector('.xe');
+        if (!el) return 'NO .xe IN THE ORDER BLOCK';
+        const cs = getComputedStyle(el);
+        return cs.color + ' / ' + cs.display + ' / ' + (el.getClientRects().length ? 'on screen' : 'not painted');
+      });
+      } finally { await hp.close(); }
+    };
+    hint.lightOn = await hintColour(hint.light);
+    hint.darkOn = await hintColour(hint.dark);
     const tallHtml = paint ? await app.evaluate(TALL) : null;
     /* two fresh pages: one is scrolled through before the capture, the other is never scrolled. The second is
        the control - it is the capture that lied to me, so it has to be the one that shows the hole. */
@@ -299,7 +352,7 @@ async function runAgainst(browser, dir, opts) {
     paintedHole = await painted(holePage, true, true);
     await holePage.close();
     }
-    out = Object.assign({}, dom, meta, { per: per, edit: edit, painted: paintedScrolled, paintedHole: paintedHole });
+    out = Object.assign({}, dom, meta, { per: per, edit: edit, vid: vid, hint: hint, painted: paintedScrolled, paintedHole: paintedHole });
     await p.close();
     await app.close();
   } finally {
@@ -340,6 +393,11 @@ function judge(r) {
   const blind = (r.paintedBlind && r.paintedBlind.holes) || [];
   const control = (r.paintedHole && r.paintedHole.holes) || [];
   if (r.painted) add(control.length > 0, 'the same measurement sees a 900px hole when one is put there (' + control.length + ' band(s), first ' + (control[0] ? control[0].len + 'px at ' + control[0].from : 'none') + '; longest band on that page ' + (r.paintedHole && r.paintedHole.longest ? r.paintedHole.longest.len + 'px at ' + r.paintedHole.longest.from : 'none') + '), so a green above is not blindness');
+  for (const v of (r.vid || [])) add(v.got === v.want, 'video id from ' + v.u + ' is ' + JSON.stringify(v.want) + ' (got ' + JSON.stringify(v.got) + ')');
+  add(/#b42318/.test(r.hint && r.hint.light || ''), 'the missing-number hint carries a red on a light page (#b42318)');
+  add(/#ff9b9b/.test(r.hint && r.hint.dark || ''), 'and a readable red on a dark page (#ff9b9b)');
+  add(r.hint && r.hint.lightOn === 'rgb(180, 35, 24) / block / on screen', 'pressing order with no number shows the hint in rgb(180, 35, 24) on a light page (got ' + (r.hint && r.hint.lightOn) + ')');
+  add(r.hint && r.hint.darkOn === 'rgb(255, 155, 155) / block / on screen', 'and in rgb(255, 155, 155) on a dark page (got ' + (r.hint && r.hint.darkOn) + ')');
   for (const e of (r.edit || [])) {
     const tag = '"' + e.say + '"';
     if (e.err) { add(false, tag + ': threw - ' + e.err); continue; }
