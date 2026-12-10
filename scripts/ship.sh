@@ -347,6 +347,21 @@ SITE_GATE_TOKEN=${GITHUB_TOKEN:-$(cat /home/sandbox/.vault/github-pat-aethon-ci-
 curl -fsSL -H "authorization: token $SITE_GATE_TOKEN" -H 'accept: application/vnd.github.raw' \
   "https://api.github.com/repos/aethongroup/aethon-desktop/contents/tools/site-gate.py?ref=$SITE_GATE_SHA" -o /tmp/forge-site-gate.py \
   || { echo "SITE GATE NOT RUN: could not fetch the shared gate at $SITE_GATE_SHA"; exit 1; }
+# Pages moves the custom domain onto a fresh deployment a few seconds after it reports complete, so a read
+# taken immediately after the upload can see the PREVIOUS deployment and report it as a mismatch. That is a
+# red about timing, not about the bytes. Wait until the live sw.js names the id this run just stamped; if it
+# never does, say so and stop rather than grading the old deployment.
+WAITED=0
+while :; do
+  LIVEID=$(curl -s "https://aethonforge.pages.dev/sw.js?cb=$WAITED" | grep -o 'forge-v[0-9a-z]*' | head -1)
+  if [ "$LIVEID" = "$NEW" ]; then echo "live sw.js serves $NEW (waited ${WAITED}s)"; break; fi
+  if [ "$WAITED" -ge 90 ]; then
+    echo "SITE GATE NOT RUN: after ${WAITED}s the live sw.js serves ${LIVEID:-nothing}, not $NEW."
+    echo "     Nothing here grades the new build: the site gate was never pointed at it."
+    exit 1
+  fi
+  sleep 3; WAITED=$((WAITED+3))
+done
 python3 /tmp/forge-site-gate.py --site https://aethonforge.pages.dev --health /api/health \
   --auth '/auth' --canonical 'datumhq.pages.dev/datum-oauth.v1.js' --stale '/datum-oauth.v1.js' \
   --document public/index.html --stamp-meta || { echo "SITE GATE FAILED after deploy"; exit 1; }
