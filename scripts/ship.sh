@@ -264,10 +264,17 @@ cd "$STAGE" || exit 1
 CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password 2>/dev/null)} \
 CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-958e5017e0e74e6858938ea978382ae9} \
 npx wrangler pages deploy public --project-name aethonforge --commit-dirty=true || { echo "DEPLOY FAILED"; exit 1; }
-sleep 6
-LIVE=$(curl -s "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9]*' | head -1)
-echo "live serves: $LIVE (expected $NEW)"
-[ "$LIVE" = "$NEW" ] || { echo "LIVE MISMATCH"; exit 1; }
+# A single read six seconds after the deploy called a good deploy a failure twice (v152 and v153): Pages
+# propagates the production alias a few seconds after the upload, and the preview URL answers first. So the
+# read is polled, bounded, and it prints which second the new build arrived on. A timeout is still a failure.
+LIVE=""; WAITED=0
+for i in $(seq 1 60); do
+  LIVE=$(curl -s "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9]*' | head -1)
+  [ "$LIVE" = "$NEW" ] && { WAITED=$((i*2)); break; }
+  sleep 2; WAITED=$((i*2))
+done
+echo "live serves: $LIVE (expected $NEW) after ${WAITED}s of polling"
+[ "$LIVE" = "$NEW" ] || { echo "LIVE MISMATCH: the production alias still serves $LIVE ${WAITED}s after the deploy, so this is not a slow alias"; exit 1; }
 
 # The deploy is read back, backend included. A Pages deploy uploads what is in the directory: without functions/
 # beside it the six API routes answer 200 with the app page and every static check still passes. The gate is the
