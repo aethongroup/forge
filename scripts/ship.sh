@@ -273,12 +273,52 @@ if [ "$STAGED_HASH" != "$NOW_HASH" ]; then
 fi
 echo "staged tree matches the gated tree: $STAGED_HASH"
 echo "cache version: $NEW (staged)"
+# The deployment has to name the commit whose bytes it serves. v151 and v156 both went out from a tree Pages
+# recorded no commit for, and the result is the same both times: the page is on the host and the source it
+# came from is not named by the deployment, so nobody can rebuild it from the record. So the counter is
+# committed and pushed BEFORE the upload, and the upload carries that commit.
+BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  if ! git diff --quiet -- public/sw.js public/index.html public/version.json; then
+    git add public/sw.js public/index.html public/version.json
+    git -c user.name="forge-ship" -c user.email="aethontechgroup@gmail.com" commit -q -m "build: $NEW deployed to aethonforge.pages.dev" || { echo "DEPLOY REFUSED: could not commit the build counter, so the deployment could not name a commit."; exit 1; }
+    echo "committed the build counter: $NEW"
+  fi
+  if [ -n "$(git ls-files --others --exclude-standard public functions)" ] || ! git diff --quiet -- public functions wrangler.toml; then
+    echo "DEPLOY REFUSED: public/, functions/ or wrangler.toml carry uncommitted changes, so what would be uploaded is not a commit."
+    exit 1
+  fi
+  COMMIT=$(git rev-parse HEAD)
+  PUSH_URL_EFF=${PUSH_URL:-$(git remote get-url origin 2>/dev/null)}
+  if [ -n "${GITHUB_ACTIONS:-}" ]; then
+    AUTH_URL=$PUSH_URL_EFF
+  elif [ -n "$PUSH_URL_EFF" ]; then
+    TOK=$(cat /home/sandbox/.vault/github-pat-aethon-ci-agent-b4ca71/password 2>/dev/null)
+    AUTH_URL="https://x-access-token:$TOK@${PUSH_URL_EFF#https://}"
+  else
+    echo "DEPLOY REFUSED: no remote to push to, so the deployment could not name a commit the world can fetch."
+    exit 1
+  fi
+  # The push and the read-back use the SAME url: reading the tip over an unauthenticated url on a private repo
+  # returns nothing, and "nothing" read as "not pushed" refused a push that had in fact landed.
+  git push -q "$AUTH_URL" "HEAD:$BRANCH" || { echo "DEPLOY REFUSED: could not push $COMMIT, so the deployment would name a commit nobody else can fetch."; exit 1; }
+  REMOTE_TIP=$(git ls-remote "$AUTH_URL" "refs/heads/$BRANCH" 2>/dev/null | cut -f1)
+  if [ "$REMOTE_TIP" != "$COMMIT" ]; then
+    echo "DEPLOY REFUSED: HEAD is $COMMIT but $BRANCH on the remote is ${REMOTE_TIP:-nothing}; the deployment would name a commit that is not the tree it uploaded."
+    exit 1
+  fi
+  echo "deploying commit $COMMIT, which is $BRANCH on the remote"
+else
+  echo "DEPLOY REFUSED: this is not a git checkout, so the deployment could not name a commit."
+  exit 1
+fi
 cd "$STAGE" || exit 1
 # On a runner the token comes from the workflow's secret; on the sandbox it comes from the vault. Never typed,
 # never in the repo, and the same line works in both places.
 CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-$(cat /home/sandbox/.vault/cloudflare-pages-token-aethon-pages-deploy-b80b35/password 2>/dev/null)} \
 CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-958e5017e0e74e6858938ea978382ae9} \
-npx wrangler pages deploy public --project-name aethonforge --commit-dirty=true || { echo "DEPLOY FAILED"; exit 1; }
+npx wrangler pages deploy public --project-name aethonforge --commit-hash="$COMMIT" --commit-message="FORGE $NEW" || { echo "DEPLOY FAILED"; exit 1; }
+cd - >/dev/null
 # A single read six seconds after the deploy called a good deploy a failure twice (v152 and v153): Pages
 # propagates the production alias a few seconds after the upload, and the preview URL answers first. So the
 # read is polled, bounded, and it prints which second the new build arrived on. A timeout is still a failure.
@@ -347,20 +387,4 @@ case "$AIBODY" in
   *'"ok":true'*'"backends":'*) echo "ai-status: $AIBODY ($AICODE)";;
   *) echo "AI-STATUS CHECK FAILED: /api/ai-status did not return JSON ($AICODE: ${AIBODY:0:80})"; exit 1;;
 esac
-# The counter this deploy wrote is a fact about what is serving, so it is committed in the same breath as the
-# deploy. A number written by a deploy and left uncommitted is how git came to say v149 while live served v150,
-# and a counter that disagrees with its own history stops meaning "which build is live".
-if git rev-parse --git-dir >/dev/null 2>&1 && [ -z "${GITHUB_ACTIONS:-}" ]; then
-  if ! git diff --quiet -- public/sw.js public/index.html public/version.json; then
-    git add public/sw.js public/index.html public/version.json
-    git -c user.name="forge-ship" -c user.email="aethontechgroup@gmail.com" commit -q -m "build: $NEW deployed to aethonforge.pages.dev
-
-The build id is written by the ship from the counter, so the commit that records it belongs to the
-ship rather than to a hand edit. It is committed here because a deploy that moves the number and
-leaves it uncommitted makes git describe a build that is not serving." \
-      && echo "committed the build counter: $NEW" \
-      || echo "WARNING: deployed $NEW but could not commit the counter; commit public/sw.js, public/index.html and public/version.json"
-  fi
-else
-  echo "NOTE: not a git checkout or running in CI, so the counter $NEW is not committed here; commit it with the deploy."
-fi
+# The counter is committed and pushed before the upload, above: the deployment names that commit.
