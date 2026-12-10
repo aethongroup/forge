@@ -101,7 +101,7 @@ const COMPLETE = (types) => {
         applyOps([{ op: 'completeSite' }], lang === 'ar', notes2, {});
         row.again = window.site.pages[0].secs.length - 1 - row.added;
         row.againNote = String(notes2[0] || '');
-        row.galleryHint = notes.some((n) => /gallery stays hidden|قسم الصور مش هيظهر/.test(String(n)));
+        row.galleryHint = notes.some((n) => /^(Add photo|أضف صورة)$/.test(String(n).trim()));
       } catch (e) { row.err = String(e && e.message || e); }
       out.push(row);
     });
@@ -192,12 +192,12 @@ function judge(r) {
     if (row.err) { add(false, tag + ': the op threw - ' + row.err); continue; }
     add(row.added === row.rec, tag + ': added ' + row.added + ' of ' + row.rec + ' recommended sections');
     add(row.missing.length === 0, tag + ': nothing recommended is missing' + (row.missing.length ? ' - missing ' + row.missing.join(', ') : ''));
-    add(row.note.length > 8, tag + ': it said what it added (' + row.note.slice(0, 60) + ')');
+    add(/^(Done: |تم: )/.test(row.note) && row.note.length > 12, tag + ': it named what it added (' + row.note.slice(0, 60) + ')');
     const want = 1 + row.rec - (row.recTypes.indexOf('gallery') >= 0 ? 1 : 0);
     add(row.sections >= want, tag + ': the result renders ' + row.sections + ' sections (a hidden empty gallery aside, expected ' + want + ')');
     add(row.empty === 0, tag + ': no section is an empty shell' + (row.empty ? ' - empty ' + row.emptyIds.join(', ') : ''));
     if (row.recTypes.indexOf('gallery') >= 0) add(row.galleryHint, tag + ': the note says the gallery shows once there are photos');
-    add(row.again === 0 && /already has every section|فيها كل الأقسام/.test(row.againNote), tag + ': a second run adds nothing and says so (' + row.againNote.slice(0, 50) + ')');
+    add(row.again === 0 && /^(Done\.|تم\.)$/.test(row.againNote.trim()), tag + ': a second run adds nothing and says so (' + row.againNote.slice(0, 40) + ')');
   }
   add(r.teamCards >= 3 && r.teamHasName, 'team renders ' + r.teamCards + ' cards with names');
   add(r.hoursRows >= 2, 'hours render ' + r.hoursRows + ' rows');

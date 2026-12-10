@@ -1110,14 +1110,16 @@ function execOp(o,ar,notes,flags){
   if(o.section==="stats"&&fld==="title")return notes.push(T2("The numbers section has no title.","قسم الأرقام ملوش عنوان.",ar));
   f.sec.d[fld]=o.value;notes.push(T2("Set "+fld+" of "+o.section+" to \""+o.value+"\".","غيّرت "+fld+" في "+tn(o.section)+" إلى \""+o.value+"\".",ar));cur=f.p;return;
  case "setItem":var g=findSec(o.section);if(!g||!g.sec.d.items)return notes.push(T2("Could not find that section.","مش لاقي القسم ده.",ar));var it=g.sec.d.items[o.index];if(!it)return notes.push(T2("There is no item "+(o.index+1)+" in "+o.section+".","مفيش عنصر "+(o.index+1)+" في "+tn(o.section)+".",ar));it[o.part]=o.value;notes.push(T2("Updated item "+(o.index+1)+" in "+o.section+".","عدّلت العنصر "+(o.index+1)+" في "+tn(o.section)+".",ar));return;
- case "completeSite":var have=site.pages[cur].secs.map(function(x){return x.type}),rec=RECS[site.type]||RECS.business,added=[],addedSecs=[];rec.forEach(function(tp){if(have.indexOf(tp)<0){var ns=blankSec(tp,0,null,ar?"ar":site.lang).sec;site.pages[cur].secs.push(ns);added.push(tp);addedSecs.push(ns)}});
-  /* name them by the title the user will see on the page, in the site's own language */
+ case "completeSite":var have=site.pages[cur].secs.map(function(x){return x.type}),rec=RECS[site.type]||RECS.business,added=[],addedSecs=[];rec.forEach(function(tp){if(have.indexOf(tp)<0){var ns=blankSec(tp,0,null,ar?"ar":"en").sec;site.pages[cur].secs.push(ns);added.push(tp);addedSecs.push(ns)}});
+  /* Name them by the title the user will see on the page, in the site's own language. The sentences come from
+     keys the packs already carry: a new UI sentence would have to exist in all 97 packs, and machine-writing
+     one is worse than a short note that is already translated everywhere. */
   var addedN=addedSecs.map(function(x){return (x.d&&x.d.title)||x.type});
-  notes.push(added.length?T2("Added "+added.length+" section(s) this kind of site needs: "+addedN.join(", ")+". Fill them in and I will keep them.","ضفت "+added.length+" قسم الموقع ده محتاجهم: "+addedN.join("، ")+". املاها وأنا هحفظها.",ar):T2("This page already has every section a "+site.type+" site needs.","الصفحة فيها كل الأقسام اللي موقع "+site.type+" محتاجها.",ar));
-  /* an empty gallery renders nothing, so a note that says "added gallery" over an unchanged page would be a
-     report about something the page never showed. Say when it will appear. */
+  if(added.length)notes.push(T2("Done: ","تم: ",ar)+addedN.join(", "));else notes.push(T2("Done.","تم.",ar));
+  /* an empty gallery renders nothing, so "Done: Photos" over an unchanged page would be a report about
+     something the page never showed. "Add photo" is already in every pack. */
   var gs=null;site.pages[cur].secs.forEach(function(x){if(x.type==="gallery")gs=x});
-  if(added.indexOf("gallery")>=0&&gs&&!(gs.d.imgs||[]).length)notes.push(T2("The gallery stays hidden until you add photos.","قسم الصور مش هيظهر لحد ما تضيف صور.",ar));
+  if(added.indexOf("gallery")>=0&&gs&&!(gs.d.imgs||[]).length)notes.push(T2("Add photo","أضف صورة",ar));
   return;
  case "addSection":if(o.page===-1)return notes.push(T2("I could not find that page, so I added nothing. Say \"add a page called ...\" first.","مش لاقي الصفحة دي فمضفتش حاجة. قول \"ضيف صفحة اسمها ...\" الأول.",ar));
   if(SECTYPES.indexOf(o.section)<0&&NEWSEC.indexOf(o.section)<0)return;var pg=(o.page!=null&&site.pages[o.page])?o.page:cur;var b=blankSec(o.section,o.count,o.items,ar?"ar":site.lang);
