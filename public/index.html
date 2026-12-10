@@ -2741,7 +2741,7 @@ APPD.course={n:["Courses","الدورات"],
    var b=el('button','ghost'+(cur==='list'?' sel':''),S.courses);b.onclick=function(){cur='list';cid=null;lid=null;draw()};n.appendChild(b);
    if(cid){var c=courseById(cid);var b2=el('button','ghost'+(cur==='course'?' sel':''),tx(c.t));b2.onclick=function(){cur='course';lid=null;draw()};n.appendChild(b2)}
    var p=el('span','');p.style.cssText='margin-inline-start:auto;font-size:12px;color:var(--mut);align-self:center';
-   p.textContent=cid?(pct(courseById(cid))+'% '+S.completed):(Object.keys(D).length+' '+S.lessons+' '+S.done.toLowerCase());n.appendChild(p)}
+   p.textContent=cid?(pct(courseById(cid))+'% '+S.completed):(Object.keys(D).length+' '+S.done);n.appendChild(p)}
   function bar(p){var w=el('div','');w.style.cssText='height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0';
    var f=el('div','');f.style.cssText='height:100%;width:'+p+'%;background:#a3e635;border-radius:99px';w.appendChild(f);return w}
   function list(){var v=$('v');v.innerHTML='';
