@@ -87,7 +87,7 @@ if [ "${1:-}" = "--gates" ]; then
 fi
 if [ "${1:-}" = "--gates-a" ]; then
   run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-pack-completeness.js; run node tests/check-seo.js; run node tests/check-orders.js; run node tests/check-counter.js; run node tests/check-counter-only.js; run node tests/check-worker-routing.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
-  run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-arabic-tracking.js; run node tests/check-no-ai-site.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js; run node tests/check-open-mark.js
+  run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-arabic-tracking.js; run node tests/check-no-ai-site.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js; run bash tests/check-deploy-guard.sh; run node tests/check-open-mark.js
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed."; exit 1; fi
   tree_hash > "$STAMP_A"; echo "half A passed and stamped: $(cat "$STAMP_A")"
   if [ -n "${RED_NOTE:-}" ]; then printf '%s %s\n' "$(cat "$STAMP_A")" "$RED_NOTE" > "$STAMP_RED"; echo "ALLOWED RED recorded for this stamp: $RED_NOTE"; else rm -f "$STAMP_RED"; fi
@@ -161,7 +161,7 @@ if [ "$SKIP_GATES" != "1" ]; then
   run node tests/check-orphan.js
   run node tests/check-bidi.js
   run node tests/check-overlay-hit.js
-  run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js
+  run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js; run bash tests/check-deploy-guard.sh
   (cd public && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/ship-srv.log 2>&1 & echo $! > /tmp/ship-srv.pid)
   sleep 1
   run env BASE=http://127.0.0.1:8099/ node tests/check-theme-flash.js
@@ -273,7 +273,7 @@ if [ "$STAGED_HASH" != "$NOW_HASH" ]; then
 fi
 echo "staged tree matches the gated tree: $STAGED_HASH"
 echo "cache version: $NEW (staged)"
-# The deployment has to name the commit whose bytes it serves. v151 and v156 both went out from a tree Pages
+deploy_guard(){ # The deployment has to name the commit whose bytes it serves. v151 and v156 both went out from a tree Pages
 # recorded no commit for, and the result is the same both times: the page is on the host and the source it
 # came from is not named by the deployment, so nobody can rebuild it from the record. So the counter is
 # committed and pushed BEFORE the upload, and the upload carries that commit.
@@ -281,12 +281,12 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)
 if git rev-parse --git-dir >/dev/null 2>&1; then
   if ! git diff --quiet -- public/sw.js public/index.html public/version.json; then
     git add public/sw.js public/index.html public/version.json
-    git -c user.name="forge-ship" -c user.email="aethontechgroup@gmail.com" commit -q -m "build: $NEW deployed to aethonforge.pages.dev" || { echo "DEPLOY REFUSED: could not commit the build counter, so the deployment could not name a commit."; exit 1; }
+    git -c user.name="forge-ship" -c user.email="aethontechgroup@gmail.com" commit -q -m "build: $NEW deployed to aethonforge.pages.dev" || { echo "DEPLOY REFUSED: could not commit the build counter, so the deployment could not name a commit."; return 1; }
     echo "committed the build counter: $NEW"
   fi
   if [ -n "$(git ls-files --others --exclude-standard public functions)" ] || ! git diff --quiet -- public functions wrangler.toml; then
     echo "DEPLOY REFUSED: public/, functions/ or wrangler.toml carry uncommitted changes, so what would be uploaded is not a commit."
-    exit 1
+    return 1
   fi
   COMMIT=$(git rev-parse HEAD)
   PUSH_URL_EFF=${PUSH_URL:-$(git remote get-url origin 2>/dev/null)}
@@ -297,21 +297,23 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
     AUTH_URL="https://x-access-token:$TOK@${PUSH_URL_EFF#https://}"
   else
     echo "DEPLOY REFUSED: no remote to push to, so the deployment could not name a commit the world can fetch."
-    exit 1
+    return 1
   fi
   # The push and the read-back use the SAME url: reading the tip over an unauthenticated url on a private repo
   # returns nothing, and "nothing" read as "not pushed" refused a push that had in fact landed.
-  git push -q "$AUTH_URL" "HEAD:$BRANCH" || { echo "DEPLOY REFUSED: could not push $COMMIT, so the deployment would name a commit nobody else can fetch."; exit 1; }
+  git push -q "$AUTH_URL" "HEAD:$BRANCH" || { echo "DEPLOY REFUSED: could not push $COMMIT, so the deployment would name a commit nobody else can fetch."; return 1; }
   REMOTE_TIP=$(git ls-remote "$AUTH_URL" "refs/heads/$BRANCH" 2>/dev/null | cut -f1)
   if [ "$REMOTE_TIP" != "$COMMIT" ]; then
     echo "DEPLOY REFUSED: HEAD is $COMMIT but $BRANCH on the remote is ${REMOTE_TIP:-nothing}; the deployment would name a commit that is not the tree it uploaded."
-    exit 1
+    return 1
   fi
   echo "deploying commit $COMMIT, which is $BRANCH on the remote"
 else
   echo "DEPLOY REFUSED: this is not a git checkout, so the deployment could not name a commit."
-  exit 1
+  return 1
 fi
+}
+deploy_guard || { echo "SHIP BLOCKED: the deploy guard refused; nothing was uploaded."; exit 1; }
 cd "$STAGE" || exit 1
 # On a runner the token comes from the workflow's secret; on the sandbox it comes from the vault. Never typed,
 # never in the repo, and the same line works in both places.
