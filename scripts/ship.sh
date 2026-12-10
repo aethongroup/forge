@@ -61,10 +61,12 @@ allowed(){ [ -n "$ALLOW_RED" ] || return 1; for a in $ALLOW_RED; do case "$*" in
 LEDGER=${LEDGER:-/tmp/forge/gate-ledger}
 TREE_KEY=$(tree_hash)
 ledger_has(){ grep -qxF "$1" "$LEDGER" 2>/dev/null; }
-# The key carries the gate file's own hash too: the tree hash covers public/ and functions/, so editing a test
-# would otherwise leave its old pass standing. A changed gate is not the gate that passed.
-gate_key(){ local f h; f=$(printf '%s' "$*" | awk '{for(i=1;i<=NF;i++) if($i ~ /^tests\//){print $i; exit}}')
-  h=$( [ -n "$f" ] && sha256sum "$f" 2>/dev/null | cut -d' ' -f1 ); printf '%s | %s | %s' "$TREE_KEY" "$*" "${h:-nofile}"; }
+# The key carries the gate file's own hash and a hash of scripts/ and tests/, both from scripts/hash-lib.sh so
+# the probe that proves the key can change tests the real recipe rather than a copy. Without the second one,
+# editing a script a gate reads left that gate's old pass standing: a cached pass that outlives the code it
+# passed on is a false green, and it is the one thing the ledger must not do.
+GATE_HELPER_HASH=$(gate_helper_hash)
+gate_key(){ hash_lib_gate_key "$TREE_KEY" "$GATE_HELPER_HASH" "$@"; }
 ledger_add(){ mkdir -p "$(dirname "$LEDGER")"; printf '%s\n' "$1" >> "$LEDGER"; }
 # Every gate gets its own budget. A gate that runs out of time is neither red nor green: it is TIMED OUT,
 # which is its own result and blocks the ship, so no verdict depends on anyone remembering how long a gate
@@ -90,6 +92,9 @@ if [ "${1:-}" = "--gates" ]; then
   exit 0
 fi
 if [ "${1:-}" = "--gates-a" ]; then
+  # The ledger this half is about to write into is only worth as much as its key: prove the key still moves when
+  # the code behind a cached pass moves, before reading a single pass out of it. Same probe the ship path runs.
+  bash "$(dirname "$0")/check-gate-key-probe.sh" || { echo "SHIP BLOCKED: the gate ledger key cannot be trusted, so no pass in it can be."; exit 1; }
   run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-pack-completeness.js; run node tests/check-seo.js; run node tests/check-orders.js; run node tests/check-counter.js; run node tests/check-counter-only.js; run node tests/check-worker-routing.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
   run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-arabic-tracking.js; run node tests/check-no-ai-site.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js; run bash tests/check-deploy-guard.sh; run node tests/check-open-mark.js
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed."; exit 1; fi
@@ -275,6 +280,9 @@ AGAIN=$(tree_hash)
 # Prove the comparison below can still fail before trusting it: a tree one build id newer must hash equal,
 # a real content change must hash different, and a non-id change inside version.json must hash different.
 bash "$(dirname "$0")/check-hash-probe.sh" || { echo "SHIP BLOCKED: the tree hash cannot be trusted tonight."; exit 1; }
+# And prove the ledger key can still see the code behind a cached pass move, for the same reason: a cached pass
+# that outlives the helper it ran against is a false green, and a green that cannot fail is not a gate.
+bash "$(dirname "$0")/check-gate-key-probe.sh" || { echo "SHIP BLOCKED: the gate ledger key cannot be trusted tonight."; exit 1; }
 STAGE=/tmp/forge/live-deploy
 rm -rf "$STAGE" && mkdir -p "$STAGE" || exit 1
 cp -r public functions wrangler.toml "$STAGE"/ || exit 1
