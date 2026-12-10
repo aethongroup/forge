@@ -404,7 +404,7 @@ case "$HBODY" in
 esac
 # The shared check for "a Pages deploy without its Functions bundle answers /api/* with the shell page".
 # It lives in aethon-desktop; a missing copy is a failed deploy check, never a skipped one.
-ASSERT_API=${ASSERT_API:-"$(cd "$(dirname "$0")" && pwd)/assert-pages-api.sh"}
+ASSERT_API=${ASSERT_API:-"$(cd "$(dirname "$0")/.." && pwd)/tools/release/assert-pages-api.sh"}
 if [ ! -f "$ASSERT_API" ]; then echo "API SHAPE CHECK NOT RUN: $ASSERT_API is missing"; exit 78; fi
 bash "$ASSERT_API" https://aethonforge.pages.dev /api/health --expect-json || { echo "API SHAPE CHECK FAILED after deploy"; exit 1; }
 # the AI route must answer JSON from the deployed functions, not the SPA's HTML

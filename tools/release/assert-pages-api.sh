@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
-# Copied from aethon-desktop tools/release/assert-pages-api.sh at a3790aca. Its first line calls that repo's
-# tools/ci/require-binaries.sh, which does not exist here, so the same guard is spelled out: a missing curl
-# is exit 3 (cannot measure), never a pass.
-command -v curl >/dev/null 2>&1 || { echo "FAIL: this gate cannot measure anything without curl"; exit 3; }
+bash "$(dirname "$0")/../../tools/ci/require-binaries.sh" --no-install curl \
+  || { echo "FAIL: this gate cannot measure anything without curl"; exit 3; }
 # Does a deployed Pages site answer an API path as an API, or with the shell HTML?
 #
 # Deploying a Pages site from the repository root uploads the static files and no Functions bundle, and
