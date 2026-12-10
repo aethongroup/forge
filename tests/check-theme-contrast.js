@@ -47,6 +47,10 @@ const FLOOR_LARGE = 3.0;
 /* the mutation the can-it-fail run applies: sunset's muted text taken down to a quarter opacity */
 const MUTATE_FROM = 'mut:"rgba(253,243,236,.74)"';
 const MUTATE_TO = 'mut:"rgba(253,243,236,.22)"';
+/* the second mutation: put the price back on the raw accent, which is what the light systems shipped
+   before this change, so the accent fix has its own proof that it is doing something */
+const MUTATE2_FROM = '.pc .pr{font:"+t.hw+" 42px "+t.hf+";color:"+t.acTx+";';
+const MUTATE2_TO = '.pc .pr{font:"+t.hw+" 42px "+t.hf+";color:"+A+";';
 
 function notRun(why) { console.log('NOT RUN: ' + why); process.exit(78); }
 function fail(why) { console.log('FAIL: ' + why); process.exitCode = 1; }
@@ -281,9 +285,13 @@ function printRun(out) {
 (async () => {
   const src = fs.readFileSync(IDX, 'utf8');
   if (src.indexOf(MUTATE_FROM) < 0) notRun('the sunset muted colour this gate mutates (' + MUTATE_FROM + ') is not in the page, so the can-it-fail run cannot be set up');
+  if (src.indexOf(MUTATE2_FROM) < 0) notRun('the accent-as-text rule this gate mutates (' + MUTATE2_FROM + ') is not in the page, so the accent proof cannot be set up');
   const mutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-theme-'));
   fs.cpSync(PUB, mutDir, { recursive: true });
   fs.writeFileSync(path.join(mutDir, 'index.html'), src.replace(MUTATE_FROM, MUTATE_TO));
+  const mut2Dir = fs.mkdtempSync(path.join(os.tmpdir(), 'forge-accent-'));
+  fs.cpSync(PUB, mut2Dir, { recursive: true });
+  fs.writeFileSync(path.join(mut2Dir, 'index.html'), src.replace(MUTATE2_FROM, MUTATE2_TO));
 
   const browser = await pup.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   let real, mutated;
@@ -300,9 +308,18 @@ function printRun(out) {
       console.log('FAIL: a theme whose muted text is unreadable came back green, so a green from this gate would mean nothing');
       process.exitCode = 1;
     }
+    console.log('\n---- can this gate fail on the accent? the same run with the price back on the raw accent');
+    const mut2 = await runAgainst(browser, mut2Dir, 'accent-reverted');
+    const accentNamed = mut2.rows.filter((r) => !r.ok && r.cells.some((c) => c.name === '.pc .pr' && c.pass === false));
+    console.log((accentNamed.length ? 'ok   ' : 'FAIL ') + 'the accent-reverted run went red on the price in ' + accentNamed.map((r) => r.style).join(', ') + ' (' + mut2.bad + ' named-theme, ' + mut2.systemBelow + ' system reading(s) below floor)');
+    if (!accentNamed.length) {
+      console.log('FAIL: the price came back at the raw accent and nothing went red, so the accent fix is not being measured');
+      process.exitCode = 1;
+    }
   } finally {
     await browser.close();
     fs.rmSync(mutDir, { recursive: true, force: true });
+    fs.rmSync(mut2Dir, { recursive: true, force: true });
   }
   if (real.noThemes || (real.absent && real.absent.length) || real.bad) process.exitCode = 1;
 })();
