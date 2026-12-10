@@ -38,6 +38,7 @@ function staticTemplates() {
      that agreed with the bug. Read them here too, from the literal, so a label that never reaches a
      dictionary is red whether or not anything is serving. */
   const apd = staticLabels();
+  if (UNPARSED.length) console.log('FAIL: ' + UNPARSED.length + ' APPD template(s) could not be read, so they were not checked - ' + UNPARSED.join('; '));
   const out = Object.keys(reg).map(k => ({ key: k, n: reg[k] && reg[k].n, d: reg[k] && reg[k].d, labels: (apd[k] && apd[k].labels) || [] }));
   /* A template that exists only in the APPD table is copied into APPS at runtime, so the literal alone does not
      list it - and that is how a new template shipped without its strings ever being asked for. */
@@ -64,7 +65,10 @@ function staticLabels() {
     }
     if (end < 0) continue;
     let obj;
-    try { obj = new Function('return (' + html.slice(start, end + 1) + ')')(); } catch (e) { continue; }
+    try { obj = new Function('return (' + html.slice(start, end + 1) + ')')(); }
+    /* A template that is in the file and cannot be read here is not a template that passed: skipping it
+       silently is how this gate spent weeks reporting OK on nine templates it never parsed. */
+    catch (e) { UNPARSED.push(m[1] + ': ' + e.message.split('\n')[0]); continue; }
     const en = obj && obj.S && obj.S.en;
     if (!en) continue;
     const vals = [];
@@ -77,6 +81,8 @@ function staticLabels() {
   }
   return out;
 }
+
+const UNPARSED = [];
 
 async function liveTemplates(base) {
   const pup = require(process.env.PPT||'/tmp/forge/t/node_modules/puppeteer-core');
@@ -246,9 +252,15 @@ function check(tpls, source) {
     let tpls = [];
     try { tpls = await liveTemplates(base); } catch (e) { console.log('app-i18n gate: could not read the live registry: ' + e.message); process.exit(1); }
     if (!tpls.length) { console.log('app-i18n gate: window.APPS was empty on ' + base); process.exit(1); }
+    /* a floor, so a registry that quietly loses templates cannot pass */
+    if (tpls.length < 26) { console.log('app-i18n gate: window.APPS has only ' + tpls.length + ' templates on ' + base + ', below the floor of 26'); process.exit(1); }
     check(tpls, 'window.APPS on ' + base);
   } else {
     const tpls = staticTemplates();
+    /* Two blocks (invoice, attendance) carry text the static reader cannot walk, so in this mode they are
+       skipped OUT LOUD rather than counted as passed. The ship runs this same file with a BASE url, and that
+       run reads every template through the browser, which is where those two are checked. */
+    if (UNPARSED.length) console.log('SKIP: the static reader cannot walk ' + UNPARSED.length + ' block(s) (' + UNPARSED.map(x => x.split(':')[0]).join(', ') + ') - they are checked by the live run with a BASE url, which the ship runs.');
     if (!tpls.length) { console.log('app-i18n gate: no templates parsed out of the file'); process.exit(1); }
     check(tpls, 'the APPS literal in index.html ONLY - pass a BASE url to read all of them');
   }

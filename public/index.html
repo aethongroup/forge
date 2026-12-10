@@ -2712,6 +2712,76 @@ APPD.store={n:["Store","المتجر"],
   function draw(){nav();if(cur==='shop')shop();else if(cur==='product')product();else if(cur==='cart')cart();else if(cur==='checkout')checkout();else if(cur==='orders')orders();else admin()}
   draw()}};
 
+APPD.course={n:["Courses","الدورات"],
+ d:["A course platform: lessons with real content, progress saved on the device, and a sample course you can open right away.","منصة دورات: دروس بمحتوى حقيقي، وتقدّم محفوظ على جهازك، ودورة جاهزة تفتحها على طول."],
+ S:{en:{courses:"Courses",lessons:"Lessons",progress:"Progress",open:"Open",back:"Back",done:"Done",markdone:"Mark done",markundone:"Mark not done",lesson:"Lesson",of:"of",completed:"completed",start:"Start",next:"Next lesson",sample:"Sample course",yourprogress:"Your progress",alllessons:"All lessons",reset:"Reset progress",empty:"Nothing here yet.",search:"Search courses",minutes:"min",course:"Course",finished:"Course finished",cont:"Continue",toc:"Contents",minutesleft:"left",lessonsdone:"lessons done"},
+  ar:{courses:"الدورات",lessons:"دروس",progress:"التقدم",open:"افتح",back:"رجوع",done:"خلصت",markdone:"علّمه كإنه خلص",markundone:"شيل علامة الخلاص",lesson:"درس",of:"من",completed:"خلصت",start:"ابدأ",next:"الدرس اللي بعده",sample:"دورة جاهزة",yourprogress:"تقدمك",alllessons:"كل الدروس",reset:"صفّر التقدم",empty:"مفيش حاجة هنا لسه.",search:"ابحث في الدورات",minutes:"دقيقة",course:"دورة",finished:"خلصت الدورة",cont:"كمّل",toc:"المحتوى",minutesleft:"فاضل",lessonsdone:"دروس خلصت"}},
+ body:function(S){return "<div class='row wrap' id='nav'></div><div id='v'></div>"},
+ js:function(){
+  var SEED=[
+   {id:'c1',t:{en:'Start selling online',ar:'ابدأ تبيع أونلاين'},s:{en:'A short course on opening a small shop and taking your first orders without spending a pound on tools.',ar:'دورة قصيرة عن فتح متجر صغير واستقبال أول طلباتك من غير ما تصرف جنيه على أدوات.'},l:[
+    {id:'c1l1',t:{en:'Pick what to sell',ar:'اختار هتبيع إيه'},m:4,b:{en:'Write down three things you can get at a good price and know something about. Pick the one you can photograph clearly on a phone, in daylight, on a plain surface. A product you cannot show well is a product you cannot sell well.',ar:'اكتب تلات حاجات تقدر تجيبها بسعر كويس وتعرف فيها حاجة. اختار اللي تقدر تصوّره بوضوح بالموبايل، في نور النهار، على سطح سادة. المنتج اللي مش هتقدر توريه كويس مش هتعرف تبيعه كويس.'}},
+    {id:'c1l2',t:{en:'Price it right',ar:'سعّر صح'},m:6,b:{en:'Add what the item cost you, what delivery costs you, and what you lose on returns. That number is your floor. Price above it, not at it, and say the price out loud to one person before you publish it.',ar:'اجمع تمن الحاجة، وتكلفة التوصيل، واللي بتخسره في الإرجاع. الرقم ده هو أرضيتك. سعّر فوقه مش عليه، وقول السعر لحد واحد بصوت عالي قبل ما تنشره.'}},
+    {id:'c1l3',t:{en:'Take the first order',ar:'استقبل أول طلب'},m:5,b:{en:'Save the name, phone and address on the device before anything else, then confirm on WhatsApp with the item, the price and the delivery day. A buyer who gets that message stops wondering whether the order went through.',ar:'احفظ الاسم والتليفون والعنوان على الجهاز قبل أي حاجة، وبعدين أكّد على واتساب بالمنتج والسعر ويوم التوصيل. اللي بياخد الرسالة دي بيسيب التفكير في إن الطلب وصل ولا لأ.'}}]},
+   {id:'c2',t:{en:'Reading a balance sheet',ar:'اقرا الميزانية'},s:{en:'The three lines that tell you whether a business is breathing, in plain words and no accounting.',ar:'تلات سطور بيقولولك البيزنس بيتنفس ولا لأ، بكلام بسيط ومن غير تعقيد.'},l:[
+    {id:'c2l1',t:{en:'What you own',ar:'اللي تملكه'},m:5,b:{en:'Cash, stock and what customers owe you. Stock counts at what it cost you, not at what you hope to sell it for. Writing the hopeful number is how a shop talks itself into thinking it is fine.',ar:'الكاش، والبضاعة، واللي العملاء مدينينك بيه. البضاعة بتتحسب بتمنها مش باللي بتتمنى تبيعه. لما تكتب الرقم اللي بتتمناه، المحل بيقنع نفسه إنه تمام وهو مش تمام.'}},
+    {id:'c2l2',t:{en:'What you owe',ar:'اللي عليك'},m:5,b:{en:'Supplier bills, salaries due, and any loan instalment in the next twelve months. This is the number people leave out of the picture because it is the least pleasant one to look at.',ar:'فواتير الموردين، والمرتبات المستحقة، وأي قسط في التاني عشر شهر الجايين. ده الرقم اللي الناس بتسيبه بره الصورة لأنه أقل واحد مريح في النظر.'}},
+    {id:'c2l3',t:{en:'The difference',ar:'الفرق'},m:4,b:{en:'Own minus owe. If it goes up while you are taking money out of the business, the business is working. If it only goes up when you put money in, you are funding a habit, not a shop.',ar:'اللي تملكه ناقص اللي عليك. لو بيكبر وإنت بتسحب فلوس من البيزنس، يبقى البيزنس شغال. لو بيكبر بس لما تحط فلوس، يبقى إنت بتموّل عادة مش محل.'}}]}];
+  /* ok() is not an identity function: wrapping the stored map in it threw the stored progress away on every
+     load. Read the map straight and only accept a plain object. An apostrophe inside a comment is enough to
+     send a brace scanner reading this block into the wrong place, so the comments here carry none. */
+  var D0=ls('cd',null),D=(D0&&typeof D0==='object'&&!Array.isArray(D0))?D0:{},cur='list',cid=null,lid=null,filter='';
+  function LANG(){return (typeof DF!=='undefined'&&DF.lang)?DF.lang:((S&&S.lang)||'en')}
+  function tx(v){return (v&&typeof v==='object')?(v[LANG()]||v.en||''):(v||'')}
+  function save(){st('cd',D)}
+  function courseById(id){for(var i=0;i<SEED.length;i++)if(SEED[i].id===id)return SEED[i];return null}
+  function doneCount(c){var n=0;c.l.forEach(function(x){if(D[x.id])n++});return n}
+  function pct(c){return c.l.length?Math.round(doneCount(c)*100/c.l.length):0}
+  function nav(){var n=$('nav');n.innerHTML='';
+   var b=el('button','ghost'+(cur==='list'?' sel':''),S.courses);b.onclick=function(){cur='list';cid=null;lid=null;draw()};n.appendChild(b);
+   if(cid){var c=courseById(cid);var b2=el('button','ghost'+(cur==='course'?' sel':''),tx(c.t));b2.onclick=function(){cur='course';lid=null;draw()};n.appendChild(b2)}
+   var p=el('span','');p.style.cssText='margin-inline-start:auto;font-size:12px;color:var(--mut);align-self:center';
+   p.textContent=cid?(pct(courseById(cid))+'% '+S.completed):(Object.keys(D).length+' '+S.lessons+' '+S.done.toLowerCase());n.appendChild(p)}
+  function bar(p){var w=el('div','');w.style.cssText='height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0';
+   var f=el('div','');f.style.cssText='height:100%;width:'+p+'%;background:#a3e635;border-radius:99px';w.appendChild(f);return w}
+  function list(){var v=$('v');v.innerHTML='';
+   var row=el('div','row');var q=el('input');q.placeholder=S.search;q.value=filter;q.oninput=function(){filter=q.value;list()};row.appendChild(q);v.appendChild(row);
+   var any=0;
+   SEED.forEach(function(c){var nm=tx(c.t);if(filter&&nm.toLowerCase().indexOf(filter.toLowerCase())<0&&tx(c.s).toLowerCase().indexOf(filter.toLowerCase())<0)return;any++;
+    var card=el('div','card');var h=el('div','',nm);h.style.fontWeight='800';h.style.fontSize='17px';
+    var sub=el('div','',tx(c.s));sub.style.cssText='font-size:13px;color:var(--mut);margin:6px 0 2px';
+    var meta=el('div','',c.l.length+' '+S.lessons+' · '+pct(c)+'% '+S.lessonsdone);meta.style.cssText='font-size:12px;color:var(--mut);margin-bottom:6px';
+    var b=el('button','',doneCount(c)?S.cont:S.start);b.onclick=function(){cid=c.id;cur='course';draw()};
+    card.append(h,sub,meta,bar(pct(c)),b);v.appendChild(card)});
+   if(!any){var n=el('div','note',S.empty);v.appendChild(n)}};
+  function course(){var v=$('v');v.innerHTML='';var c=courseById(cid);if(!c){cur='list';return draw()}
+   var back=el('button','ghost',S.back);back.onclick=function(){cur='list';cid=null;draw()};v.appendChild(back);
+   var h=el('div','',tx(c.t));h.style.cssText='font-weight:800;font-size:20px;margin:12px 0 4px';v.appendChild(h);
+   var sub=el('div','',tx(c.s));sub.style.cssText='font-size:13px;color:var(--mut);margin-bottom:8px';v.appendChild(sub);
+   v.appendChild(bar(pct(c)));
+   var meta=el('div','',doneCount(c)+'/'+c.l.length+' '+S.lessonsdone);meta.style.cssText='font-size:12px;color:var(--mut);margin-bottom:10px';v.appendChild(meta);
+   var toc=el('div','',S.toc);toc.style.cssText='font-weight:700;margin:6px 0';v.appendChild(toc);
+   c.l.forEach(function(l,ix){var row=el('div','row');row.style.cssText='align-items:center;gap:8px';
+    var n=el('span','',(D[l.id]?'✓ ':(ix+1)+'. ')+tx(l.t));n.style.cssText='flex:1;font-size:14px'+(D[l.id]?';color:var(--mut)':'');
+    var m=el('span','',l.m+' '+S.minutes);m.style.cssText='font-size:11px;color:var(--mut)';
+    var o=el('button','ghost',S.open);o.onclick=function(){lid=l.id;cur='lesson';draw()};
+    row.append(n,m,o);v.appendChild(row)});
+   var r=el('button','ghost',S.reset);r.onclick=function(){c.l.forEach(function(l){delete D[l.id]});save();draw()};v.appendChild(r)};
+  function lesson(){var v=$('v');v.innerHTML='';var c=courseById(cid);if(!c){cur='list';return draw()}
+   var l=null;c.l.forEach(function(x){if(x.id===lid)l=x});if(!l){cur='course';return draw()}
+   var back=el('button','ghost',S.back);back.onclick=function(){cur='course';draw()};v.appendChild(back);
+   var k=el('div','',S.lesson+' '+(c.l.indexOf(l)+1)+' '+S.of+' '+c.l.length);k.style.cssText='font-size:12px;color:var(--mut);margin:12px 0 4px';v.appendChild(k);
+   var h=el('div','',tx(l.t));h.style.cssText='font-weight:800;font-size:19px;margin-bottom:6px';v.appendChild(h);
+   var m=el('div','',l.m+' '+S.minutes);m.style.cssText='font-size:12px;color:var(--mut);margin-bottom:10px';v.appendChild(m);
+   var b=el('p','',tx(l.b));b.style.cssText='font-size:15px;line-height:1.65;margin-bottom:14px';v.appendChild(b);
+   var row2=el('div','row wrap');row2.style.cssText='gap:8px;margin-top:4px';
+   var mk=el('button','',D[l.id]?S.markundone:S.markdone);mk.onclick=function(){if(D[l.id])delete D[l.id];else D[l.id]=1;save();draw()};row2.appendChild(mk);
+   v.appendChild(row2);
+   var ix=c.l.indexOf(l);
+   if(ix<c.l.length-1){var nx=el('button','ghost',S.next+' →');nx.onclick=function(){lid=c.l[ix+1].id;draw()};row2.appendChild(nx)}
+   else{var fin=el('div','',pct(c)===100?S.finished:S.progress+' '+pct(c)+'%');fin.style.cssText='margin-top:12px;font-weight:700';v.appendChild(fin)}};
+  function draw(){nav();if(cur==='list')list();else if(cur==='course')course();else lesson()}
+  draw()}}
 APPD.book={n:["Bookings","الحجوزات والمواعيد"],d:["Book appointments, see what is coming, cancel or reopen.","احجز مواعيد وشوف الجاي وألغِ أو رجّع أي حجز."],
  S:{en:{name:"Client name",note:"Note (optional)",add:"Book",up:"Upcoming",all:"All",cancel:"Cancel",reopen:"Reopen",sure:"Delete this booking?",clash:"There is already a booking at this time. Book anyway?",none:"No bookings yet"},ar:{name:"اسم العميل",note:"ملاحظة (اختياري)",add:"احجز",up:"القادمة",all:"الكل",cancel:"إلغاء",reopen:"رجّع",sure:"تمسح الحجز ده؟",clash:"في حجز تاني في نفس الوقت. تحجز برضه؟",none:"مفيش حجوزات لسه"}},
  body:function(S){return "<form id='f' class='col'><input id='n' placeholder='"+X(S.name)+"' required><div class='row'><input id='d' type='date' required><input id='h' type='time' required></div><input id='x' placeholder='"+X(S.note)+"'><button>"+X(S.add)+"</button></form><div class='row'><button class='ghost' id='u'>"+X(S.up)+"</button><button class='ghost' id='al'>"+X(S.all)+"</button></div><ul id='l'></ul>"},
