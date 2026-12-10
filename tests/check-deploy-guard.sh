@@ -11,6 +11,12 @@
 #   2 public/ dirty           -> refuses (what would be uploaded is not a commit)
 #   3 the remote is unpushable-> refuses (it would name a commit nobody can fetch)
 #   4 not a git checkout      -> refuses (it cannot name a commit at all)
+#   5 PUSH_URL unreachable    -> refuses (it would name a commit nobody can fetch)
+#
+# The cases run with PUSH_URL unset. The guard prefers PUSH_URL when it is set, which is right in the pipeline
+# and wrong here: run inside a ship with PUSH_URL=https://github.com/... exported, row 1 pushed at github,
+# found no credentials and reported FAIL on a guard that was working. A gate whose verdict depends on the
+# environment it is called from is not a gate; row 5 covers the PUSH_URL path on purpose.
 # Exit 0 pass, 1 fail, 78 cannot run.
 set -u
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -38,14 +44,14 @@ printf 'z\n' > "$D/public/sw.js"; printf 'a\n' > "$D/public/other.txt"
   || { echo "NOT RUN: could not build the scratch repo"; exit 78; }
 
 cd "$D" || exit 78
-out=$(GITHUB_ACTIONS=1 deploy_guard 2>&1); rc=$?
+out=$(unset PUSH_URL; GITHUB_ACTIONS=1 deploy_guard 2>&1); rc=$?
 case "$rc:$out" in
   0:*"which is"*"on the remote") ok "clean and pushed: allowed, and it named the commit ($(printf '%s' "$out" | tail -1 | cut -c1-60))";;
   *) bad "clean and pushed should have been allowed: exit $rc, $out";;
 esac
 
 printf 'changed\n' >> public/other.txt
-out=$(GITHUB_ACTIONS=1 deploy_guard 2>&1); rc=$?
+out=$(unset PUSH_URL; GITHUB_ACTIONS=1 deploy_guard 2>&1); rc=$?
 case "$rc:$out" in
   1:*"carry uncommitted changes"*) ok "public/ dirty: refused";;
   *) bad "a dirty public/ should have been refused: exit $rc, $out";;
@@ -53,20 +59,26 @@ esac
 git checkout -q public/other.txt
 
 mv "$R" "$R.gone"
-out=$(GITHUB_ACTIONS=1 deploy_guard 2>&1); rc=$?
+out=$(unset PUSH_URL; GITHUB_ACTIONS=1 deploy_guard 2>&1); rc=$?
 case "$rc:$out" in
   1:*"could not push"*) ok "unpushable remote: refused";;
   *) bad "an unpushable remote should have been refused: exit $rc, $out";;
 esac
 mv "$R.gone" "$R"
 
+out=$(PUSH_URL=https://github.invalid/aethongroup/forge.git GITHUB_ACTIONS=1 deploy_guard 2>&1); rc=$?
+case "$rc:$out" in
+  1:*"could not push"*) ok "PUSH_URL pointing at nothing: refused";;
+  *) bad "a PUSH_URL nobody can push to should have been refused: exit $rc, $out";;
+esac
+
 cd /tmp || exit 78
-out=$(deploy_guard 2>&1); rc=$?
+out=$(unset PUSH_URL; deploy_guard 2>&1); rc=$?
 case "$rc:$out" in
   1:*"not a git checkout"*) ok "not a git checkout: refused";;
   *) bad "a non-git directory should have been refused: exit $rc, $out";;
 esac
 
-echo "$((4-fails)) of 4 rows passed"
+echo "$((5-fails)) of 5 rows passed"
 [ "$fails" = 0 ] || exit 1
 echo "DEPLOY GUARD CHECKS PASSED"
