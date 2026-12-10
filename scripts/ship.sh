@@ -49,18 +49,33 @@ ALLOW_RED=${ALLOW_RED:-}
 # recipe rather than a copy of it. version.json carries the build id and is normalised there with the others.
 . "$(dirname "$0")/hash-lib.sh"
 allowed(){ [ -n "$ALLOW_RED" ] || return 1; for a in $ALLOW_RED; do case "$*" in *"$a"*) return 0;; esac; done; return 1; }
+# A gate that passed on this exact tree stays passed. The halves are 30+ browser gates and one tool call here is
+# capped at 120 seconds, so a half used to be unrunnable: it was killed mid-list and the next call started the
+# list again from the top. The ledger is keyed by the tree hash AND the command line, so a gate is only skipped
+# when that same gate passed on the same bytes in an earlier call; anything else still runs. A skipped gate says
+# so out loud rather than passing quietly.
+LEDGER=${LEDGER:-/tmp/forge/gate-ledger}
+TREE_KEY=$(tree_hash)
+ledger_has(){ grep -qxF "$1" "$LEDGER" 2>/dev/null; }
+# The key carries the gate file's own hash too: the tree hash covers public/ and functions/, so editing a test
+# would otherwise leave its old pass standing. A changed gate is not the gate that passed.
+gate_key(){ local f h; f=$(printf '%s' "$*" | awk '{for(i=1;i<=NF;i++) if($i ~ /^tests\//){print $i; exit}}')
+  h=$( [ -n "$f" ] && sha256sum "$f" 2>/dev/null | cut -d' ' -f1 ); printf '%s | %s | %s' "$TREE_KEY" "$*" "${h:-nofile}"; }
+ledger_add(){ mkdir -p "$(dirname "$LEDGER")"; printf '%s\n' "$1" >> "$LEDGER"; }
 # Every gate gets its own budget. A gate that runs out of time is neither red nor green: it is TIMED OUT,
 # which is its own result and blocks the ship, so no verdict depends on anyone remembering how long a gate
 # takes. Raise GATE_TIMEOUT for a whole run, or GATE_SLOW for the gates that are known to need more.
 GATE_TIMEOUT=${GATE_TIMEOUT:-180}
 GATE_SLOW=${GATE_SLOW:-240}
 gate_budget(){ case "$*" in *check-fitrow*|*check-scroll*|*check-app-triggers*|*check-perms-real*) echo "$GATE_SLOW";; *) echo "$GATE_TIMEOUT";; esac; }
-run(){ local secs; secs=$(gate_budget "$*"); echo "---- $* (budget ${secs}s)"; timeout "$secs" "$@"; local rc=$?
+run(){ local secs key; key=$(gate_key "$*")
+  if ledger_has "$key"; then echo "---- $* (already passed on this tree, earlier call; not re-run)"; return; fi
+  secs=$(gate_budget "$*"); echo "---- $* (budget ${secs}s)"; timeout "$secs" "$@"; local rc=$?
   if [ "$rc" = "124" ] || [ "$rc" = "137" ]; then echo "GATE TIMED OUT: $* (budget ${secs}s) - not red, not green: give it its own call or raise GATE_TIMEOUT"; FAILED=1; return; fi
   # 78 is "this gate did not run" (a rate-limited service it depends on). It is neither red nor green and it
   # blocks the ship, and it is written down so no later reader takes tonight's build for fully gated.
   if [ "$rc" = "78" ]; then echo "GATE NOT RUN: $* - the gate did not exercise its subject; the ship is blocked and this build is not fully gated"; echo "$*" >> /tmp/forge/gate-notrun; FAILED=1; return; fi
-  if [ "$rc" != "0" ]; then if allowed "$*"; then echo "GATE RED, ALLOWED BY ALLOW_RED: $*"; RED_NOTE="${RED_NOTE:-}$* ;"; else echo "GATE FAILED: $*"; FAILED=1; fi; fi; }
+  if [ "$rc" != "0" ]; then if allowed "$*"; then echo "GATE RED, ALLOWED BY ALLOW_RED: $*"; RED_NOTE="${RED_NOTE:-}$* ;"; else echo "GATE FAILED: $*"; FAILED=1; fi; else ledger_add "$key"; fi; }
 if [ "${1:-}" = "--gates" ]; then
   # The usage line at the top promises "gates only", but no branch ever answered to --gates: it fell
   # through to the full pipeline, which deploys the moment both stamps match. A run meant to check the
