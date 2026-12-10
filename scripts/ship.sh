@@ -328,7 +328,7 @@ cd - >/dev/null
 # read is polled, bounded, and it prints which second the new build arrived on. A timeout is still a failure.
 LIVE=""; WAITED=0
 for i in $(seq 1 60); do
-  LIVE=$(curl -s "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9]*' | head -1)
+  LIVE=$(curl -s "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9a-z]*' | head -1)
   [ "$LIVE" = "$NEW" ] && { WAITED=$((i*2)); break; }
   sleep 2; WAITED=$((i*2))
 done

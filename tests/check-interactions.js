@@ -26,7 +26,7 @@ function row(name, ok, detail) {
   return !!ok;
 }
 /* the same normalisation the deploy uses: the build counter is not part of the document's identity */
-const norm = (s) => String(s).replace(/forge-v[0-9]+/g, 'forge-vX');
+const norm = (s) => String(s).replace(/forge-v[0-9a-z]+/g, 'forge-vX');
 const hash = (s) => crypto.createHash('sha256').update(norm(s)).digest('hex').slice(0, 16);
 
 (async () => {

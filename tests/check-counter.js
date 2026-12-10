@@ -8,16 +8,16 @@ const fs=require('fs'),path=require('path'),cp=require('child_process');
 const ROOT=path.join(__dirname,'..');
 let fails=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails++};
 const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
-const swId=(read('public/sw.js').match(/forge-v[0-9]+/)||[])[0]||'';
-const metaId=(read('public/index.html').match(/<meta name="build" content="(forge-v[0-9]+)">/)||[])[1]||'';
+const swId=(read('public/sw.js').match(/forge-v[0-9a-z]+/)||[])[0]||'';
+const metaId=(read('public/index.html').match(/<meta name="build" content="(forge-v[0-9a-z]+)">/)||[])[1]||'';
 let verId='';try{verId=JSON.parse(read('public/version.json')).build||''}catch(e){}
-ok(/^forge-v[0-9]+$/.test(swId),'public/sw.js carries a build id ('+swId+')');
+ok(/^forge-v[0-9a-z]+$/.test(swId),'public/sw.js carries a build id ('+swId+')');
 ok(metaId===swId,'the build meta matches the cache name ('+metaId+' vs '+swId+')');
 ok(verId===swId,'version.json matches the cache name ('+verId+' vs '+swId+')');
 let headId=null;
 try{
   headId=(cp.execSync('git show HEAD:public/sw.js',{cwd:ROOT,encoding:'utf8',stdio:['ignore','pipe','ignore']})
-    .match(/forge-v[0-9]+/)||[])[0]||null;
+    .match(/forge-v[0-9a-z]+/)||[])[0]||null;
 }catch(e){headId=null}
 if(headId===null){
   console.log('NOT RUN: no committed copy of public/sw.js to compare against (not a git checkout, or the file is new)');
