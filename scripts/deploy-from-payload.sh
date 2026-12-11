@@ -1,0 +1,140 @@
+#!/usr/bin/env bash
+# Deploy the site from a published payload, so the bytes a visitor gets are the bytes a download carries.
+#
+# The order used to be: ship the site, then cut a payload from a copy of it. That made the site and the
+# payload two artifacts that agree by convention, and left the page with no way to say which version it
+# is serving - at deploy time the payload for that build did not exist yet. This script turns the order
+# round: the payload is cut first and the site is deployed FROM it.
+#
+# What it refuses, and why each refusal exists:
+#   * a payload whose web tree carries no version  - a page that cannot say what it is
+#   * a manifest version that disagrees with the tree's - one writer is only better than two if the
+#     writer checks its input, so both numbers are named
+#   * a web tree whose build id is not the manifest's - the payload would deploy bytes it does not describe
+#   * a tree that asks for a file it does not carry  - the site would serve a page with a hole in it
+#
+# Usage:
+#   scripts/deploy-from-payload.sh --tag forge-payload-v1.0.29 [--dry-run] [--repo aethongroup/aethon-desktop]
+#
+# --dry-run resolves, downloads, and runs every check, then stops before the upload and prints what would
+# have been deployed. That is the mode the checks are proved in; it never talks to Cloudflare.
+set -uo pipefail
+
+TAG=""; DRY=0; REPO="aethongroup/aethon-desktop"; MANIFEST_NAME="forge-payload-manifest.json"; FIXTURE=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --tag) TAG="${2:-}"; shift 2 ;;
+    --repo) REPO="${2:-}"; shift 2 ;;
+    --manifest) MANIFEST_NAME="${2:-}"; shift 2 ;;
+    --dry-run) DRY=1; shift ;;
+    # --fixture-dir exists to prove the checks below on a payload that is not published yet. It never
+    # uploads, and it is refused together with anything that would deploy.
+    --fixture-dir) FIXTURE="${2:-}"; shift 2 ;;
+    *) echo "unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+[ -n "$TAG" ] || { echo "USAGE: deploy-from-payload.sh --tag <payload tag> [--dry-run]" >&2; exit 2; }
+
+API="https://api.github.com/repos/$REPO"
+
+WORK=$(mktemp -d /tmp/deploy-from-payload.XXXXXX) || exit 1
+trap 'rm -rf "$WORK"' EXIT
+
+if [ -n "$FIXTURE" ]; then
+  # A fixture is a payload already on this disk: no download, no upload, and no way to reach Cloudflare.
+  [ -d "$FIXTURE" ] || { echo "REFUSED: --fixture-dir $FIXTURE is not a directory"; exit 2; }
+  MANIFEST_PATH="${MANIFEST_FILE:-$FIXTURE/$MANIFEST_NAME}"
+  [ -f "$MANIFEST_PATH" ] || { echo "REFUSED: no manifest at $MANIFEST_PATH"; exit 2; }
+  WORK=$(mktemp -d /tmp/deploy-from-payload.XXXXXX) || exit 1
+  trap 'rm -rf "$WORK"' EXIT
+  STAGE="$FIXTURE"
+  cp "$MANIFEST_PATH" "$WORK/$MANIFEST_NAME"
+  echo "fixture: $STAGE with $MANIFEST_PATH (nothing downloaded)"
+else
+TOKEN="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
+[ -n "$TOKEN" ] || { echo "REFUSED: no GH_TOKEN in the environment, so the payload cannot be read"; exit 1; }
+# 1. Resolve the release by tag, through the API. `gh release download` has answered "release not found"
+#    for a public release the API serves, and a deploy that cannot find its own artifact must say so with
+#    the status it got, not with a message from a wrapper.
+CODE=$(curl -s -m 30 -o "$WORK/release.json" -w '%{http_code}' -H "Authorization: Bearer $TOKEN" \
+  -H 'Accept: application/vnd.github+json' "$API/releases/tags/$TAG")
+if [ "$CODE" != "200" ]; then
+  echo "REFUSED: $API/releases/tags/$TAG answered HTTP $CODE, so there is no payload to deploy"
+  head -c 300 "$WORK/release.json"; echo; exit 1
+fi
+WEB_URL=$(jq -r --arg n "$MANIFEST_NAME" '.assets[] | select(.name | endswith("-web.tar.gz")) | .browser_download_url' "$WORK/release.json" | head -1)
+MAN_URL=$(jq -r --arg n "$MANIFEST_NAME" '.assets[] | select(.name == $n) | .browser_download_url' "$WORK/release.json" | head -1)
+[ -n "$WEB_URL" ] || { echo "REFUSED: $TAG carries no -web.tar.gz asset"; exit 1; }
+[ -n "$MAN_URL" ] || { echo "REFUSED: $TAG carries no $MANIFEST_NAME"; exit 1; }
+for u in "$WEB_URL" "$MAN_URL"; do
+  c=$(curl -sL -m 120 -o "$WORK/$(basename "$u")" -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$u")
+  [ "$c" = "200" ] || { echo "REFUSED: downloading $(basename "$u") answered HTTP $c"; exit 1; }
+done
+
+STAGE="$WORK/site"
+mkdir -p "$STAGE"
+tar xzf "$WORK"/*-web.tar.gz -C "$STAGE" || { echo "REFUSED: the web tarball did not extract"; exit 1; }
+fi
+
+MAN_VERSION=$(jq -r '.version // empty' "$WORK/$MANIFEST_NAME")
+MAN_BUILD=$(jq -r '.web_build // empty' "$WORK/$MANIFEST_NAME")
+[ -n "$MAN_VERSION" ] || { echo "REFUSED: $TAG's manifest carries no version, so the deploy cannot say what it ships"; exit 1; }
+[ -n "$MAN_BUILD" ] || { echo "REFUSED: $TAG's manifest carries no web_build"; exit 1; }
+
+# 2. The tree's own version. Absent is a refusal, not a zero: a payload cut before the version was written
+#    into version.json would deploy a page that cannot answer the question this whole order exists for.
+if [ ! -f "$STAGE/version.json" ]; then
+  echo "REFUSED: the web tree in $TAG has no version.json (manifest says $MAN_VERSION)"; exit 1
+fi
+TREE_VERSION=$(jq -r '.version // empty' "$STAGE/version.json" 2>/dev/null)
+TREE_BUILD=$(jq -r '.build // empty' "$STAGE/version.json" 2>/dev/null)
+if [ -z "$TREE_VERSION" ]; then
+  echo "REFUSED: the web tree in $TAG carries no version field, so the page could not say which version it is (manifest says $MAN_VERSION)"
+  exit 1
+fi
+# 3. The refusal that makes one writer safe: both numbers, named.
+if [ "$MAN_VERSION" != "$TREE_VERSION" ]; then
+  echo "REFUSED: the manifest says version $MAN_VERSION and the tree being deployed says version $TREE_VERSION. Nothing was uploaded."
+  exit 1
+fi
+# 4. The tree must be the build the manifest describes.
+if [ "$TREE_BUILD" != "$MAN_BUILD" ]; then
+  echo "REFUSED: the manifest says web_build $MAN_BUILD and the tree's version.json says $TREE_BUILD. Nothing was uploaded."
+  exit 1
+fi
+SW_BUILD=$(grep -o 'forge-v[0-9a-z]*' "$STAGE/sw.js" | head -1)
+if [ "$SW_BUILD" != "$MAN_BUILD" ]; then
+  echo "REFUSED: the manifest says web_build $MAN_BUILD and the tree's sw.js carries $SW_BUILD. Nothing was uploaded."
+  exit 1
+fi
+# 5. The page may not ask for a file the payload does not carry: on this host an unknown path comes back as
+#    index.html with a 200, so a hole in the payload looks like a working site until a script parses HTML.
+MISSING=$(python3 - "$STAGE" <<'PY'
+import re,os,sys
+root=sys.argv[1]; bad=[]
+for dirpath,_,files in os.walk(root):
+    for f in files:
+        if not f.endswith(('.html','.css','.js','.webmanifest')): continue
+        p=os.path.join(dirpath,f)
+        try: s=open(p,encoding='utf-8',errors='ignore').read()
+        except OSError: continue
+        for m in re.finditer(r'(?:src|href)\s*=\s*["\']([^"\']+)["\']', s):
+            u=m.group(1).split('?')[0].split('#')[0].strip()
+            if not u or re.match(r'^(?:[a-z]+:|//|#)', u) or "'" in u or '+' in u or '`' in u: continue
+            if not re.search(r'\.(?:js|css|json|webmanifest|png|svg|ico|woff2?)$', u): continue
+            if not os.path.exists(os.path.join(root,u.lstrip('./'))): bad.append(os.path.relpath(p,root)+' -> '+u)
+print('\n'.join(sorted(set(bad))))
+PY
+)
+if [ -n "$MISSING" ]; then
+  echo "REFUSED: the payload's tree asks for files it does not carry:"; echo "$MISSING"; exit 1
+fi
+
+COUNT=$(find "$STAGE" -type f | wc -l | tr -d ' ')
+echo "payload $TAG: version $MAN_VERSION (manifest and tree agree), build $MAN_BUILD (manifest, version.json and sw.js agree), $COUNT files"
+if [ "$DRY" = "1" ]; then
+  echo "DRY RUN: every check passed and nothing was uploaded. The upload would deploy the $COUNT files above, version $MAN_VERSION, build $MAN_BUILD."
+  exit 0
+fi
+echo "REFUSED: this script has no upload path yet - the deploy command is added only after the checks above are proved in --dry-run."
+exit 1
