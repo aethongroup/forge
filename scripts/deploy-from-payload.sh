@@ -36,6 +36,7 @@ done
 [ -n "$TAG" ] || { echo "USAGE: deploy-from-payload.sh --tag <payload tag> [--dry-run]" >&2; exit 2; }
 
 API="https://api.github.com/repos/$REPO"
+API_REPO="https://api.github.com/repos/aethongroup/forge"
 
 WORK=$(mktemp -d /tmp/deploy-from-payload.XXXXXX) || exit 1
 trap 'rm -rf "$WORK"' EXIT
@@ -162,7 +163,15 @@ if [ -n "$(git -C "$ROOT" status --porcelain)" ]; then
   echo "REFUSED: the forge tree has uncommitted changes, so the deploy could not be traced to a commit"; git -C "$ROOT" status --porcelain | head -5; exit 1
 fi
 HEAD_SHA=$(git -C "$ROOT" rev-parse HEAD)
-UP=$(git -C "$ROOT" rev-parse '@{u}' 2>/dev/null) || { echo "REFUSED: HEAD has no upstream, so there is no proof it was pushed"; exit 1; }
+UP=$(git -C "$ROOT" rev-parse '@{u}' 2>/dev/null || true)
+if [ -z "$UP" ]; then
+  # A checkout with no upstream ref is not evidence that the commit is unpushed - this lane's checkouts
+  # push by URL and carry no upstream at all. Ask the remote itself instead, and refuse only on an answer.
+  UP=$(curl -s -m 20 -H "Authorization: Bearer $TOKEN" -H 'Accept: application/vnd.github+json' \
+        "$API_REPO/commits/main" | jq -r '.sha // empty' 2>/dev/null)
+  [ -n "$UP" ] || { echo "REFUSED: HEAD has no upstream and the remote's main could not be read, so there is no proof it was pushed"; exit 1; }
+  echo "no upstream ref in this checkout; the remote's main is $UP"
+fi
 if [ "$HEAD_SHA" != "$UP" ]; then
   echo "REFUSED: HEAD is $HEAD_SHA and its upstream is $UP, so the deploy would come from an unpushed tree"; exit 1
 fi
