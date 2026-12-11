@@ -132,9 +132,52 @@ fi
 
 COUNT=$(find "$STAGE" -type f | wc -l | tr -d ' ')
 echo "payload $TAG: version $MAN_VERSION (manifest and tree agree), build $MAN_BUILD (manifest, version.json and sw.js agree), $COUNT files"
+
+# 6. The payload carries the static tree only. functions/ and wrangler.toml live in this repository and are
+#    part of the build id, so the tree that actually ships is the payload's public/ plus this repo's
+#    functions/ and wrangler.toml - and that combined tree must still derive the manifest's build id. Without
+#    this the deploy would take a payload from one build and the worker from another and never notice.
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+DEPLOY="$WORK/deploy"
+mkdir -p "$DEPLOY"
+cp -a "$STAGE" "$DEPLOY/public" || { echo "REFUSED: could not stage the payload's tree"; exit 1; }
+cp -a "$ROOT/functions" "$ROOT/wrangler.toml" "$DEPLOY/" || { echo "REFUSED: this repo has no functions/ or wrangler.toml to deploy with the payload"; exit 1; }
+IDS=$(bash "$ROOT/scripts/build-id.sh" "$DEPLOY") || { echo "REFUSED: the pinned build-id.py could not derive an id for the payload plus this repo's functions"; exit 1; }
+DERIVED=$(printf '%s\n' "$IDS" | awk '/^build /{print $2}')
+DERIVED="${DERIVED#v}"
+if [ "forge-v$DERIVED" != "$MAN_BUILD" ]; then
+  echo "REFUSED: the payload's tree plus this repo's functions derive forge-v$DERIVED, and the manifest says $MAN_BUILD. Nothing was uploaded."
+  exit 1
+fi
+echo "derived from the payload plus this repo's functions: forge-v$DERIVED, which is the manifest's build"
+
 if [ "$DRY" = "1" ]; then
   echo "DRY RUN: every check passed and nothing was uploaded. The upload would deploy the $COUNT files above, version $MAN_VERSION, build $MAN_BUILD."
   exit 0
 fi
-echo "REFUSED: this script has no upload path yet - the deploy command is added only after the checks above are proved in --dry-run."
-exit 1
+
+# 7. A deploy carries the commit it came from, and refuses from a tree that is dirty or unpushed: a deploy
+#    whose bytes cannot be found again is a deploy nobody can reproduce.
+if [ -n "$(git -C "$ROOT" status --porcelain)" ]; then
+  echo "REFUSED: the forge tree has uncommitted changes, so the deploy could not be traced to a commit"; git -C "$ROOT" status --porcelain | head -5; exit 1
+fi
+HEAD_SHA=$(git -C "$ROOT" rev-parse HEAD)
+UP=$(git -C "$ROOT" rev-parse '@{u}' 2>/dev/null) || { echo "REFUSED: HEAD has no upstream, so there is no proof it was pushed"; exit 1; }
+if [ "$HEAD_SHA" != "$UP" ]; then
+  echo "REFUSED: HEAD is $HEAD_SHA and its upstream is $UP, so the deploy would come from an unpushed tree"; exit 1
+fi
+[ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo "REFUSED: no CLOUDFLARE_API_TOKEN, so nothing can be uploaded"; exit 1; }
+echo "deploying $COUNT files, version $MAN_VERSION, build $MAN_BUILD, from commit $HEAD_SHA"
+( cd "$DEPLOY" && npx wrangler pages deploy public --project-name aethonforge --commit-hash="$HEAD_SHA" \
+    --commit-message="FORGE $MAN_BUILD version $MAN_VERSION" ) || { echo "DEPLOY FAILED: wrangler exited non-zero"; exit 1; }
+
+# 8. Read the live site back: the deploy is not done when wrangler says so, it is done when the site says
+#    the build and version that were just uploaded.
+sleep 5
+LIVE_JSON=$(curl -sf --max-time 15 "https://aethonforge.pages.dev/version.json" || true)
+LIVE_BUILD=$(printf '%s' "$LIVE_JSON" | jq -r '.build // empty' 2>/dev/null)
+LIVE_VER=$(printf '%s' "$LIVE_JSON" | jq -r '.version // empty' 2>/dev/null)
+if [ "$LIVE_BUILD" != "$MAN_BUILD" ] || [ "$LIVE_VER" != "$MAN_VERSION" ]; then
+  echo "DEPLOY VERIFY FAILED: the site answers build ${LIVE_BUILD:-none} version ${LIVE_VER:-none}, and this deploy was $MAN_BUILD version $MAN_VERSION"; exit 1
+fi
+echo "live: build $LIVE_BUILD version $LIVE_VER - the site is serving what was uploaded"
