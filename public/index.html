@@ -4204,6 +4204,12 @@ window.__forgeStore={open:draw,products:prods,orders:orders};
 .chip,#cxacct,#tbnw,#cxset,#tbpv,#tbfi,#tbpb,#tbun,#wabt,#stb,#cxtools .chip,#cxbar button,.aam button{
   min-height:44px!important;min-width:44px!important;display:inline-flex!important;
   align-items:center!important;justify-content:center!important}
+
+/* The example chips ran under the composer at 390x844: the row scrolled behind a fixed bar, which is the
+   same defect as any content under a fixed footer. The bar's height is not a constant - the textarea grows
+   and the safe area differs by device - so the log's bottom padding is driven by the bar's measured height
+   rather than by a number typed here. */
+#cxlog{padding-bottom:calc(var(--cxbarh,96px) + 10px)!important;scroll-padding-bottom:calc(var(--cxbarh,96px) + 10px)}
 </style>
 <script id="cxappsRow">(function(){
  /* One picker, in the shell people actually get: under the greeting, on an empty project, with the
@@ -4243,4 +4249,13 @@ window.__forgeStore={open:draw,products:prods,orders:orders};
     when the fetch settles, and once more after load, whatever order they arrive in. */
  if(window.__arP&&window.__arP.then){window.__arP.then(function(){go()},function(){})}
  if(document.readyState==='complete'){go()}else{window.addEventListener('load',function(){go()})}})();</script>
+
+<script>/* keeps the log clear of the composer: measured, not assumed */
+(function(){var bar=document.getElementById('cxbar'),log=document.getElementById('cxlog');
+ function sync(){if(!bar)return;var h=Math.round(bar.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--cxbarh',h+'px');}
+ sync();window.addEventListener('resize',sync);
+ if(window.ResizeObserver&&bar){new ResizeObserver(sync).observe(bar);}
+ var ta=document.getElementById('cxin');if(ta)ta.addEventListener('input',function(){setTimeout(sync,0)});}
+)();</script>
 </body></html>
