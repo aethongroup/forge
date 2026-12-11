@@ -11,6 +11,10 @@
 # It publishes. It does not deploy, does not stamp, and does not touch the counter: the tree must already
 # carry the id its own bytes derive, or nothing is published.
 #
+# Cutting the release this publishes to: POST /repos/<repo>/releases with a `target_commitish` of twelve
+# characters answers 422 "tag_name is not a valid tag" and "invalid target_commitish" - a message about the
+# tag that is really about the commit-ish, and it cost two attempts on 11 Dec. Pass the full 40-character sha.
+#
 # Usage: scripts/publish-web-artifact.sh [--dry-run]
 #   Env: PUBLISH_TOKEN (or the vault path below), RELEASE_REPO (default aethongroup/aethon-desktop),
 #        PRODUCED_BY (free text saying whether CI or a local run made these bytes - required, because a
