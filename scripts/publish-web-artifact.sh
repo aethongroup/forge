@@ -45,20 +45,33 @@ IN=$(tar -tzf "/tmp/$TAR" | grep -vc '/$' || true)
 [ "$IN" = "$N" ] || { echo "REFUSED: the archive holds $IN files and public/ holds $N"; exit 1; }
 SHA=$(sha256sum "/tmp/$TAR" | cut -d' ' -f1)
 BYTES=$(stat -c %s "/tmp/$TAR")
-python3 - "$ID" "$COMMIT" "$HEAD_COMMIT" "$TAR" "$SHA" "$BYTES" "$N" "$PRODUCED_BY" > "/tmp/$JSON" <<'PY'
+# The zip is the asset the download router will actually offer, so it is built from the same tree in the
+# same run and counted the same way. A tar.gz alone made the FORGE Web row read "no build published"
+# while aethonforge.pages.dev served a real page: the router only treats a .zip as an eligible web asset,
+# and that is right - a person on Windows cannot double-click a tar.gz. The tarball stays, because the
+# payload lane packs it and a published asset is not removed to tidy a list.
+ZIP=forge-web-$VID.zip
+rm -f "/tmp/$ZIP"
+(cd "$(pwd)" && zip -qr "/tmp/$ZIP" public) || { echo "REFUSED: the zip could not be built"; exit 1; }
+ZIN=$(unzip -Z1 "/tmp/$ZIP" | grep -vc '/$' || true)
+[ "$ZIN" = "$N" ] || { echo "REFUSED: the zip holds $ZIN files and public/ holds $N"; exit 1; }
+ZSHA=$(sha256sum "/tmp/$ZIP" | cut -d' ' -f1)
+ZBYTES=$(stat -c %s "/tmp/$ZIP")
+python3 - "$ID" "$COMMIT" "$HEAD_COMMIT" "$TAR" "$SHA" "$BYTES" "$N" "$PRODUCED_BY" "$ZIP" "$ZSHA" "$ZBYTES" > "/tmp/$JSON" <<'PY'
 import json,sys
-i,c,h,t,s,b,n,p=sys.argv[1:9]
+i,c,h,t,s,b,n,p,z,zs,zb=sys.argv[1:12]
 json.dump({"id":i,"forge_commit":c,"head_commit":h,"site":"https://aethonforge.pages.dev","asset":t,
-           "asset_sha256":s,"asset_bytes":int(b),"files":int(n),"tree":"public","produced_by":p},
+           "asset_sha256":s,"asset_bytes":int(b),"files":int(n),"tree":"public","produced_by":p,
+           "web_asset":z,"web_asset_sha256":zs,"web_asset_bytes":int(zb)},
           sys.stdout,indent=2,sort_keys=False)
 sys.stdout.write("\n")
 PY
-echo "id $ID, commit $COMMIT, $N files, $BYTES bytes, sha256 $SHA"
+echo "id $ID, commit $COMMIT, $N files, tar.gz $BYTES bytes sha256 $SHA, zip $ZBYTES bytes sha256 $ZSHA"
 if [ "$DRY" = "1" ]; then echo "DRY RUN: wrote /tmp/$TAR and /tmp/$JSON, published nothing"; exit 0; fi
 [ -n "$TOKEN" ] || { echo "REFUSED: no token to publish with"; exit 1; }
 RID=$(curl -s -H "authorization: token $TOKEN" "https://api.github.com/repos/$REPO/releases/tags/forge-web-$VID" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("id",""))')
 [ -n "$RID" ] || { echo "REFUSED: no release tagged forge-web-$VID in $REPO; the tag is cut by the ship, not here"; exit 1; }
-for A in "$TAR:/tmp/$TAR:application/gzip" "$JSON:/tmp/$JSON:application/json"; do
+for A in "$TAR:/tmp/$TAR:application/gzip" "$ZIP:/tmp/$ZIP:application/zip" "$JSON:/tmp/$JSON:application/json"; do
   NAME=${A%%:*}; REST=${A#*:}; PATHIN=${REST%%:*}; CT=${REST##*:}
   HAVE=$(curl -s -H "authorization: token $TOKEN" "https://api.github.com/repos/$REPO/releases/$RID/assets" | python3 -c "import json,sys;print([a['name'] for a in json.load(sys.stdin) if a['name']=='$NAME'])")
   if [ "$HAVE" != "[]" ]; then echo "SKIP: $NAME is already on the release, and this does not overwrite a published asset"; continue; fi
