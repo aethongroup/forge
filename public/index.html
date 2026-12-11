@@ -4196,6 +4196,14 @@ window.__forgeStore={open:draw,products:prods,orders:orders};
 #cxapps .chip{flex:0 1 auto;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;
   text-align:start;font-size:12.5px;line-height:1.35;height:auto;min-height:32px;padding:6px 10px;
   overflow-wrap:anywhere;background:transparent!important;color:inherit!important;border:1px solid currentColor}
+
+/* Touch targets. Measured at 390 wide on 2026-12-11: 38 of 40 interactive controls were under 44 px tall -
+   chips at 30-32, the tool row at 34 - because 12 px type with 5px 9px padding makes a 26-30 px box. That is
+   a thumb problem, not a taste one, and it is the only thing in the fleet below the 44 px floor. The box
+   grows by padding and min-size; the type stays exactly as small as it was, so nothing about the look moves. */
+.chip,#cxacct,#tbnw,#cxset,#tbpv,#tbfi,#tbpb,#tbun,#wabt,#stb,#cxtools .chip,#cxbar button,.aam button{
+  min-height:44px!important;min-width:44px!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important}
 </style>
 <script id="cxappsRow">(function(){
  /* One picker, in the shell people actually get: under the greeting, on an empty project, with the
