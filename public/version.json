@@ -1,1 +1,8 @@
-{"build":"forge-vab8b440","deploy":"v7235c1d","product":"FORGE"}
+{
+  "product": "forge",
+  "build": "forge-v2a21e11",
+  "version": null,
+  "source_commit": "ce069fdf83cbdb0df154230c79092b2826c61c44",
+  "server": "v1f8ebf1",
+  "id_def": 2
+}
