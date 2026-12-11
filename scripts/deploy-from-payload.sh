@@ -20,13 +20,16 @@
 # have been deployed. That is the mode the checks are proved in; it never talks to Cloudflare.
 set -uo pipefail
 
-TAG=""; DRY=0; REPO="aethongroup/aethon-desktop"; MANIFEST_NAME="forge-payload-manifest.json"; FIXTURE=""
+TAG=""; DRY=0; CHECKLIVE=0; REPO="aethongroup/aethon-desktop"; MANIFEST_NAME="forge-payload-manifest.json"; FIXTURE=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --tag) TAG="${2:-}"; shift 2 ;;
     --repo) REPO="${2:-}"; shift 2 ;;
     --manifest) MANIFEST_NAME="${2:-}"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
+    # --check-live runs only the post-deploy equality: does the site answer the build and version this
+    # payload names? It uploads nothing, which is what makes it usable to prove the guard can fail.
+    --check-live) CHECKLIVE=1; shift ;;
     # --fixture-dir exists to prove the checks below on a payload that is not published yet. It never
     # uploads, and it is refused together with anything that would deploy.
     --fixture-dir) FIXTURE="${2:-}"; shift 2 ;;
@@ -152,6 +155,17 @@ if [ "forge-v$DERIVED" != "$MAN_BUILD" ]; then
 fi
 echo "derived from the payload plus this repo's functions: forge-v$DERIVED, which is the manifest's build"
 
+if [ "$CHECKLIVE" = "1" ]; then
+  LIVE_JSON=$(curl -sf --max-time 15 -H 'Cache-Control: no-cache' "https://aethonforge.pages.dev/version.json" || true)
+  LIVE_BUILD=$(printf '%s' "$LIVE_JSON" | jq -r '.build // empty' 2>/dev/null)
+  LIVE_VER=$(printf '%s' "$LIVE_JSON" | jq -r '.version // empty' 2>/dev/null)
+  if [ "$LIVE_BUILD" != "$MAN_BUILD" ] || [ "$LIVE_VER" != "$MAN_VERSION" ]; then
+    echo "REFUSED: the site answers build ${LIVE_BUILD:-none} version ${LIVE_VER:-none}, and this payload is $MAN_BUILD version $MAN_VERSION. The site is not serving this payload."
+    exit 1
+  fi
+  echo "the site answers $LIVE_BUILD version $LIVE_VER, which is what this payload is"
+  exit 0
+fi
 if [ "$DRY" = "1" ]; then
   echo "DRY RUN: every check passed and nothing was uploaded. The upload would deploy the $COUNT files above, version $MAN_VERSION, build $MAN_BUILD."
   exit 0
