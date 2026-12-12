@@ -2423,7 +2423,7 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   }
   if(!document.getElementById("sidepvretry")){
    var r=document.createElement("button");r.id="sidepvretry";r.type="button";
-   r.textContent=T2("Try again","جرّب تاني");
+   r.textContent=T2("Try again","حاول تاني");
    /* the app's own .chip rules win on this element (some are !important), so the retry carries its own look inline */
    [["background","#a3e635"],["color","#0b0e1a"],["border","0"],["font-weight","700"],["font-size","13px"],["padding","9px 14px"],["border-radius","12px"],["margin","10px 14px 14px"]].forEach(function(kv){try{r.style.setProperty(kv[0],kv[1],"important")}catch(e){}});
    r.onclick=function(){var p2=pane();if(p2)p2.removeAttribute("data-state");if(em())em().textContent=T2("Your page appears here when Forge builds it.","صفحتك هتظهر هنا أول ما فورج يبنيها.");if(lastBtn)lastBtn.click();else{var g=document.getElementById("gen");if(g)g.click()}};
@@ -2451,7 +2451,7 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   var p=ensure(),d=document.body;d.classList.remove("building");
   if(!p||page()){if(p)p.removeAttribute("data-state");return}
   p.setAttribute("data-state","failed");
-  if(em())em().textContent=T2("The build did not finish.","البناء مكملش.");
+  if(em())em().textContent=T2("The build did not finish.","البناء ما خلصش.");
   st();
  }
  var css=
