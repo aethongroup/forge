@@ -2460,6 +2460,15 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   "#sidepv[data-state=\"failed\"] #sidepvem{display:block;color:#f87171;font-size:13px;line-height:1.5;padding:12px 14px 0}"+
   "#sidepv[data-state=\"failed\"] #sidepvfr{display:none}"+
   "#sidepv[data-empty=\"1\"]:not([data-state=\"failed\"]) #sidepvem{display:block;color:var(--mut);font-size:12.5px;line-height:1.5;padding:12px 14px 0}"+
+  /* the well is on screen whenever nothing is built, at every width: the caption is what tells him
+     where his page will appear, and a dead screen with no pane is the one he keeps rejecting */
+  "#sidepv[data-empty=\"1\"]{display:flex;flex-direction:column;max-width:760px;width:calc(100% - 20px);margin:6px auto 10px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--glass,rgba(18,20,19,.82));flex:0 0 auto}"+
+  "#sidepv[data-empty=\"1\"] #sidepvfr{display:none}"+
+  /* one centre: the composer and the tool row share the column the log and the hero are centred in */
+  /* body-boosted: the shell appends its own stylesheet after this one, so an id alone loses on order */
+  "body #cxbar,body #cxtop,body #cxtools{max-width:760px;width:100%;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}"+
+  /* the log is the only thing that gives: without min-height:0 the well below it overflows the viewport */
+  "body #cxlog{min-height:0!important;flex:1 1 0%!important}"+
   /* #sidepvretry styling is the 390 sheet's: values copied from it verbatim, to be deleted here when the sheet lands */
   "#sidepvretry{flex:0 0 auto;margin:0 12px 12px;min-height:44px;width:calc(100% - 24px);padding:0 20px;border-radius:999px!important;border:1px solid var(--acc);background:var(--acc);color:#10140a;font:inherit;font-weight:700;font-size:13.5px;box-shadow:0 2px 0 rgba(0,0,0,.35)}"+
   "#sidepvretry:active{transform:translateY(1px)}"+
