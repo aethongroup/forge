@@ -2424,8 +2424,6 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   if(!document.getElementById("sidepvretry")){
    var r=document.createElement("button");r.id="sidepvretry";r.type="button";
    r.textContent=T2("Try again","حاول تاني");
-   /* the app's own .chip rules win on this element (some are !important), so the retry carries its own look inline */
-   [["background","#a3e635"],["color","#0b0e1a"],["border","0"],["font-weight","700"],["font-size","13px"],["padding","9px 14px"],["border-radius","12px"],["margin","10px 14px 14px"]].forEach(function(kv){try{r.style.setProperty(kv[0],kv[1],"important")}catch(e){}});
    r.onclick=function(){var p2=pane();if(p2)p2.removeAttribute("data-state");if(em())em().textContent=T2("Your page appears here when Forge builds it.","صفحتك هتظهر هنا أول ما فورج يبنيها.");if(lastBtn)lastBtn.click();else{var g=document.getElementById("gen");if(g)g.click()}};
    p.appendChild(r);
   }
@@ -2458,7 +2456,11 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   "#sidepvem{display:none;padding:0 14px}"+
   "#sidepv[data-state=\"failed\"]{display:flex;flex-direction:column;margin:6px 10px 10px;border:1px solid rgba(248,113,113,.4);border-radius:18px;overflow:hidden;background:var(--glass,rgba(18,20,19,.82))}"+
   "#sidepv[data-state=\"failed\"] #sidepvem{display:block;color:#f87171;font-size:13px;line-height:1.5;padding:12px 14px 0}"+
-  "#sidepv[data-state=\"failed\"] #sidepvfr{display:none}";
+  "#sidepv[data-state=\"failed\"] #sidepvfr{display:none}"+
+  /* #sidepvretry styling is the 390 sheet's: values copied from it verbatim, to be deleted here when the sheet lands */
+  "#sidepvretry{flex:0 0 auto;margin:0 12px 12px;min-height:44px;width:calc(100% - 24px);padding:0 20px;border-radius:999px!important;border:1px solid var(--acc);background:var(--acc);color:#10140a;font:inherit;font-weight:700;font-size:13.5px;box-shadow:0 2px 0 rgba(0,0,0,.35)}"+
+  "#sidepvretry:active{transform:translateY(1px)}"+
+  "#sidepvretry:focus-visible{outline:2px solid var(--acc);outline-offset:2px}";
  var style=document.createElement("style");style.id="forge-bench-state";style.textContent=css;document.head.appendChild(style);
  var _p1=preview;preview=function(){_p1();setTimeout(st,60)};
  document.addEventListener("click",function(e){
