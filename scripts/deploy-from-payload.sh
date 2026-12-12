@@ -155,6 +155,37 @@ if [ "forge-v$DERIVED" != "$MAN_BUILD" ]; then
 fi
 echo "derived from the payload plus this repo's functions: forge-v$DERIVED, which is the manifest's build"
 
+# The reader is not a copy in this repo. It is fetched from aethon-desktop at a pinned commit and its
+# sha256 checked against the pin before it runs: a copy written in the same hour as the original is a
+# second thing to keep in step, and this repo already carries one of those (see tools/release/VENDORED.md).
+READER_PIN=b62ef01d3
+READER_SHA=771b3f6923d938913ef20dc0a4a325bae1d7b629a4bcaaa574a486f1024815e2
+READER=${TMPDIR:-/tmp}/forge-assert-live-version-$READER_PIN.sh
+live_reader() {  # live_reader <site> <version> <build>: the shared reader's own exit codes pass through
+  if [ ! -s "$READER" ]; then
+    if [ -n "${TOKEN:-}" ]; then
+      curl -fsS --max-time 30 -H "Authorization: Bearer $TOKEN" -H 'Accept: application/vnd.github.raw' \
+        "https://api.github.com/repos/aethongroup/aethon-desktop/contents/tools/release/assert-live-version.sh?ref=$READER_PIN" \
+        -o "$READER" 2>/dev/null
+    else
+      curl -fsS --max-time 30 \
+        "https://raw.githubusercontent.com/aethongroup/aethon-desktop/$READER_PIN/tools/release/assert-live-version.sh" \
+        -o "$READER" 2>/dev/null
+    fi
+    if [ ! -s "$READER" ]; then
+      echo "cannot compare: the shared reader could not be fetched at $READER_PIN, so what the site serves was never asked"
+      return 3
+    fi
+    GOT=$(sha256sum "$READER" | cut -d' ' -f1)
+    if [ "$GOT" != "$READER_SHA" ]; then
+      echo "cannot compare: the reader at $READER_PIN hashes to $GOT, not the $READER_SHA that was proved, so it is not the one to trust"
+      return 3
+    fi
+    echo "shared reader fetched: $READER_PIN, sha256 matches the proved copy"
+  fi
+  bash "$READER" "$@"
+}
+
 if [ "$CHECKLIVE" = "1" ]; then
   LIVE_JSON=$(curl -sf --max-time 15 -H 'Cache-Control: no-cache' "https://aethonforge.pages.dev/version.json" || true)
   LIVE_BUILD=$(printf '%s' "$LIVE_JSON" | jq -r '.build // empty' 2>/dev/null)
@@ -163,7 +194,7 @@ if [ "$CHECKLIVE" = "1" ]; then
   # serves something else, 3 it could not be read at all. Before this, "nothing answered" and "a different
   # build answered" both left here as 1, so a reader could not tell a deploy that was wrong from a site
   # that never replied.
-  bash "$ROOT/tools/release/assert-live-version.sh" "https://aethonforge.pages.dev" "$MAN_VERSION" "$MAN_BUILD" || exit $?
+  live_reader "https://aethonforge.pages.dev" "$MAN_VERSION" "$MAN_BUILD" || exit $?
   echo "RECORD: not written - --check-live reads the site and deploys nothing, so there is no deploy to record."
   exit 0
 fi
@@ -203,7 +234,7 @@ echo "deploying $COUNT files, version $MAN_VERSION, build $MAN_BUILD, from commi
 sleep 5
 LIVE_OK=0
 for attempt in 1 2 3 4 5 6; do
-  bash "$ROOT/tools/release/assert-live-version.sh" "https://aethonforge.pages.dev" "$MAN_VERSION" "$MAN_BUILD"
+  live_reader "https://aethonforge.pages.dev" "$MAN_VERSION" "$MAN_BUILD"
   rc=$?
   [ "$rc" = 0 ] && { LIVE_OK=1; break; }
   [ "$rc" = 3 ] && { echo "cannot compare: the site did not answer version.json on attempt $attempt of 6, so this deploy's result is unknown"; exit 3; }
