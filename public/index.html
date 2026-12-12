@@ -175,7 +175,7 @@ iframe{display:block;width:100%;height:620px;border:0;background:#fff}
 .bar .sp{flex:1}
 .note{color:var(--mut);font-size:13px;margin-top:10px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:26px 0 40px}
-footer a{color:var(--mut)}
+footer a{color:var(--mut)}footer #ftver{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.6;letter-spacing:.02em}footer #ftver:empty{display:none}
 .st{display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;margin-inline-end:6px}
 .st.off{background:#6b7280}
 .chatlog{max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin:8px 0}.msg{padding:9px 12px;border-radius:14px;max-width:min(92%,30em);white-space:pre-wrap;font-size:14px}.msg.u{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;align-self:flex-end}.msg.f{background:var(--in);border:1px solid var(--line);align-self:flex-start}.chatrow{display:flex;gap:8px;margin-top:10px;align-items:stretch}.chatrow textarea{min-height:0;flex:1}
@@ -389,7 +389,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <p class="note" style="font-size:14px" data-i="ai"></p>
 </section>
 </div>
-<footer><img class='dmk dmk-m' src='datum-mark.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>© DATUM Technology Group · <a href="https://datumhq.pages.dev" data-i="home">Back to DATUM</a> · <a href="https://datum-legal.pages.dev/forge/privacy" rel="noopener"><span class="lonly-ar">الخصوصية</span><span class="lonly-en">Privacy</span></a> · <a href="https://datum-legal.pages.dev/forge/terms" rel="noopener"><span class="lonly-ar">الشروط</span><span class="lonly-en">Terms</span></a></footer>
+<footer><img class='dmk dmk-m' src='datum-mark.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>© DATUM Technology Group · <a href="https://datumhq.pages.dev" data-i="home">Back to DATUM</a> · <a href="https://datum-legal.pages.dev/forge/privacy" rel="noopener"><span class="lonly-ar">الخصوصية</span><span class="lonly-en">Privacy</span></a> · <a href="https://datum-legal.pages.dev/forge/terms" rel="noopener"><span class="lonly-ar">الشروط</span><span class="lonly-en">Terms</span></a> · <span id="ftver" translate="no"></span></footer>
 <script id="firstpaint">/* The Arabic the first frame shows, and the direction that belongs to it, written in one step as the
    last thing parsed before the app's own scripts. Without this the first frame was English text in an rtl
    document. Every value here is checked against i18n/ar.json by tests/check-first-paint-ar.js (NFC-normalised),
@@ -2124,6 +2124,9 @@ var FORGE_PUBLISH_URL="https://forge-publish.aethongroup.workers.dev";
    one without anything catching it. Read once from the service worker, then painted in the header
    and in Settings. */
 var FORGE_BUILD="";
+/* The product version, read from the same version.json the deploy reads back. Not typed into this file:
+   a second number in the source is a number that drifts from the one the deploy verifies. */
+var FORGE_VER="";
 var stv=document.createElement("style");stv.textContent="#cxbld{font-size:11px;font-weight:700;opacity:.65;margin-inline-start:4px;white-space:nowrap}#cxbld:empty{display:none}";document.head.appendChild(stv);
 (function(){var t=document.getElementById("cxtop");if(!t||document.getElementById("cxbld"))return;
  var b=document.createElement("b");b.id="cxbld";b.setAttribute("translate","no");b.setAttribute("aria-label","build");
@@ -2133,9 +2136,20 @@ function paintBuild(){
  var b=document.getElementById("cxbld");
  if(b)b.textContent=v;                       /* set whole, never concatenated */
  var fv=document.getElementById("fgver");
- if(fv)fv.innerHTML="<img class='dmk dmk-m' src='datum-mark.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>"+("Forge "+v+" \u00b7 by DATUM").replace(/\s+/g," ");
+ if(fv)fv.innerHTML="<img class='dmk dmk-m' src='datum-mark.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>"+("Forge "+FORGE_VER+" "+v+" \u00b7 by DATUM").replace(/\s+/g," ");
+ /* Quiet, in the footer, where it competes with nothing: "1.0.37 \u00b7 forge-vf17b3cd". Both halves come
+    from what the site itself serves, so the line is the site's own answer, not a caption about it. */
+ var ft=document.getElementById("ftver");
+ if(ft)ft.textContent=[FORGE_VER,v?("forge-"+v):""].filter(Boolean).join(" \u00b7 ");
 }
-try{fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/forge-v(\d+)/.exec(t);FORGE_BUILD=m?("v"+m[1]):"";paintBuild()}).catch(function(){})}catch(e){}
+try{fetch("sw.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
+ /* The id used to be a counter (forge-v244) and this matched /forge-v(\d+)/. Builds became content
+    addressed (forge-vf17b3cd), so that pattern matched nothing, FORGE_BUILD stayed empty, the header
+    chip hid itself and Settings said "Forge  · by DATUM" with a hole in it. A page that names no build
+    cannot be checked by the person looking at it. One pattern for both shapes. */
+ var m=/forge-v([0-9a-z]+)/i.exec(t);FORGE_BUILD=m?("v"+m[1]):"";
+ return fetch("version.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){FORGE_VER=(j&&j.version)||""}).catch(function(){})
+}).then(function(){paintBuild()}).catch(function(){paintBuild()})}catch(e){}
 (function(){
 var K_URL="forge-pub-url",K_KEYS="forge-pub-keys";
 var tx=function(a,b){return T2(a,b)};
