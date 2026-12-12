@@ -1,4 +1,4 @@
-const C="forge-v244c714";
+const C="forge-vf17b3cd";
 /* A dictionary that only arrives when the network does is not in the app: an installed app opened offline
    would fall back to English for a person whose device is Arabic. English and the device's base language
    are precached at install, so the first offline run still speaks the person's language. */
