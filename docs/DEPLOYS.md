@@ -62,6 +62,12 @@ Until then, every manual deploy is recorded here with the facts needed to redo i
 - Still typed by hand, which is the next thing to fix here: the script should append its own line, with the
   facts it already prints, so a deploy that does not record itself cannot happen.
 
+## 2026-12-12 - version 1.0.38, build forge-v4daeeb8
+
+- Payload: `forge-payload-v1.0.38`, cut by CI.
+- Deployed from commit `6b858c205bb0` by `scripts/deploy-from-payload.sh --tag forge-payload-v1.0.38`.
+- Read-back: `live: build forge-v4daeeb8 version 1.0.38 - the site is serving what was uploaded`
+
 ## What this order replaced
 
 Before 2026-12-11 the order was the other way round: ship the site from `public/`, then cut a payload from

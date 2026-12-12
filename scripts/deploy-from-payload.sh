@@ -242,6 +242,14 @@ for attempt in 1 2 3 4 5 6; do
   sleep 5
 done
 [ "$LIVE_OK" = 1 ] || { echo "DEPLOY VERIFY FAILED: after 6 attempts the site serves something other than $MAN_BUILD version $MAN_VERSION"; exit 1; }
+# The record below names what the site answered. The verification above is the shared reader's, which prints
+# but does not hand back its values; these two are read again for the record only. On the 1.0.38 deploy they
+# were missing and set -u killed the script after a good deploy - a record that never got written because the
+# variables it names were never set, which is the same defect as a green run that recorded nothing.
+LIVE_JSON=$(curl -sf --max-time 15 -H 'Cache-Control: no-cache' "https://aethonforge.pages.dev/version.json" || true)
+LIVE_BUILD=$(printf '%s' "$LIVE_JSON" | jq -r '.build // empty' 2>/dev/null || true)
+LIVE_VER=$(printf '%s' "$LIVE_JSON" | jq -r '.version // empty' 2>/dev/null || true)
+: "${LIVE_BUILD:=unreadable}"; : "${LIVE_VER:=unreadable}"
 
 # 9. A deploy that does not record itself is a deploy nobody can date. This file said 1.0.30 while the
 #    site served 1.0.34, so it could not answer the only question it exists for. The facts are already in
