@@ -8,7 +8,11 @@ export async function onRequestGet({env,request}){
   try{
     const r=await env.ASSETS.fetch(new URL("/sw.js",request.url));
     assets=r.ok;
-    const m=/forge-v([0-9a-z]+)/.exec(await r.text());
+    // Either spelling of the same id: the packed sw.js carries the bare hash (const C="vf88cd2d") while the
+    // source tree carries it with the product prefix. Reading only the prefixed form made this endpoint answer
+    // {"ok":false,"build":""} with HTTP 503 against a deployment that was entirely healthy - the 1.0.39 deploy
+    // on 12 Dec. A monitor cannot tell that from an outage, which is the one thing this endpoint exists to do.
+    const m=/(?:forge-)?v([0-9a-z]+)/.exec(await r.text());
     build=m?("v"+m[1]):"";
   }catch(e){}
   const body={ok:!!build,service:"forge",build};

@@ -201,8 +201,8 @@ echo "re-derived from $PAGE_COMMIT: $DERIVED, the manifest's build; staged for u
 # The reader is not a copy in this repo. It is fetched from aethon-desktop at a pinned commit and its
 # sha256 checked against the pin before it runs: a copy written in the same hour as the original is a
 # second thing to keep in step, and this repo already carries one of those (see tools/release/VENDORED.md).
-READER_PIN=b62ef01d3
-READER_SHA=771b3f6923d938913ef20dc0a4a325bae1d7b629a4bcaaa574a486f1024815e2
+READER_PIN=e02bed7b0d
+READER_SHA=ae871cf3f7c56c9af8bc463ac6473c3baccd4e1f9c825ce43b416a8542c717bc
 READER=${TMPDIR:-/tmp}/forge-assert-live-version-$READER_PIN.sh
 live_reader() {  # live_reader <site> <version> <build>: the shared reader's own exit codes pass through
   if [ ! -s "$READER" ]; then
