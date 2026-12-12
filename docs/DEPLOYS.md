@@ -35,6 +35,33 @@ Until then, every manual deploy is recorded here with the facts needed to redo i
 - Why manual: forge's Actions are blocked by billing (the repository is private and stays private by the
   owner's decision), so no workflow in this repository can run.
 
+## 2026-12-12 - version 1.0.36, build forge-v244c714
+
+- Payload: `forge-payload-v1.0.36`, cut by CI (run `48910654611`, aethon-desktop, tag `forge-payload-v1.0.36`).
+- Why this one existed: the site was serving 1.0.34 / forge-v242b36f, from before `bc96e76d`, so the page
+  was older than main. The payload run refused the tree first with "the tree was changed and never
+  restamped": `public/sw.js` carried forge-v242b36f while the tree derived v244c714. Fixed in `c7b7c2f1`.
+- Command, from a clean checkout of `aethongroup/forge` at `c7b7c2f1`:
+
+      scripts/deploy-from-payload.sh --tag forge-payload-v1.0.36
+
+- Read-back: `live: build forge-v244c714 version 1.0.36 - the site is serving what was uploaded`.
+
+## 2026-12-12 - version 1.0.37, build forge-vf17b3cd
+
+- Payload: `forge-payload-v1.0.37`, cut by CI (run `48910870519`, aethon-desktop).
+- The change: two `#cxtools .chip` rules that never win the cascade, deleted (`be2c6d23`). Proved by
+  `tools/chips/cascade.py` against 1.0.36 and re-measured against this deploy: 0 differing computed values
+  of 11,592 at 390x844 and of 11,592 at 1440x900, across 84 chips in the normal, .on and [disabled] states,
+  and `tools/cssdiff.mjs` reports EQUAL on the pixels at 390x844 in EN dark and AR light.
+- Command, from a clean checkout at `be2c6d23`:
+
+      scripts/deploy-from-payload.sh --tag forge-payload-v1.0.37
+
+- Read-back: `live: build forge-vf17b3cd version 1.0.37 - the site is serving what was uploaded`.
+- Still typed by hand, which is the next thing to fix here: the script should append its own line, with the
+  facts it already prints, so a deploy that does not record itself cannot happen.
+
 ## What this order replaced
 
 Before 2026-12-11 the order was the other way round: ship the site from `public/`, then cut a payload from
