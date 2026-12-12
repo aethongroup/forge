@@ -192,11 +192,11 @@ if [ -z "$DERIVED" ]; then
   echo "REFUSED: the derivation for $PAGE_COMMIT printed no build line. Nothing was uploaded."
   exit 1
 fi
-if [ "$(bare "forge-${DERIVED#v}")" != "$(bare "$MAN_BUILD")" ]; then
-  echo "REFUSED: $PAGE_COMMIT derives forge-${DERIVED#v} and the manifest says $MAN_BUILD, so the payload and the manifest describe different builds. Nothing was uploaded."
+if [ "$(bare "$DERIVED")" != "$(bare "$MAN_BUILD")" ]; then
+  echo "REFUSED: $PAGE_COMMIT derives $DERIVED and the manifest says $MAN_BUILD, so the payload and the manifest describe different builds. Nothing was uploaded."
   exit 1
 fi
-echo "re-derived from $PAGE_COMMIT: forge-${DERIVED#v}, the manifest's build; staged for upload in $DEPLOY"
+echo "re-derived from $PAGE_COMMIT: $DERIVED, the manifest's build; staged for upload in $DEPLOY"
 
 # The reader is not a copy in this repo. It is fetched from aethon-desktop at a pinned commit and its
 # sha256 checked against the pin before it runs: a copy written in the same hour as the original is a
