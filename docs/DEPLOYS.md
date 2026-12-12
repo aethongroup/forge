@@ -68,6 +68,12 @@ Until then, every manual deploy is recorded here with the facts needed to redo i
 - Deployed from commit `6b858c205bb0` by `scripts/deploy-from-payload.sh --tag forge-payload-v1.0.38`.
 - Read-back: `live: build forge-v4daeeb8 version 1.0.38 - the site is serving what was uploaded`
 
+## 2026-12-12 - version 1.0.39, build vf88cd2d
+
+- Payload: `forge-payload-v1.0.39`, cut by CI.
+- Deployed from commit `b3973a2d8c60` by `scripts/deploy-from-payload.sh --tag forge-payload-v1.0.39`.
+- Read-back: `live: build forge-vf88cd2d version 1.0.39 - the site is serving what was uploaded`
+
 ## What this order replaced
 
 Before 2026-12-11 the order was the other way round: ship the site from `public/`, then cut a payload from
