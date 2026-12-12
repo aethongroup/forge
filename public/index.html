@@ -2230,6 +2230,7 @@ function recAsk(){var c=card();
  r.appendChild(btn(tx("Cancel","إلغاء"),close));c.appendChild(r)}
 function collect(){return siteFiles(site).map(function(x){if(x.asset){var a=String(x.asset);var k=a.indexOf("base64,");return {path:x.path,b64:k>=0?a.slice(k+7):a}}return {path:x.path,text:String(x.content==null?"":x.content)}})}
 function pubLink(){var id=site&&site.pubId;return id?base()+"/s/"+id+"/":""}
+window.forgePubLink=function(){try{return pubLink()}catch(e){return ""}};
 function isPub(){return !!(site&&site.pubId&&keys()[site.pubId])}
 function pubCard(){var url=pubLink(),c=card();
  c.appendChild((function(){var h=head("");h.innerHTML=ICON.check;var s2=document.createElement("span");s2.textContent=fx("Published","منشور");h.appendChild(s2);return h})());
@@ -2399,7 +2400,7 @@ var _s0=start;start=function(s){_s0(s);onBuilt()};
 var _o0=openSite;openSite=function(p){_o0(p);onBuilt()};
 if(typeof clearAll==="function"){var _ck=clearAll;clearAll=function(){_ck();onBuilt()}}
 /* desktop split preview: mirror the preview iframe into a side pane */
-var pane=document.createElement("aside");pane.id="sidepv";pane.innerHTML="<div id='sidepvbar'><span id='sidepvurl' translate='no'>forge://preview</span><span id='sidepvdot'></span></div><iframe id='sidepvfr' title='preview'></iframe>";
+var pane=document.createElement("aside");pane.id="sidepv";pane.innerHTML="<div id='sidepvbar'><span id='sidepvurl' translate='no'></span><span id='sidepvdot'></span></div><iframe id='sidepvfr' title='preview'></iframe>";
 document.getElementById("cx").appendChild(pane);
 function sync(){var a=document.querySelector("#ovpv iframe"),b2=document.getElementById("sidepvfr");if(a&&b2&&(a.srcdoc||"")!==(b2.srcdoc||""))b2.srcdoc=a.srcdoc||""}
 var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
@@ -2415,12 +2416,10 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
  function em(){return document.getElementById("sidepvem")}
  function ensure(){
   var p=pane();if(!p)return null;
-  if(!document.getElementById("sidepvst")){
+  if(!document.getElementById("sidepvem")){
    var bar=document.getElementById("sidepvbar");
    var m=document.createElement("div");m.id="sidepvem";
-   var st2=document.createElement("div");st2.id="sidepvst";st2.innerHTML="<i></i><span></span>";
-   if(bar&&bar.parentNode===p){p.insertBefore(m,bar.nextSibling);p.insertBefore(st2,m.nextSibling)}
-   else{p.insertBefore(st2,p.firstChild);p.insertBefore(m,st2.nextSibling)}
+   if(bar&&bar.parentNode===p)p.insertBefore(m,bar.nextSibling);else p.insertBefore(m,p.firstChild);
   }
   if(!document.getElementById("sidepvretry")){
    var r=document.createElement("button");r.id="sidepvretry";r.type="button";
@@ -2432,8 +2431,17 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   }
   return p;
  }
+ function label(){
+  var u=document.getElementById("sidepvurl");if(!u)return;
+  var url="";
+  /* pubLink is defined in a later script, out of reach here; the app exposes it as window.forgePubLink */
+  try{var f=(typeof pubLink==="function")?pubLink:window.forgePubLink;if(typeof site!=="undefined"&&site&&site.pubId&&typeof f==="function")url=String(f()||"")}catch(e){}
+  u.textContent=url||T2("Preview","معاينة");
+  if(url)u.setAttribute("title",url);else u.removeAttribute("title");
+ }
  function st(){
   var p=ensure();if(!p)return;
+  label();
   p.setAttribute("data-empty",page()?"0":"1");
   if(page()&&p.getAttribute("data-state")==="failed")p.removeAttribute("data-state");
   var r=document.getElementById("sidepvretry");
@@ -2446,7 +2454,7 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   if(em())em().textContent=T2("The build did not finish.","البناء مكملش.");
   st();
  }
- var css="#sidepvst{display:none;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);padding:10px 14px 0}"+
+ var css=
   "#sidepvem{display:none;padding:0 14px}"+
   "#sidepv[data-state=\"failed\"]{display:flex;flex-direction:column;margin:6px 10px 10px;border:1px solid rgba(248,113,113,.4);border-radius:18px;overflow:hidden;background:var(--glass,rgba(18,20,19,.82))}"+
   "#sidepv[data-state=\"failed\"] #sidepvem{display:block;color:#f87171;font-size:13px;line-height:1.5;padding:12px 14px 0}"+
