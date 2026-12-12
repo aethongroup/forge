@@ -1,5 +1,23 @@
 name: FORGE daily sweep
 
+# DISABLED 2026-12-12: this job cannot start in this repository. Every run since 2026-12-10 has failed at
+# job setup with zero steps and one annotation: "The job was not started because recent account payments have
+# failed or your spending limit needs to be increased." aethongroup/forge is private, so its Actions minutes
+# are billed, and the account's limit blocks the job before any step runs. Runs: 48716170274 (11 Dec, sweep),
+# 48545308051 and 48476015991 (10 Dec), 48295559174 (9 Dec).
+#
+# It is switched off rather than left failing, because a sweep that is red every day for a reason that is not
+# the sweep teaches everyone that red here means nothing - and the one day it fails for a real reason nobody
+# will look. The workflow text is unchanged and the gates it runs are still the ones described above.
+#
+# To turn it back on, one of these has to happen first:
+#   - the account's Actions spending limit or payment is fixed, and this repository can start a job again
+#     (check with a dispatch of forge-ship.yml, which last succeeded on 2026-12-09 before the block); or
+#   - the job moves to a public repository that can start runners, the way datumhq's deploy moved to
+#     aethongroup/aethon-desktop (aethon-desktop/.github/workflows/datumhq-deploy.yml), and this file is
+#     deleted rather than left as a second copy.
+# Whoever does either of those deletes this note.
+
 # Two gates prove things the ship cannot prove, because they talk to the real publish worker instead of a
 # fake: that a published store answers 200, that a stale key cannot take it down while the real key can
 # (404), and that a store taken down while a customer has the page open stops taking orders.
