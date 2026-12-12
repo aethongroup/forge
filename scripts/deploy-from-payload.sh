@@ -114,7 +114,14 @@ if [ "$(bare "$TREE_BUILD")" != "$(bare "$MAN_BUILD")" ]; then
   echo "REFUSED: the manifest says web_build $MAN_BUILD and the tree's version.json says $TREE_BUILD. Nothing was uploaded."
   exit 1
 fi
-SW_BUILD=$(grep -o 'forge-v[0-9a-z]*' "$STAGE/sw.js" | head -1)
+# The packed tree's sw.js carries the id bare (const C="vf88cd2d") while the source tree carries it with the
+# product prefix; the packer strips it. Reading only the prefixed spelling made this compare an empty string
+# and refuse with "the tree's sw.js carries ." - a guard that says nothing rather than says it cannot read.
+SW_BUILD=$(sed -n 's/^const C="\([^"]*\)".*/\1/p' "$STAGE/sw.js" | head -1)
+if [ -z "$SW_BUILD" ]; then
+  echo "REFUSED: $STAGE/sw.js carries no const C= line, so which build it names could not be read. Nothing was uploaded."
+  exit 1
+fi
 if [ "$(bare "$SW_BUILD")" != "$(bare "$MAN_BUILD")" ]; then
   echo "REFUSED: the manifest says web_build $MAN_BUILD and the tree's sw.js carries $SW_BUILD. Nothing was uploaded."
   exit 1
@@ -157,7 +164,9 @@ cp -a "$ROOT/functions" "$ROOT/wrangler.toml" "$DEPLOY/" || { echo "REFUSED: thi
 IDS=$(bash "$ROOT/scripts/build-id.sh" "$DEPLOY") || { echo "REFUSED: the pinned build-id.py could not derive an id for the payload plus this repo's functions"; exit 1; }
 DERIVED=$(printf '%s\n' "$IDS" | awk '/^build /{print $2}')
 DERIVED="${DERIVED#v}"
-if [ "forge-v$DERIVED" != "$MAN_BUILD" ]; then
+# Same two spellings as step 4: the manifest now records the bare hash the packer derives, while this line
+# has always built the prefixed name to compare against. Normalised here for the same reason.
+if [ "$(bare "forge-v$DERIVED")" != "$(bare "$MAN_BUILD")" ]; then
   echo "REFUSED: the payload's tree plus this repo's functions derive forge-v$DERIVED, and the manifest says $MAN_BUILD. Nothing was uploaded."
   exit 1
 fi
