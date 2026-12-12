@@ -159,11 +159,11 @@ if [ "$CHECKLIVE" = "1" ]; then
   LIVE_JSON=$(curl -sf --max-time 15 -H 'Cache-Control: no-cache' "https://aethonforge.pages.dev/version.json" || true)
   LIVE_BUILD=$(printf '%s' "$LIVE_JSON" | jq -r '.build // empty' 2>/dev/null)
   LIVE_VER=$(printf '%s' "$LIVE_JSON" | jq -r '.version // empty' 2>/dev/null)
-  if [ "$LIVE_BUILD" != "$MAN_BUILD" ] || [ "$LIVE_VER" != "$MAN_VERSION" ]; then
-    echo "REFUSED: the site answers build ${LIVE_BUILD:-none} version ${LIVE_VER:-none}, and this payload is $MAN_BUILD version $MAN_VERSION. The site is not serving this payload."
-    exit 1
-  fi
-  echo "the site answers $LIVE_BUILD version $LIVE_VER, which is what this payload is"
+  # Three outcomes, three exit codes, one shared reader: 0 the site serves this payload, 1 it answered and
+  # serves something else, 3 it could not be read at all. Before this, "nothing answered" and "a different
+  # build answered" both left here as 1, so a reader could not tell a deploy that was wrong from a site
+  # that never replied.
+  bash "$ROOT/tools/release/assert-live-version.sh" "https://aethonforge.pages.dev" "$MAN_VERSION" "$MAN_BUILD" || exit $?
   echo "RECORD: not written - --check-live reads the site and deploys nothing, so there is no deploy to record."
   exit 0
 fi
@@ -198,14 +198,19 @@ echo "deploying $COUNT files, version $MAN_VERSION, build $MAN_BUILD, from commi
 
 # 8. Read the live site back: the deploy is not done when wrangler says so, it is done when the site says
 #    the build and version that were just uploaded.
+#    The edge takes a few seconds to switch, so a first answer can be the previous build. The retry stays
+#    here and the classification comes from the shared reader: unreadable is not the same fact as wrong.
 sleep 5
-LIVE_JSON=$(curl -sf --max-time 15 "https://aethonforge.pages.dev/version.json" || true)
-LIVE_BUILD=$(printf '%s' "$LIVE_JSON" | jq -r '.build // empty' 2>/dev/null)
-LIVE_VER=$(printf '%s' "$LIVE_JSON" | jq -r '.version // empty' 2>/dev/null)
-if [ "$LIVE_BUILD" != "$MAN_BUILD" ] || [ "$LIVE_VER" != "$MAN_VERSION" ]; then
-  echo "DEPLOY VERIFY FAILED: the site answers build ${LIVE_BUILD:-none} version ${LIVE_VER:-none}, and this deploy was $MAN_BUILD version $MAN_VERSION"; exit 1
-fi
-echo "live: build $LIVE_BUILD version $LIVE_VER - the site is serving what was uploaded"
+LIVE_OK=0
+for attempt in 1 2 3 4 5 6; do
+  bash "$ROOT/tools/release/assert-live-version.sh" "https://aethonforge.pages.dev" "$MAN_VERSION" "$MAN_BUILD"
+  rc=$?
+  [ "$rc" = 0 ] && { LIVE_OK=1; break; }
+  [ "$rc" = 3 ] && { echo "cannot compare: the site did not answer version.json on attempt $attempt of 6, so this deploy's result is unknown"; exit 3; }
+  echo "   the edge is still on the previous build (attempt $attempt of 6), looking again in 5s"
+  sleep 5
+done
+[ "$LIVE_OK" = 1 ] || { echo "DEPLOY VERIFY FAILED: after 6 attempts the site serves something other than $MAN_BUILD version $MAN_VERSION"; exit 1; }
 
 # 9. A deploy that does not record itself is a deploy nobody can date. This file said 1.0.30 while the
 #    site served 1.0.34, so it could not answer the only question it exists for. The facts are already in
