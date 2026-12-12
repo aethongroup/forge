@@ -164,10 +164,12 @@ if [ "$CHECKLIVE" = "1" ]; then
     exit 1
   fi
   echo "the site answers $LIVE_BUILD version $LIVE_VER, which is what this payload is"
+  echo "RECORD: not written - --check-live reads the site and deploys nothing, so there is no deploy to record."
   exit 0
 fi
 if [ "$DRY" = "1" ]; then
   echo "DRY RUN: every check passed and nothing was uploaded. The upload would deploy the $COUNT files above, version $MAN_VERSION, build $MAN_BUILD."
+  echo "RECORD: not written - this was a --dry-run, which deploys nothing, so there is no deploy to record."
   exit 0
 fi
 
@@ -204,3 +206,24 @@ if [ "$LIVE_BUILD" != "$MAN_BUILD" ] || [ "$LIVE_VER" != "$MAN_VERSION" ]; then
   echo "DEPLOY VERIFY FAILED: the site answers build ${LIVE_BUILD:-none} version ${LIVE_VER:-none}, and this deploy was $MAN_BUILD version $MAN_VERSION"; exit 1
 fi
 echo "live: build $LIVE_BUILD version $LIVE_VER - the site is serving what was uploaded"
+
+# 9. A deploy that does not record itself is a deploy nobody can date. This file said 1.0.30 while the
+#    site served 1.0.34, so it could not answer the only question it exists for. The facts are already in
+#    this script's hands here; writing them is not a second job, it is the end of this one.
+if [ -n "$FIXTURE" ]; then
+  echo "RECORD: not written - this ran from a --fixture-dir, which never deploys."
+else
+  if bash "$ROOT/scripts/record-deploy.sh" --file "$ROOT/docs/DEPLOYS.md" --tag "$TAG" \
+       --version "$MAN_VERSION" --build "$MAN_BUILD" --commit "$HEAD_SHA" \
+       --readback "live: build $LIVE_BUILD version $LIVE_VER - the site is serving what was uploaded"; then
+    if [ -n "$(git -C "$ROOT" status --porcelain -- docs/DEPLOYS.md)" ]; then
+      git -C "$ROOT" add docs/DEPLOYS.md
+      git -C "$ROOT" -c user.name="forge-deploy" -c user.email="forge-deploy@aethongroup.com" \
+        commit -q -m "forge: record the deploy of $MAN_VERSION ($MAN_BUILD)" || echo "RECORD: the entry was written but the commit failed"
+      git -C "$ROOT" push -q "https://x-access-token:$TOKEN@github.com/aethongroup/forge.git" HEAD:main \
+        || echo "RECORD NOT PUSHED: the entry is committed locally and not on main; push it before the next deploy"
+    fi
+  else
+    echo "RECORD FAILED: the deploy happened and docs/DEPLOYS.md did not get its entry. Add it by hand, and say so."
+  fi
+fi
