@@ -102,12 +102,20 @@ if [ "$MAN_VERSION" != "$TREE_VERSION" ]; then
   exit 1
 fi
 # 4. The tree must be the build the manifest describes.
-if [ "$TREE_BUILD" != "$MAN_BUILD" ]; then
+#    One id has two spellings in this chain and both are correct: the payload manifest records what
+#    build-id.py derives from the tree, which is bare (vf88cd2d), while version.json and sw.js carry the
+#    product prefix (forge-vf88cd2d). Comparing the raw strings refused the 1.0.39 deploy on 12 Dec with
+#    "the manifest says web_build vf88cd2d and the tree's version.json says forge-vf88cd2d" - two names for
+#    one build, read as a disagreement, at the gate that decides whether a site goes live. The prefix is
+#    stripped on both sides and only there; a real mismatch still differs, which the proof in the commit
+#    message shows.
+bare() { printf '%s' "${1#forge-}"; }
+if [ "$(bare "$TREE_BUILD")" != "$(bare "$MAN_BUILD")" ]; then
   echo "REFUSED: the manifest says web_build $MAN_BUILD and the tree's version.json says $TREE_BUILD. Nothing was uploaded."
   exit 1
 fi
 SW_BUILD=$(grep -o 'forge-v[0-9a-z]*' "$STAGE/sw.js" | head -1)
-if [ "$SW_BUILD" != "$MAN_BUILD" ]; then
+if [ "$(bare "$SW_BUILD")" != "$(bare "$MAN_BUILD")" ]; then
   echo "REFUSED: the manifest says web_build $MAN_BUILD and the tree's sw.js carries $SW_BUILD. Nothing was uploaded."
   exit 1
 fi
