@@ -2424,7 +2424,7 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   if(!document.getElementById("sidepvretry")){
    var r=document.createElement("button");r.id="sidepvretry";r.type="button";
    r.textContent=T2("Try again","حاول تاني");
-   r.onclick=function(){var p2=pane();if(p2)p2.removeAttribute("data-state");if(em())em().textContent=T2("Your page appears here when Forge builds it.","صفحتك هتظهر هنا أول ما فورج يبنيها.");if(lastBtn)lastBtn.click();else{var g=document.getElementById("gen");if(g)g.click()}};
+   r.onclick=function(){var p2=pane();if(p2)p2.removeAttribute("data-state");st();if(lastBtn)lastBtn.click();else{var g=document.getElementById("gen");if(g)g.click()}};
    p.appendChild(r);
   }
   return p;
@@ -2444,12 +2444,14 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   if(page()&&p.getAttribute("data-state")==="failed")p.removeAttribute("data-state");
   var r=document.getElementById("sidepvretry");
   if(r)r.style.display=(p.getAttribute("data-state")==="failed")?"":"none";
+  /* the one copy of both sentences */
+  var m=em();
+  if(m)m.textContent=(p.getAttribute("data-state")==="failed")?T2("The build did not finish.","البناء ما خلصش."):T2("Your page appears here when Forge builds it.","صفحتك هتظهر هنا أول ما فورج يبنيها.");
  }
  function fail(){
   var p=ensure(),d=document.body;d.classList.remove("building");
   if(!p||page()){if(p)p.removeAttribute("data-state");return}
   p.setAttribute("data-state","failed");
-  if(em())em().textContent=T2("The build did not finish.","البناء ما خلصش.");
   st();
  }
  var css=
@@ -2457,6 +2459,7 @@ var _p0=preview;preview=function(){_p0();setTimeout(sync,30)};
   "#sidepv[data-state=\"failed\"]{display:flex;flex-direction:column;margin:6px 10px 10px;border:1px solid rgba(248,113,113,.4);border-radius:18px;overflow:hidden;background:var(--glass,rgba(18,20,19,.82))}"+
   "#sidepv[data-state=\"failed\"] #sidepvem{display:block;color:#f87171;font-size:13px;line-height:1.5;padding:12px 14px 0}"+
   "#sidepv[data-state=\"failed\"] #sidepvfr{display:none}"+
+  "#sidepv[data-empty=\"1\"]:not([data-state=\"failed\"]) #sidepvem{display:block;color:var(--mut);font-size:12.5px;line-height:1.5;padding:12px 14px 0}"+
   /* #sidepvretry styling is the 390 sheet's: values copied from it verbatim, to be deleted here when the sheet lands */
   "#sidepvretry{flex:0 0 auto;margin:0 12px 12px;min-height:44px;width:calc(100% - 24px);padding:0 20px;border-radius:999px!important;border:1px solid var(--acc);background:var(--acc);color:#10140a;font:inherit;font-weight:700;font-size:13.5px;box-shadow:0 2px 0 rgba(0,0,0,.35)}"+
   "#sidepvretry:active{transform:translateY(1px)}"+
