@@ -152,25 +152,51 @@ fi
 COUNT=$(find "$STAGE" -type f | wc -l | tr -d ' ')
 echo "payload $TAG: version $MAN_VERSION (manifest and tree agree), build $MAN_BUILD (manifest, version.json and sw.js agree), $COUNT files"
 
-# 6. The payload carries the static tree only. functions/ and wrangler.toml live in this repository and are
-#    part of the build id, so the tree that actually ships is the payload's public/ plus this repo's
-#    functions/ and wrangler.toml - and that combined tree must still derive the manifest's build id. Without
-#    this the deploy would take a payload from one build and the worker from another and never notice.
+# 6. The payload carries the static tree only; functions/ and wrangler.toml live in this repository and are
+#    part of the build id, so the tree that ships is the payload's public/ plus this repo's functions/ and
+#    wrangler.toml. That staged tree is what gets uploaded.
+#
+#    The id, though, belongs to the SOURCE tree, not to the packed bytes. Packing rewrites sw.js and drops
+#    files, so a packed tree never hashes back to the id it was packed under. Measured on 12 Dec with the
+#    pinned tool and both newer revisions of it, all three agreeing to the digit:
+#      source 6b858c20 -> build v4daeeb8   (the 1.0.38 manifest and the live site)
+#      source aeb68f51 -> build vf88cd2d   (the 1.0.39 manifest)
+#      the 1.0.38 packed tree            -> vaf96248
+#      the 1.0.39 packed tree            -> v4444350
+#    Deriving from the packed tree therefore refuses every payload, however correct it is: a check that
+#    cannot pass, which is the same fault as one that cannot fail. It refused the 1.0.39 deploy on 12 Dec
+#    with "the payload's tree plus this repo's functions derive forge-vb6a41f2" - a real number, computed
+#    over the wrong bytes. The comparison now happens where the id is actually decided: the manifest names
+#    the commit the page was packed from, that commit is exported and re-derived, and the artifacts' own
+#    version.json and sw.js (step 4) must carry the same id.
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 DEPLOY="$WORK/deploy"
 mkdir -p "$DEPLOY"
 cp -a "$STAGE" "$DEPLOY/public" || { echo "REFUSED: could not stage the payload's tree"; exit 1; }
 cp -a "$ROOT/functions" "$ROOT/wrangler.toml" "$DEPLOY/" || { echo "REFUSED: this repo has no functions/ or wrangler.toml to deploy with the payload"; exit 1; }
-IDS=$(bash "$ROOT/scripts/build-id.sh" "$DEPLOY") || { echo "REFUSED: the pinned build-id.py could not derive an id for the payload plus this repo's functions"; exit 1; }
-DERIVED=$(printf '%s\n' "$IDS" | awk '/^build /{print $2}')
-DERIVED="${DERIVED#v}"
-# Same two spellings as step 4: the manifest now records the bare hash the packer derives, while this line
-# has always built the prefixed name to compare against. Normalised here for the same reason.
-if [ "$(bare "forge-v$DERIVED")" != "$(bare "$MAN_BUILD")" ]; then
-  echo "REFUSED: the payload's tree plus this repo's functions derive forge-v$DERIVED, and the manifest says $MAN_BUILD. Nothing was uploaded."
+
+PAGE_COMMIT=$(jq -r '.page_commit // empty' "$WORK/$MANIFEST_NAME")
+if [ -z "$PAGE_COMMIT" ]; then
+  echo "REFUSED: $TAG's manifest names no page_commit, so the id it records cannot be re-derived from the tree it was packed from. Nothing was uploaded."
   exit 1
 fi
-echo "derived from the payload plus this repo's functions: forge-v$DERIVED, which is the manifest's build"
+SRC="$WORK/src"
+mkdir -p "$SRC"
+if ! git -C "$ROOT" archive "$PAGE_COMMIT" | tar -x -C "$SRC"; then
+  echo "REFUSED: could not export $PAGE_COMMIT from this repository, so the manifest's build id could not be re-derived. Nothing was uploaded."
+  exit 1
+fi
+IDS=$(bash "$ROOT/scripts/build-id.sh" "$SRC") || { echo "REFUSED: the pinned build-id.py could not derive an id for $PAGE_COMMIT"; exit 1; }
+DERIVED=$(printf '%s\n' "$IDS" | awk '/^build /{print $2}')
+if [ -z "$DERIVED" ]; then
+  echo "REFUSED: the derivation for $PAGE_COMMIT printed no build line. Nothing was uploaded."
+  exit 1
+fi
+if [ "$(bare "forge-${DERIVED#v}")" != "$(bare "$MAN_BUILD")" ]; then
+  echo "REFUSED: $PAGE_COMMIT derives forge-${DERIVED#v} and the manifest says $MAN_BUILD, so the payload and the manifest describe different builds. Nothing was uploaded."
+  exit 1
+fi
+echo "re-derived from $PAGE_COMMIT: forge-${DERIVED#v}, the manifest's build; staged for upload in $DEPLOY"
 
 # The reader is not a copy in this repo. It is fetched from aethon-desktop at a pinned commit and its
 # sha256 checked against the pin before it runs: a copy written in the same hour as the original is a
