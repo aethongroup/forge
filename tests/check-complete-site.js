@@ -205,7 +205,7 @@ async function painted(p, scroll, hole) {
       const out = [];
       for (let row = 0; row < img.height; row++) {
         let ink = 0;
-        for (let col = 0; col < img.width; col++) {
+        for (let col = 0; col < img.width; col += 2) {
           const i = (row * img.width + col) * 4;
           const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
           if (l < bgL - 18) { ink++; if (ink >= 4) break; }

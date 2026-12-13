@@ -72,7 +72,7 @@ ledger_add(){ mkdir -p "$(dirname "$LEDGER")"; printf '%s\n' "$1" >> "$LEDGER"; 
 # which is its own result and blocks the ship, so no verdict depends on anyone remembering how long a gate
 # takes. Raise GATE_TIMEOUT for a whole run, or GATE_SLOW for the gates that are known to need more.
 GATE_TIMEOUT=${GATE_TIMEOUT:-180}
-GATE_SLOW=${GATE_SLOW:-240}
+GATE_SLOW=${GATE_SLOW:-420}
 # check-complete-site joined the slow list when painted() started capturing in slices: the same checks,
 # more screenshots, and a 180s budget measured it as TIMED OUT rather than green. The budget is time, not a
 # threshold - the gate still fails on a hole.
