@@ -73,3 +73,31 @@ One more thing this exposed: the rule's built-in `forge site` surface read `forg
 repo, which is the mirror deleted in `07af94505`. From then on that surface reported "not present" and
 contributed nothing, which reads as clean to anyone who did not know the mirror was gone. A one-off
 `--extra` is how the numbers above were measured, and it is not a fix for that.
+
+## Why a green here is manual, and how to reproduce it
+
+Written 13 Dec. `aethongroup/forge`'s Actions do not start jobs: every run fails with zero steps in
+seconds. Measured on four runs across three workflows - FORGE ship (16:03Z, 02:24Z and 00:36Z on 13 Dec),
+FORGE daily sweep (11 Dec), FORGE web artifact (10 Dec) - each one `steps: 0`. It predates the change that
+prompted the measurement, and `aethongroup/aethon-desktop`'s workflows were starting jobs in the same
+minutes, so it is this repository's runner assignment and not the code, the workflow file, or the account.
+The cause on the account side is recorded in the workflow-gates record: private-repo Actions minutes are
+exhausted, and nothing ships from a private repo until that is cleared or the repo is made public.
+
+So a rule that lives in a workflow step is proved here by hand, on the exact bytes that are pushed, and the
+proof goes in this file rather than a CI link that would be red for a reason unrelated to the rule.
+
+The first one, the i18n placeholder rule (`tools/i18n-placeholders.mjs`, commit `9924832a`), run in a clean
+worktree at that commit:
+
+    $ node tools/i18n-placeholders.mjs --surface forge --root .
+    ok   forge: 97 pack(s), source 381, no stray placeholder          # exit 0
+    $ node tools/i18n-placeholders.mjs --self-test
+    self-test: 10/10                                                  # exit 0
+
+Both commands are the ones the two steps in `forge-ship.yml` run, so this is the same measurement the
+workflow would make, taken by hand. When the repository's Actions start jobs again, the steps run
+themselves and the manual proof stops being the only one.
+
+One dispatch per change is the limit while the wall is up. Dispatching again to watch it fail costs a run
+and proves what the last four runs already proved.
