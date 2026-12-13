@@ -210,8 +210,17 @@ HASH_A=$(cat "$STAMP_A"); HASH_B=$(cat "$STAMP_B")
 # Two opposite situations used to print the same sentence here, and tonight that cost three attempts: a stale
 # stamp means nothing changed and the gates are out of date, a changed tree means the gates are right and the
 # code moved under them. Say which one it is, with both hashes, so the reader knows whether to re-run or to look.
+# SKIP_GATES=1 is a claim that the gates already ran on these exact bytes, and the stamps are the only thing
+# that proves it: without this check the flag would mean "trust me", and the person who reaches for it is
+# exactly the person whose stamps do not name the head. So name which stamp disagrees and which commit is
+# being shipped, not just the hashes - a reader should not have to compare three strings to learn that.
 if [ "$HASH_A" != "$NOW_HASH" ] || [ "$HASH_B" != "$NOW_HASH" ]; then
+  DISAGREE=""
+  [ "$HASH_A" = "$NOW_HASH" ] || DISAGREE="half A"
+  [ "$HASH_B" = "$NOW_HASH" ] || DISAGREE="${DISAGREE}${DISAGREE:+ and }half B"
   echo "SHIP BLOCKED: the gate stamps are not this tree."
+  echo "     does not name this tree: $DISAGREE"
+  echo "     commit at HEAD:          $(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
   echo "     half A stamp ($STAMP_A): ${HASH_A:0:16}"
   echo "     half B stamp ($STAMP_B): ${HASH_B:0:16}"
   echo "     this tree now:               ${NOW_HASH:0:16}"
