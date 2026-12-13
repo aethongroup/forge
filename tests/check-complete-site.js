@@ -176,41 +176,61 @@ async function painted(p, scroll, hole) {
     await p.evaluate(() => window.scrollTo(0, 0));
     await new Promise((r) => setTimeout(r, 250));
   }
-  const buf = await p.screenshot({ fullPage: true });
-  return await p.evaluate(async (b64) => {
-    const img = new Image();
-    img.src = 'data:image/png;base64,' + b64;
-    await img.decode();
-    const c = document.createElement('canvas');
-    c.width = img.width; c.height = img.height;
-    const x = c.getContext('2d');
-    x.drawImage(img, 0, 0);
-    const d = x.getImageData(0, 0, img.width, img.height).data;
-    /* ink = pixels clearly darker than the page's own background. A row with fewer than four of them carries
-       no text, rule or picture. Comparing against the top-left pixel instead made a page-wide gradient read as
-       ink on every row, which would have called every hole clean. */
-    const bgL = 0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2];
-    const blank = new Array(img.height).fill(true);
-    for (let row = 0; row < img.height; row++) {
-      let ink = 0;
-      for (let col = 0; col < img.width; col++) {
-        const i = (row * img.width + col) * 4;
-        const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        if (l < bgL - 18) { ink++; if (ink >= 4) break; }
+  /* Slices, not one full-page capture. A tall page beats the decoder: "EncodingError: The source image cannot
+     be decoded" is Chrome refusing a full-page bitmap it could not produce, and it killed this gate on any
+     page long enough, on any tree. Each slice is a viewport-sized screenshot, decoded and reduced to "does this
+     row carry ink" before the next scroll, so no image is ever bigger than the window. The per-row verdicts are
+     stitched back into one column of rows in CSS pixels, which is all the hole logic below needs. */
+  let dec = null;
+  const vh = await p.evaluate(() => window.innerHeight);
+  const dpr = await p.evaluate(() => window.devicePixelRatio || 1);
+  const blank = new Array(Math.ceil(h)).fill(true);
+  for (let top = 0; top < h; top += vh) {
+    await p.evaluate((y) => window.scrollTo(0, y), top);
+    await new Promise((r) => setTimeout(r, 140));
+    const shot = await p.screenshot();
+    /* Decode in a blank page, not in the page under test: a generated site carries its own CSP, and a data:
+       image in a document that forbids it fails decode() with exactly the EncodingError this gate died on. */
+    if (!dec) { dec = await p.browser().newPage(); }
+    const rows = await dec.evaluate(async (b64) => {
+      const img = new Image();
+      img.src = 'data:image/png;base64,' + b64;
+      await img.decode();
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      const x = c.getContext('2d');
+      x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, img.width, img.height).data;
+      const bgL = 0.299 * d[0] + 0.587 * d[1] + 0.114 * d[2];
+      const out = [];
+      for (let row = 0; row < img.height; row++) {
+        let ink = 0;
+        for (let col = 0; col < img.width; col++) {
+          const i = (row * img.width + col) * 4;
+          const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          if (l < bgL - 18) { ink++; if (ink >= 4) break; }
+        }
+        out.push(ink < 4);
       }
-      blank[row] = ink < 4;
+      return out;
+    }, Buffer.from(shot).toString('base64'));
+    const realTop = await p.evaluate(() => window.scrollY);
+    for (let r = 0; r < rows.length; r++) {
+      const y = Math.floor(realTop + r / dpr);
+      if (y >= 0 && y < blank.length && !rows[r]) blank[y] = false;
     }
-    const runs = []; let st = null;
-    for (let i = 0; i < blank.length; i++) {
-      if (blank[i] && st === null) st = i;
-      if (!blank[i] && st !== null) { runs.push([st, i - 1]); st = null; }
-    }
-    if (st !== null) runs.push([st, blank.length - 1]);
-    const dpr = img.height / document.body.scrollHeight;
-    const bands = runs.map(([a, b]) => ({ from: Math.round(a / dpr), to: Math.round(b / dpr), len: Math.round((b - a + 1) / dpr) }));
-    const inner = bands.filter((b) => b.from > 20 && b.to < document.body.scrollHeight - 20);
-    return { height: Math.round(img.height / dpr), holes: inner.filter((b) => b.len > 300), longest: inner.slice().sort((a, b) => b.len - a.len)[0] || null };
-  }, buf.toString('base64'));
+  }
+  if (dec) { await dec.close(); dec = null; }
+  await p.evaluate(() => window.scrollTo(0, 0));
+  const runs = []; let st = null;
+  for (let i = 0; i < blank.length; i++) {
+    if (blank[i] && st === null) st = i;
+    if (!blank[i] && st !== null) { runs.push([st, i - 1]); st = null; }
+  }
+  if (st !== null) runs.push([st, blank.length - 1]);
+  const bands = runs.map(([a, b]) => ({ from: a, to: b, len: b - a + 1 }));
+  const inner = bands.filter((b) => b.from > 20 && b.to < h - 20);
+  return { height: Math.round(h), holes: inner.filter((b) => b.len > 300), longest: inner.slice().sort((a, b) => b.len - a.len)[0] || null };
 }
 
 /* the video link, which v9 got right and this did not: an id is eleven characters, and the share links
