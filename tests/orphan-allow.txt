@@ -32,3 +32,10 @@ data-i18n=wait  transient boot guard: hides the app for the one paint before the
 aam  declared in the stylesheet only: no element or script assigns it in this build, and it is kept while the answer-area styling is reworked; remove it with that work
 btn  declared in the stylesheet only: every button is created by the btn() helpers with class chip and inline styles, so no element carries this class in any state this gate builds
 data-state=failed  the failed-build state, only reached after the 12s ceiling the offline harness never waits for
+# The FORGE editor's own controls. They exist only in the editor view, which the offline harness does not
+# open: the marketing page and the built-conversation states are what it renders. Each reason names the
+# state that creates the class, so a harness that learns to open the editor can delete these lines.
+fe-tb  editor: up/down/delete toolbar drawn by JS onto every header[id] and section[id] block (tb.className="fe-tb")
+fe-add  editor: the "+ Add section" bar under the block list (bar.className="fe-add")
+fe-types  editor: the section-type list the Add-section bar opens; created display:none and shown on click
+aria-pressed=true  the WhatsApp share toggle sets aria-pressed=true when it is on (b.setAttribute("aria-pressed", st.wab?"true":"false"))
