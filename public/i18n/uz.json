@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Ham do'kon identifikatori, ham kod kerak.",
  "Checking...": "Tekshirilmoqda...",
  "That did not work: ": "Bu ish bermadi:",
- "That store is down and its published files are gone.": "Bu doʻkon ishlamayapti va uning chop etilgan fayllari yoʻq."
+ "That store is down and its published files are gone.": "Bu doʻkon ishlamayapti va uning chop etilgan fayllari yoʻq.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ushbu sahifada hali ham o'z sohalarining so'zlari mavjud, shuning uchun u nashr etilmaydi:",
+ "The build did not finish.": "Qurilish tugamadi.",
+ "Your page appears here when Forge builds it.": "Sizning sahifangiz Forge uni yaratganda shu yerda paydo bo'ladi."
 }

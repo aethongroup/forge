@@ -383,5 +383,8 @@
  "Both the store id and the code are needed.": "Ma id ụlọ ahịa na koodu dị mkpa.",
  "Checking...": "Na-enyocha...",
  "That did not work: ": "Nke ahụ anaghị arụ ọrụ:",
- "That store is down and its published files are gone.": "Ụlọ ahịa ahụ adaala ma faịlụ ya ebipụtara agakwaghị."
+ "That store is down and its published files are gone.": "Ụlọ ahịa ahụ adaala ma faịlụ ya ebipụtara agakwaghị.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ibe a ka nwere okwu nke ubi nke ya, n'ihi ya, ebipụtaghị ya:",
+ "The build did not finish.": "Ihe owuwu ahụ akwụsịghị.",
+ "Your page appears here when Forge builds it.": "Ibe gị na-apụta ebe a mgbe Forge na-ewu ya."
 }

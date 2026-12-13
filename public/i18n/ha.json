@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Dukansu id ɗin shagon da lambar ana buƙata.",
  "Checking...": "Ana dubawa...",
  "That did not work: ": "Hakan bai yi aiki ba:",
- "That store is down and its published files are gone.": "Wannan kantin yana ƙare kuma fayilolin da aka buga sun tafi."
+ "That store is down and its published files are gone.": "Wannan kantin yana ƙare kuma fayilolin da aka buga sun tafi.",
+ "This page still has the words of its own fields in it, so it is not published:": "Wannan shafi har yanzu yana da kalmomin filayensa a cikinsa, don haka ba a buga shi ba:",
+ "The build did not finish.": "Ginin bai kare ba.",
+ "Your page appears here when Forge builds it.": "Shafinku yana bayyana anan lokacin da Forge ya gina shi."
 }

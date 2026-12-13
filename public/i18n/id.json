@@ -384,5 +384,8 @@
  "Both the store id and the code are needed.": "ID toko dan kode diperlukan.",
  "Checking...": "Memeriksa...",
  "That did not work: ": "Itu tidak berhasil:",
- "That store is down and its published files are gone.": "Penyimpanan itu tidak aktif dan file yang diterbitkannya hilang."
+ "That store is down and its published files are gone.": "Penyimpanan itu tidak aktif dan file yang diterbitkannya hilang.",
+ "This page still has the words of its own fields in it, so it is not published:": "Halaman ini masih memiliki kata-kata di kolomnya sendiri, sehingga tidak dipublikasikan:",
+ "The build did not finish.": "Pembangunannya belum selesai.",
+ "Your page appears here when Forge builds it.": "Halaman Anda muncul di sini saat Forge membuatnya."
 }

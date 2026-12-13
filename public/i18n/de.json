@@ -384,5 +384,8 @@
  "Both the store id and the code are needed.": "Es werden sowohl die Store-ID als auch der Code benötigt.",
  "Checking...": "Überprüfung...",
  "That did not work: ": "Das hat nicht funktioniert:",
- "That store is down and its published files are gone.": "Dieser Store ist nicht verfügbar und die veröffentlichten Dateien sind verschwunden."
+ "That store is down and its published files are gone.": "Dieser Store ist nicht verfügbar und die veröffentlichten Dateien sind verschwunden.",
+ "This page still has the words of its own fields in it, so it is not published:": "Diese Seite enthält noch die Wörter ihrer eigenen Felder und wird daher nicht veröffentlicht:",
+ "The build did not finish.": "Der Bau wurde nicht abgeschlossen.",
+ "Your page appears here when Forge builds it.": "Ihre Seite erscheint hier, wenn Forge sie erstellt."
 }

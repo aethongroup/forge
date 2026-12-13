@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Həm mağaza id, həm də kod lazımdır.",
  "Checking...": "Yoxlanır...",
  "That did not work: ": "Bu işə yaramadı:",
- "That store is down and its published files are gone.": "Həmin mağaza işləmir və dərc edilmiş faylları yoxa çıxıb."
+ "That store is down and its published files are gone.": "Həmin mağaza işləmir və dərc edilmiş faylları yoxa çıxıb.",
+ "This page still has the words of its own fields in it, so it is not published:": "Bu səhifədə hələ də öz sahələrinin sözləri var, ona görə də dərc edilmir:",
+ "The build did not finish.": "Tikinti başa çatmadı.",
+ "Your page appears here when Forge builds it.": "Forge onu yaratdıqda səhifəniz burada görünür."
 }

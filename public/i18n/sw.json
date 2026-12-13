@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Kitambulisho cha duka na msimbo zinahitajika.",
  "Checking...": "Inaangalia...",
  "That did not work: ": "Hiyo haikufanya kazi:",
- "That store is down and its published files are gone.": "Hifadhi hiyo iko chini na faili zake zilizochapishwa hazipo."
+ "That store is down and its published files are gone.": "Hifadhi hiyo iko chini na faili zake zilizochapishwa hazipo.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ukurasa huu bado una maneno ya sehemu zake ndani yake, kwa hivyo haujachapishwa:",
+ "The build did not finish.": "Ujenzi haukuisha.",
+ "Your page appears here when Forge builds it.": "Ukurasa wako unaonekana hapa wakati Forge inauunda."
 }

@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "יש צורך גם במזהה החנות וגם בקוד.",
  "Checking...": "בודק...",
  "That did not work: ": "זה לא עבד:",
- "That store is down and its published files are gone.": "החנות הזו מושבתת והקבצים שפורסמו נעלמו."
+ "That store is down and its published files are gone.": "החנות הזו מושבתת והקבצים שפורסמו נעלמו.",
+ "This page still has the words of its own fields in it, so it is not published:": "דף זה עדיין מכיל את המילים של השדות שלו, ולכן הוא לא פורסם:",
+ "The build did not finish.": "הבנייה לא הסתיימה.",
+ "Your page appears here when Forge builds it.": "הדף שלך מופיע כאן כאשר Forge בונה אותו."
 }

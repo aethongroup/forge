@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "ٻئي اسٽور جي سڃاڻپ ۽ ڪوڊ جي ضرورت آهي.",
  "Checking...": "چيڪ ڪري رهيو آهي...",
  "That did not work: ": "اهو ڪم نه ڪيو:",
- "That store is down and its published files are gone.": "اهو اسٽور بند آهي ۽ ان جون شايع ٿيل فائلون هليو ويون آهن."
+ "That store is down and its published files are gone.": "اهو اسٽور بند آهي ۽ ان جون شايع ٿيل فائلون هليو ويون آهن.",
+ "This page still has the words of its own fields in it, so it is not published:": "ھن صفحي ۾ اڃا تائين پنھنجي پنھنجي شعر جا لفظ آھن، تنھنڪري اھو شايع نه ڪيو ويو آھي:",
+ "The build did not finish.": "تعمير مڪمل نه ٿيو.",
+ "Your page appears here when Forge builds it.": "توھان جو صفحو ھتي ظاھر ٿيندو آھي جڏھن Forge ٺاھيندو آھي."
 }

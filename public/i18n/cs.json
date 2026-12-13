@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Je potřeba jak ID obchodu, tak kód.",
  "Checking...": "Kontrola...",
  "That did not work: ": "To nefungovalo:",
- "That store is down and its published files are gone.": "Tento obchod je mimo provoz a jeho publikované soubory jsou pryč."
+ "That store is down and its published files are gone.": "Tento obchod je mimo provoz a jeho publikované soubory jsou pryč.",
+ "This page still has the words of its own fields in it, so it is not published:": "Tato stránka stále obsahuje slova ve svých vlastních polích, takže není publikována:",
+ "The build did not finish.": "Stavba nebyla dokončena.",
+ "Your page appears here when Forge builds it.": "Vaše stránka se zde objeví, když ji Forge vytvoří."
 }

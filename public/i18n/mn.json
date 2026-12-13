@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Дэлгүүрийн ID болон код хоёулаа шаардлагатай.",
  "Checking...": "Шалгаж байна...",
  "That did not work: ": "Энэ нь бүтсэнгүй:",
- "That store is down and its published files are gone.": "Тэр дэлгүүр унтарсан бөгөөд нийтэлсэн файлууд нь алга болсон."
+ "That store is down and its published files are gone.": "Тэр дэлгүүр унтарсан бөгөөд нийтэлсэн файлууд нь алга болсон.",
+ "This page still has the words of its own fields in it, so it is not published:": "Энэ хуудсанд өөрийн гэсэн хэсгүүдийн үгс байгаа тул нийтлээгүй байна:",
+ "The build did not finish.": "Барилга дуусаагүй.",
+ "Your page appears here when Forge builds it.": "Forge үүнийг бүтээхэд таны хуудас энд гарч ирнэ."
 }

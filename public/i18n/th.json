@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "จำเป็นต้องมีทั้งรหัสร้านค้าและรหัส",
  "Checking...": "กำลังตรวจสอบ...",
  "That did not work: ": "นั่นไม่ได้ผล:",
- "That store is down and its published files are gone.": "ร้านค้านั้นหยุดทำงานและไฟล์ที่เผยแพร่หายไป"
+ "That store is down and its published files are gone.": "ร้านค้านั้นหยุดทำงานและไฟล์ที่เผยแพร่หายไป",
+ "This page still has the words of its own fields in it, so it is not published:": "หน้านี้ยังคงมีคำในช่องของตัวเอง ดังนั้นจึงไม่มีการเผยแพร่:",
+ "The build did not finish.": "การสร้างไม่เสร็จสิ้น",
+ "Your page appears here when Forge builds it.": "หน้าของคุณจะปรากฏที่นี่เมื่อ Forge สร้างมันขึ้นมา"
 }

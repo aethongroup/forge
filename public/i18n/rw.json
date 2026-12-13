@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Byombi id iduka hamwe na code birakenewe.",
  "Checking...": "Kugenzura ...",
  "That did not work: ": "Ibyo ntibyagenze neza:",
- "That store is down and its published files are gone.": "Ububiko buramanutse kandi dosiye zasohotse zagiye."
+ "That store is down and its published files are gone.": "Ububiko buramanutse kandi dosiye zasohotse zagiye.",
+ "This page still has the words of its own fields in it, so it is not published:": "Uru rupapuro ruracyafite amagambo yimirima yarwo, ntabwo rero rusohoka:",
+ "The build did not finish.": "Kubaka ntibyarangiye.",
+ "Your page appears here when Forge builds it.": "Urupapuro rwawe rugaragara hano iyo Forge yubatse."
 }

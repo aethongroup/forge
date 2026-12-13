@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "സ്റ്റോർ ഐഡിയും കോഡും ആവശ്യമാണ്.",
  "Checking...": "പരിശോധിക്കുന്നു...",
  "That did not work: ": "അത് പ്രവർത്തിച്ചില്ല:",
- "That store is down and its published files are gone.": "ആ സ്റ്റോർ പ്രവർത്തനരഹിതമാണ്, അതിൻ്റെ പ്രസിദ്ധീകരിച്ച ഫയലുകൾ ഇല്ലാതായി."
+ "That store is down and its published files are gone.": "ആ സ്റ്റോർ പ്രവർത്തനരഹിതമാണ്, അതിൻ്റെ പ്രസിദ്ധീകരിച്ച ഫയലുകൾ ഇല്ലാതായി.",
+ "This page still has the words of its own fields in it, so it is not published:": "ഈ പേജിൽ ഇപ്പോഴും അതിൻ്റേതായ ഫീൽഡുകളുടെ വാക്കുകൾ ഉണ്ട്, അതിനാൽ ഇത് പ്രസിദ്ധീകരിച്ചിട്ടില്ല:",
+ "The build did not finish.": "നിർമാണം പൂർത്തിയായില്ല.",
+ "Your page appears here when Forge builds it.": "Forge നിർമ്മിക്കുമ്പോൾ നിങ്ങളുടെ പേജ് ഇവിടെ ദൃശ്യമാകും."
 }

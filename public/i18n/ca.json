@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Es necessiten tant l'identificador de la botiga com el codi.",
  "Checking...": "S'està comprovant...",
  "That did not work: ": "Això no va funcionar:",
- "That store is down and its published files are gone.": "Aquesta botiga està caiguda i els seus fitxers publicats han desaparegut."
+ "That store is down and its published files are gone.": "Aquesta botiga està caiguda i els seus fitxers publicats han desaparegut.",
+ "This page still has the words of its own fields in it, so it is not published:": "Aquesta pàgina encara té les paraules dels seus propis camps, de manera que no es publica:",
+ "The build did not finish.": "La construcció no va acabar.",
+ "Your page appears here when Forge builds it.": "La vostra pàgina apareix aquí quan Forge la crea."
 }

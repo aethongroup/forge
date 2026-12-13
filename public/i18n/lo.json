@@ -383,5 +383,8 @@
  "Both the store id and the code are needed.": "ທັງ ID ຮ້ານ ແລະລະຫັດແມ່ນຈໍາເປັນ.",
  "Checking...": "ກຳລັງກວດສອບ...",
  "That did not work: ": "ນັ້ນບໍ່ໄດ້ຜົນ:",
- "That store is down and its published files are gone.": "ຮ້ານຄ້ານັ້ນຖືກປິດລົງ ແລະໄຟລ໌ທີ່ເຜີຍແຜ່ຂອງມັນຫາຍໄປ."
+ "That store is down and its published files are gone.": "ຮ້ານຄ້ານັ້ນຖືກປິດລົງ ແລະໄຟລ໌ທີ່ເຜີຍແຜ່ຂອງມັນຫາຍໄປ.",
+ "This page still has the words of its own fields in it, so it is not published:": "ຫນ້ານີ້ຍັງມີຄໍາຂອງທົ່ງນາຂອງຕົນເອງຢູ່ໃນມັນ, ດັ່ງນັ້ນມັນບໍ່ໄດ້ຖືກເຜີຍແຜ່:",
+ "The build did not finish.": "ການກໍ່ສ້າງບໍ່ສໍາເລັດ.",
+ "Your page appears here when Forge builds it.": "ຫນ້າຂອງທ່ານປາກົດຢູ່ທີ່ນີ້ເມື່ອ Forge ກໍ່ສ້າງມັນ."
 }

@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Sekä kaupan tunnus että koodi tarvitaan.",
  "Checking...": "Tarkistetaan...",
  "That did not work: ": "Se ei toiminut:",
- "That store is down and its published files are gone.": "Tämä kauppa ei toimi ja sen julkaistut tiedostot ovat poissa."
+ "That store is down and its published files are gone.": "Tämä kauppa ei toimi ja sen julkaistut tiedostot ovat poissa.",
+ "This page still has the words of its own fields in it, so it is not published:": "Tällä sivulla on edelleen omien kenttiensä sanat, joten sitä ei julkaista:",
+ "The build did not finish.": "Rakennus ei päättynyt.",
+ "Your page appears here when Forge builds it.": "Sivusi näkyy täällä, kun Forge rakentaa sen."
 }

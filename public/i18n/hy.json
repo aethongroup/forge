@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Անհրաժեշտ են և՛ խանութի ID-ն, և՛ կոդը:",
  "Checking...": "Ստուգվում է...",
  "That did not work: ": "Դա չաշխատեց.",
- "That store is down and its published files are gone.": "Այդ խանութն անջատված է, և դրա հրապարակված ֆայլերը չկան:"
+ "That store is down and its published files are gone.": "Այդ խանութն անջատված է, և դրա հրապարակված ֆայլերը չկան:",
+ "This page still has the words of its own fields in it, so it is not published:": "Այս էջը դեռևս ունի իր սեփական դաշտերի բառերը, ուստի այն չի հրապարակվում.",
+ "The build did not finish.": "Շինարարությունը չի ավարտվել.",
+ "Your page appears here when Forge builds it.": "Ձեր էջը հայտնվում է այստեղ, երբ այն կառուցում է Forge-ը:"
 }

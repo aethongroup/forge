@@ -384,5 +384,8 @@
  "Both the store id and the code are needed.": "Hem mağaza kimliği hem de kod gereklidir.",
  "Checking...": "Kontrol ediliyor...",
  "That did not work: ": "Bu işe yaramadı:",
- "That store is down and its published files are gone.": "Bu mağaza kapalı ve yayınlanan dosyaları gitti."
+ "That store is down and its published files are gone.": "Bu mağaza kapalı ve yayınlanan dosyaları gitti.",
+ "This page still has the words of its own fields in it, so it is not published:": "Bu sayfanın içinde hala kendi alanlarına ait kelimeler bulunmaktadır, dolayısıyla yayınlanmamaktadır:",
+ "The build did not finish.": "İnşaat bitmedi.",
+ "Your page appears here when Forge builds it.": "Forge sayfanızı oluşturduğunda sayfanız burada görünür."
 }

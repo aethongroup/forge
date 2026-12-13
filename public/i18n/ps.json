@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "د پلورنځي ID او کوډ دواړه اړین دي.",
  "Checking...": "چک کول...",
  "That did not work: ": "دا کار ونه کړ:",
- "That store is down and its published files are gone.": "دا پلورنځي بند دی او خپاره شوي فایلونه ورک شوي دي."
+ "That store is down and its published files are gone.": "دا پلورنځي بند دی او خپاره شوي فایلونه ورک شوي دي.",
+ "This page still has the words of its own fields in it, so it is not published:": "دا پاڼه لا تر اوسه د خپلو ساحو کلمې لري، نو دا نه خپریږي:",
+ "The build did not finish.": "جوړونه پای ته ونه رسیده.",
+ "Your page appears here when Forge builds it.": "ستاسو پاڼه دلته ښکاري کله چې Forge جوړوي."
 }

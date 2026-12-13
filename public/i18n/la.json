@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Utraque copia id et codice opus est.",
  "Checking...": "Reperiens...",
  "That did not work: ": "Quod non fecit;",
- "That store is down and its published files are gone.": "Copia illa descendit et eius tabulae publicatae sunt."
+ "That store is down and its published files are gone.": "Copia illa descendit et eius tabulae publicatae sunt.",
+ "This page still has the words of its own fields in it, so it is not published:": "Haec pagina adhuc verba agri sui in se habet, unde non editum est;",
+ "The build did not finish.": "Aedificium non perfecit.",
+ "Your page appears here when Forge builds it.": "Pagina tua hic apparet cum Forge eam aedificat."
 }

@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Precísanse tanto o ID da tenda como o código.",
  "Checking...": "Comprobando...",
  "That did not work: ": "Iso non funcionou:",
- "That store is down and its published files are gone.": "Esa tenda caeu e os seus ficheiros publicados desapareceron."
+ "That store is down and its published files are gone.": "Esa tenda caeu e os seus ficheiros publicados desapareceron.",
+ "This page still has the words of its own fields in it, so it is not published:": "Esta páxina aínda ten as palabras dos seus propios campos, polo que non está publicada:",
+ "The build did not finish.": "A construción non rematou.",
+ "Your page appears here when Forge builds it.": "A túa páxina aparece aquí cando Forge a crea."
 }

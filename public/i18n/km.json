@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "ទាំងលេខសម្គាល់ហាង និងលេខកូដគឺចាំបាច់។",
  "Checking...": "កំពុងពិនិត្យ...",
  "That did not work: ": "វាមិនដំណើរការទេ៖",
- "That store is down and its published files are gone.": "ហាងនោះរលំ ហើយឯកសារដែលបានបោះផ្សាយរបស់វាត្រូវបានបាត់។"
+ "That store is down and its published files are gone.": "ហាងនោះរលំ ហើយឯកសារដែលបានបោះផ្សាយរបស់វាត្រូវបានបាត់។",
+ "This page still has the words of its own fields in it, so it is not published:": "ទំព័រនេះនៅតែមានពាក្យនៃវាលរបស់វានៅក្នុងវា ដូច្នេះវាមិនត្រូវបានគេបោះពុម្ពផ្សាយទេ៖",
+ "The build did not finish.": "ការសាងសង់មិនបានបញ្ចប់ទេ។",
+ "Your page appears here when Forge builds it.": "ទំព័ររបស់អ្នកបង្ហាញនៅទីនេះ នៅពេលដែល Forge បង្កើតវា។"
 }

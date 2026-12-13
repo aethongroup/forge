@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "ሁለቱም የመደብር መታወቂያ እና ኮድ ያስፈልጋሉ።",
  "Checking...": "በማጣራት ላይ...",
  "That did not work: ": "ያ አልሰራም።",
- "That store is down and its published files are gone.": "ያ መደብር ጠፍቷል እና የታተሙት ፋይሎቹ ጠፍተዋል።"
+ "That store is down and its published files are gone.": "ያ መደብር ጠፍቷል እና የታተሙት ፋይሎቹ ጠፍተዋል።",
+ "This page still has the words of its own fields in it, so it is not published:": "ይህ ገጽ አሁንም በውስጡ የራሱ መስክ ቃላት አለው፣ ስለዚህ አልታተመም፦",
+ "The build did not finish.": "ግንባታው አላለቀም።",
+ "Your page appears here when Forge builds it.": "Forge ሲገነባ ገጽዎ እዚህ ይታያል።"
 }

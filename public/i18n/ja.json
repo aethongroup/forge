@@ -380,5 +380,8 @@
  "Both the store id and the code are needed.": "ストア ID とコードの両方が必要です。",
  "Checking...": "チェック中...",
  "That did not work: ": "それはうまくいきませんでした:",
- "That store is down and its published files are gone.": "そのストアはダウンしており、公開されているファイルは失われています。"
+ "That store is down and its published files are gone.": "そのストアはダウンしており、公開されているファイルは失われています。",
+ "This page still has the words of its own fields in it, so it is not published:": "このページにはまだ独自のフィールドの単語が含まれているため、公開されていません。",
+ "The build did not finish.": "ビルドが完了しませんでした。",
+ "Your page appears here when Forge builds it.": "Forge がページを構築すると、ここにページが表示されます。"
 }

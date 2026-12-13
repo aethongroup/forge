@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "E manaʻomia uma le faleoloa id ma le code.",
  "Checking...": "Siaki...",
  "That did not work: ": "E leʻi aoga lena mea:",
- "That store is down and its published files are gone.": "O lena faleoloa ua i lalo ma ona faila lolomi ua leai."
+ "That store is down and its published files are gone.": "O lena faleoloa ua i lalo ma ona faila lolomi ua leai.",
+ "This page still has the words of its own fields in it, so it is not published:": "O lenei itulau o loʻo i ai pea upu o ona lava fanua i totonu, o lea e le faʻasalalau ai:",
+ "The build did not finish.": "E le'i mae'a le fausiaina.",
+ "Your page appears here when Forge builds it.": "E aliali mai lau itulau iinei pe a fausia e Forge."
 }

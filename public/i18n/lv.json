@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Ir nepieciešams gan veikala ID, gan kods.",
  "Checking...": "Notiek pārbaude...",
  "That did not work: ": "Tas nedarbojās:",
- "That store is down and its published files are gone.": "Šis veikals nedarbojas, un tā publicētie faili ir pazuduši."
+ "That store is down and its published files are gone.": "Šis veikals nedarbojas, un tā publicētie faili ir pazuduši.",
+ "This page still has the words of its own fields in it, so it is not published:": "Šajā lapā joprojām ir ietverti savu lauku vārdi, tāpēc tā netiek publicēta:",
+ "The build did not finish.": "Būvniecība netika pabeigta.",
+ "Your page appears here when Forge builds it.": "Jūsu lapa tiek parādīta šeit, kad Forge to izveido."
 }

@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Mae angen id y siop a'r cod.",
  "Checking...": "Wrthi'n gwirio...",
  "That did not work: ": "Wnaeth hynny ddim gweithio:",
- "That store is down and its published files are gone.": "Mae'r storfa honno i lawr ac mae ei ffeiliau cyhoeddedig wedi diflannu."
+ "That store is down and its published files are gone.": "Mae'r storfa honno i lawr ac mae ei ffeiliau cyhoeddedig wedi diflannu.",
+ "This page still has the words of its own fields in it, so it is not published:": "Mae gan y dudalen hon eiriau ei meysydd ei hun ynddi o hyd, felly nid yw'n cael ei chyhoeddi:",
+ "The build did not finish.": "Ni orffennodd yr adeiladu.",
+ "Your page appears here when Forge builds it.": "Mae eich tudalen yn ymddangos yma pan fydd Forge yn ei hadeiladu."
 }

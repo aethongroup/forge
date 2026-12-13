@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Të dy ID-ja e dyqanit dhe kodi janë të nevojshme.",
  "Checking...": "Po kontrollon...",
  "That did not work: ": "Kjo nuk funksionoi:",
- "That store is down and its published files are gone.": "Ai dyqan nuk funksionon dhe skedarët e tij të publikuar janë zhdukur."
+ "That store is down and its published files are gone.": "Ai dyqan nuk funksionon dhe skedarët e tij të publikuar janë zhdukur.",
+ "This page still has the words of its own fields in it, so it is not published:": "Kjo faqe ka ende fjalët e fushave të veta në të, kështu që nuk është publikuar:",
+ "The build did not finish.": "Ndërtimi nuk mbaroi.",
+ "Your page appears here when Forge builds it.": "Faqja juaj shfaqet këtu kur Forge e ndërton atë."
 }

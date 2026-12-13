@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Необхідні як ідентифікатор магазину, так і код.",
  "Checking...": "Перевірка...",
  "That did not work: ": "Це не спрацювало:",
- "That store is down and its published files are gone.": "Цей магазин не працює, а його опубліковані файли зникли."
+ "That store is down and its published files are gone.": "Цей магазин не працює, а його опубліковані файли зникли.",
+ "This page still has the words of its own fields in it, so it is not published:": "На цій сторінці все ще є слова власних полів, тому вона не публікується:",
+ "The build did not finish.": "Будівництво не закінчено.",
+ "Your page appears here when Forge builds it.": "Ваша сторінка з’являється тут, коли Forge створює її."
 }

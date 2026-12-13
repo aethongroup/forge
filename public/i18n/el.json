@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Χρειάζονται τόσο το αναγνωριστικό καταστήματος όσο και ο κωδικός.",
  "Checking...": "Ελεγχος...",
  "That did not work: ": "Αυτό δεν λειτούργησε:",
- "That store is down and its published files are gone.": "Αυτό το κατάστημα είναι εκτός λειτουργίας και τα δημοσιευμένα αρχεία του έχουν εξαφανιστεί."
+ "That store is down and its published files are gone.": "Αυτό το κατάστημα είναι εκτός λειτουργίας και τα δημοσιευμένα αρχεία του έχουν εξαφανιστεί.",
+ "This page still has the words of its own fields in it, so it is not published:": "Αυτή η σελίδα εξακολουθεί να έχει τις λέξεις των δικών της πεδίων, επομένως δεν δημοσιεύεται:",
+ "The build did not finish.": "Η κατασκευή δεν τελείωσε.",
+ "Your page appears here when Forge builds it.": "Η σελίδα σας εμφανίζεται εδώ όταν το Forge δημιουργεί."
 }

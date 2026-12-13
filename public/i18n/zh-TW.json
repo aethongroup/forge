@@ -384,5 +384,8 @@
  "Both the store id and the code are needed.": "商店 ID 和復原碼兩者都需要。",
  "Checking...": "檢查...",
  "That did not work: ": "那不起作用：",
- "That store is down and its published files are gone.": "該商店已關閉，其發布的文件也消失了。"
+ "That store is down and its published files are gone.": "該商店已關閉，其發布的文件也消失了。",
+ "This page still has the words of its own fields in it, so it is not published:": "這個頁裡面還有自己的欄位的話，所以不發表：",
+ "The build did not finish.": "構建尚未完成。",
+ "Your page appears here when Forge builds it.": "當 Forge 建立您的頁面時，它會出現在此處。"
 }

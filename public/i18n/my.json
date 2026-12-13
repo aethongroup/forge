@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "စတိုး ID နှင့် ကုဒ် နှစ်ခုစလုံး လိုအပ်ပါသည်။",
  "Checking...": "စစ်ဆေးနေသည်...",
  "That did not work: ": "အဲဒါက အလုပ်မဖြစ်ဘူး-",
- "That store is down and its published files are gone.": "အဲဒီစတိုးဆိုင်က ပျက်သွားပြီး သူ့ရဲ့လွှင့်တင်ထားတဲ့ဖိုင်တွေလည်း ပျောက်သွားတယ်။"
+ "That store is down and its published files are gone.": "အဲဒီစတိုးဆိုင်က ပျက်သွားပြီး သူ့ရဲ့လွှင့်တင်ထားတဲ့ဖိုင်တွေလည်း ပျောက်သွားတယ်။",
+ "This page still has the words of its own fields in it, so it is not published:": "ဤစာမျက်နှာတွင် ၎င်း၏ကိုယ်ပိုင်နယ်ပယ်များ၏ စကားလုံးများရှိနေသေးသောကြောင့် ၎င်းကိုထုတ်ဝေခြင်းမပြုပါ-",
+ "The build did not finish.": "ဆောက်တာ မပြီးဘူး။",
+ "Your page appears here when Forge builds it.": "Forge က ၎င်းကိုတည်ဆောက်သောအခါတွင် သင့်စာမျက်နှာသည် ဤနေရာတွင်ပေါ်လာပါသည်။"
 }

@@ -378,5 +378,8 @@
  "Both the store id and the code are needed.": "Zvose id yechitoro nekodhi zvinodiwa.",
  "Checking...": "Kutarisa...",
  "That did not work: ": "Izvo hazvina kushanda:",
- "That store is down and its published files are gone.": "Chitoro ichocho chiri pasi uye mafaera ayo akaburitswa aenda."
+ "That store is down and its published files are gone.": "Chitoro ichocho chiri pasi uye mafaera ayo akaburitswa aenda.",
+ "This page still has the words of its own fields in it, so it is not published:": "Iri peji richine mazwi eminda yaro mariri, saka haribudiswe:",
+ "The build did not finish.": "Kuvaka hakuna kupera.",
+ "Your page appears here when Forge builds it.": "Peji yako inoonekwa pano kana Forge ichivaka."
 }

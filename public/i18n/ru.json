@@ -384,5 +384,8 @@
  "Both the store id and the code are needed.": "Необходимы как идентификатор магазина, так и код.",
  "Checking...": "Проверка...",
  "That did not work: ": "Это не сработало:",
- "That store is down and its published files are gone.": "Это хранилище не работает, а опубликованные в нем файлы исчезли."
+ "That store is down and its published files are gone.": "Это хранилище не работает, а опубликованные в нем файлы исчезли.",
+ "This page still has the words of its own fields in it, so it is not published:": "На этой странице все еще есть слова из собственных полей, поэтому она не публикуется:",
+ "The build did not finish.": "Сборка не завершена.",
+ "Your page appears here when Forge builds it.": "Ваша страница появится здесь, когда Forge ее создаст."
 }

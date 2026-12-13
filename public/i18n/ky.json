@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Дүкөндүн идентификатору да, коддору да керек.",
  "Checking...": "Текшерилүүдө...",
  "That did not work: ": "Бул ишке ашкан жок:",
- "That store is down and its published files are gone.": "Ал дүкөн иштебей калды жана анын жарыяланган файлдары жок."
+ "That store is down and its published files are gone.": "Ал дүкөн иштебей калды жана анын жарыяланган файлдары жок.",
+ "This page still has the words of its own fields in it, so it is not published:": "Бул баракчада дагы эле өз тармактарынын сөздөрү бар, ошондуктан ал жарыяланган эмес:",
+ "The build did not finish.": "Курулуш бүтө элек.",
+ "Your page appears here when Forge builds it.": "Сиздин баракчаңыз Forge аны курганда бул жерде көрүнөт."
 }

@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Mejeeji id itaja ati koodu naa nilo.",
  "Checking...": "Ṣiṣayẹwo...",
  "That did not work: ": "Iyẹn ko ṣiṣẹ:",
- "That store is down and its published files are gone.": "Ile itaja yẹn ti lọ silẹ ati pe awọn faili ti a tẹjade ti lọ."
+ "That store is down and its published files are gone.": "Ile itaja yẹn ti lọ silẹ ati pe awọn faili ti a tẹjade ti lọ.",
+ "This page still has the words of its own fields in it, so it is not published:": "Oju-iwe yii tun ni awọn ọrọ ti awọn aaye tirẹ ninu rẹ, nitorinaa ko ṣe atẹjade:",
+ "The build did not finish.": "Ikọle naa ko pari.",
+ "Your page appears here when Forge builds it.": "Oju-iwe rẹ yoo han nibi nigbati Forge ba kọ ọ."
 }

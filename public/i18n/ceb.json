@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Kinahanglan ang store id ug ang code.",
  "Checking...": "Gisusi...",
  "That did not work: ": "Kana wala molihok:",
- "That store is down and its published files are gone.": "Wala na ang tindahan ug wala na ang gipatik nga mga file niini."
+ "That store is down and its published files are gone.": "Wala na ang tindahan ug wala na ang gipatik nga mga file niini.",
+ "This page still has the words of its own fields in it, so it is not published:": "Kini nga panid aduna gihapoy mga pulong sa kaugalingon nga mga natad niini, mao nga wala kini gimantala:",
+ "The build did not finish.": "Ang pagtukod wala matapos.",
+ "Your page appears here when Forge builds it.": "Ang imong panid makita dinhi sa dihang gitukod kini ni Forge."
 }

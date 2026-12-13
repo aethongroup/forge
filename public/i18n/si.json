@@ -383,5 +383,8 @@
  "Both the store id and the code are needed.": "ගබඩා හැඳුනුම්පත සහ කේතය යන දෙකම අවශ්ය වේ.",
  "Checking...": "පරීක්ෂා කරමින්...",
  "That did not work: ": "එය වැඩ කළේ නැත:",
- "That store is down and its published files are gone.": "එම ගබඩාව ක්රියා විරහිත වී ඇති අතර එහි ප්රකාශිත ගොනු නැති වී ඇත."
+ "That store is down and its published files are gone.": "එම ගබඩාව ක්රියා විරහිත වී ඇති අතර එහි ප්රකාශිත ගොනු නැති වී ඇත.",
+ "This page still has the words of its own fields in it, so it is not published:": "මෙම පිටුවෙහි තවමත් එහිම ක්ෂේත්රවල වචන ඇත, එබැවින් එය ප්රකාශනය නොකෙරේ:",
+ "The build did not finish.": "ගොඩනැගීම අවසන් නොවීය.",
+ "Your page appears here when Forge builds it.": "Forge එය ගොඩනඟන විට ඔබේ පිටුව මෙහි දිස්වේ."
 }

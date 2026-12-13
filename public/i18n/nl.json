@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Zowel de winkel-ID als de code zijn nodig.",
  "Checking...": "Controleren...",
  "That did not work: ": "Dat werkte niet:",
- "That store is down and its published files are gone.": "Die winkel is offline en de gepubliceerde bestanden zijn verdwenen."
+ "That store is down and its published files are gone.": "Die winkel is offline en de gepubliceerde bestanden zijn verdwenen.",
+ "This page still has the words of its own fields in it, so it is not published:": "Deze pagina bevat nog steeds de woorden van zijn eigen velden, dus deze is niet gepubliceerd:",
+ "The build did not finish.": "De bouw is niet voltooid.",
+ "Your page appears here when Forge builds it.": "Uw pagina verschijnt hier wanneer Forge deze bouwt."
 }

@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Kudingeka kokubili i-id yesitolo kanye nekhodi.",
  "Checking...": "Iyahlola...",
  "That did not work: ": "Lokho akusebenzanga:",
- "That store is down and its published files are gone.": "Leso sitolo siphansi futhi amafayela aso ashicilelwe awasekho."
+ "That store is down and its published files are gone.": "Leso sitolo siphansi futhi amafayela aso ashicilelwe awasekho.",
+ "This page still has the words of its own fields in it, so it is not published:": "Leli khasi lisenamagama ezinkambu zalo kulo, ngakho-ke alishicilelwa:",
+ "The build did not finish.": "Ukwakhiwa akuzange kuqedwe.",
+ "Your page appears here when Forge builds it.": "Ikhasi lakho livela lapha uma i-Forge ilakha."
 }

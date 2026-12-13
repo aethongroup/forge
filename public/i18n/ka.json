@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "საჭიროა ორივე მაღაზიის ID და კოდი.",
  "Checking...": "მიმდინარეობს შემოწმება...",
  "That did not work: ": "ამან არ იმუშავა:",
- "That store is down and its published files are gone.": "ეს მაღაზია გათიშულია და მისი გამოქვეყნებული ფაილები გაქრა."
+ "That store is down and its published files are gone.": "ეს მაღაზია გათიშულია და მისი გამოქვეყნებული ფაილები გაქრა.",
+ "This page still has the words of its own fields in it, so it is not published:": "ამ გვერდს ჯერ კიდევ აქვს საკუთარი ველების სიტყვები, ამიტომ არ არის გამოქვეყნებული:",
+ "The build did not finish.": "მშენებლობა არ დასრულებულა.",
+ "Your page appears here when Forge builds it.": "თქვენი გვერდი გამოჩნდება აქ, როდესაც Forge აშენებს მას."
 }

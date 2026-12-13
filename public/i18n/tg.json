@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Ҳам ID мағоза ва ҳам код лозим аст.",
  "Checking...": "Санҷиш...",
  "That did not work: ": "Ин кор накард:",
- "That store is down and its published files are gone.": "Он мағоза кор намекунад ва файлҳои нашршудаи он нест шудаанд."
+ "That store is down and its published files are gone.": "Он мағоза кор намекунад ва файлҳои нашршудаи он нест шудаанд.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ин саҳифа то ҳол калимаҳои соҳаҳои худро дорад, бинобар ин нашр нашудааст:",
+ "The build did not finish.": "Сохтмон ба охир нарасид.",
+ "Your page appears here when Forge builds it.": "Саҳифаи шумо дар ин ҷо ҳангоми сохтани Forge пайдо мешавад."
 }

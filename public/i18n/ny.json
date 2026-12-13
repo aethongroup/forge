@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Id ya sitolo ndi code ndizofunikira.",
  "Checking...": "Kuyang'ana...",
  "That did not work: ": "Izo sizinagwire ntchito:",
- "That store is down and its published files are gone.": "Sitoloyo ili pansi ndipo mafayilo ake osindikizidwa apita."
+ "That store is down and its published files are gone.": "Sitoloyo ili pansi ndipo mafayilo ake osindikizidwa apita.",
+ "This page still has the words of its own fields in it, so it is not published:": "Tsambali likadali ndi mawu am'magawo ake momwemo, kotero silinasindikizidwe:",
+ "The build did not finish.": "Kumanga sikunathe.",
+ "Your page appears here when Forge builds it.": "Tsamba lanu limapezeka pano pamene Forge amamanga."
 }

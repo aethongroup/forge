@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Sawol de winkel-id as de koade binne nedich.",
  "Checking...": "Kontrolearje...",
  "That did not work: ": "Dat slagge net:",
- "That store is down and its published files are gone.": "Dy winkel is del en de publisearre bestannen binne fuort."
+ "That store is down and its published files are gone.": "Dy winkel is del en de publisearre bestannen binne fuort.",
+ "This page still has the words of its own fields in it, so it is not published:": "Dizze side hat noch de wurden fan har eigen fjilden deryn, dus it wurdt net publisearre:",
+ "The build did not finish.": "De bou is net klear.",
+ "Your page appears here when Forge builds it.": "Jo side ferskynt hjir as Forge it bout."
 }

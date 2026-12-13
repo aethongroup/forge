@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Dendaren IDa eta kodea behar dira.",
  "Checking...": "Egiaztatzen...",
  "That did not work: ": "Horrek ez zuen funtzionatu:",
- "That store is down and its published files are gone.": "Denda hori desagertu egin da eta argitaratutako fitxategiak desagertu egin dira."
+ "That store is down and its published files are gone.": "Denda hori desagertu egin da eta argitaratutako fitxategiak desagertu egin dira.",
+ "This page still has the words of its own fields in it, so it is not published:": "Orrialde honek bere eremuetako hitzak ditu oraindik, beraz, ez da argitaratzen:",
+ "The build did not finish.": "Eraikuntza ez zen amaitu.",
+ "Your page appears here when Forge builds it.": "Zure orria hemen agertzen da Forgek eraikitzen duenean."
 }

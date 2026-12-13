@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Vaja on nii poe ID-d kui ka koodi.",
  "Checking...": "Kontrollimine...",
  "That did not work: ": "See ei töötanud:",
- "That store is down and its published files are gone.": "See pood on maas ja selle avaldatud failid on kadunud."
+ "That store is down and its published files are gone.": "See pood on maas ja selle avaldatud failid on kadunud.",
+ "This page still has the words of its own fields in it, so it is not published:": "Sellel lehel on endiselt oma väljade sõnad, seega seda ei avaldata:",
+ "The build did not finish.": "Ehitamine ei lõppenud.",
+ "Your page appears here when Forge builds it.": "Teie leht kuvatakse siin, kui Forge selle koostab."
 }

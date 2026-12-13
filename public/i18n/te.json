@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "స్టోర్ ఐడి మరియు కోడ్ రెండూ అవసరం.",
  "Checking...": "తనిఖీ చేస్తోంది...",
  "That did not work: ": "అది పని చేయలేదు:",
- "That store is down and its published files are gone.": "ఆ స్టోర్ డౌన్లో ఉంది మరియు దాని ప్రచురించిన ఫైల్లు లేవు."
+ "That store is down and its published files are gone.": "ఆ స్టోర్ డౌన్లో ఉంది మరియు దాని ప్రచురించిన ఫైల్లు లేవు.",
+ "This page still has the words of its own fields in it, so it is not published:": "ఈ పేజీలో ఇప్పటికీ దాని స్వంత ఫీల్డ్ల పదాలు ఉన్నాయి, కాబట్టి ఇది ప్రచురించబడలేదు:",
+ "The build did not finish.": "నిర్మాణం పూర్తి కాలేదు.",
+ "Your page appears here when Forge builds it.": "Forge దీన్ని రూపొందించినప్పుడు మీ పేజీ ఇక్కడ కనిపిస్తుంది."
 }

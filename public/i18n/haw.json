@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Pono ka id hale kūʻai a me ke code.",
  "Checking...": "Ke nānā nei...",
  "That did not work: ": "ʻAʻole i hana kēlā:",
- "That store is down and its published files are gone.": "Ua pau kēlā hale kūʻai a ua pau kāna mau faila i paʻi ʻia."
+ "That store is down and its published files are gone.": "Ua pau kēlā hale kūʻai a ua pau kāna mau faila i paʻi ʻia.",
+ "This page still has the words of its own fields in it, so it is not published:": "Aia nō i kēia ʻaoʻao nā huaʻōlelo o kāna mau kahua ponoʻī i loko, no laila ʻaʻole i paʻi ʻia:",
+ "The build did not finish.": "ʻAʻole i pau ke kūkulu ʻana.",
+ "Your page appears here when Forge builds it.": "Hōʻike ʻia kāu ʻaoʻao ma ʻaneʻi ke kūkulu ʻia ʻo Forge."
 }

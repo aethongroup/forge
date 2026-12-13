@@ -376,5 +376,8 @@
  "That store is down and its published files are gone.": "أُغلق المتجر واختفت ملفاته المنشورة.",
  "Tracking": "التتبع",
  "Facebook pixel ID (optional)": "معرّف بكسل فيسبوك (اختياري)",
- "Google Analytics ID (optional)": "معرّف Google Analytics (اختياري)"
+ "Google Analytics ID (optional)": "معرّف Google Analytics (اختياري)",
+ "This page still has the words of its own fields in it, so it is not published:": "الصفحة لسه فيها كلام الحقول نفسها، فمش هتنشر:",
+ "The build did not finish.": "البناء ما خلصش.",
+ "Your page appears here when Forge builds it.": "صفحتك هتظهر هنا أول ما Forge يبنيها."
 }

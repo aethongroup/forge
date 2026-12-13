@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Патрэбны як ідэнтыфікатар крамы, так і код.",
  "Checking...": "Ідзе праверка...",
  "That did not work: ": "Гэта не спрацавала:",
- "That store is down and its published files are gone.": "Гэта крама не працуе, а апублікаваныя файлы зніклі."
+ "That store is down and its published files are gone.": "Гэта крама не працуе, а апублікаваныя файлы зніклі.",
+ "This page still has the words of its own fields in it, so it is not published:": "На гэтай старонцы ўсё яшчэ ёсць словы ўласных палёў, таму яна не публікуецца:",
+ "The build did not finish.": "Будаўніцтва не скончана.",
+ "Your page appears here when Forge builds it.": "Ваша старонка з'яўляецца тут, калі Forge стварае яе."
 }

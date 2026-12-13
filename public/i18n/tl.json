@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Parehong kailangan ang store id at ang code.",
  "Checking...": "Sinusuri...",
  "That did not work: ": "Hindi iyon gumana:",
- "That store is down and its published files are gone.": "Nawala ang tindahang iyon at wala na ang mga nai-publish na file nito."
+ "That store is down and its published files are gone.": "Nawala ang tindahang iyon at wala na ang mga nai-publish na file nito.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ang pahinang ito ay mayroon pa ring mga salita ng sarili nitong mga patlang sa loob nito, kaya hindi ito nai-publish:",
+ "The build did not finish.": "Hindi natapos ang pagtatayo.",
+ "Your page appears here when Forge builds it.": "Lumilitaw ang iyong pahina dito kapag binuo ito ng Forge."
 }

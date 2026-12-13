@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Reikalingas ir parduotuvės ID, ir kodas.",
  "Checking...": "Tikrinama...",
  "That did not work: ": "Tai nepadėjo:",
- "That store is down and its published files are gone.": "Ta parduotuvė neveikia, o paskelbtų failų nebėra."
+ "That store is down and its published files are gone.": "Ta parduotuvė neveikia, o paskelbtų failų nebėra.",
+ "This page still has the words of its own fields in it, so it is not published:": "Šiame puslapyje vis dar yra savo laukų žodžiai, todėl jis neskelbiamas:",
+ "The build did not finish.": "Statyba nebuvo baigta.",
+ "Your page appears here when Forge builds it.": "Jūsų puslapis rodomas čia, kai Forge jį sukuria."
 }

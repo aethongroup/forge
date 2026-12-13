@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Både butiks-id og koden er nødvendige.",
  "Checking...": "Tjekker...",
  "That did not work: ": "Det virkede ikke:",
- "That store is down and its published files are gone.": "Den butik er nede, og dens offentliggjorte filer er væk."
+ "That store is down and its published files are gone.": "Den butik er nede, og dens offentliggjorte filer er væk.",
+ "This page still has the words of its own fields in it, so it is not published:": "Denne side har stadig ordene fra sine egne felter i sig, så den er ikke offentliggjort:",
+ "The build did not finish.": "Byggeriet blev ikke færdigt.",
+ "Your page appears here when Forge builds it.": "Din side vises her, når Forge bygger den."
 }

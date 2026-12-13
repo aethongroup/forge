@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Tá an t-aitheantas siopa agus an cód ag teastáil.",
  "Checking...": "Ag seiceáil...",
  "That did not work: ": "Níor oibrigh sin:",
- "That store is down and its published files are gone.": "Tá an stór sin síos agus a chuid comhad foilsithe imithe."
+ "That store is down and its published files are gone.": "Tá an stór sin síos agus a chuid comhad foilsithe imithe.",
+ "This page still has the words of its own fields in it, so it is not published:": "Tá focail a réimsí féin ar an leathanach seo fós ann, mar sin níl sé foilsithe:",
+ "The build did not finish.": "Níor chríochnaigh an tógáil.",
+ "Your page appears here when Forge builds it.": "Tá do leathanach le feiceáil anseo nuair a thógann Forge é."
 }

@@ -384,5 +384,8 @@
  "Both the store id and the code are needed.": "매장 ID와 코드가 모두 필요합니다.",
  "Checking...": "확인 중...",
  "That did not work: ": "작동하지 않았습니다.",
- "That store is down and its published files are gone.": "해당 저장소는 다운되었으며 게시된 파일도 사라졌습니다."
+ "That store is down and its published files are gone.": "해당 저장소는 다운되었으며 게시된 파일도 사라졌습니다.",
+ "This page still has the words of its own fields in it, so it is not published:": "이 페이지에는 여전히 자체 필드의 단어가 있으므로 게시되지 않습니다.",
+ "The build did not finish.": "빌드가 완료되지 않았습니다.",
+ "Your page appears here when Forge builds it.": "귀하의 페이지는 Forge가 페이지를 구축할 때 여기에 나타납니다."
 }

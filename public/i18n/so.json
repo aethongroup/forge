@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Aqoonsiga dukaanka iyo koodka labadaba waa loo baahan yahay.",
  "Checking...": "Hubinta...",
  "That did not work: ": "Taasi ma shaqayn:",
- "That store is down and its published files are gone.": "Bakhaarkaasi wuu go'ay oo faylalkiisii la daabacayna way baxeen."
+ "That store is down and its published files are gone.": "Bakhaarkaasi wuu go'ay oo faylalkiisii la daabacayna way baxeen.",
+ "This page still has the words of its own fields in it, so it is not published:": "Boggan wali waxaa ku jira ereyada beerihiisa, sidaa darteed lama daabicin:",
+ "The build did not finish.": "Dhismihiisu ma dhammaan.",
+ "Your page appears here when Forge builds it.": "Boggaagu wuxuu soo muuqdaa halkan marka Forge uu dhiso."
 }

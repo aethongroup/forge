@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Bæði verslunarauðkenni og kóða þarf.",
  "Checking...": "Athugar...",
  "That did not work: ": "Það virkaði ekki:",
- "That store is down and its published files are gone.": "Sú verslun er niðri og birtar skrár hennar eru farnar."
+ "That store is down and its published files are gone.": "Sú verslun er niðri og birtar skrár hennar eru farnar.",
+ "This page still has the words of its own fields in it, so it is not published:": "Þessi síða hefur enn orð úr eigin sviðum í sér, svo hún er ekki birt:",
+ "The build did not finish.": "Byggingunni lauk ekki.",
+ "Your page appears here when Forge builds it.": "Síðan þín birtist hér þegar Forge byggir hana."
 }

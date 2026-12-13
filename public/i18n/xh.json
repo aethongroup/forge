@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Zombini i-id yevenkile kunye nekhowudi ziyafuneka.",
  "Checking...": "Iyajonga...",
  "That did not work: ": "Ayizange isebenze:",
- "That store is down and its published files are gone.": "Loo venkile iphantsi kwaye iifayile zayo ezipapashiweyo zihambile."
+ "That store is down and its published files are gone.": "Loo venkile iphantsi kwaye iifayile zayo ezipapashiweyo zihambile.",
+ "This page still has the words of its own fields in it, so it is not published:": "Eli phepha lisenamagama emihlaba yalo kulo, ngoko alikapapashwa:",
+ "The build did not finish.": "Ukwakhiwa akuzange kugqitywe.",
+ "Your page appears here when Forge builds it.": "Iphepha lakho livela apha xa iForge isiyakha."
 }

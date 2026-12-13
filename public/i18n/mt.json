@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Kemm l-id tal-maħżen kif ukoll il-kodiċi huma meħtieġa.",
  "Checking...": "Tiċċekkja...",
  "That did not work: ": "Dan ma ħadimx:",
- "That store is down and its published files are gone.": "Dak il-maħżen huwa mwaqqaf u l-fajls ippubblikati tiegħu spiċċaw."
+ "That store is down and its published files are gone.": "Dak il-maħżen huwa mwaqqaf u l-fajls ippubblikati tiegħu spiċċaw.",
+ "This page still has the words of its own fields in it, so it is not published:": "Din il-paġna għad għandha l-kliem tal-oqsma tagħha stess fiha, għalhekk mhix ippubblikata:",
+ "The build did not finish.": "Il-bini ma spiċċatx.",
+ "Your page appears here when Forge builds it.": "Il-paġna tiegħek tidher hawn meta Forge jibniha."
 }

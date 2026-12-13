@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "ביידע די קראָם שייַן און די קאָד זענען דארף.",
  "Checking...": "טשעק...",
  "That did not work: ": "דאָס האָט נישט געארבעט:",
- "That store is down and its published files are gone.": "די קראָם איז אַראָפּ און די ארויס טעקעס זענען ניטאָ."
+ "That store is down and its published files are gone.": "די קראָם איז אַראָפּ און די ארויס טעקעס זענען ניטאָ.",
+ "This page still has the words of its own fields in it, so it is not published:": "דער בלאַט נאָך האט די ווערטער פון זייַן אייגן פעלדער אין עס, אַזוי עס איז נישט ארויס:",
+ "The build did not finish.": "די קאַנסטראַקשאַן איז נישט געענדיקט.",
+ "Your page appears here when Forge builds it.": "דיין בלאַט איז געוויזן דאָ ווען Forge בויען עס."
 }

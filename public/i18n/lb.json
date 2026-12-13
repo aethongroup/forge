@@ -381,5 +381,8 @@
  "That store is down and its published files are gone.": "Dëse Buttek ass erof a seng publizéiert Dateien sinn fort.",
  "Tracking": "Tracking",
  "Facebook pixel ID (optional)": "Facebook-Pixel-ID (fakultativ)",
- "Google Analytics ID (optional)": "Google Analytics-ID (fakultativ)"
+ "Google Analytics ID (optional)": "Google Analytics-ID (fakultativ)",
+ "This page still has the words of its own fields in it, so it is not published:": "Dës Säit huet nach ëmmer d'Wierder vun hiren eegene Felder dran, sou datt se net publizéiert gëtt:",
+ "The build did not finish.": "De Bau ass net fäerdeg.",
+ "Your page appears here when Forge builds it.": "Är Säit erschéngt hei wann Forge se baut."
 }

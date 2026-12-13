@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Tou de id magazen an ak kòd la nesesè.",
  "Checking...": "Tcheke...",
  "That did not work: ": "Sa pa t travay:",
- "That store is down and its published files are gone.": "Magazen sa a desann epi dosye li yo pibliye yo disparèt."
+ "That store is down and its published files are gone.": "Magazen sa a desann epi dosye li yo pibliye yo disparèt.",
+ "This page still has the words of its own fields in it, so it is not published:": "Paj sa a toujou genyen mo pwòp li yo nan li, kidonk li pa pibliye:",
+ "The build did not finish.": "Konstriksyon an pa t fini.",
+ "Your page appears here when Forge builds it.": "Paj ou a parèt isit la lè Forge bati li."
 }

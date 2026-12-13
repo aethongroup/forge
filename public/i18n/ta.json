@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "ஸ்டோர் ஐடி மற்றும் குறியீடு இரண்டும் தேவை.",
  "Checking...": "சரிபார்க்கிறது...",
  "That did not work: ": "அது வேலை செய்யவில்லை:",
- "That store is down and its published files are gone.": "அந்த ஸ்டோர் செயலிழந்து, அதன் வெளியிடப்பட்ட கோப்புகள் போய்விட்டன."
+ "That store is down and its published files are gone.": "அந்த ஸ்டோர் செயலிழந்து, அதன் வெளியிடப்பட்ட கோப்புகள் போய்விட்டன.",
+ "This page still has the words of its own fields in it, so it is not published:": "இந்தப் பக்கத்தில் அதன் சொந்த புலங்களின் சொற்கள் இன்னும் உள்ளன, எனவே இது வெளியிடப்படவில்லை:",
+ "The build did not finish.": "கட்டி முடிக்கவில்லை.",
+ "Your page appears here when Forge builds it.": "Forge அதை உருவாக்கும்போது உங்கள் பக்கம் இங்கே தோன்றும்."
 }

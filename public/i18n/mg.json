@@ -383,5 +383,8 @@
  "Both the store id and the code are needed.": "Samy ilaina ny ID fivarotana na ny code.",
  "Checking...": "Manamarina...",
  "That did not work: ": "Tsy nahomby izany:",
- "That store is down and its published files are gone.": "Nidina io tranombarotra io ary lasa ny rakitra navoakany."
+ "That store is down and its published files are gone.": "Nidina io tranombarotra io ary lasa ny rakitra navoakany.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ity pejy ity dia mbola manana ny teny amin'ny sahany manokana ao, ka tsy navoaka:",
+ "The build did not finish.": "Tsy vita ny fanorenana.",
+ "Your page appears here when Forge builds it.": "Miseho eto ny pejinao rehefa manamboatra azy i Forge."
 }

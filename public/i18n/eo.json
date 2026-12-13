@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Kaj la vendeja identigilo kaj la kodo estas bezonataj.",
  "Checking...": "Kontrolante...",
  "That did not work: ": "Tio ne funkciis:",
- "That store is down and its published files are gone.": "Tiu vendejo estas malfunkcia kaj ĝiaj publikigitaj dosieroj malaperis."
+ "That store is down and its published files are gone.": "Tiu vendejo estas malfunkcia kaj ĝiaj publikigitaj dosieroj malaperis.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ĉi tiu paĝo ankoraŭ havas la vortojn de siaj propraj kampoj en ĝi, do ĝi ne estas publikigita:",
+ "The build did not finish.": "La konstruo ne finiĝis.",
+ "Your page appears here when Forge builds it.": "Via paĝo aperas ĉi tie kiam Forge konstruas ĝin."
 }

@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "স্টোর আইডি এবং কোড উভয়ই প্রয়োজন।",
  "Checking...": "পরীক্ষা করা হচ্ছে...",
  "That did not work: ": "এটি কাজ করেনি:",
- "That store is down and its published files are gone.": "সেই দোকানটি বন্ধ হয়ে গেছে এবং এর প্রকাশিত ফাইলগুলি চলে গেছে।"
+ "That store is down and its published files are gone.": "সেই দোকানটি বন্ধ হয়ে গেছে এবং এর প্রকাশিত ফাইলগুলি চলে গেছে।",
+ "This page still has the words of its own fields in it, so it is not published:": "এই পৃষ্ঠাটিতে এখনও এটির নিজস্ব ক্ষেত্রের শব্দ রয়েছে, তাই এটি প্রকাশিত হয়নি:",
+ "The build did not finish.": "নির্মাণ শেষ হয়নি।",
+ "Your page appears here when Forge builds it.": "আপনার পৃষ্ঠাটি এখানে উপস্থিত হয় যখন Forge এটি তৈরি করে।"
 }

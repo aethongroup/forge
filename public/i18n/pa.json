@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "ਸਟੋਰ ਆਈਡੀ ਅਤੇ ਕੋਡ ਦੋਵਾਂ ਦੀ ਲੋੜ ਹੈ।",
  "Checking...": "ਜਾਂਚ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ...",
  "That did not work: ": "ਇਹ ਕੰਮ ਨਹੀਂ ਕੀਤਾ:",
- "That store is down and its published files are gone.": "ਉਹ ਸਟੋਰ ਬੰਦ ਹੈ ਅਤੇ ਇਸ ਦੀਆਂ ਪ੍ਰਕਾਸ਼ਿਤ ਫਾਈਲਾਂ ਖਤਮ ਹੋ ਗਈਆਂ ਹਨ।"
+ "That store is down and its published files are gone.": "ਉਹ ਸਟੋਰ ਬੰਦ ਹੈ ਅਤੇ ਇਸ ਦੀਆਂ ਪ੍ਰਕਾਸ਼ਿਤ ਫਾਈਲਾਂ ਖਤਮ ਹੋ ਗਈਆਂ ਹਨ।",
+ "This page still has the words of its own fields in it, so it is not published:": "ਇਸ ਪੰਨੇ ਵਿੱਚ ਅਜੇ ਵੀ ਇਸਦੇ ਆਪਣੇ ਖੇਤਰਾਂ ਦੇ ਸ਼ਬਦ ਹਨ, ਇਸਲਈ ਇਸਨੂੰ ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ ਕੀਤਾ ਗਿਆ ਹੈ:",
+ "The build did not finish.": "ਨਿਰਮਾਣ ਪੂਰਾ ਨਹੀਂ ਹੋਇਆ।",
+ "Your page appears here when Forge builds it.": "ਤੁਹਾਡਾ ਪੰਨਾ ਇੱਥੇ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ ਜਦੋਂ Forge ਇਸਨੂੰ ਬਣਾਉਂਦਾ ਹੈ।"
 }

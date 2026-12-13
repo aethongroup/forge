@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "ಸ್ಟೋರ್ ಐಡಿ ಮತ್ತು ಕೋಡ್ ಎರಡೂ ಅಗತ್ಯವಿದೆ.",
  "Checking...": "ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ...",
  "That did not work: ": "ಅದು ಕೆಲಸ ಮಾಡಲಿಲ್ಲ:",
- "That store is down and its published files are gone.": "ಆ ಅಂಗಡಿಯು ಸ್ಥಗಿತಗೊಂಡಿದೆ ಮತ್ತು ಅದರ ಪ್ರಕಟಿತ ಫೈಲ್ಗಳು ಮಾಯವಾಗಿವೆ."
+ "That store is down and its published files are gone.": "ಆ ಅಂಗಡಿಯು ಸ್ಥಗಿತಗೊಂಡಿದೆ ಮತ್ತು ಅದರ ಪ್ರಕಟಿತ ಫೈಲ್ಗಳು ಮಾಯವಾಗಿವೆ.",
+ "This page still has the words of its own fields in it, so it is not published:": "ಈ ಪುಟವು ಇನ್ನೂ ತನ್ನದೇ ಆದ ಕ್ಷೇತ್ರಗಳ ಪದಗಳನ್ನು ಹೊಂದಿದೆ, ಆದ್ದರಿಂದ ಇದನ್ನು ಪ್ರಕಟಿಸಲಾಗಿಲ್ಲ:",
+ "The build did not finish.": "ನಿರ್ಮಾಣ ಪೂರ್ಣಗೊಂಡಿಲ್ಲ.",
+ "Your page appears here when Forge builds it.": "Forge ಅದನ್ನು ನಿರ್ಮಿಸಿದಾಗ ನಿಮ್ಮ ಪುಟವು ಇಲ್ಲಿ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತದೆ."
 }

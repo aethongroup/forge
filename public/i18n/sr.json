@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Потребни су и ИД продавнице и код.",
  "Checking...": "Проверавам...",
  "That did not work: ": "То није успело:",
- "That store is down and its published files are gone.": "Та продавница не ради и њене објављене датотеке су нестале."
+ "That store is down and its published files are gone.": "Та продавница не ради и њене објављене датотеке су нестале.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ова страница још увек има речи својих поља, тако да није објављена:",
+ "The build did not finish.": "Изградња није завршена.",
+ "Your page appears here when Forge builds it.": "Ваша страница се појављује овде када је Forge направи."
 }

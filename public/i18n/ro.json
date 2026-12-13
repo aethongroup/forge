@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Sunt necesare atât id-ul magazinului, cât și codul.",
  "Checking...": "Control...",
  "That did not work: ": "Asta nu a mers:",
- "That store is down and its published files are gone.": "Magazinul s-a oprit și fișierele publicate au dispărut."
+ "That store is down and its published files are gone.": "Magazinul s-a oprit și fișierele publicate au dispărut.",
+ "This page still has the words of its own fields in it, so it is not published:": "Această pagină are încă cuvintele propriilor câmpuri în ea, deci nu este publicată:",
+ "The build did not finish.": "Construcția nu s-a terminat.",
+ "Your page appears here when Forge builds it.": "Pagina ta apare aici când Forge o creează."
 }

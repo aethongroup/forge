@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Potrebni su i ID trgovine i šifra.",
  "Checking...": "Provjera...",
  "That did not work: ": "To nije uspjelo:",
- "That store is down and its published files are gone.": "Ta trgovina ne radi i njezine objavljene datoteke su nestale."
+ "That store is down and its published files are gone.": "Ta trgovina ne radi i njezine objavljene datoteke su nestale.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ova stranica još uvijek ima riječi svojih polja, tako da nije objavljena:",
+ "The build did not finish.": "Izgradnja nije završena.",
+ "Your page appears here when Forge builds it.": "Vaša stranica se pojavljuje ovdje kada je Forge izgradi."
 }

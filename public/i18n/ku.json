@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Hem nasnameya dikanê û hem jî kod hewce ne.",
  "Checking...": "Kontrolkirin...",
  "That did not work: ": "Ew ne xebitî:",
- "That store is down and its published files are gone.": "Ew dikan xitimî û pelên wê yên çapkirî ne."
+ "That store is down and its published files are gone.": "Ew dikan xitimî û pelên wê yên çapkirî ne.",
+ "This page still has the words of its own fields in it, so it is not published:": "Di vê rûpelê de hîn jî peyvên zeviyên xwe hene, ji ber vê yekê nayê weşandin:",
+ "The build did not finish.": "Avakirin bi dawî nebû.",
+ "Your page appears here when Forge builds it.": "Dema ku Forge wê ava dike rûpela we li vir xuya dike."
 }

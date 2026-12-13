@@ -384,5 +384,8 @@
  "Both the store id and the code are needed.": "هم شناسه فروشگاه و هم کد مورد نیاز است.",
  "Checking...": "در حال بررسی...",
  "That did not work: ": "که کار نکرد:",
- "That store is down and its published files are gone.": "آن فروشگاه از کار افتاده و فایل های منتشر شده آن از بین رفته است."
+ "That store is down and its published files are gone.": "آن فروشگاه از کار افتاده و فایل های منتشر شده آن از بین رفته است.",
+ "This page still has the words of its own fields in it, so it is not published:": "این صفحه هنوز کلمات فیلدهای خودش را دارد، بنابراین منتشر نمی شود:",
+ "The build did not finish.": "ساخت به پایان نرسید.",
+ "Your page appears here when Forge builds it.": "هنگامی که Forge آن را می سازد، صفحه شما در اینجا ظاهر می شود."
 }

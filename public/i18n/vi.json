@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Cần có cả id cửa hàng và mã.",
  "Checking...": "Đang kiểm tra...",
  "That did not work: ": "Điều đó không hiệu quả:",
- "That store is down and its published files are gone.": "Cửa hàng đó không hoạt động và các tập tin được xuất bản của nó đã biến mất."
+ "That store is down and its published files are gone.": "Cửa hàng đó không hoạt động và các tập tin được xuất bản của nó đã biến mất.",
+ "This page still has the words of its own fields in it, so it is not published:": "Trang này vẫn còn những từ thuộc lĩnh vực riêng của nó trong đó nên chưa được xuất bản:",
+ "The build did not finish.": "Việc xây dựng chưa hoàn thành.",
+ "Your page appears here when Forge builds it.": "Trang của bạn xuất hiện ở đây khi Forge xây dựng nó."
 }

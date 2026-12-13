@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Mind az üzletazonosító, mind a kód szükséges.",
  "Checking...": "Ellenőrzés...",
  "That did not work: ": "Ez nem sikerült:",
- "That store is down and its published files are gone.": "Az üzlet nem működik, a közzétett fájlok pedig eltűntek."
+ "That store is down and its published files are gone.": "Az üzlet nem működik, a közzétett fájlok pedig eltűntek.",
+ "This page still has the words of its own fields in it, so it is not published:": "Ezen az oldalon még mindig a saját mezők szavai vannak, ezért nem publikálják:",
+ "The build did not finish.": "Az építkezés nem fejeződött be.",
+ "Your page appears here when Forge builds it.": "Az oldala itt jelenik meg, amikor a Forge elkészíti."
 }

@@ -381,5 +381,8 @@
  "Both the store id and the code are needed.": "Необходими са както идентификаторът на магазина, така и кодът.",
  "Checking...": "Проверка...",
  "That did not work: ": "Това не проработи:",
- "That store is down and its published files are gone.": "Този магазин не функционира и публикуваните му файлове са изчезнали."
+ "That store is down and its published files are gone.": "Този магазин не функционира и публикуваните му файлове са изчезнали.",
+ "This page still has the words of its own fields in it, so it is not published:": "Тази страница все още съдържа думите на собствените си полета, така че не е публикувана:",
+ "The build did not finish.": "Изграждането не е завършено.",
+ "Your page appears here when Forge builds it.": "Вашата страница се появява тук, когато Forge я изгради."
 }
