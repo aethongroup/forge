@@ -274,7 +274,12 @@ grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build sta
 # /version.json is the build id in the one shape a drift job can read: the page carries it in a meta tag, and
 # asking another product's job to scrape HTML is how the Android package fell 17 builds behind unnoticed.
 # Written from the same $NEW as the cache name and the stamp, so there is still one source.
-printf '{"build":"%s","deploy":"%s","product":"FORGE"}\n' "$NEW" "$DEPLOY" > public/version.json || { echo "could not write version.json"; exit 1; }
+# One writer, two callers. The record's shape belongs to the payload path (product, version, source_commit,
+# server, id_def); the build id belongs to the ship. This used to write its own three-field version.json here,
+# which replaced a six-field record and dropped the provenance the record exists for - caught by the hash
+# guard below, and only by it. A field this record does not carry is not added: adding one moves the hash the
+# guard compares, and a guard quietened to let a deploy through cannot refuse the next one.
+bash "$(dirname "$0")/version-record.sh" public/version.json --build "$NEW" --deploy "$DEPLOY" || { echo "SHIP BLOCKED: the version record was not written"; exit 1; }
 python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
 grep -q "$NEW" public/sw.js || { echo "sw stamp not applied"; exit 1; }
 # The id must not depend on itself: hashing the stamped tree has to give the same id it was stamped with.
