@@ -52,6 +52,17 @@ jobs:
           python3 -m pip install --quiet --break-system-packages Pillow 2>/dev/null || python3 -m pip install --quiet Pillow 2>/dev/null || true
           python3 -c 'from PIL import Image' && echo "pillow: ok" || echo "NO PILLOW - check-open-layer will report NOT RUN and block the ship"
 
+      - name: No pack carries a placeholder its English string does not
+        # FORGE's packs live in this repository (public/i18n) and ship from here, so the rule has to run here:
+        # a green in aethon-desktop says nothing about a pack that only this tree holds. Measured 2026-12-13
+        # at 45b8962: 98 packs, 381 English keys, 0 languages missing, 2 packs short (9 slots), 0 stray
+        # placeholders - the healthiest of the seven products, and now measured rather than assumed.
+        #
+        # The rule is the same file aethon-desktop runs, copied rather than reimplemented: one rule, two
+        # repositories. A surface it cannot find exits 3, so a moved directory is a red and not a pass.
+        run: node tools/i18n-placeholders.mjs --surface forge --root .
+      - name: The placeholder rule still refuses what it exists for
+        run: node tools/i18n-placeholders.mjs --self-test
       - name: Ship
         env:
           # The desktop-copy gate reads aethon-desktop to prove the two copies match. The default token
