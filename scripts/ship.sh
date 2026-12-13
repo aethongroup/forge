@@ -301,8 +301,15 @@ grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build sta
 # writer will not invent it, and leaving it stale published a record that named c63d50ff for a build made from
 # 3ca23bc3. It is the commit the tree is at now, before the counter bump below - the bump is this ship's own
 # bookkeeping on top, so it cannot name itself.
+# The version is the site's own number and it has to be in this file, because two things read it: the app itself
+# (paintBuild fetches version.json and shows j.version, so a null field is a footer with no version on it) and the
+# payload comparison, which refuses to compare when the site carries no version. One source, the VERSION file, so
+# the number the site claims and the number the ship writes cannot drift apart.
+VER=$(head -1 VERSION 2>/dev/null | tr -d '[:space:]')
+[ -n "$VER" ] || { echo "SHIP BLOCKED: no VERSION file at the repo root, so the record would carry no version"; exit 1; }
+case "$VER" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "SHIP BLOCKED: VERSION reads '$VER', which is not a version"; exit 1;; esac
 bash "$(dirname "$0")/version-record.sh" public/version.json --build "$NEW" --deploy "$DEPLOY" \
-  --source-commit "$(git rev-parse HEAD)" || { echo "SHIP BLOCKED: the version record was not written"; exit 1; }
+  --source-commit "$(git rev-parse HEAD)" --version "$VER" || { echo "SHIP BLOCKED: the version record was not written"; exit 1; }
 python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
 grep -q "$NEW" public/sw.js || { echo "sw stamp not applied"; exit 1; }
 # The id must not depend on itself: hashing the stamped tree has to give the same id it was stamped with.
