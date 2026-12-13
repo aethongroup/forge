@@ -128,3 +128,38 @@ jobs:
         run: |
           echo "ARTIFACT UPLOAD SKIPPED: the org's artifact storage is full (last known cause: quota exhausted) - the gates above are unaffected, and this run's log is in this job's output instead"
 
+      - name: When the artifact is refused, the log goes on the release instead
+        # An artifact is the first place a run's log belongs. The org's artifact storage has already been full
+        # once, and it cost us the log of a red run - so when the artifact is refused, the same log is attached
+        # to a release, which has no such quota. Both places are printed with the size, so a reader can tell
+        # which one holds this run's log rather than assuming the artifact did. Neither failure here turns a
+        # green gate run red: the gates' verdict is the gates' verdict, and a log that could not be stored says
+        # so in the job output instead of pretending it was stored.
+        if: always() && steps.shiplog.outcome == 'failure'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.FORGE_ORG_READ_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          if [ ! -s /tmp/ship.log ]; then
+            echo "NO LOG STORED: the artifact was refused and /tmp/ship.log is missing or empty, so this run's log exists only in the job output"
+            exit 0
+          fi
+          TAG=forge-ship-logs
+          NAME="ship-log-$(date -u +%Y%m%dT%H%M%SZ)-${GITHUB_RUN_ID}.log"
+          cp /tmp/ship.log "/tmp/$NAME"
+          SIZE=$(stat -c%s "/tmp/$NAME")
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "FORGE ship logs" \
+              --notes "Ship and gate logs for runs whose artifact upload was refused. The artifact is the first place a run's log goes; this release is the second, and it is never a substitute for a green gate." >/dev/null \
+              || { echo "NO LOG STORED: the artifact was refused and the $TAG release could not be created, so this run's log exists only in the job output"; exit 0; }
+          fi
+          if gh release upload "$TAG" "/tmp/$NAME" --repo "$GITHUB_REPOSITORY" --clobber >/dev/null; then
+            # The repository is private, so the download URL answers 404 to anyone not signed in - measured, not
+            # assumed. The command below is what actually retrieves it, and it is printed so a reader does not
+            # try the URL, get a 404, and conclude the log was never stored.
+            echo "LOG STORED ON THE RELEASE: $TAG/$NAME ($SIZE bytes) - retrieve it with: gh release download $TAG --repo $GITHUB_REPOSITORY --pattern '$NAME' --dir . (the repository is private, so the download URL needs a signed-in member and the command does not)"
+          else
+            echo "NO LOG STORED: the artifact was refused and the release upload also failed, so this run's log exists only in the job output"
+          fi
+
