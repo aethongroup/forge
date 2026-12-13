@@ -187,7 +187,7 @@ async function painted(p, scroll, hole) {
   const blank = new Array(Math.ceil(h)).fill(true);
   for (let top = 0; top < h; top += vh) {
     await p.evaluate((y) => window.scrollTo(0, y), top);
-    await new Promise((r) => setTimeout(r, 140));
+    await new Promise((r) => setTimeout(r, 80));
     const shot = await p.screenshot();
     /* Decode in a blank page, not in the page under test: a generated site carries its own CSP, and a data:
        image in a document that forbids it fails decode() with exactly the EncodingError this gate died on. */
@@ -459,7 +459,9 @@ function judge(r) {
   const src = fs.readFileSync(IDX, 'utf8');
   const dirs = [];
   try {
-    const browser = await pup.launch({ executablePath: CHROME, headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+    /* protocolTimeout raised: the sliced capture runs one pixel loop per slice, and the 180s default measured
+     that as 'Runtime.callFunctionOn timed out' - a transport timeout, not a verdict. */
+    const browser = await pup.launch({ executablePath: CHROME, headless: 'new', protocolTimeout: 600000, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
     let bad = 0;
     try {
       const real = await runAgainst(browser, PUB);
