@@ -7,6 +7,7 @@
 #   1. a tree one build id newer hashes EQUAL   - the id is normalised everywhere it appears
 #   2. a real content change hashes DIFFERENT   - the comparison is not blind
 #   3. a change inside version.json that is not the build id hashes DIFFERENT - the file is hashed at all
+#   4. a tree that only differs in source_commit hashes EQUAL - the ship writes that field after the gates run
 # Case 3 exists because case 1 alone cannot tell a normalised file from an ignored one: dropping version.json
 # from the recipe entirely still makes case 1 pass. An excluded file and a normalised file look identical.
 set -u
@@ -56,4 +57,17 @@ if [ "$VCHANGED" = "$BASE" ]; then
   exit 1
 fi
 
-echo "HASH PROBE PASSED: id normalised ($BUMPED), real change detected ($CHANGED), version.json hashed ($VCHANGED)"
+D="$PROBE/srcsha"; copy_tree "$D" || exit 1
+# sed, not a JSON round-trip: re-serialising the record reformats it, and then this case would measure the
+# reformatting rather than the field. Only the value changes here.
+sed -i 's/"source_commit"[[:space:]]*:[[:space:]]*"[^"]*"/"source_commit": "0000000000000000000000000000000000000000"/' "$D/public/version.json" || exit 1
+grep -q '0000000000000000000000000000000000000000' "$D/public/version.json" || { echo "HASH PROBE FAILED: could not move source_commit in the probe copy"; exit 1; }
+SRCSHA=$(cd "$D" && tree_hash) || exit 1
+if [ "$SRCSHA" != "$BASE" ]; then
+  echo "HASH PROBE FAILED (case 4): a tree that only differs in source_commit hashes differently."
+  echo "The ship writes that field after the gates run, so it is a stamp like the id: normalise it in hash-lib.sh,"
+  echo "or every ship refuses with 'stamping the id changed the tree hash'."
+  exit 1
+fi
+
+echo "HASH PROBE PASSED: id normalised ($BUMPED), real change detected ($CHANGED), version.json hashed ($VCHANGED), source_commit normalised ($SRCSHA)"

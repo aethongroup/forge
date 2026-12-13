@@ -6,8 +6,11 @@
 # scripts/check-hash-probe.sh proves they can still tell one build from another, so both call these
 # functions instead of each carrying a copy. A probe that tests a copy tests the copy.
 #
-# The build id is the only thing the ship rewrites between gating and staging, so it is normalised out of
-# every file that carries it: sw.js, index.html, version.json. Leave one of them out and the staged tree
+# Two things the ship rewrites between gating and staging are normalised out of every file that carries
+# them: the build id (sw.js, index.html, version.json) and the source commit it records in version.json.
+# source_commit joined that list when the ship started naming the commit it built from - it is a stamp about
+# the tree, written after the gates ran, exactly like the id. Everything else in the record stays content:
+# a changed product, version, server or id_def still moves the hash, which is what check-hash-probe.sh proves. Leave one of them out and the staged tree
 # is one id newer than the gated tree, which refuses every deploy while looking like a gate problem.
 # Files that carry the id are excluded from the raw file list on purpose, so they are hashed exactly once,
 # through the normalising sed.
@@ -22,7 +25,7 @@
 tree_hash(){ { find public functions -type f ! -name sw.js ! -name index.html ! -name version.json -print0 2>/dev/null | sort -z | xargs -0 sha256sum;
   sed "s/forge-v[0-9a-z]*/forge-vX/g" public/sw.js | sha256sum
   sed "s/forge-v[0-9a-z]*/forge-vX/g" public/index.html | sha256sum
-  sed -e "s/forge-v[0-9a-z]*/forge-vX/g" -e "s/\"deploy\":\"[^\"]*\"/\"deploy\":\"vID\"/" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
+  sed -e "s/forge-v[0-9a-z]*/forge-vX/g" -e "s/\"deploy\"[[:space:]]*:[[:space:]]*\"[^\"]*\"/\"deploy\":\"vID\"/" -e "s/\"source_commit\"[[:space:]]*:[[:space:]]*\"[^\"]*\"/\"source_commit\":\"vSHA\"/" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
 
 # The ledger key, and the second hash it needs. tree_hash covers public/ and functions/ only, because
 # ship.sh compares it to stage_hash of exactly those before it uploads anything, so it cannot be widened.
@@ -56,4 +59,4 @@ hash_lib_gate_key(){ local tree=$1 helper=$2; shift 2
 stage_hash(){ { cd "$STAGE" && find public functions -type f ! -name sw.js ! -name index.html ! -name version.json -print0 2>/dev/null | sort -z | xargs -0 sha256sum;
   sed "s/forge-v[0-9a-z]*/forge-vX/g" public/sw.js | sha256sum
   sed "s/forge-v[0-9a-z]*/forge-vX/g" public/index.html | sha256sum
-  sed -e "s/forge-v[0-9a-z]*/forge-vX/g" -e "s/\"deploy\":\"[^\"]*\"/\"deploy\":\"vID\"/" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
+  sed -e "s/forge-v[0-9a-z]*/forge-vX/g" -e "s/\"deploy\"[[:space:]]*:[[:space:]]*\"[^\"]*\"/\"deploy\":\"vID\"/" -e "s/\"source_commit\"[[:space:]]*:[[:space:]]*\"[^\"]*\"/\"source_commit\":\"vSHA\"/" public/version.json | sha256sum; sha256sum wrangler.toml; } | sha256sum | cut -d" " -f1; }
