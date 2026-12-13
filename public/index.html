@@ -306,6 +306,74 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <script id="artrack">(function(){var AR=/[\u0600-\u06FF]/,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,BDI:1},M="data-ar-ls";function untrack(){var b=document.body;if(!b)return;if(!b.querySelector("["+M+"]")&&!AR.test(b.textContent||""))return;var els=b.querySelectorAll("*");for(var i=0;i<els.length;i++){var e=els[i];if(SKIP[e.tagName])continue;var m=e.getAttribute(M);if(AR.test(e.textContent||"")){if(m!==null)continue;var ls=getComputedStyle(e).letterSpacing;if(ls&&ls!=="normal"&&parseFloat(ls)!==0){e.setAttribute(M,e.style.letterSpacing||"");e.style.setProperty("letter-spacing","normal","important")}}else if(m!==null){if(m)e.style.setProperty("letter-spacing",m);else e.style.removeProperty("letter-spacing");e.removeAttribute(M)}}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",untrack);else untrack();document.addEventListener("click",untrack,true);document.addEventListener("hashchange",untrack);addEventListener("load",untrack);new MutationObserver(untrack).observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["lang","dir"]})})()</script>
+<style id="depth-buttons">
+/* FORGE — button depth
+   One recipe, every button variant the app actually has.
+   Adds depth only: no colour, size, radius or layout changes.
+   Dark is the default (:root); light is [data-th=light].
+   !important on box-shadow is deliberate: the app already sets
+   box-shadow:none!important on chip hover and inside .aam, which would
+   otherwise cancel the depth layer on exactly the buttons that need it. */
+
+:root {
+  --btn-dp-hi: inset 0 1px 0 rgba(255, 255, 255, .12);
+  --btn-dp-edge: inset 0 -1px 0 rgba(0, 0, 0, .50);
+  --btn-dp-rest: 0 2px 4px rgba(0, 0, 0, .50), 0 1px 2px rgba(0, 0, 0, .40);
+  --btn-dp-hover: 0 4px 10px rgba(0, 0, 0, .55), 0 2px 4px rgba(0, 0, 0, .40);
+  --btn-dp-press: inset 0 2px 4px rgba(0, 0, 0, .45);
+}
+
+[data-th=light] {
+  --btn-dp-hi: inset 0 1px 0 rgba(255, 255, 255, .55);
+  --btn-dp-edge: inset 0 -1px 0 rgba(0, 0, 0, .12);
+  --btn-dp-rest: 0 2px 4px rgba(0, 0, 0, .14), 0 1px 2px rgba(0, 0, 0, .10);
+  --btn-dp-hover: 0 4px 10px rgba(0, 0, 0, .18), 0 2px 4px rgba(0, 0, 0, .12);
+  --btn-dp-press: inset 0 2px 4px rgba(0, 0, 0, .18);
+}
+
+/* every variant the app has: toolbar chips (#cxtop / #cxbar), pill chips,
+   .btn and ghost .btn.gh, plain button, ghost button, icon-only .ic,
+   send (#cxsend), media keys, file-tree and add-page buttons */
+:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxtools .chip,
+    #cxbar button, .aam button, .keys button, .pd button, .fe-tb button,
+    .fe-add > button, .fe-types button, .sw button, [role="button"]) {
+  box-shadow: var(--btn-dp-hi), var(--btn-dp-edge), var(--btn-dp-rest) !important;
+  transition: transform .12s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease;
+}
+
+:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxtools .chip,
+    #cxbar button, .aam button, .keys button, .pd button, .fe-tb button,
+    .fe-add > button, .fe-types button, .sw button, [role="button"]):hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--btn-dp-hi), var(--btn-dp-edge), var(--btn-dp-hover) !important;
+}
+
+:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxtools .chip,
+    #cxbar button, .aam button, .keys button, .pd button, .fe-tb button,
+    .fe-add > button, .fe-types button, .sw button, [role="button"]):active:not(:disabled),
+:is(button, .chip, .btn, .ic, [role="button"])[aria-pressed="true"] {
+  transform: translateY(1px);
+  box-shadow: var(--btn-dp-press) !important;
+  transition-duration: .04s;
+}
+
+:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxbar button, [role="button"]):disabled,
+:is(button, .chip, .btn, .ic, [role="button"])[aria-disabled="true"] {
+  transform: none;
+  box-shadow: none !important;
+}
+
+:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxbar button, [role="button"]):focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(button, .chip, .btn, .btn.gh, .ic, [role="button"]) { transition: box-shadow .01s linear; }
+  :is(button, .chip, .btn, .btn.gh, .ic, [role="button"]):hover:not(:disabled),
+  :is(button, .chip, .btn, .btn.gh, .ic, [role="button"]):active:not(:disabled) { transform: none; }
+}
+</style>
 </head>
 <body>
 <div class="w">
