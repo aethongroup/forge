@@ -410,9 +410,19 @@ done
 python3 /tmp/forge-site-gate.py --site https://aethonforge.pages.dev --health /api/health \
   --auth '/auth' --canonical 'datumhq.pages.dev/datum-oauth.v1.js' --stale '/datum-oauth.v1.js' \
   --document public/index.html --stamp-meta || { echo "SITE GATE FAILED after deploy"; exit 1; }
-# post-deploy interaction check against the live build: launch film, sign-in panel, builder
-cd /tmp/forge/site-preview || exit 1
-bash scripts/verify-live.sh || { echo "LIVE CONTENT VERIFICATION FAILED"; exit 1; }
+# Post-deploy checks against the live build. Three of them take a URL and run from here. The fourth needs a
+# checkout of the built site, and this box has none - and that must not be read as a pass, nor take the deploy's
+# verdict with it. This block used to start with `cd /tmp/forge/site-preview || exit 1`, which on a box without
+# that directory ended the ship right there: the precache check, the final health check and the package below
+# never ran, and every ship exited 1 whether the deploy was good or bad. A ship whose success and failure look
+# identical from outside is a ship nobody reads.
+POSTDEPLOY_UNMEASURED=0
+if [ -d /tmp/forge/site-preview ]; then
+  ( cd /tmp/forge/site-preview && bash scripts/verify-live.sh ) || { echo "LIVE CONTENT VERIFICATION FAILED"; exit 1; }
+else
+  echo "the post-deploy preview check could not run here: /tmp/forge/site-preview does not exist on this box, and the deploy above is unaffected"
+  POSTDEPLOY_UNMEASURED=1
+fi
 if ! node tests/check-open-layer.js "https://aethonforge.pages.dev/"; then echo "LIVE OPENING LAYER CHECK FAILED after deploy"; exit 1; fi
 if ! node tests/check-offline-dict.js "https://aethonforge.pages.dev/"; then echo "LIVE OFFLINE DICTIONARY CHECK FAILED after deploy"; exit 1; fi
 if ! BASE="https://aethonforge.pages.dev/" node tests/check-interactions.js; then echo "LIVE INTERACTION CHECK FAILED after deploy"; exit 1; fi
@@ -451,4 +461,11 @@ case "$AIBODY" in
   *'"ok":true'*'"backends":'*) echo "ai-status: $AIBODY ($AICODE)";;
   *) echo "AI-STATUS CHECK FAILED: /api/ai-status did not return JSON ($AICODE: ${AIBODY:0:80})"; exit 1;;
 esac
+# One meaning per exit code, and this one is the honest third answer: the deploy is live and graded by everything
+# above, but a check that needs this box's preview checkout could not run. 0 = deployed and fully checked,
+# 1 = refused or failed, 3 = shipped but not fully measured, 78 = a gate could not run and nothing was deployed.
+if [ "${POSTDEPLOY_UNMEASURED:-0}" = "1" ]; then
+  echo "SHIPPED $NEW, but not fully measured: the post-deploy preview check could not run here (exit 3)."
+  exit 3
+fi
 # The counter is committed and pushed before the upload, above: the deployment names that commit.
