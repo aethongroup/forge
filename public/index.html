@@ -333,45 +333,52 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* every variant the app has: toolbar chips (#cxtop / #cxbar), pill chips,
    .btn and ghost .btn.gh, plain button, ghost button, icon-only .ic,
-   send (#cxsend), media keys, file-tree and add-page buttons */
+   send (#cxsend), .sw buttons, .aam buttons, and the three that exist only
+   inside the FORGE editor - .fe-tb (the up/down/delete toolbar drawn on each
+   header[id] and section[id] block), .fe-add > button (the "Add section" bar
+   under the block list) and .fe-types button (the section-type list that bar
+   opens, created hidden and shown on click). Nothing here names .keys or .pd:
+   both have a rule in FORGE's own CSS and no element anywhere that carries
+   them, and [role="button"] / [aria-disabled] were in this selector only
+   because I wrote them - nothing in the page sets either. [aria-pressed] stays
+   because the WhatsApp toggle sets it. */
 :is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxtools .chip,
-    #cxbar button, .aam button, .keys button, .pd button, .fe-tb button,
-    .fe-add > button, .fe-types button, .sw button, [role="button"]) {
+    #cxbar button, .aam button, .fe-tb button,
+    .fe-add > button, .fe-types button, .sw button) {
   box-shadow: var(--btn-dp-hi), var(--btn-dp-edge), var(--btn-dp-rest) !important;
   transition: transform .12s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease;
 }
 
 :is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxtools .chip,
-    #cxbar button, .aam button, .keys button, .pd button, .fe-tb button,
-    .fe-add > button, .fe-types button, .sw button, [role="button"]):hover:not(:disabled) {
+    #cxbar button, .aam button, .fe-tb button,
+    .fe-add > button, .fe-types button, .sw button):hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: var(--btn-dp-hi), var(--btn-dp-edge), var(--btn-dp-hover) !important;
 }
 
 :is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxtools .chip,
-    #cxbar button, .aam button, .keys button, .pd button, .fe-tb button,
-    .fe-add > button, .fe-types button, .sw button, [role="button"]):active:not(:disabled),
-:is(button, .chip, .btn, .ic, [role="button"])[aria-pressed="true"] {
+    #cxbar button, .aam button, .fe-tb button,
+    .fe-add > button, .fe-types button, .sw button):active:not(:disabled),
+:is(button, .chip, .btn, .ic)[aria-pressed="true"] {
   transform: translateY(1px);
   box-shadow: var(--btn-dp-press) !important;
   transition-duration: .04s;
 }
 
-:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxbar button, [role="button"]):disabled,
-:is(button, .chip, .btn, .ic, [role="button"])[aria-disabled="true"] {
+:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxbar button):disabled {
   transform: none;
   box-shadow: none !important;
 }
 
-:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxbar button, [role="button"]):focus-visible {
+:is(button, .chip, .btn, .btn.gh, .ic, #cxsend, #cxtop button, #cxbar button):focus-visible {
   outline: 2px solid var(--acc);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(button, .chip, .btn, .btn.gh, .ic, [role="button"]) { transition: box-shadow .01s linear; }
-  :is(button, .chip, .btn, .btn.gh, .ic, [role="button"]):hover:not(:disabled),
-  :is(button, .chip, .btn, .btn.gh, .ic, [role="button"]):active:not(:disabled) { transform: none; }
+  :is(button, .chip, .btn, .btn.gh, .ic) { transition: box-shadow .01s linear; }
+  :is(button, .chip, .btn, .btn.gh, .ic):hover:not(:disabled),
+  :is(button, .chip, .btn, .btn.gh, .ic):active:not(:disabled) { transform: none; }
 }
 </style>
 </head>
