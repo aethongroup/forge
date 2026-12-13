@@ -266,9 +266,18 @@ DERIVED=$(printf '%s\n' "$IDS" | awk '/^build /{print substr($2,2)}')
 DEPLOY=$(printf '%s\n' "$IDS" | awk '/^deploy /{print $2}')
 [ -n "$DERIVED" ] || { echo "SHIP BLOCKED: the derivation printed no build id"; exit 1; }
 [ -n "$DEPLOY" ] || { echo "SHIP BLOCKED: the derivation printed no deploy id"; exit 1; }
-CUR=$(grep -o 'forge-v[0-9a-z]*' public/sw.js | head -1)
+# One id, two spellings. A live sw.js from before the ship wrote the product prefix carries the bare id
+# (const C="vf88cd2d"); reading only the prefixed form saw nothing and printed "live is unknown" - a guard that
+# cannot see a match it should see, and one deploy away from refusing a tree that was already live. Both sides
+# are read the same way and normalised to the prefixed form. A real mismatch still differs, and the counter and
+# hash guards below cover what this comparison cannot.
+sw_id(){ sed -n 's/^const C="\([^"]*\)".*/\1/p' "$1" 2>/dev/null | head -1; }
+CUR_RAW=$(sw_id public/sw.js)
+CUR=""; [ -n "$CUR_RAW" ] && CUR="forge-${CUR_RAW#forge-}"
+[ -n "$CUR" ] || { echo "SHIP BLOCKED: public/sw.js carries no const C= line, so the build it names cannot be read"; exit 1; }
 NEW="forge-v$DERIVED"
-LIVE_ID=$(curl -sf --max-time 10 "https://aethonforge.pages.dev/sw.js" | grep -o 'forge-v[0-9a-z]*' | head -1 || true)
+LIVE_RAW=$(curl -sf --max-time 10 "https://aethonforge.pages.dev/sw.js" | sed -n 's/^const C="\([^"]*\)".*/\1/p' | head -1 || true)
+LIVE_ID=""; [ -n "$LIVE_RAW" ] && LIVE_ID="forge-${LIVE_RAW#forge-}"
 if [ "$NEW" = "$LIVE_ID" ]; then
   echo "SHIP REFUSED: this tree derives $NEW and live is already $NEW, so there is nothing here to deploy."
   exit 1
