@@ -381,7 +381,41 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   :is(button, .chip, .btn, .btn.gh, .ic):active:not(:disabled) { transform: none; }
 }
 </style>
-</head>
+<style id="forgeplacement">/* forge-placement:v2 */
+/* FORGE — button placement, re-cut against the build served on 13 Dec 2026.
+   Measured on https://aethonforge.pages.dev/ before this file, at 390 and 1440:
+
+   row          box                 inset      first child's left edge
+   #cxtop       0..390 / 340..1100   8px        9    / 365  (its own logo margin adds 1 / 17)
+   #cxtools     0..390 / 340..1100   10px       10   / 350
+   #cxlog       0..390 / 340..1100   4px        4    / 344
+   #cxbar       0..390 / 340..1100   8px        9    / 349
+
+   All four rows already share one box at both widths, so this file does not touch the box,
+   the widths or the row heights. Two things differ and only two things are changed:
+   the toolbar and the log do not use the header's 8px inset, and the composer's two controls
+   are 44 and 46 tall.
+
+   Placement only: no colour, radius, type, spacing scale, row height or which-buttons change. */
+
+/* 1. one inset per row: the header's own 8px, on the two rows that do not use it.
+      #cxtools pins its 10px with !important in the app's own CSS, so match it there. */
+#cx #cxtools,
+#cxtools,
+#cx #cxlog,
+#cxlog {
+  padding-inline: 8px !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. one height per row, composer only: attach was 44, send is 46. The smaller takes the
+      larger, which grows a touch target rather than shrinking one. The text field beside them
+      is 58 and is not a control of the same kind, so it is left alone. Width, padding, radius,
+      colour and the icon's centring are untouched. */
+#cxat.chip {
+  min-height: 46px !important;
+  box-sizing: border-box !important;
+}</style></head>
 <body>
 <div class="w">
 <header>
