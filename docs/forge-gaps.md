@@ -48,3 +48,28 @@ Two rules from that, and they apply to every browser gate here:
   animation, and sample in-page when it is.
 - A gate that hangs is not a slow gate. Instrument its phases before optimising it: 161 ms of work in a
   100-second run means something stopped answering, and the page may be perfectly fine.
+
+## The Bosnian pack's ekavian forms, and the record of the substitution
+
+Written 13 Dec. Eight values in `public/i18n/bs.json` carried Serbian ekavian forms where Bosnian wants
+the ijekavian ones. They were found by `tools/release/i18n_ijekavian_rule.mjs` in the shared repo, and
+fixed in `f9a878ee` ("bs: eight values lose their Serbian ekavian forms").
+
+The numbers on both sides, from the same command against the same rule:
+
+- at `98968c1`, `--extra public/i18n/bs.json` -> **8**: `promeni` twice, `promenite`, `poslednja`,
+  `promeni` + `cenama`, `cena`, `vrednost`, `Levo`
+- at `e431a766` (which carries `f9a878ee`), the same command -> **0**, `--gate` exit 0; `hr.json` -> 0 too
+
+Both zeros are the rule's own kind of zero: "A count of zero means this list did not match the text, not
+that the text is clean: the list holds only the alternations somebody wrote down, and a form nobody wrote
+down is not judged at all." The list matched before and does not match now, which is the substitution
+showing rather than a claim about Bosnian.
+
+The commit message records the result and not the counts; published history is not rewritten for
+bookkeeping, so the counts live here and the next commit that touches `bs.json` carries them forward.
+
+One more thing this exposed: the rule's built-in `forge site` surface read `forge-site/i18n` in the shared
+repo, which is the mirror deleted in `07af94505`. From then on that surface reported "not present" and
+contributed nothing, which reads as clean to anyone who did not know the mirror was gone. A one-off
+`--extra` is how the numbers above were measured, and it is not a fix for that.
