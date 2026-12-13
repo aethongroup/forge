@@ -66,16 +66,23 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
  /* D. a tap in the first second must reach the app, not be eaten by the opening layer */
  const pg=await b.newPage();await pg.setViewport({width:390,height:844});
  await pg.goto('http://localhost:'+port+'/?pd=0',{waitUntil:'domcontentloaded'});
- /* wait for the cover to be painted before tapping. A fixed 300 ms sample reads opacity 0 on a loaded machine,
-    where 0 means "not painted yet", not "gone" - and then the tap lands on nothing and the gate blames the app. */
+ /* Wait for the cover to be PAINTED before tapping, with a bound, and report how long that took.
+    This row used to be a fixed 800 ms poll and then "was the mark still up": on a loaded machine the cover had
+    simply not painted yet, opacity read 0, the tap landed on nothing, and the gate blamed the app. That is a
+    question with a time in it, and load answers it wrong. The question that matters is "does a tap reach the app
+    while the cover is up", so the wait is now bounded by a ceiling generous enough for a loaded box, the elapsed
+    time is reported, and a cover that never paints at all is the failure. */
+ const PAINT_CEILING=8000;
  const sample=()=>pg.evaluate(()=>{const r=document.getElementById('cxin').getBoundingClientRect();
    return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2),ov:(document.getElementById('forgeopen')?parseFloat(getComputedStyle(document.getElementById('forgeopen')).opacity):0)}});
+ const t0=Date.now();
  let st0=await sample();
- for(let i=0;i<16&&!(st0.ov>0.05);i++){await wait(50);st0=await sample()}
+ while(!(st0.ov>0.05)&&Date.now()-t0<PAINT_CEILING){await wait(50);st0=await sample()}
+ const paintedAt=Date.now()-t0;
+ ok(st0.ov>0.05,'the opening mark paints before the tap is allowed to land (opacity '+st0.ov.toFixed(2)+' after '+paintedAt+' ms, ceiling '+PAINT_CEILING+' ms)');
  await pg.mouse.click(st0.x,st0.y);
  await wait(400);
  const focused=await pg.evaluate(()=>(document.activeElement&&document.activeElement.id)||'');
- ok(st0.ov>0.05,'the mark was still up when the tap landed (opacity '+st0.ov.toFixed(2)+')');
  ok(focused==='cxin','a tap in the first second reached the app and focused its input (activeElement: '+(focused||'none')+')');
  await pg.close();
  await b.close();srv.close();
