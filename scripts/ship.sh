@@ -278,9 +278,26 @@ CUR=""; [ -n "$CUR_RAW" ] && CUR="forge-${CUR_RAW#forge-}"
 NEW="forge-v$DERIVED"
 LIVE_RAW=$(curl -sf --max-time 10 "https://aethonforge.pages.dev/sw.js" | sed -n 's/^const C="\([^"]*\)".*/\1/p' | head -1 || true)
 LIVE_ID=""; [ -n "$LIVE_RAW" ] && LIVE_ID="forge-${LIVE_RAW#forge-}"
+# An unchanged id says the bytes the id is derived from are the same bytes. It does not say the record is the
+# same record: the derivation normalises version.json on purpose, because build, server and source_commit change
+# on every ship and an id that moved for those would stop meaning "different content". The version is not one of
+# those. Two readers consume it - the payload comparison and the app's own footer - so a version that differs
+# from live is a real difference in real content and this ships. Everything else still refuses as a no-op.
 if [ "$NEW" = "$LIVE_ID" ]; then
-  echo "SHIP REFUSED: this tree derives $NEW and live is already $NEW, so there is nothing here to deploy."
-  exit 1
+  TREE_VER=$(node -e 'try{const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(j.version==null?"":String(j.version))}catch(e){process.stdout.write("")}' public/version.json 2>/dev/null || true)
+  LIVE_REC=$(curl -sf --max-time 10 https://aethonforge.pages.dev/version.json 2>/dev/null || true)
+  LIVE_VER=""
+  if [ -n "$LIVE_REC" ]; then
+    LIVE_VER=$(printf '%s' "$LIVE_REC" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);process.stdout.write(j.version==null?"":String(j.version))}catch(e){process.stdout.write("")}})' 2>/dev/null || true)
+  else
+    echo "     the live record did not answer, so the version comparison measured nothing: this ships on the id alone"
+  fi
+  if [ -n "$TREE_VER" ] && [ "$TREE_VER" != "$LIVE_VER" ]; then
+    echo "build id unchanged ($NEW) but the record's version differs: tree ${TREE_VER}, live ${LIVE_VER:-none} - a reader paints it, so this ships"
+  else
+    echo "SHIP REFUSED: this tree derives $NEW and live is already $NEW, and the record's version is the same as live (${TREE_VER:-none}), so there is nothing here to deploy."
+    exit 1
+  fi
 fi
 echo "build id: derived $NEW from the tree (live is ${LIVE_ID:-unknown})"
 if [ "$CUR" != "$NEW" ]; then
