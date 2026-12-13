@@ -171,9 +171,17 @@ async function painted(p, scroll, hole) {
     Array.prototype.forEach.call(sec.children, (c) => { c.style.visibility = 'hidden'; });
   });
   const h = await p.evaluate(() => document.body.scrollHeight);
+  /* Instant scrolls, not smooth ones. The generated page carries html{scroll-behavior:smooth}, so
+     window.scrollTo(0, y) starts an animation: this loop retargeted it every 60ms and then photographed it in
+     flight, which is a state no reader is ever in, and Chrome's capture path does not survive it. On the tree
+     this gate was written against, the fourth viewport capture on one long-lived page never returned at all,
+     while the page kept painting - rAF still ticking (339, then 700, then 760 a second later), performance.now
+     still answering, the renderer idle at 11% CPU. That is what this gate's red actually meant for two days:
+     a stalled capture, never a FORGE page that failed to paint. A paint check asks whether content is painted
+     after a scroll, and the animation is irrelevant to that, so scroll instantly and never capture mid-flight. */
   if (scroll) {
-    for (let y = 0; y < h; y += 500) { await p.evaluate((y) => window.scrollTo(0, y), y); await new Promise((r) => setTimeout(r, 60)); }
-    await p.evaluate(() => window.scrollTo(0, 0));
+    for (let y = 0; y < h; y += 500) { await p.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y); await new Promise((r) => setTimeout(r, 60)); }
+    await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await new Promise((r) => setTimeout(r, 250));
   }
   /* Slices, not one full-page capture. A tall page beats the decoder: "EncodingError: The source image cannot
@@ -184,11 +192,21 @@ async function painted(p, scroll, hole) {
   let dec = null;
   const vh = await p.evaluate(() => window.innerHeight);
   const dpr = await p.evaluate(() => window.devicePixelRatio || 1);
+  const vp = p.viewport() || { width: 390, height: 844, deviceScaleFactor: 2 };
+  const sliceHtml = await p.content();
   const blank = new Array(Math.ceil(h)).fill(true);
   for (let top = 0; top < h; top += vh) {
-    await p.evaluate((y) => window.scrollTo(0, y), top);
-    await new Promise((r) => setTimeout(r, 80));
-    const shot = await p.screenshot();
+    /* One capture per page. Five viewport captures through one long-lived page and one CDP session is the thing
+       that stalled: it never came back on the fourth, on this box, with the renderer still painting. Each slice
+       now loads the same html into its own page, scrolls to its offset, captures once, reads the offset it
+       actually got, and closes. The same measurement, one capture each. */
+    const sp = await p.browser().newPage();
+    await sp.setViewport({ width: vp.width, height: vp.height, deviceScaleFactor: vp.deviceScaleFactor || 1 });
+    await sp.setContent(sliceHtml, { waitUntil: 'domcontentloaded' });
+    await new Promise((r) => setTimeout(r, 120));
+    await sp.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top);
+    await new Promise((r) => setTimeout(r, 120));
+    const shot = await sp.screenshot();
     /* Decode in a blank page, not in the page under test: a generated site carries its own CSP, and a data:
        image in a document that forbids it fails decode() with exactly the EncodingError this gate died on. */
     if (!dec) { dec = await p.browser().newPage(); }
@@ -214,14 +232,15 @@ async function painted(p, scroll, hole) {
       }
       return out;
     }, Buffer.from(shot).toString('base64'));
-    const realTop = await p.evaluate(() => window.scrollY);
+    const realTop = await sp.evaluate(() => window.scrollY);
+    await sp.close();
     for (let r = 0; r < rows.length; r++) {
       const y = Math.floor(realTop + r / dpr);
       if (y >= 0 && y < blank.length && !rows[r]) blank[y] = false;
     }
   }
   if (dec) { await dec.close(); dec = null; }
-  await p.evaluate(() => window.scrollTo(0, 0));
+  await p.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   const runs = []; let st = null;
   for (let i = 0; i < blank.length; i++) {
     if (blank[i] && st === null) st = i;
