@@ -288,7 +288,12 @@ grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build sta
 # which replaced a six-field record and dropped the provenance the record exists for - caught by the hash
 # guard below, and only by it. A field this record does not carry is not added: adding one moves the hash the
 # guard compares, and a guard quietened to let a deploy through cannot refuse the next one.
-bash "$(dirname "$0")/version-record.sh" public/version.json --build "$NEW" --deploy "$DEPLOY" || { echo "SHIP BLOCKED: the version record was not written"; exit 1; }
+# source_commit is the commit this build was made from, read here rather than remembered: the record's own
+# writer will not invent it, and leaving it stale published a record that named c63d50ff for a build made from
+# 3ca23bc3. It is the commit the tree is at now, before the counter bump below - the bump is this ship's own
+# bookkeeping on top, so it cannot name itself.
+bash "$(dirname "$0")/version-record.sh" public/version.json --build "$NEW" --deploy "$DEPLOY" \
+  --source-commit "$(git rev-parse HEAD)" || { echo "SHIP BLOCKED: the version record was not written"; exit 1; }
 python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
 grep -q "$NEW" public/sw.js || { echo "sw stamp not applied"; exit 1; }
 # The id must not depend on itself: hashing the stamped tree has to give the same id it was stamped with.
