@@ -482,6 +482,15 @@ case "$HBODY" in
   *"\"build\":\"${NEW#forge-}\""*) echo "health: $HBODY ($HCODE)";;
   *) echo "HEALTH CHECK FAILED: build id in /api/health does not match $NEW ($HBODY)"; exit 1;;
 esac
+# GET /api/health proves that a function answered, and nothing more: it cannot tell a Functions bundle that is
+# missing from one that is stale, because both answer something that is not this JSON. OPTIONS goes through
+# functions/api/_middleware.js, which answers 204 for the CORS preflight, so a 204 says the bundle serving this
+# route is the bundle this tree carries, and a 405 says the request never reached a function at all. Measured on
+# 13 Dec with the account's Function layer off: GET answered 404 and OPTIONS answered 405 while the release was
+# entirely fine - the deploy was not wrong, it was unserved, and only the preflight said which.
+OPTS=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -X OPTIONS https://aethonforge.pages.dev/api/health)
+[ "$OPTS" = "204" ] || { echo "API PREFLIGHT CHECK FAILED: OPTIONS /api/health answered $OPTS, not 204, so the Functions bundle serving this route is not the one this tree carries (405 means the request never reached a function)"; exit 1; }
+echo "api preflight: OPTIONS /api/health answered 204, so the Functions bundle serving it is this tree's"
 # The shared check for "a Pages deploy without its Functions bundle answers /api/* with the shell page".
 # It lives in aethon-desktop; a missing copy is a failed deploy check, never a skipped one.
 ASSERT_API=${ASSERT_API:-"$ROOT/tools/release/assert-pages-api.sh"}
