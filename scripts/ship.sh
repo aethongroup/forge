@@ -73,7 +73,10 @@ ledger_add(){ mkdir -p "$(dirname "$LEDGER")"; printf '%s\n' "$1" >> "$LEDGER"; 
 # takes. Raise GATE_TIMEOUT for a whole run, or GATE_SLOW for the gates that are known to need more.
 GATE_TIMEOUT=${GATE_TIMEOUT:-180}
 GATE_SLOW=${GATE_SLOW:-240}
-gate_budget(){ case "$*" in *check-fitrow*|*check-scroll*|*check-app-triggers*|*check-perms-real*) echo "$GATE_SLOW";; *) echo "$GATE_TIMEOUT";; esac; }
+# check-complete-site joined the slow list when painted() started capturing in slices: the same checks,
+# more screenshots, and a 180s budget measured it as TIMED OUT rather than green. The budget is time, not a
+# threshold - the gate still fails on a hole.
+gate_budget(){ case "$*" in *check-fitrow*|*check-scroll*|*check-app-triggers*|*check-perms-real*|*check-complete-site*) echo "$GATE_SLOW";; *) echo "$GATE_TIMEOUT";; esac; }
 run(){ local secs key; key=$(gate_key "$*")
   if ledger_has "$key"; then echo "---- $* (already passed on this tree, earlier call; not re-run)"; return; fi
   secs=$(gate_budget "$*"); echo "---- $* (budget ${secs}s)"; timeout "$secs" "$@"; local rc=$?
