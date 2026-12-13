@@ -37,6 +37,21 @@ if [ "$TREE_ID" != "$LIVE_ID" ]; then
   echo "the tree carries $TREE_ID and live serves $LIVE_ID, so this tree is not what is live"
   exit 1
 fi
+# The id is derived from the tree with version.json normalised, because build, server and source_commit move on
+# every ship. So a change to the record's version alone is invisible to the comparison above. The version is not
+# normalised content: two readers consume it - the payload comparison and the app's own footer - so a version
+# that differs from live is something to ship. Same judgement as the id guard in ship.sh, for the same reason.
+TREE_VER=$(node -e 'try{const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));process.stdout.write(j.version==null?"":String(j.version))}catch(e){process.stdout.write("")}' public/version.json 2>/dev/null || true)
+LIVE_REC=$(curl -sf --max-time 10 https://aethonforge.pages.dev/version.json 2>/dev/null || true)
+if [ -z "$LIVE_REC" ]; then
+  echo "cannot tell: the live record did not answer, so this cannot say whether the version is new"
+  exit 78
+fi
+LIVE_VER=$(printf '%s' "$LIVE_REC" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);process.stdout.write(j.version==null?"":String(j.version))}catch(e){process.stdout.write("")}})' 2>/dev/null || true)
+if [ -n "$TREE_VER" ] && [ "$TREE_VER" != "$LIVE_VER" ]; then
+  echo "the record's version differs: tree ${TREE_VER}, live ${LIVE_VER:-none}, so there is something to ship"
+  exit 1
+fi
 if git rev-parse --git-dir >/dev/null 2>&1; then
   DIRTY=$(git status --porcelain -- public functions 2>/dev/null | grep -v -E 'public/(sw\.js|index\.html|version\.json)$' || true)
   [ -n "$DIRTY" ] && { echo "uncommitted changes under the shipped tree"; exit 1; }
