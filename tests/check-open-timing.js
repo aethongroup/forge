@@ -1,3 +1,8 @@
+/* NOTE for anyone writing another gate that measures an animation: sample it from inside the page with rAF and
+   read the trail once, and never poll with an evaluate while the animation is moving. A generated page with a
+   smooth scroll in flight can be put into a state where an evaluate against it does not return - the renderer
+   is idle, the page is fine, and the gate hangs. See docs/forge-gaps.md, "A gate that measures an animation
+   cannot poll it". This gate does it the other way round: it records frames in the page and reads them after. */
 /* Opening-screen timing gate. The rule (2026-12-07): the mark stays until the app has painted; the
    2.5 s ceiling is measured from the app's paint, not from the overlay's start; there is a floor so the
    mark never flashes; motion freezes when the mark is held; and an 8 s backstop covers a page that never

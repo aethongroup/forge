@@ -28,3 +28,23 @@ So pages link and serve. One defect found by measuring: `/menu` with no extensio
 extensionless path it cannot find. A visitor who drops the `.html` sees the wrong page and no error.
 Proposed fix, not shipped: try `<path>.html` before falling back to index.html, and answer 404 when
 neither exists.
+
+## A gate that measures an animation cannot poll it
+
+Written 13 Dec after three attempts to build a smooth-scroll gate, all three of which hung in the same
+place: a generated page with a smooth scroll in flight can be put into a state where an evaluate against
+it does not return. The renderer is not busy (rAF still ticks, performance.now still answers) and the page
+is not wrong - a person never calls evaluate, so a page that animates is fine for a person and hostile to
+a harness. But a gate that measures an animation must sample from inside the page with rAF and read the
+whole trail once, after the animation has had time to finish, and must never poll with an evaluate while
+the scroll is moving.
+
+The same shape appeared in the paint gate: five viewport captures through one long-lived page, and the
+fourth never came back. One capture per page fixed it.
+
+Two rules from that, and they apply to every browser gate here:
+
+- Never interleave a protocol call with an animation. Scroll instantly in a gate that is not measuring the
+  animation, and sample in-page when it is.
+- A gate that hangs is not a slow gate. Instrument its phases before optimising it: 161 ms of work in a
+  100-second run means something stopped answering, and the page may be perfectly fine.
