@@ -14,8 +14,17 @@ if [ -n "$(git status --porcelain -- publish/ | head -1)" ]; then
   echo "refused: publish/ has uncommitted changes. Commit them, then deploy that commit."; exit 1
 fi
 COMMIT=$(git rev-parse --short HEAD) || { echo "refused: not a git checkout."; exit 1; }
-if [ "$(git rev-parse HEAD)" != "$(git rev-parse @{u} 2>/dev/null || echo none)" ]; then
-  echo "refused: HEAD ($COMMIT) is not pushed, so the recorded commit would not exist for anyone else."; exit 1
+# HEAD must exist on the remote, or the commit recorded in the worker names something nobody can fetch.
+# This checkout has no configured remote, so read the branch from PUSH_URL (an authenticated URL) when given.
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+REMOTE_URL=${PUSH_URL:-https://github.com/aethongroup/forge.git}
+REMOTE_SHA=$(git ls-remote "$REMOTE_URL" "refs/heads/$BRANCH" 2>/dev/null | awk '{print $1}')
+if [ -z "$REMOTE_SHA" ]; then
+  echo "refused: cannot read refs/heads/$BRANCH from $REMOTE_URL, so this run cannot prove HEAD is pushed."
+  echo "         Set PUSH_URL to an authenticated URL and run again."; exit 1
+fi
+if [ "$REMOTE_SHA" != "$(git rev-parse HEAD)" ]; then
+  echo "refused: HEAD ($COMMIT) is not the pushed commit ($(echo "$REMOTE_SHA" | cut -c1-7)). Push, then deploy."; exit 1
 fi
 BUILT=$(date -u +%FT%TZ)
 if ! command -v wrangler >/dev/null 2>&1; then
