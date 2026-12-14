@@ -254,6 +254,12 @@ footer footer,body>div.w>footer{padding-bottom:calc(40px + var(--sab))}
    own width and the row scrolls sideways instead of overlapping. */
 #fls2{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:4px}
 #fls2 .chip{flex:0 0 auto;white-space:nowrap;min-width:max-content}
+/* The Files overlay header: the title is the first word a person reads in this surface and it was
+   being ellipsised to "Fi..." while the button row had room to wrap. The title keeps its width and
+   the buttons wrap to a second line instead of squeezing it. */
+#ovfi .oh{flex-wrap:wrap;row-gap:6px}
+#ovfi .oh b#ovfit{flex:0 0 auto;min-width:max-content;overflow:visible;text-overflow:clip}
+#ovfi .oh .chip{flex:0 0 auto;white-space:nowrap;min-width:max-content}
 </style><style id='datummark'>.dmk{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-inline-end:4px;flex:none}.dmk-l{display:none}[data-th=light] .dmk-m{display:none}[data-th=light] .dmk-l{display:inline-block}#cxtop .brand2 #cxby .dmk{width:13px;height:13px;vertical-align:-2px}#fgver .dmk{width:14px;height:14px;vertical-align:-3px}#fintro .fdmk{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#9fb0c6;opacity:.85}#fintro .fdmk img{width:18px;height:18px}footer .dmk{width:13px;height:13px;vertical-align:-2px}</style><script id="forgeicons">var ICON={
 person:"<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='8.2' r='3.6'/><path d='M4.6 20c1-3.7 3.9-5.8 7.4-5.8s6.4 2.1 7.4 5.8'/></svg>",
 gear:"<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='3.1'/><path d='M12 3v2.3M12 18.7V21M3 12h2.3M18.7 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6'/></svg>",
