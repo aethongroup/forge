@@ -399,7 +399,7 @@
  "Duplicate selected block": "Duplicera valt block",
  "Text editing replaces the selected element's child markup. URL fields accept safe web, mail, telephone and relative links. Styling changes are applied inline to the selected element.": "Textredigering ersätter det markerade elementets underordnade uppmärkning. URL-fält accepterar säker webb, post, telefon och relativa länkar. Stiländringar tillämpas inline på det valda elementet.",
  "Page builder preview": "Förhandsvisning av sidbyggaren",
- "Element text": "Element text",
+ "Element text": "Elementtext",
  "Describe the image": "Beskriv bilden",
  "Select an HTML file to use the page builder.": "Välj en HTML-fil för att använda sidbyggaren.",
  "The selected HTML file is empty.": "Den valda HTML-filen är tom.",

@@ -430,5 +430,7 @@
  "The selected HTML file is empty.": "Одабрана HTML датотека је празна.",
  "URL rejected. Use http(s), mailto, tel or a relative URL.": "УРЛ је одбијен. Користите хттп(е), маилто, тел или релативну УРЛ адресу.",
  "Use a valid HTML id.": "Користите валидан ХТМЛ ИД.",
- "Use valid CSS class names separated by spaces.": "Користите валидна имена ЦСС класа одвојена просторима."
+ "Use valid CSS class names separated by spaces.": "Користите валидна имена ЦСС класа одвојена просторима.",
+ "Loaded {f}: {n} blocks.": "Оптерећени {f}: {n} блокови.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Сачувано {f}: {n} блокови. Пројекат преглед ажуриран."
 }
