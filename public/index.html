@@ -498,7 +498,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  <p class="note" style="font-size:14px" data-i="ai"></p>
 </section>
 </div>
-<footer><img class='dmk dmk-m' src='datum-mark.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>© DATUM Technology Group · <a href="https://datumhq.pages.dev" data-i="home">Back to DATUM</a> · <a href="https://datum-legal.pages.dev/forge/privacy" rel="noopener"><span class="lonly-ar">الخصوصية</span><span class="lonly-en">Privacy</span></a> · <a href="https://datum-legal.pages.dev/forge/terms" rel="noopener"><span class="lonly-ar">الشروط</span><span class="lonly-en">Terms</span></a> · <span id="ftver" translate="no"></span></footer>
+<footer><img class='dmk dmk-m' src='datum-mark-mono-light.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>© DATUM Technology Group · <a href="https://datumhq.pages.dev" data-i="home">Back to DATUM</a> · <a href="https://datum-legal.pages.dev/forge/privacy" rel="noopener"><span class="lonly-ar">الخصوصية</span><span class="lonly-en">Privacy</span></a> · <a href="https://datum-legal.pages.dev/forge/terms" rel="noopener"><span class="lonly-ar">الشروط</span><span class="lonly-en">Terms</span></a> · <span id="ftver" translate="no"></span></footer>
 <script id="firstpaint">/* The Arabic the first frame shows, and the direction that belongs to it, written in one step as the
    last thing parsed before the app's own scripts. Without this the first frame was English text in an rtl
    document. Every value here is checked against i18n/ar.json by tests/check-first-paint-ar.js (NFC-normalised),
@@ -1685,7 +1685,7 @@ function tabsInit(){
  var b=document.createElement("button");b.className="chip";b.id="tF";b.textContent="Files";b.onclick=function(){showTab("F")};tabs.insertBefore(b,$("tP"));
  var pane=document.createElement("div");pane.className="pane";pane.id="pF";pane.innerHTML="<div class='box'><h3>Project files</h3><p class='note' style='margin-top:0' id='fnote'></p><div id='ftree' style='display:flex;gap:6px;flex-wrap:wrap;margin:8px 0'></div><div id='fedit'></div></div>";
  $("pP").parentNode.insertBefore(pane,$("pP"));
- pane.insertAdjacentHTML("beforeend",PB_MARKUP);pbInit();
+ pane.insertAdjacentHTML("beforeend",PB_MARKUP);if(typeof pbInit==="function")pbInit();
 }
 function filesUI(){
  tabsInit();var fl=siteFiles(site),isApp=site.kind==="app";
@@ -1763,7 +1763,7 @@ st.textContent="html,body{height:100%;overflow:hidden}header,footer,section:not(
 "[data-th=light] #cxtools .chip[disabled]{opacity:.62}[data-th=light] #ovpv .ob{background:#e9ecf2}[data-th=light] .chip.danger{color:#b91c1c}[data-th=light] .st.off{background:#9aa1ad}";
 document.head.appendChild(st);
 var cx=document.createElement("section");cx.id="cx";
-cx.innerHTML="<div id='cxtop'><div class='brand2'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQyN2EiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZmY3YTNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDQyMzRhIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmMmY1ZmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4ZDk4YWIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZD0iTTI1NiAyOCA0NTQgMTQyVjM3MEwyNTYgNDg0IDU4IDM3MFYxNDJaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYykiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTI1NiAxMjBDMjYyIDE5MCAzNDAgMjE0IDMzMCAyOTYgMzI0IDM0NiAyODggMzc2IDI1NiAzNzYgMjI0IDM3NiAxODggMzQ2IDE4NiAyOTYgMTg0IDI1MCAyMTggMjM2IDIyNiAxOTYgMjQ0IDIxNCAyNDYgMjMwIDI0NiAyNTAgMjY4IDIyMiAyNTggMTY4IDI1NiAxMjBaIiBmaWxsPSJ1cmwoI2cpIi8+CjxwYXRoIGQ9Ik0yMjYgNDEwSDI4NiIgc3Ryb2tlPSJ1cmwoI2MpIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K' alt=''><span><span translate='no'>Forge</span><small id='cxby'><img class='dmk dmk-m' src='datum-mark.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>by DATUM</small></span></div><span style='display:flex;gap:8px'><button class='chip' id='tbnw'></button><button class='chip' id='cxset'></button></span></div>"+
+cx.innerHTML="<div id='cxtop'><div class='brand2'><img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQyN2EiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZmY3YTNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDQyMzRhIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmMmY1ZmEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4ZDk4YWIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZD0iTTI1NiAyOCA0NTQgMTQyVjM3MEwyNTYgNDg0IDU4IDM3MFYxNDJaIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjYykiIHN0cm9rZS13aWR0aD0iMjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTI1NiAxMjBDMjYyIDE5MCAzNDAgMjE0IDMzMCAyOTYgMzI0IDM0NiAyODggMzc2IDI1NiAzNzYgMjI0IDM3NiAxODggMzQ2IDE4NiAyOTYgMTg0IDI1MCAyMTggMjM2IDIyNiAxOTYgMjQ0IDIxNCAyNDYgMjMwIDI0NiAyNTAgMjY4IDIyMiAyNTggMTY4IDI1NiAxMjBaIiBmaWxsPSJ1cmwoI2cpIi8+CjxwYXRoIGQ9Ik0yMjYgNDEwSDI4NiIgc3Ryb2tlPSJ1cmwoI2MpIiBzdHJva2Utd2lkdGg9IjIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K' alt=''><span><span translate='no'>Forge</span><small id='cxby'><img class='dmk dmk-m' src='datum-mark-mono-light.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>by DATUM</small></span></div><span style='display:flex;gap:8px'><button class='chip' id='tbnw'></button><button class='chip' id='cxset'></button></span></div>"+
 "<div id='cxtools'><button class='chip' id='tbpv'></button><button class='chip' id='tbfi'></button><button class='chip' id='tbun'></button></div>"+
 "<div id='cxlog'></div>"+
 "<div id='cxbar'><div id='cxch'></div><p id='cxst' translate='no'></p><div class='inrow'><textarea id='cxin' rows='1'></textarea><button class='chip' id='cxsend'></button></div></div>"+
@@ -2248,7 +2248,7 @@ function paintBuild(){
  var b=document.getElementById("cxbld");
  if(b)b.textContent=v;                       /* set whole, never concatenated */
  var fv=document.getElementById("fgver");
- if(fv)fv.innerHTML="<img class='dmk dmk-m' src='datum-mark.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>"+("Forge "+FORGE_VER+" "+v+" \u00b7 by DATUM").replace(/\s+/g," ");
+ if(fv)fv.innerHTML="<img class='dmk dmk-m' src='datum-mark-mono-light.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>"+("Forge "+FORGE_VER+" "+v+" \u00b7 by DATUM").replace(/\s+/g," ");
  /* Quiet, in the footer, where it competes with nothing: "1.0.37 \u00b7 forge-vf17b3cd". Both halves come
     from what the site itself serves, so the line is the site's own answer, not a caption about it. */
  var ft=document.getElementById("ftver");
