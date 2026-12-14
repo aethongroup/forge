@@ -1685,7 +1685,7 @@ function tabsInit(){
  var b=document.createElement("button");b.className="chip";b.id="tF";b.textContent="Files";b.onclick=function(){showTab("F")};tabs.insertBefore(b,$("tP"));
  var pane=document.createElement("div");pane.className="pane";pane.id="pF";pane.innerHTML="<div class='box'><h3>Project files</h3><p class='note' style='margin-top:0' id='fnote'></p><div id='ftree' style='display:flex;gap:6px;flex-wrap:wrap;margin:8px 0'></div><div id='fedit'></div></div>";
  $("pP").parentNode.insertBefore(pane,$("pP"));
- pane.insertAdjacentHTML("beforeend",PB_MARKUP);if(typeof pbInit==="function")pbInit();
+
 }
 function filesUI(){
  tabsInit();var fl=siteFiles(site),isApp=site.kind==="app";
@@ -4407,13 +4407,19 @@ function pbInit(){
   var blocks=$('fpbblocks'),frame=$('fpbpreview'),status=$('fpbstatus'),width=$('fpbwidth'),widthOut=$('fpbwidthout'),inspectorStatus=$('fpbinspectorstatus');
   var pbSection=$('fpagebuilder');
   if(!blocks||!frame)return;
+  /* The file the person picked in the Files surface: the selected chip in #fls2. The overlay keeps its
+     selection in a closure, so the chips are the only honest way to read it from here. Falls back to
+     the first HTML file in the project. */
+  function pbfile(){try{var c=document.querySelector('#fls2 .chip.on');if(c&&c.textContent&&/\.html?$/i.test(c.textContent.trim()))return c.textContent.trim()}catch(e){}
+   try{var h=siteFiles(site).filter(function(f){return /\.html?$/i.test(f.path)});if(h.length)return h[0].path}catch(e){}
+   try{if(typeof fsel!=='undefined'&&fsel)return fsel}catch(e){}return ''}
   var st=blocks._pb||(blocks._pb={doc:null,selected:-1,dragIndex:-1});
   if(pbSection)pbSection.style.display=(site&&site.kind==='app')?'block':'none';
   if(!site||site.kind!=='app')return;
-  if(blocks.dataset.pbBound==='1'){if(/\.html?$/i.test(fsel||''))parse();else status.textContent='Select an HTML file, then tap Load selected HTML.';return}
+  if(blocks.dataset.pbBound==='1'){if(/\.html?$/i.test(pbfile()||''))parse();else status.textContent='Select an HTML file, then tap Load selected HTML.';return}
   blocks.dataset.pbBound='1';
   function sourceFor(path){var item=siteFiles(site).filter(function(x){return x.path===path})[0];if(!item)return '';if(Object.prototype.hasOwnProperty.call(site.extra||{},path))return String(site.extra[path]||'');if(site.over&&site.over[path]!==undefined)return String(site.over[path]||'');return String(item.content||'')}
-  function parse(){if(!/\.html?$/i.test(fsel||'')){status.textContent='Select an HTML file to use the page builder.';return false}var raw=sourceFor(fsel);if(!raw.trim()){status.textContent='The selected HTML file is empty.';return false}try{st.doc=new DOMParser().parseFromString(raw,'text/html');if(!st.doc||!st.doc.body){status.textContent='Could not parse this HTML document.';return false}st.selected=-1;render();status.textContent='Loaded '+fsel+' · '+st.doc.body.children.length+' block(s).';return true}catch(e){status.textContent='HTML parsing failed: '+e.message;return false}}
+  function parse(){if(!/\.html?$/i.test(pbfile()||'')){status.textContent='Select an HTML file to use the page builder.';return false}var raw=sourceFor(pbfile());if(!raw.trim()){status.textContent='The selected HTML file is empty.';return false}try{st.doc=new DOMParser().parseFromString(raw,'text/html');if(!st.doc||!st.doc.body){status.textContent='Could not parse this HTML document.';return false}st.selected=-1;render();status.textContent='Loaded '+pbfile()+' · '+st.doc.body.children.length+' block(s).';return true}catch(e){status.textContent='HTML parsing failed: '+e.message;return false}}
   function pbPreview(){if(!st.doc)return;frame.srcdoc='<!doctype html>'+st.doc.documentElement.outerHTML}
   function currentNode(){return st.doc&&st.selected>=0?st.doc.body.children[st.selected]||null:null}
   function setInspectorEnabled(enabled){['fpbtext','fpbhref','fpbsrc','fpbalt','fpbclass','fpbid','fpbcolor','fpbbg','fpbpadding','fpbradius','fpbduplicate'].forEach(function(id){var el=$(id);if(el)el.disabled=!enabled})}
@@ -4431,9 +4437,24 @@ function pbInit(){
   $('fpbduplicate').onclick=function(){var node=currentNode();if(!node)return;var clone=node.cloneNode(true);node.parentNode.insertBefore(clone,node.nextSibling);st.selected=Array.prototype.indexOf.call(st.doc.body.children,clone);render();status.textContent='Duplicated block. Save page to apply the copy.'};
 
   width.oninput=function(){if(!st.doc||st.selected<0||!st.doc.body.children[st.selected])return;st.doc.body.children[st.selected].style.width=width.value+'%';st.doc.body.children[st.selected].style.boxSizing='border-box';widthOut.textContent=width.value+'%';pbPreview()};
-  $('fpbsave').onclick=function(){if(!st.doc){status.textContent='Load an HTML file first.';return}var path=fsel,html='<!doctype html>\n'+st.doc.documentElement.outerHTML;if(Object.prototype.hasOwnProperty.call(site.extra||{},path))site.extra[path]=html;else{site.over=site.over||{};site.over[path]=html}commit();preview();pbPreview();var nBlocks=st.doc.body.children.length;filesUI();status.textContent='Saved '+path+' · '+nBlocks+' block(s). Project preview updated.'};
-  if(/\.html?$/i.test(fsel||''))parse();else status.textContent='Select an HTML file, then tap Load selected HTML.';
+  $('fpbsave').onclick=function(){if(!st.doc){status.textContent='Load an HTML file first.';return}var path=pbfile(),html='<!doctype html>\n'+st.doc.documentElement.outerHTML;if(Object.prototype.hasOwnProperty.call(site.extra||{},path))site.extra[path]=html;else{site.over=site.over||{};site.over[path]=html}commit();preview();pbPreview();var nBlocks=st.doc.body.children.length;/* preview() above already redraws the open Files surface */status.textContent='Saved '+path+' · '+nBlocks+' block(s). Project preview updated.'};
+  if(/\.html?$/i.test(pbfile()||''))parse();else status.textContent='Select an HTML file, then tap Load selected HTML.';
 }
+/* The page builder is hosted in #ovfi, the Files surface a person actually opens (drawFi), because the
+   tabs pane #pF it first lived in is display:none in this build: the panel was built and reachable by
+   nobody. pbMount is idempotent and drawFi calls it every time that surface is drawn. */
+function pbMount(){var hostEl=document.getElementById('ovfi');if(!hostEl||document.getElementById('fpagebuilder'))return;
+ var box=document.createElement('div');box.className='ob';box.id='pbhost';box.style.cssText='border-top:1px solid rgba(128,128,128,.3);padding-top:8px';
+ box.innerHTML=PB_MARKUP;hostEl.appendChild(box);pbInit();}
+/* drawFi and openFi live inside the app's closure, so they cannot be wrapped from here. Hook the two
+   things a person can do instead: tap the Files button, or the overlay gaining its "on" class. */
+function pbHook(){var btn=document.getElementById('tbfi');
+ if(btn&&btn.dataset.pbHook!=='1'){btn.dataset.pbHook='1';btn.addEventListener('click',function(){setTimeout(pbMount,60)})}
+ var ovl=document.getElementById('ovfi');
+ if(ovl&&ovl.dataset.pbObs!=='1'){ovl.dataset.pbObs='1';try{new MutationObserver(function(){if(ovl.classList.contains('on'))setTimeout(pbMount,0)}).observe(ovl,{attributes:true,attributeFilter:['class']})}catch(e){}}}
+try{new MutationObserver(pbHook).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+try{pbHook()}catch(e){}
+
 </script>
 
 <style id="cxappsCSS">
