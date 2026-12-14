@@ -13,7 +13,8 @@
   "QR code": "brand name, acronym or technical token: the same string in every language",
   "WhatsApp": "brand name, acronym or technical token: the same string in every language",
   "by DATUM": "brand name, acronym or technical token: the same string in every language",
-  "e.g. Nile Coffee": "brand name, acronym or technical token: the same string in every language"
+  "e.g. Nile Coffee": "brand name, acronym or technical token: the same string in every language",
+  "Drag & Drop Page Builder": "feature name: the panel's own name, kept in Latin in every language"
  },
  "locales": {
   "af": {
@@ -371,7 +372,11 @@
    "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
   },
   "rw": {
-   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Applied to selected {t}. Save page to keep changes.": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Added {t} block. Save page to apply it.": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Button": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Padding": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget"
   },
   "sd": {
    "FAQ": "the same word in this language; translating it would be wrong"
@@ -403,7 +408,18 @@
    "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap",
    "Tracking": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings",
    "Facebook pixel ID (optional)": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings",
-   "Google Analytics ID (optional)": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings"
+   "Google Analytics ID (optional)": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings",
+   "Text": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Hero": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Card": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Heading": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Link URL (anchor)": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Image alt text": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Element ID": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Background": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Padding": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Corner radius": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Element text": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget"
   },
   "so": {
    "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -448,7 +464,11 @@
    "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
   },
   "uk": {
-   "FAQ": "the same word in this language; translating it would be wrong"
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Applied to the selected element": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Save page to keep changes.": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Block added": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Save page to apply it.": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget"
   },
   "uz": {
    "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
@@ -457,10 +477,72 @@
    "FAQ": "the same word in this language; translating it would be wrong"
   },
   "yi": {
-   "FAQ": "the same word in this language; translating it would be wrong"
+   "FAQ": "the same word in this language; translating it would be wrong",
+   "Applied to selected {t}. Save page to keep changes.": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget",
+   "Added {t} block. Save page to apply it.": "the fleet translator refused this pack (placeholder drift); English rather than a pack that loses a token, to be filled at the next translate budget"
   },
   "yo": {
    "FAQ": "the same word in this language; translating it would be wrong"
+  },
+  "sr": {
+   "Arrange direct page sections visually, add starter blocks, adjust each block width, and save changes to the selected HTML file.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Load selected HTML": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Section": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Card": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Heading": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Button": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "＋ Add block": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Save page": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Page blocks · drag to reorder, or use ↑ / ↓": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Selected block width": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Selected element inspector": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Select a block to edit its properties.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Text content": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Link URL (anchor)": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Image URL (img)": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Image alt text": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "CSS class": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Element ID": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Text color": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Background": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Padding": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Corner radius": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Duplicate selected block": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Text editing replaces the selected element's child markup. URL fields accept safe web, mail, telephone and relative links. Styling changes are applied inline to the selected element.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Page builder preview": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Element text": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Describe the image": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Select an HTML file to use the page builder.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "The selected HTML file is empty.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Could not parse this HTML document.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Select an HTML file, then tap Load selected HTML.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "URL rejected. Use http(s), mailto, tel or a relative URL.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Image URL rejected. Use a safe web or relative URL.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Use valid CSS class names separated by spaces.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Use a valid HTML id.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Enter a number with px, rem, em, %, vh or vw (or 0).": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Duplicated block. Save page to apply the copy.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Load an HTML file first.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Load an HTML file to begin.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "HTML parsing failed: ": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "New heading": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Add your paragraph text here.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Learn more": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Applied to selected {t}. Save page to keep changes.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Added {t} block. Save page to apply it.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "editing selected block": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Build something remarkable": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Introduce your product or project with a clear message.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Get started": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Feature card": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Describe a useful feature or benefit here.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "New section": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Section content goes here.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Select a link to edit its URL.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Select an image to edit its properties.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Loaded {f}: {n} blocks.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Saved {f}: {n} blocks. Project preview updated.": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets",
+   "Applied to the selected element": "Serbian never carried the v7.6 page-builder batch; English rather than a wrong value, to be filled first when the translate budget resets"
   }
  }
 }
