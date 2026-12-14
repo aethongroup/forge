@@ -25,7 +25,11 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);return c};
   pass=ok(await p.evaluate(()=>{try{startApp('notes','Reachability');return !!window.site}catch(e){return false}}),'a project exists, built through the app\'s own entry')&&pass;
   await sleep(1500);
   // the surface a person gets: the Files button that is on screen, not a hidden tab
-  const opened=await p.evaluate(()=>{const c=[...document.querySelectorAll('button,.chip')].filter(x=>/^files$/i.test((x.textContent||'').trim())&&x.offsetParent!==null);if(!c.length)return 'no visible Files button';c[0].click();return 'clicked '+c[0].id});
+  // the Files button on screen: by id first, so the check does not depend on the interface language
+  const opened=await p.evaluate(()=>{const by=document.getElementById('tbfi');
+    if(by&&by.offsetParent!==null){by.click();return 'clicked tbfi'}
+    const c=[...document.querySelectorAll('button,.chip')].filter(x=>/^files$/i.test((x.textContent||'').trim())&&x.offsetParent!==null);
+    if(!c.length)return 'no visible Files button';c[0].click();return 'clicked '+c[0].id});
   pass=ok(opened.startsWith('clicked'),'the Files button a person sees is on screen ('+opened+')')&&pass;
   await sleep(2000);
   const seen=await p.evaluate(()=>{const el=document.querySelector('#fpagebuilder');
