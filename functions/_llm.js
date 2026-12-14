@@ -26,8 +26,21 @@ async function gemini(env,system,user,json,maxTokens,tmo,think,lite){
   }
   const ge=new Error("gemini "+err);ge.status=typeof err==="number"?err:0;throw ge;
 }
+/* Spend rows: one per Workers AI call, with the neurons the response reported. Posts to the fleet
+   collector on datum-tr, which writes them to the Analytics Engine dataset ai_spend. Fire and forget:
+   accounting never breaks a reply. Copy of aethongroup/ai-spend spend.js, inlined because these
+   Pages Functions have no shared package. */
+function spendAI(product, model, route, result) {
+  try {
+    const n = result && result.usage && Number(result.usage.neurons);
+    const body = JSON.stringify({ product: product, model: String(model || ''), route: route, neurons: Number.isFinite(n) && n > 0 ? n : 0 });
+    fetch('https://datum-tr.aethongroup.workers.dev/spend', { method: 'POST', headers: { 'content-type': 'application/json' }, body }).catch(function () {});
+  } catch (e) { /* accounting never breaks a reply */ }
+}
+
 async function workers(env,system,user,maxTokens){
   const r=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",{messages:[{role:"system",content:system},{role:"user",content:user}],max_tokens:Math.min(maxTokens||1400,2000),temperature:0.4});
+  spendAI('forge', '@cf/meta/llama-3.1-8b-instruct', 'llm', r);
   return (r.response||"").trim();
 }
 export async function llm(env,system,user,{json=true,maxTokens=2000}={}){
@@ -68,6 +81,7 @@ async function lucid(system,user,tmo){
 export async function gptoss(env,system,user,maxTokens){
   if(!env.AI)throw new Error("no ai");
   const r=await env.AI.run("@cf/openai/gpt-oss-120b",{messages:[{role:"system",content:system},{role:"user",content:user}],max_tokens:Math.min(maxTokens||16000,24000)});
+  spendAI('forge', '@cf/openai/gpt-oss-120b', 'gptoss', r);
   const x=r&&r.choices&&r.choices[0]&&r.choices[0].message&&r.choices[0].message.content;
   if(typeof x!=="string"||!x.trim())throw new Error("gptoss empty");return x;
 }
