@@ -260,6 +260,7 @@ footer footer,body>div.w>footer{padding-bottom:calc(40px + var(--sab))}
 #ovfi .oh{flex-wrap:wrap;row-gap:6px}
 #ovfi .oh b#ovfit{flex:0 0 auto;min-width:max-content;overflow:visible;text-overflow:clip}
 #ovfi .oh .chip{flex:0 0 auto;white-space:nowrap;min-width:max-content}
+#fpagebuilder .chip:hover{box-shadow:0 2px 8px rgba(163,230,53,.18)}
 /* Ordering, not hiding: title and close on the first line, the two actions a person came for on the
    second, the rest on the third. Every button stays on screen. */
 .pbohrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
@@ -4465,6 +4466,20 @@ function pbInit(){
 /* The page builder is hosted in #ovfi, the Files surface a person actually opens (drawFi), because the
    tabs pane #pF it first lived in is display:none in this build: the panel was built and reachable by
    nobody. pbMount is idempotent and drawFi calls it every time that surface is drawn. */
+/* The file chips scroll, so a chip can be cut at either edge. A fade at each edge that has more
+   content says "this is a list", which a bare cut does not. Physical sides, so RTL needs no special case. */
+function pbFadeRow(row){if(!row)return;var kids=row.children;if(!kids.length)return;
+ var rr=row.getBoundingClientRect(),lo=Infinity,hi=-Infinity;
+ for(var i=0;i<kids.length;i++){var k=kids[i].getBoundingClientRect();if(k.left<lo)lo=k.left;if(k.right>hi)hi=k.right}
+ var hiddenLeft=lo<rr.left-1,hiddenRight=hi>rr.right+1;
+ var none="none";
+ if(!hiddenLeft&&!hiddenRight){row.style.maskImage=none;row.style.webkitMaskImage=none;return}
+ var a=hiddenLeft?"transparent 0,#000 18px":"#000 0",b=hiddenRight?"#000 calc(100% - 18px),transparent 100%":"#000 100%";
+ var g="linear-gradient(to right,"+a+","+b+")";
+ row.style.maskImage=g;row.style.webkitMaskImage=g}
+function pbFadeHook(){var row=document.getElementById("fls2");if(!row||row.dataset.pbFade==="1")return;
+ row.dataset.pbFade="1";row.addEventListener("scroll",function(){pbFadeRow(row)},{passive:true});
+ window.addEventListener("resize",function(){pbFadeRow(row)});pbFadeRow(row)}
 function pbTidy(){var oh=document.querySelector("#ovfi .oh");if(!oh||oh.dataset.pbTidy==="1")return;oh.dataset.pbTidy="1";
  var t=document.getElementById("ovfit"),x=document.getElementById("ovfix");
  var rest=[].slice.call(oh.children).filter(function(e){return e!==t&&e!==x});
@@ -4474,7 +4489,7 @@ function pbTidy(){var oh=document.querySelector("#ovfi .oh");if(!oh||oh.dataset.
   list.forEach(function(e){if(e)r.appendChild(e)});oh.appendChild(r)})}
 function pbMount(){var hostEl=document.getElementById('ovfi');if(!hostEl||document.getElementById('fpagebuilder'))return;
  var box=document.createElement('div');box.className='ob';box.id='pbhost';box.style.cssText='border-top:1px solid rgba(128,128,128,.3);padding-top:8px';
- box.innerHTML=PB_MARKUP;pbMark(box);hostEl.appendChild(box);pbTidy();pbInit();}
+ box.innerHTML=PB_MARKUP;pbMark(box);hostEl.appendChild(box);pbTidy();pbInit();try{pbFadeHook()}catch(e){}}
 /* drawFi and openFi live inside the app's closure, so they cannot be wrapped from here. Hook the two
    things a person can do instead: tap the Files button, or the overlay gaining its "on" class. */
 function pbHook(){var ovl=document.getElementById('ovfi');
