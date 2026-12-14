@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Block anawonjezedwa. Sungani tsamba kuti mugwiritse ntchito.",
  "Select an image to edit its properties.": "Sankhani chithunzi kuti musinthe mawonekedwe ake.",
  "Loaded {f}: {n} blocks.": "Yokwezedwa {f}: {n} midadada.",
- "Saved {f}: {n} blocks. Project preview updated.": "Zosungidwa {f}: {n} midadada. Chiwonetsero cha polojekiti chasinthidwa."
+ "Saved {f}: {n} blocks. Project preview updated.": "Zosungidwa {f}: {n} midadada. Chiwonetsero cha polojekiti chasinthidwa.",
+ "Applied to the selected element": "Ikugwiritsidwa ntchito ku chinthu chosankhidwa",
+ "Save page to keep changes.": "Sungani tsamba kuti musunge zosintha.",
+ "Block added": "Block anawonjezedwa",
+ "Save page to apply it.": "Sungani tsamba kuti mugwiritse ntchito."
 }

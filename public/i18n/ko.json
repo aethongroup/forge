@@ -451,5 +451,9 @@
  "Block added. Save page to apply it.": "블록이 추가되었습니다. 적용하려면 페이지를 저장하세요.",
  "Select an image to edit its properties.": "속성을 편집할 이미지를 선택하세요.",
  "Loaded {f}: {n} blocks.": "{f} 로드됨: {n} 블록.",
- "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} 블록을 저장했습니다. 프로젝트 미리보기가 업데이트되었습니다."
+ "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} 블록을 저장했습니다. 프로젝트 미리보기가 업데이트되었습니다.",
+ "Applied to the selected element": "선택한 요소에 적용",
+ "Save page to keep changes.": "변경사항을 유지하려면 페이지를 저장하세요.",
+ "Block added": "블록이 추가됨",
+ "Save page to apply it.": "적용하려면 페이지를 저장하세요."
 }

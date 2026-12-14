@@ -451,5 +451,9 @@
  "Block added. Save page to apply it.": "Bloque agregado. Guarde la página para aplicarla.",
  "Select an image to edit its properties.": "Seleccione una imagen para editar sus propiedades.",
  "Loaded {f}: {n} blocks.": "Cargado {f}: {n} bloques.",
- "Saved {f}: {n} blocks. Project preview updated.": "Guardado {f}: {n} bloques. Vista previa del proyecto actualizada."
+ "Saved {f}: {n} blocks. Project preview updated.": "Guardado {f}: {n} bloques. Vista previa del proyecto actualizada.",
+ "Applied to the selected element": "Aplicado al elemento seleccionado.",
+ "Save page to keep changes.": "Guarde la página para conservar los cambios.",
+ "Block added": "Bloque agregado",
+ "Save page to apply it.": "Guarde la página para aplicarla."
 }

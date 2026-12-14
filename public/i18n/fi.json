@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Esto lisätty. Tallenna sivu ottaaksesi sen käyttöön.",
  "Select an image to edit its properties.": "Valitse kuva muokataksesi sen ominaisuuksia.",
  "Loaded {f}: {n} blocks.": "Ladattu {f}: {n} lohkoa.",
- "Saved {f}: {n} blocks. Project preview updated.": "Tallennettu {f}: {n} lohkoa. Projektin esikatselu päivitetty."
+ "Saved {f}: {n} blocks. Project preview updated.": "Tallennettu {f}: {n} lohkoa. Projektin esikatselu päivitetty.",
+ "Applied to the selected element": "Käytetään valittuun elementtiin",
+ "Save page to keep changes.": "Tallenna sivu säilyttääksesi muutokset.",
+ "Block added": "Esto lisätty",
+ "Save page to apply it.": "Tallenna sivu ottaaksesi sen käyttöön."
 }

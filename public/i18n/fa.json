@@ -451,5 +451,9 @@
  "Block added. Save page to apply it.": "بلوک اضافه شد. صفحه را برای اعمال آن ذخیره کنید.",
  "Select an image to edit its properties.": "یک تصویر را برای ویرایش ویژگی های آن انتخاب کنید.",
  "Loaded {f}: {n} blocks.": "بارگذاری شده {f}: {n} بلوک.",
- "Saved {f}: {n} blocks. Project preview updated.": "ذخیره شده {f}: {n} بلوک. پیش نمایش پروژه به روز شد."
+ "Saved {f}: {n} blocks. Project preview updated.": "ذخیره شده {f}: {n} بلوک. پیش نمایش پروژه به روز شد.",
+ "Applied to the selected element": "روی عنصر انتخاب شده اعمال شد",
+ "Save page to keep changes.": "برای حفظ تغییرات صفحه را ذخیره کنید.",
+ "Block added": "بلوک اضافه شد",
+ "Save page to apply it.": "صفحه را برای اعمال آن ذخیره کنید."
 }

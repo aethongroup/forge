@@ -384,5 +384,9 @@
  "That store is down and its published files are gone.": "Та продавница не ради и њене објављене датотеке су нестале.",
  "This page still has the words of its own fields in it, so it is not published:": "Ова страница још увек има речи својих поља, тако да није објављена:",
  "The build did not finish.": "Изградња није завршена.",
- "Your page appears here when Forge builds it.": "Ваша страница се појављује овде када је Forge направи."
+ "Your page appears here when Forge builds it.": "Ваша страница се појављује овде када је Forge направи.",
+ "Applied to the selected element": "Applied to the selected element",
+ "Save page to keep changes.": "Сачувајте страницу да бисте задржали промене.",
+ "Block added": "Блок додат",
+ "Save page to apply it.": "Сачувајте страницу да бисте је применили."
 }

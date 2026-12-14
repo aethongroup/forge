@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Bloc adăugat. Salvați pagina pentru ao aplica.",
  "Select an image to edit its properties.": "Selectați o imagine pentru a-i edita proprietățile.",
  "Loaded {f}: {n} blocks.": "Încărcate {f}: {n} blocuri.",
- "Saved {f}: {n} blocks. Project preview updated.": "Salvat {f}: {n} blocuri. Previzualizarea proiectului a fost actualizată."
+ "Saved {f}: {n} blocks. Project preview updated.": "Salvat {f}: {n} blocuri. Previzualizarea proiectului a fost actualizată.",
+ "Applied to the selected element": "Se aplică elementului selectat",
+ "Save page to keep changes.": "Salvați pagina pentru a păstra modificările.",
+ "Block added": "Bloc adăugat",
+ "Save page to apply it.": "Salvați pagina pentru ao aplica."
 }

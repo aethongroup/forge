@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "I-block yengeziwe. Londoloza ikhasi ukuze ulisebenzise.",
  "Select an image to edit its properties.": "Khetha isithombe ukuze uhlele izici zaso.",
  "Loaded {f}: {n} blocks.": "Kulayishwe {f}: {n} amabhulokhi.",
- "Saved {f}: {n} blocks. Project preview updated.": "Kulondoloziwe {f}: {n} amabhulokhi. Ukubuka kuqala kwephrojekthi kubuyekeziwe."
+ "Saved {f}: {n} blocks. Project preview updated.": "Kulondoloziwe {f}: {n} amabhulokhi. Ukubuka kuqala kwephrojekthi kubuyekeziwe.",
+ "Applied to the selected element": "Kusetshenziswe kusici esikhethiwe",
+ "Save page to keep changes.": "Londoloza ikhasi ukuze ugcine izinguquko.",
+ "Block added": "I-block yengeziwe",
+ "Save page to apply it.": "Londoloza ikhasi ukuze ulisebenzise."
 }

@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blok tilføjet. Gem siden for at anvende den.",
  "Select an image to edit its properties.": "Vælg et billede for at redigere dets egenskaber.",
  "Loaded {f}: {n} blocks.": "Indlæst {f}: {n} blokke.",
- "Saved {f}: {n} blocks. Project preview updated.": "Gemt {f}: {n} blokke. Projektforhåndsvisning opdateret."
+ "Saved {f}: {n} blocks. Project preview updated.": "Gemt {f}: {n} blokke. Projektforhåndsvisning opdateret.",
+ "Applied to the selected element": "Anvendt på det valgte element",
+ "Save page to keep changes.": "Gem siden for at beholde ændringer.",
+ "Block added": "Blok tilføjet",
+ "Save page to apply it.": "Gem siden for at anvende den."
 }

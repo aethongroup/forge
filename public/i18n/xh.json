@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Ibhlokhi yongeziwe. Gcina iphepha ukuze ulisebenzise.",
  "Select an image to edit its properties.": "Khetha umfanekiso ukuhlela iipropati zawo.",
  "Loaded {f}: {n} blocks.": "Ilayishiwe {f}: {n} iibhloko.",
- "Saved {f}: {n} blocks. Project preview updated.": "Igciniwe {f}: {n} iibhloko. Umboniso weprojekthi uhlaziyiwe."
+ "Saved {f}: {n} blocks. Project preview updated.": "Igciniwe {f}: {n} iibhloko. Umboniso weprojekthi uhlaziyiwe.",
+ "Applied to the selected element": "Isetyenziswa kwinto ekhethiweyo",
+ "Save page to keep changes.": "Gcina iphepha ukugcina utshintsho.",
+ "Block added": "Ibhlokhi yongeziwe",
+ "Save page to apply it.": "Gcina iphepha ukuze ulisebenzise."
 }

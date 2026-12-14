@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "بلاک اضافه کړ. د پلي کولو لپاره پاڼه خوندي کړئ.",
  "Select an image to edit its properties.": "یو عکس غوره کړئ ترڅو د هغې ملکیتونه سم کړئ.",
  "Loaded {f}: {n} blocks.": "بار شوی {f}: {n} بلاکونه.",
- "Saved {f}: {n} blocks. Project preview updated.": "خوندي شوي {f}: {n} بلاکونه. د پروژې مخکتنه تازه شوه."
+ "Saved {f}: {n} blocks. Project preview updated.": "خوندي شوي {f}: {n} بلاکونه. د پروژې مخکتنه تازه شوه.",
+ "Applied to the selected element": "په ټاکل شوي عنصر کې پلي کیږي",
+ "Save page to keep changes.": "د بدلونونو ساتلو لپاره پاڼه خوندي کړئ.",
+ "Block added": "بلاک اضافه کړ",
+ "Save page to apply it.": "د پلي کولو لپاره پاڼه خوندي کړئ."
 }

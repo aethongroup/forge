@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "ಬ್ಲಾಕ್ ಸೇರಿಸಲಾಗಿದೆ. ಅದನ್ನು ಅನ್ವಯಿಸಲು ಪುಟವನ್ನು ಉಳಿಸಿ.",
  "Select an image to edit its properties.": "ಅದರ ಗುಣಲಕ್ಷಣಗಳನ್ನು ಸಂಪಾದಿಸಲು ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
  "Loaded {f}: {n} blocks.": "ಲೋಡ್ ಮಾಡಲಾಗಿದೆ {f}: {n} ಬ್ಲಾಕ್ಗಳು.",
- "Saved {f}: {n} blocks. Project preview updated.": "ಉಳಿಸಲಾಗಿದೆ {f}: {n} ಬ್ಲಾಕ್ಗಳು. ಪ್ರಾಜೆಕ್ಟ್ ಪೂರ್ವವೀಕ್ಷಣೆ ನವೀಕರಿಸಲಾಗಿದೆ."
+ "Saved {f}: {n} blocks. Project preview updated.": "ಉಳಿಸಲಾಗಿದೆ {f}: {n} ಬ್ಲಾಕ್ಗಳು. ಪ್ರಾಜೆಕ್ಟ್ ಪೂರ್ವವೀಕ್ಷಣೆ ನವೀಕರಿಸಲಾಗಿದೆ.",
+ "Applied to the selected element": "ಆಯ್ಕೆಮಾಡಿದ ಅಂಶಕ್ಕೆ ಅನ್ವಯಿಸಲಾಗಿದೆ",
+ "Save page to keep changes.": "ಬದಲಾವಣೆಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳಲು ಪುಟವನ್ನು ಉಳಿಸಿ.",
+ "Block added": "ಬ್ಲಾಕ್ ಸೇರಿಸಲಾಗಿದೆ",
+ "Save page to apply it.": "ಅದನ್ನು ಅನ್ವಯಿಸಲು ಪುಟವನ್ನು ಉಳಿಸಿ."
 }

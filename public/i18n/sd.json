@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "بلاڪ شامل ڪيو ويو. ان کي لاڳو ڪرڻ لاء صفحو محفوظ ڪريو.",
  "Select an image to edit its properties.": "ھڪڙي تصوير کي منتخب ڪريو ان جي ملڪيت کي تبديل ڪرڻ لاء.",
  "Loaded {f}: {n} blocks.": "لوڊ ٿيل {f}: {n} بلاڪ.",
- "Saved {f}: {n} blocks. Project preview updated.": "محفوظ ٿيل {f}: {n} بلاڪ. پروجيڪٽ جو ڏيک اپڊيٽ ڪيو ويو."
+ "Saved {f}: {n} blocks. Project preview updated.": "محفوظ ٿيل {f}: {n} بلاڪ. پروجيڪٽ جو ڏيک اپڊيٽ ڪيو ويو.",
+ "Applied to the selected element": "منتخب ٿيل عنصر تي لاڳو ٿئي ٿو",
+ "Save page to keep changes.": "تبديليون رکڻ لاءِ صفحو محفوظ ڪريو.",
+ "Block added": "بلاڪ شامل ڪيو ويو",
+ "Save page to apply it.": "ان کي لاڳو ڪرڻ لاء صفحو محفوظ ڪريو."
 }

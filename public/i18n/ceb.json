@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Gidugang ang block. I-save ang panid aron magamit kini.",
  "Select an image to edit its properties.": "Pagpili og hulagway aron usbon ang mga kabtangan niini.",
  "Loaded {f}: {n} blocks.": "Gikarga {f}: {n} mga bloke.",
- "Saved {f}: {n} blocks. Project preview updated.": "Gitipigan {f}: {n} mga bloke. Gi-update ang preview sa proyekto."
+ "Saved {f}: {n} blocks. Project preview updated.": "Gitipigan {f}: {n} mga bloke. Gi-update ang preview sa proyekto.",
+ "Applied to the selected element": "Gipadapat sa pinili nga elemento",
+ "Save page to keep changes.": "I-save ang panid aron mapadayon ang mga pagbag-o.",
+ "Block added": "Gidugang ang block",
+ "Save page to apply it.": "I-save ang panid aron magamit kini."
 }

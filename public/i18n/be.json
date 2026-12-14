@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Блок дададзены. Захавайце старонку, каб прымяніць яе.",
  "Select an image to edit its properties.": "Выберыце малюнак, каб змяніць яго ўласцівасці.",
  "Loaded {f}: {n} blocks.": "Загружана {f}: {n} блокаў.",
- "Saved {f}: {n} blocks. Project preview updated.": "Захавана {f}: {n} блокаў. Папярэдні прагляд праекта абноўлены."
+ "Saved {f}: {n} blocks. Project preview updated.": "Захавана {f}: {n} блокаў. Папярэдні прагляд праекта абноўлены.",
+ "Applied to the selected element": "Ужываецца да абранага элемента",
+ "Save page to keep changes.": "Захавайце старонку, каб захаваць змены.",
+ "Block added": "Блок дададзены",
+ "Save page to apply it.": "Захавайце старонку, каб прымяніць яе."
 }

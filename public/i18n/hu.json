@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blokk hozzáadva. Az alkalmazáshoz mentse az oldalt.",
  "Select an image to edit its properties.": "Jelöljön ki egy képet a tulajdonságainak szerkesztéséhez.",
  "Loaded {f}: {n} blocks.": "Betöltve {f}: {n} blokk.",
- "Saved {f}: {n} blocks. Project preview updated.": "Mentett {f}: {n} blokk. A projekt előnézete frissítve."
+ "Saved {f}: {n} blocks. Project preview updated.": "Mentett {f}: {n} blokk. A projekt előnézete frissítve.",
+ "Applied to the selected element": "A kiválasztott elemre alkalmazva",
+ "Save page to keep changes.": "Mentse az oldalt a változtatások megtartásához.",
+ "Block added": "Blokk hozzáadva",
+ "Save page to apply it.": "Az alkalmazáshoz mentse az oldalt."
 }

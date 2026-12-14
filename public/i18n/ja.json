@@ -447,5 +447,9 @@
  "Block added. Save page to apply it.": "ブロックが追加されました。ページを保存して適用します。",
  "Select an image to edit its properties.": "画像を選択してそのプロパティを編集します。",
  "Loaded {f}: {n} blocks.": "ロードされた {f}: {n} ブロック。",
- "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} ブロックを保存しました。プロジェクトのプレビューが更新されました。"
+ "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} ブロックを保存しました。プロジェクトのプレビューが更新されました。",
+ "Applied to the selected element": "選択した要素に適用されます",
+ "Save page to keep changes.": "変更を保存するにはページを保存します。",
+ "Block added": "ブロックが追加されました",
+ "Save page to apply it.": "ページを保存して適用します。"
 }

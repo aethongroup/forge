@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Hoʻohui ʻia ka poloka. E mālama i ka ʻaoʻao no ka hoʻohana ʻana.",
  "Select an image to edit its properties.": "E koho i kiʻi e hoʻoponopono i kona mau waiwai.",
  "Loaded {f}: {n} blocks.": "Hoʻouka ʻia {f}: {n} poloka.",
- "Saved {f}: {n} blocks. Project preview updated.": "Mālama ʻia {f}: {n} poloka. Hōʻano hou ʻia ka namu o ka papahana."
+ "Saved {f}: {n} blocks. Project preview updated.": "Mālama ʻia {f}: {n} poloka. Hōʻano hou ʻia ka namu o ka papahana.",
+ "Applied to the selected element": "Hoʻopili ʻia i ka mea i koho ʻia",
+ "Save page to keep changes.": "E mālama i ka ʻaoʻao e mālama i nā loli.",
+ "Block added": "Hoʻohui ʻia ka poloka",
+ "Save page to apply it.": "E mālama i ka ʻaoʻao no ka hoʻohana ʻana."
 }

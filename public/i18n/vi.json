@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Đã thêm khối. Lưu trang để áp dụng nó.",
  "Select an image to edit its properties.": "Chọn một hình ảnh để chỉnh sửa thuộc tính của nó.",
  "Loaded {f}: {n} blocks.": "Đã tải {f}: {n} khối.",
- "Saved {f}: {n} blocks. Project preview updated.": "Đã lưu {f}: {n} khối. Đã cập nhật bản xem trước dự án."
+ "Saved {f}: {n} blocks. Project preview updated.": "Đã lưu {f}: {n} khối. Đã cập nhật bản xem trước dự án.",
+ "Applied to the selected element": "Áp dụng cho phần tử đã chọn",
+ "Save page to keep changes.": "Lưu trang để giữ các thay đổi.",
+ "Block added": "Đã thêm khối",
+ "Save page to apply it.": "Lưu trang để áp dụng nó."
 }

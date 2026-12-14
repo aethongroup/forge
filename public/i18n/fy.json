@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blok tafoege. Bewarje side om it oan te passen.",
  "Select an image to edit its properties.": "Selektearje in ôfbylding om de eigenskippen te bewurkjen.",
  "Loaded {f}: {n} blocks.": "Laden {f}: {n} blokken.",
- "Saved {f}: {n} blocks. Project preview updated.": "Opslein {f}: {n} blokken. Projektfoarbyld bywurke."
+ "Saved {f}: {n} blocks. Project preview updated.": "Opslein {f}: {n} blokken. Projektfoarbyld bywurke.",
+ "Applied to the selected element": "Tapast op it selektearre elemint",
+ "Save page to keep changes.": "Bewarje side om feroarings te bewarjen.",
+ "Block added": "Blok tafoege",
+ "Save page to apply it.": "Bewarje side om it oan te passen."
 }

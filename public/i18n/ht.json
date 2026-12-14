@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blòk te ajoute. Sove paj pou aplike li.",
  "Select an image to edit its properties.": "Chwazi yon imaj pou modifye pwopriyete li yo.",
  "Loaded {f}: {n} blocks.": "Chaje {f}: {n} blòk.",
- "Saved {f}: {n} blocks. Project preview updated.": "Sove {f}: {n} blòk. Aperçu pwojè mete ajou."
+ "Saved {f}: {n} blocks. Project preview updated.": "Sove {f}: {n} blòk. Aperçu pwojè mete ajou.",
+ "Applied to the selected element": "Aplike nan eleman chwazi a",
+ "Save page to keep changes.": "Sove paj pou kenbe chanjman yo.",
+ "Block added": "Blòk te ajoute",
+ "Save page to apply it.": "Sove paj pou aplike li."
 }

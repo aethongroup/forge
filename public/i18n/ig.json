@@ -450,5 +450,9 @@
  "Block added. Save page to apply it.": "Agbakwunyere ngọngọ. Chekwa ibe ka itinye ya n'ọrụ.",
  "Select an image to edit its properties.": "Họrọ onyonyo iji dezie akụrụngwa ya.",
  "Loaded {f}: {n} blocks.": "Ebuuru {f}: {n} ngọngọ.",
- "Saved {f}: {n} blocks. Project preview updated.": "Echekwara {f}: {n} ngọngọ. Emelitere nhụchalụ ọrụ."
+ "Saved {f}: {n} blocks. Project preview updated.": "Echekwara {f}: {n} ngọngọ. Emelitere nhụchalụ ọrụ.",
+ "Applied to the selected element": "Tinyere na mmewere ahọpụtara",
+ "Save page to keep changes.": "Chekwa ibe ka idowe mgbanwe.",
+ "Block added": "Agbakwunyere ngọngọ",
+ "Save page to apply it.": "Chekwa ibe ka itinye ya n'ọrụ."
 }

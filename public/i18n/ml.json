@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "ബ്ലോക്ക് ചേർത്തു. ഇത് പ്രയോഗിക്കാൻ പേജ് സംരക്ഷിക്കുക.",
  "Select an image to edit its properties.": "ഒരു ഇമേജ് അതിൻ്റെ പ്രോപ്പർട്ടികൾ എഡിറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക.",
  "Loaded {f}: {n} blocks.": "ലോഡ് ചെയ്ത {f}: {n} ബ്ലോക്കുകൾ.",
- "Saved {f}: {n} blocks. Project preview updated.": "സംരക്ഷിച്ച {f}: {n} ബ്ലോക്കുകൾ. പ്രോജക്റ്റ് പ്രിവ്യൂ അപ്ഡേറ്റ് ചെയ്തു."
+ "Saved {f}: {n} blocks. Project preview updated.": "സംരക്ഷിച്ച {f}: {n} ബ്ലോക്കുകൾ. പ്രോജക്റ്റ് പ്രിവ്യൂ അപ്ഡേറ്റ് ചെയ്തു.",
+ "Applied to the selected element": "തിരഞ്ഞെടുത്ത ഘടകത്തിലേക്ക് പ്രയോഗിച്ചു",
+ "Save page to keep changes.": "മാറ്റങ്ങൾ നിലനിർത്താൻ പേജ് സംരക്ഷിക്കുക.",
+ "Block added": "ബ്ലോക്ക് ചേർത്തു",
+ "Save page to apply it.": "ഇത് പ്രയോഗിക്കാൻ പേജ് സംരക്ഷിക്കുക."
 }

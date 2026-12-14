@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Ua faaopoopo poloka. Faasaoina itulau e fa'aoga ai.",
  "Select an image to edit its properties.": "Filifili se ata e teuteu ai ona meatotino.",
  "Loaded {f}: {n} blocks.": "uta {f}: {n} poloka.",
- "Saved {f}: {n} blocks. Project preview updated.": "Fa'asaoina {f}: {n} poloka. Fa'afou le va'aiga o le poloketi."
+ "Saved {f}: {n} blocks. Project preview updated.": "Fa'asaoina {f}: {n} poloka. Fa'afou le va'aiga o le poloketi.",
+ "Applied to the selected element": "Fa'aoga i le elemene filifilia",
+ "Save page to keep changes.": "Faasaoina itulau e teu ai suiga.",
+ "Block added": "Ua faaopoopo poloka",
+ "Save page to apply it.": "Faasaoina itulau e fa'aoga ai."
 }

@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Блок қосылды. Қолдану үшін бетті сақтаңыз.",
  "Select an image to edit its properties.": "Сипаттарды өңдеу үшін суретті таңдаңыз.",
  "Loaded {f}: {n} blocks.": "Жүктелген {f}: {n} блоктар.",
- "Saved {f}: {n} blocks. Project preview updated.": "Сақталған {f}: {n} блоктар. Жобаны алдын ала қарау жаңартылды."
+ "Saved {f}: {n} blocks. Project preview updated.": "Сақталған {f}: {n} блоктар. Жобаны алдын ала қарау жаңартылды.",
+ "Applied to the selected element": "Таңдалған элементке қолданылады",
+ "Save page to keep changes.": "Өзгерістерді сақтау үшін бетті сақтаңыз.",
+ "Block added": "Блок қосылды",
+ "Save page to apply it.": "Қолдану үшін бетті сақтаңыз."
 }

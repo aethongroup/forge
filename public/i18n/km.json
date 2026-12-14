@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "ប្លុកត្រូវបានបន្ថែម។ រក្សាទុកទំព័រដើម្បីអនុវត្តវា។",
  "Select an image to edit its properties.": "ជ្រើសរើសរូបភាពដើម្បីកែសម្រួលលក្ខណៈសម្បត្តិរបស់វា។",
  "Loaded {f}: {n} blocks.": "ផ្ទុក {f}៖ {n} ប្លុក។",
- "Saved {f}: {n} blocks. Project preview updated.": "បានរក្សាទុក {f}៖ {n} ប្លុក។ បានធ្វើបច្ចុប្បន្នភាពការមើលគម្រោងជាមុន។"
+ "Saved {f}: {n} blocks. Project preview updated.": "បានរក្សាទុក {f}៖ {n} ប្លុក។ បានធ្វើបច្ចុប្បន្នភាពការមើលគម្រោងជាមុន។",
+ "Applied to the selected element": "អនុវត្តចំពោះធាតុដែលបានជ្រើសរើស",
+ "Save page to keep changes.": "រក្សាទុកទំព័រដើម្បីរក្សាការផ្លាស់ប្តូរ។",
+ "Block added": "ប្លុកត្រូវបានបន្ថែម",
+ "Save page to apply it.": "រក្សាទុកទំព័រដើម្បីអនុវត្តវា។"
 }

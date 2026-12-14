@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blok bygevoeg. Stoor bladsy om dit toe te pas.",
  "Select an image to edit its properties.": "Kies 'n prent om sy eienskappe te wysig.",
  "Loaded {f}: {n} blocks.": "Gelaai {f}: {n} blokke.",
- "Saved {f}: {n} blocks. Project preview updated.": "Gestoor {f}: {n} blokke. Projekvoorskou is opgedateer."
+ "Saved {f}: {n} blocks. Project preview updated.": "Gestoor {f}: {n} blokke. Projekvoorskou is opgedateer.",
+ "Applied to the selected element": "Toegepas op die geselekteerde element",
+ "Save page to keep changes.": "Stoor bladsy om veranderinge te hou.",
+ "Block added": "Blok bygevoeg",
+ "Save page to apply it.": "Stoor bladsy om dit toe te pas."
 }

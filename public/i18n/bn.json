@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "ব্লক যোগ করা হয়েছে। এটি প্রয়োগ করতে পৃষ্ঠা সংরক্ষণ করুন।",
  "Select an image to edit its properties.": "এর বৈশিষ্ট্যগুলি সম্পাদনা করতে একটি চিত্র নির্বাচন করুন৷",
  "Loaded {f}: {n} blocks.": "লোড করা হয়েছে {f}: {n} ব্লক।",
- "Saved {f}: {n} blocks. Project preview updated.": "সংরক্ষিত {f}: {n} ব্লক। প্রকল্পের পূর্বরূপ আপডেট করা হয়েছে।"
+ "Saved {f}: {n} blocks. Project preview updated.": "সংরক্ষিত {f}: {n} ব্লক। প্রকল্পের পূর্বরূপ আপডেট করা হয়েছে।",
+ "Applied to the selected element": "নির্বাচিত উপাদান প্রয়োগ করা হয়েছে",
+ "Save page to keep changes.": "পরিবর্তন রাখা পৃষ্ঠা সংরক্ষণ করুন.",
+ "Block added": "ব্লক যোগ করা হয়েছে",
+ "Save page to apply it.": "এটি প্রয়োগ করতে পৃষ্ঠা সংরক্ষণ করুন।"
 }

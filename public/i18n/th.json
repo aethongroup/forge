@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "เพิ่มบล็อกแล้ว บันทึกหน้าเพื่อนำไปใช้",
  "Select an image to edit its properties.": "เลือกรูปภาพเพื่อแก้ไขคุณสมบัติ",
  "Loaded {f}: {n} blocks.": "โหลด {f}: {n} บล็อกแล้ว",
- "Saved {f}: {n} blocks. Project preview updated.": "บันทึก {f}: {n} บล็อก อัปเดตตัวอย่างโครงการแล้ว"
+ "Saved {f}: {n} blocks. Project preview updated.": "บันทึก {f}: {n} บล็อก อัปเดตตัวอย่างโครงการแล้ว",
+ "Applied to the selected element": "นำไปใช้กับองค์ประกอบที่เลือก",
+ "Save page to keep changes.": "บันทึกหน้าเพื่อเก็บการเปลี่ยนแปลง",
+ "Block added": "เพิ่มบล็อกแล้ว",
+ "Save page to apply it.": "บันทึกหน้าเพื่อนำไปใช้"
 }

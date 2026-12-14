@@ -451,5 +451,9 @@
  "Block added. Save page to apply it.": "بلاک شامل کر دیا گیا۔ اسے لاگو کرنے کے لیے صفحہ کو محفوظ کریں۔",
  "Select an image to edit its properties.": "اس کی خصوصیات میں ترمیم کرنے کے لیے تصویر منتخب کریں۔",
  "Loaded {f}: {n} blocks.": "لوڈ کردہ {f}: {n} بلاکس۔",
- "Saved {f}: {n} blocks. Project preview updated.": "محفوظ کردہ {f}: {n} بلاکس۔ پروجیکٹ کا پیش نظارہ اپ ڈیٹ ہو گیا۔"
+ "Saved {f}: {n} blocks. Project preview updated.": "محفوظ کردہ {f}: {n} بلاکس۔ پروجیکٹ کا پیش نظارہ اپ ڈیٹ ہو گیا۔",
+ "Applied to the selected element": "منتخب کردہ عنصر پر لاگو ہوتا ہے۔",
+ "Save page to keep changes.": "تبدیلیاں رکھنے کے لیے صفحہ محفوظ کریں۔",
+ "Block added": "بلاک شامل کر دیا گیا۔",
+ "Save page to apply it.": "اسے لاگو کرنے کے لیے صفحہ کو محفوظ کریں۔"
 }

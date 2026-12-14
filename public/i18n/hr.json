@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blok je dodan. Spremite stranicu da biste je primijenili.",
  "Select an image to edit its properties.": "Odaberite sliku za uređivanje njezinih svojstava.",
  "Loaded {f}: {n} blocks.": "Učitano {f}: {n} blokova.",
- "Saved {f}: {n} blocks. Project preview updated.": "Spremljeno {f}: {n} blokova. Pregled projekta ažuriran."
+ "Saved {f}: {n} blocks. Project preview updated.": "Spremljeno {f}: {n} blokova. Pregled projekta ažuriran.",
+ "Applied to the selected element": "Primijenjeno na odabrani element",
+ "Save page to keep changes.": "Spremite stranicu da biste zadržali promjene.",
+ "Block added": "Blok je dodan",
+ "Save page to apply it.": "Spremite stranicu da biste je primijenili."
 }

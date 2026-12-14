@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blokea gehitu da. Gorde orria aplikatzeko.",
  "Select an image to edit its properties.": "Hautatu irudi bat bere propietateak editatzeko.",
  "Loaded {f}: {n} blocks.": "{f} kargatuta: {n} bloke.",
- "Saved {f}: {n} blocks. Project preview updated.": "Gorde {f}: {n} bloke. Proiektuaren aurrebista eguneratu da."
+ "Saved {f}: {n} blocks. Project preview updated.": "Gorde {f}: {n} bloke. Proiektuaren aurrebista eguneratu da.",
+ "Applied to the selected element": "Hautatutako elementuari aplikatuta",
+ "Save page to keep changes.": "Gorde orria aldaketak mantentzeko.",
+ "Block added": "Blokea gehitu da",
+ "Save page to apply it.": "Gorde orria aplikatzeko."
 }

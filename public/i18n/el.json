@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Ο αποκλεισμός προστέθηκε. Αποθηκεύστε τη σελίδα για να την εφαρμόσετε.",
  "Select an image to edit its properties.": "Επιλέξτε μια εικόνα για να επεξεργαστείτε τις ιδιότητές της.",
  "Loaded {f}: {n} blocks.": "Φορτώθηκε {f}: {n} μπλοκ.",
- "Saved {f}: {n} blocks. Project preview updated.": "Αποθηκευμένα {f}: {n} μπλοκ. Η προεπισκόπηση του έργου ενημερώθηκε."
+ "Saved {f}: {n} blocks. Project preview updated.": "Αποθηκευμένα {f}: {n} μπλοκ. Η προεπισκόπηση του έργου ενημερώθηκε.",
+ "Applied to the selected element": "Εφαρμόστηκε στο επιλεγμένο στοιχείο",
+ "Save page to keep changes.": "Αποθηκεύστε τη σελίδα για να διατηρήσετε τις αλλαγές.",
+ "Block added": "Ο αποκλεισμός προστέθηκε",
+ "Save page to apply it.": "Αποθηκεύστε τη σελίδα για να την εφαρμόσετε."
 }

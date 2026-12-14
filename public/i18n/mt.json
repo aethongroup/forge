@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blokk miżjud. Issejvja l-paġna biex tapplikaha.",
  "Select an image to edit its properties.": "Agħżel immaġini biex teditja l-proprjetajiet tagħha.",
  "Loaded {f}: {n} blocks.": "{f} mgħobbija: {n} blokki.",
- "Saved {f}: {n} blocks. Project preview updated.": "{f} salvati: {n} blokki. Preview tal-proġett aġġornat."
+ "Saved {f}: {n} blocks. Project preview updated.": "{f} salvati: {n} blokki. Preview tal-proġett aġġornat.",
+ "Applied to the selected element": "Applikat għall-element magħżul",
+ "Save page to keep changes.": "Issejvja l-paġna biex iżżomm il-bidliet.",
+ "Block added": "Blokk miżjud",
+ "Save page to apply it.": "Issejvja l-paġna biex tapplikaha."
 }

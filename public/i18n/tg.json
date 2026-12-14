@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Блок илова карда шуд. Барои татбиқ кардани он саҳифаро захира кунед.",
  "Select an image to edit its properties.": "Барои таҳрир кардани хосиятҳои он тасвирро интихоб кунед.",
  "Loaded {f}: {n} blocks.": "{f}: {n} блокҳои боршуда.",
- "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} блокҳои захирашуда. Пешнамоиши лоиҳа нав карда шуд."
+ "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} блокҳои захирашуда. Пешнамоиши лоиҳа нав карда шуд.",
+ "Applied to the selected element": "Ба элементи интихобшуда татбиқ карда мешавад",
+ "Save page to keep changes.": "Барои нигоҳ доштани тағирот саҳифаро захира кунед.",
+ "Block added": "Блок илова карда шуд",
+ "Save page to apply it.": "Барои татбиқ кардани он саҳифаро захира кунед."
 }

@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blok qo'shildi. Uni qo'llash uchun sahifani saqlang.",
  "Select an image to edit its properties.": "Xususiyatlarini tahrirlash uchun rasmni tanlang.",
  "Loaded {f}: {n} blocks.": "Yuklangan {f}: {n} bloklar.",
- "Saved {f}: {n} blocks. Project preview updated.": "Saqlangan {f}: {n} blok. Loyihani oldindan koʻrish yangilandi."
+ "Saved {f}: {n} blocks. Project preview updated.": "Saqlangan {f}: {n} blok. Loyihani oldindan koʻrish yangilandi.",
+ "Applied to the selected element": "Applied to the selected element",
+ "Save page to keep changes.": "O'zgarishlarni saqlab qolish uchun sahifani saqlang.",
+ "Block added": "Blok qo'shildi",
+ "Save page to apply it.": "Uni qo'llash uchun sahifani saqlang."
 }

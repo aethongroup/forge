@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Блок нэмсэн. Хэрэглэхийн тулд хуудсыг хадгална уу.",
  "Select an image to edit its properties.": "Түүний шинж чанарыг засахын тулд зургийг сонгоно уу.",
  "Loaded {f}: {n} blocks.": "Ачаалагдсан {f}: {n} блок.",
- "Saved {f}: {n} blocks. Project preview updated.": "Хадгалсан {f}: {n} блок. Төслийн урьдчилан харах шинэчлэгдсэн."
+ "Saved {f}: {n} blocks. Project preview updated.": "Хадгалсан {f}: {n} блок. Төслийн урьдчилан харах шинэчлэгдсэн.",
+ "Applied to the selected element": "Сонгосон элементэд хэрэглэсэн",
+ "Save page to keep changes.": "Өөрчлөлтүүдийг хадгалахын тулд хуудсыг хадгална уу.",
+ "Block added": "Блок нэмсэн",
+ "Save page to apply it.": "Хэрэглэхийн тулд хуудсыг хадгална уу."
 }

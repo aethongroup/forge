@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Block थप्नुभयो। यसलाई लागू गर्न पृष्ठ बचत गर्नुहोस्।",
  "Select an image to edit its properties.": "यसको गुणहरू सम्पादन गर्न छवि चयन गर्नुहोस्।",
  "Loaded {f}: {n} blocks.": "लोड गरिएको {f}: {n} ब्लकहरू।",
- "Saved {f}: {n} blocks. Project preview updated.": "सुरक्षित गरिएको {f}: {n} ब्लकहरू। परियोजना पूर्वावलोकन अद्यावधिक गरियो।"
+ "Saved {f}: {n} blocks. Project preview updated.": "सुरक्षित गरिएको {f}: {n} ब्लकहरू। परियोजना पूर्वावलोकन अद्यावधिक गरियो।",
+ "Applied to the selected element": "चयन गरिएको तत्वमा लागू गरियो",
+ "Save page to keep changes.": "परिवर्तनहरू राख्नको लागि पृष्ठ बचत गर्नुहोस्।",
+ "Block added": "Block थप्नुभयो",
+ "Save page to apply it.": "यसलाई लागू गर्न पृष्ठ बचत गर्नुहोस्।"
 }

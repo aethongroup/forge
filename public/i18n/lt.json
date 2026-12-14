@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blokas pridėtas. Išsaugokite puslapį, kad jį pritaikytumėte.",
  "Select an image to edit its properties.": "Pasirinkite vaizdą, kad galėtumėte redaguoti jo savybes.",
  "Loaded {f}: {n} blocks.": "Įkelta {f}: {n} blokai.",
- "Saved {f}: {n} blocks. Project preview updated.": "Išsaugota {f}: {n} blokai. Projekto peržiūra atnaujinta."
+ "Saved {f}: {n} blocks. Project preview updated.": "Išsaugota {f}: {n} blokai. Projekto peržiūra atnaujinta.",
+ "Applied to the selected element": "Taikoma pasirinktam elementui",
+ "Save page to keep changes.": "Išsaugokite puslapį, kad išlaikytumėte pakeitimus.",
+ "Block added": "Blokas pridėtas",
+ "Save page to apply it.": "Išsaugokite puslapį, kad jį pritaikytumėte."
 }

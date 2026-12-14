@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blokk lisatud. Selle rakendamiseks salvestage leht.",
  "Select an image to edit its properties.": "Valige pilt, mille atribuute redigeerida.",
  "Loaded {f}: {n} blocks.": "Laaditud {f}: {n} plokki.",
- "Saved {f}: {n} blocks. Project preview updated.": "Salvestatud {f}: {n} plokki. Projekti eelvaadet värskendati."
+ "Saved {f}: {n} blocks. Project preview updated.": "Salvestatud {f}: {n} plokki. Projekti eelvaadet värskendati.",
+ "Applied to the selected element": "Rakendatud valitud elemendile",
+ "Save page to keep changes.": "Muudatuste säilitamiseks salvestage leht.",
+ "Block added": "Blokk lisatud",
+ "Save page to apply it.": "Selle rakendamiseks salvestage leht."
 }

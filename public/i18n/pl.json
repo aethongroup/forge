@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blok dodany. Zapisz stronę, aby ją zastosować.",
  "Select an image to edit its properties.": "Wybierz obraz, aby edytować jego właściwości.",
  "Loaded {f}: {n} blocks.": "Załadowano {f}: {n} bloków.",
- "Saved {f}: {n} blocks. Project preview updated.": "Zapisano {f}: {n} bloków. Zaktualizowano podgląd projektu."
+ "Saved {f}: {n} blocks. Project preview updated.": "Zapisano {f}: {n} bloków. Zaktualizowano podgląd projektu.",
+ "Applied to the selected element": "Zastosowane do wybranego elementu",
+ "Save page to keep changes.": "Zapisz stronę, aby zachować zmiany.",
+ "Block added": "Blok dodany",
+ "Save page to apply it.": "Zapisz stronę, aby ją zastosować."
 }

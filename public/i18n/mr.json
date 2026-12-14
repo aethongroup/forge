@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "ब्लॉक जोडले. ते लागू करण्यासाठी पृष्ठ जतन करा.",
  "Select an image to edit its properties.": "त्याचे गुणधर्म संपादित करण्यासाठी प्रतिमा निवडा.",
  "Loaded {f}: {n} blocks.": "लोड केले {f}: {n} ब्लॉक.",
- "Saved {f}: {n} blocks. Project preview updated.": "सेव्ह केलेले {f}: {n} ब्लॉक. प्रकल्प पूर्वावलोकन अद्यतनित केले."
+ "Saved {f}: {n} blocks. Project preview updated.": "सेव्ह केलेले {f}: {n} ब्लॉक. प्रकल्प पूर्वावलोकन अद्यतनित केले.",
+ "Applied to the selected element": "निवडलेल्या घटकावर लागू केले",
+ "Save page to keep changes.": "बदल ठेवण्यासाठी पृष्ठ जतन करा.",
+ "Block added": "ब्लॉक जोडले",
+ "Save page to apply it.": "ते लागू करण्यासाठी पृष्ठ जतन करा."
 }

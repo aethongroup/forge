@@ -443,5 +443,9 @@
  "Block added. Save page to apply it.": "اتضاف البلوك. احفظ الصفحة عشان يتطبق.",
  "Select an image to edit its properties.": "اختار صورة عشان تعدّل خصائصها.",
  "Loaded {f}: {n} blocks.": "اتحمّل {f}: {n} بلوك.",
- "Saved {f}: {n} blocks. Project preview updated.": "اتحفظ {f}: {n} بلوك. معاينة المشروع اتحدثت."
+ "Saved {f}: {n} blocks. Project preview updated.": "اتحفظ {f}: {n} بلوك. معاينة المشروع اتحدثت.",
+ "Applied to the selected element": "اتطبق على العنصر المختار",
+ "Save page to keep changes.": "احفظ الصفحة عشان التغييرات تفضل.",
+ "Block added": "اتضاف البلوك",
+ "Save page to apply it.": "احفظ الصفحة عشان يتطبق."
 }

@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Block ayaa lagu daray. Keydi bogga si aad u isticmaasho",
  "Select an image to edit its properties.": "Dooro sawir si aad wax uga beddesho hantidiisa.",
  "Loaded {f}: {n} blocks.": "La raray {f}: {n} blocks.",
- "Saved {f}: {n} blocks. Project preview updated.": "La kaydiyay {f}: {n} blocks. Aragtida mashruuca waa la cusboonaysiiyay"
+ "Saved {f}: {n} blocks. Project preview updated.": "La kaydiyay {f}: {n} blocks. Aragtida mashruuca waa la cusboonaysiiyay",
+ "Applied to the selected element": "Lagu dabaqay qaybta la doortay",
+ "Save page to keep changes.": "Keydi bogga si aad u ilaaliso isbeddelada",
+ "Block added": "Block ayaa lagu daray",
+ "Save page to apply it.": "Keydi bogga si aad u isticmaasho"
 }

@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Idinagdag ang block. I-save ang page para ilapat ito.",
  "Select an image to edit its properties.": "Pumili ng larawan upang i-edit ang mga katangian nito.",
  "Loaded {f}: {n} blocks.": "Na-load ang {f}: {n} mga bloke.",
- "Saved {f}: {n} blocks. Project preview updated.": "Nai-save ang {f}: {n} mga bloke. Na-update ang preview ng proyekto."
+ "Saved {f}: {n} blocks. Project preview updated.": "Nai-save ang {f}: {n} mga bloke. Na-update ang preview ng proyekto.",
+ "Applied to the selected element": "Inilapat sa napiling elemento",
+ "Save page to keep changes.": "I-save ang pahina upang mapanatili ang mga pagbabago.",
+ "Block added": "Idinagdag ang block",
+ "Save page to apply it.": "I-save ang page para ilapat ito."
 }

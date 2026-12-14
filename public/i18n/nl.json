@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Blok toegevoegd. Pagina opslaan om deze toe te passen.",
  "Select an image to edit its properties.": "Selecteer een afbeelding om de eigenschappen ervan te bewerken.",
  "Loaded {f}: {n} blocks.": "Geladen {f}: {n} blokken.",
- "Saved {f}: {n} blocks. Project preview updated.": "{f} opgeslagen: {n} blokken. Projectvoorbeeld bijgewerkt."
+ "Saved {f}: {n} blocks. Project preview updated.": "{f} opgeslagen: {n} blokken. Projectvoorbeeld bijgewerkt.",
+ "Applied to the selected element": "Toegepast op het geselecteerde element",
+ "Save page to keep changes.": "Pagina opslaan om wijzigingen te behouden.",
+ "Block added": "Blok toegevoegd",
+ "Save page to apply it.": "Pagina opslaan om deze toe te passen."
 }

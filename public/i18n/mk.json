@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Додаден е блок. Зачувајте ја страницата за да ја примените.",
  "Select an image to edit its properties.": "Изберете слика за да ги уредите нејзините својства.",
  "Loaded {f}: {n} blocks.": "Вчитани {f}: {n} блокови.",
- "Saved {f}: {n} blocks. Project preview updated.": "Зачувани {f}: {n} блокови. Прегледот на проектот е ажуриран."
+ "Saved {f}: {n} blocks. Project preview updated.": "Зачувани {f}: {n} блокови. Прегледот на проектот е ажуриран.",
+ "Applied to the selected element": "Применето на избраниот елемент",
+ "Save page to keep changes.": "Зачувајте ја страницата за да ги задржите промените.",
+ "Block added": "Додаден е блок",
+ "Save page to apply it.": "Зачувајте ја страницата за да ја примените."
 }

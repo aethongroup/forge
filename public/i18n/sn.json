@@ -445,5 +445,9 @@
  "Block added. Save page to apply it.": "Block yakawedzerwa. Sevha peji kuti uishandise.",
  "Select an image to edit its properties.": "Sarudza mufananidzo kuti ugadzirise zvimiro zvayo.",
  "Loaded {f}: {n} blocks.": "Yakareyiwa {f}: {n} mabhuroko.",
- "Saved {f}: {n} blocks. Project preview updated.": "Yakachengetwa {f}: {n} mabhuroko. Kuongorora kweprojekiti kwakagadziridzwa."
+ "Saved {f}: {n} blocks. Project preview updated.": "Yakachengetwa {f}: {n} mabhuroko. Kuongorora kweprojekiti kwakagadziridzwa.",
+ "Applied to the selected element": "Inoshandiswa kune chinhu chakasarudzwa",
+ "Save page to keep changes.": "Sevha peji kuti uchengetedze shanduko.",
+ "Block added": "Block yakawedzerwa",
+ "Save page to apply it.": "Sevha peji kuti uishandise."
 }

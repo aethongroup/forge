@@ -448,5 +448,9 @@
  "Block added. Save page to apply it.": "Àkọsílẹ kun. Fi oju-iwe pamọ lati lo.",
  "Select an image to edit its properties.": "Yan aworan kan lati ṣatunkọ awọn ohun-ini rẹ.",
  "Loaded {f}: {n} blocks.": "Ti kojọpọ {f}: awọn bulọọki {n}.",
- "Saved {f}: {n} blocks. Project preview updated.": "Ti fipamọ {f}: awọn bulọọki {n}. Awotẹlẹ ise agbese imudojuiwọn."
+ "Saved {f}: {n} blocks. Project preview updated.": "Ti fipamọ {f}: awọn bulọọki {n}. Awotẹlẹ ise agbese imudojuiwọn.",
+ "Applied to the selected element": "Ti a lo si eroja ti o yan",
+ "Save page to keep changes.": "Fi oju-iwe pamọ lati tọju awọn ayipada.",
+ "Block added": "Àkọsílẹ kun",
+ "Save page to apply it.": "Fi oju-iwe pamọ lati lo."
 }

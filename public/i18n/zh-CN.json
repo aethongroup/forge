@@ -451,5 +451,9 @@
  "Block added. Save page to apply it.": "添加了块。保存页面以应用它。",
  "Select an image to edit its properties.": "选择图像以编辑其属性。",
  "Loaded {f}: {n} blocks.": "已加载 {f}：{n} 个块。",
- "Saved {f}: {n} blocks. Project preview updated.": "已保存 {f}：{n} 个块。项目预览已更新。"
+ "Saved {f}: {n} blocks. Project preview updated.": "已保存 {f}：{n} 个块。项目预览已更新。",
+ "Applied to the selected element": "应用于所选元素",
+ "Save page to keep changes.": "保存页面以保留更改。",
+ "Block added": "添加了块",
+ "Save page to apply it.": "保存页面以应用它。"
 }
