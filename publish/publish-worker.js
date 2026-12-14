@@ -117,6 +117,11 @@ export default{
   if(u.pathname==="/__list")return json(env,req,await call({op:"list"}));
   if(req.method==="POST"&&u.pathname==="/__purge")return json(env,req,await call({op:"purge2"}));
   if(u.pathname==="/health")return json(env,req,{ok:true,service:"forge-publish"});
+  /* The only other observable this worker had was /health saying its name, so a deployment older than HEAD
+     looked exactly like one built from it. This answers the commit it was deployed from, set at deploy time
+     (wrangler deploy --var BUILD_COMMIT:$(git rev-parse --short HEAD) --var BUILD_TIME:$(date -u +%FT%TZ)).
+     Empty means the deploy recorded nothing, which is itself the answer. */
+  if(u.pathname==="/version")return json(env,req,{ok:true,service:"forge-publish",commit:String(env.BUILD_COMMIT||""),built:String(env.BUILD_TIME||"")});
   /* Orders arrive from the published page itself, which is served from this same worker, so no origin
      allow-list applies to a write anyone on the internet may make. The read and the mark-seen are the
      owner's, proved by the store key, and go through the same allow-list as publishing. */

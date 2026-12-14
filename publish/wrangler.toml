@@ -12,6 +12,10 @@ tag = "v1"
 new_sqlite_classes = ["Store"]
 
 [vars]
+# Set by the deploy, never by hand: wrangler deploy --var BUILD_COMMIT:$(git rev-parse --short HEAD) --var BUILD_TIME:$(date -u +%FT%TZ)
+# /version answers these. Empty means the deploy did not record what it shipped.
+BUILD_COMMIT = ""
+BUILD_TIME = ""
 # Origins of Forge that may publish (comma separated). Native shells are always allowed. "" = anyone.
 ALLOWED_ORIGINS = "https://aethonforge.pages.dev,https://*.aethonforge.pages.dev"
 # Publishes per IP per hour (0 = no limit)

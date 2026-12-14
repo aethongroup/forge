@@ -33,6 +33,13 @@ const css=await get(base+'/style.css');
 ok(css.status===200&&/text\/css/.test(css.type||''),'a stylesheet is served with its type ('+css.status+', '+(css.type||'')+')');
 const noSlash=await get(base);
 ok(noSlash.status===301&&(noSlash.loc||'').endsWith('/s/'+pub.id+'/'),'the store root without a slash redirects to the slashed form ('+noSlash.status+')');
+/* /version is the only way to tell a deployment from HEAD apart from one built from it. It must answer
+   the commit the deploy recorded, and it must say nothing rather than guess when nothing was recorded. */
+const ver=await get('https://w.example/version');
+ok(ver.status===200,'/version answers 200 ('+ver.status+')');
+ok(/"commit":""/.test(ver.text),'/version says nothing when the deploy recorded no commit ('+ver.text.slice(0,80)+')');
+const ver2=await (async()=>{const r=await mod.default.fetch(new Request('https://w.example/version'),Object.assign({},env,{BUILD_COMMIT:'abc1234',BUILD_TIME:'2026-12-14T00:00:00Z'}));return {status:r.status,text:await r.text()}})();
+ok(/"commit":"abc1234"/.test(ver2.text),'/version answers the commit the deploy recorded ('+ver2.text.slice(0,90)+')');
 const nested=await get(base+'/deep/page');
 ok(nested.status===404,'a missing nested path is a 404, not the home page ('+nested.status+')');
 console.log(fails?('WORKER ROUTING CHECK FAILED ('+fails+')'):'WORKER ROUTING CHECK PASSED');
