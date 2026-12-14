@@ -98,14 +98,24 @@ const U = process.argv[2] || process.env.BASE || 'http://127.0.0.1:8099/';
   });
   chk(ord.n === 1 && ord.text === true, 'recording an order keeps it on the project and lists it: ' + JSON.stringify(ord));
 
+  /* Deleting is two presses on the control now, and this no longer stubs confirm(): the whole point of
+     the change is that the delete does not go through a browser dialog at all, so a test that answered one
+     would be measuring a path that no longer exists. It asserts more than before: the first press must
+     change nothing and must name the product it is about to remove. */
   const del = await p.evaluate(() => {
     document.getElementById('fvstt_products').click();
-    window.confirm = () => true;
     const row = [...document.querySelectorAll('#fvstb .chip')].find(x => x.textContent.trim() === '\u{1F5D1}');
+    const before = (window.site.products || []).length;
     row.click();
-    return { n: (window.site.products || []).length, emptyAgain: (document.getElementById('fvstb') || {}).textContent.includes('No products yet') };
+    const armed = row.getAttribute('data-armed') === '1';
+    const label = row.textContent;
+    const afterFirst = (window.site.products || []).length;
+    row.click();
+    return { before, afterFirst, afterSecond: (window.site.products || []).length, armed, label, emptyAgain: (document.getElementById('fvstb') || {}).textContent.includes('No products yet') };
   });
-  chk(del.n === 0 && del.emptyAgain === true, 'deleting the product leaves the project empty and says so: ' + JSON.stringify(del));
+  chk(del.afterFirst === del.before && del.armed === true && /Delete|\u0627\u0645\u0633\u062d/.test(del.label),
+      'the first press only arms the delete and names what it removes: ' + JSON.stringify(del));
+  chk(del.afterSecond === 0 && del.emptyAgain === true, 'the second press deletes the product and the panel says it is empty: ' + JSON.stringify(del));
 
   const saved = await p.evaluate(() => {
     let all = '';
