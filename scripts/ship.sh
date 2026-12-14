@@ -450,10 +450,15 @@ python3 /tmp/forge-site-gate.py --site https://aethonforge.pages.dev --health /a
 # never ran, and every ship exited 1 whether the deploy was good or bad. A ship whose success and failure look
 # identical from outside is a ship nobody reads.
 POSTDEPLOY_UNMEASURED=0
-if [ -d /tmp/forge/site-preview ]; then
-  ( cd /tmp/forge/site-preview && bash scripts/verify-live.sh ) || { echo "LIVE CONTENT VERIFICATION FAILED"; exit 1; }
+# This check never needed a checkout of anything. verify-live.sh reads the marker list that sits beside it and
+# fetches the live page twice; the /tmp/forge/site-preview directory it used to be wrapped in exists on one
+# machine and not on this one, so every ship from here exited 3 and the amber became the normal colour - an
+# instrument that always says could-not-measure is the same as no instrument. It runs from the repo now, and
+# the only thing that can stop it is a missing marker file, which is named.
+if [ -f "$ROOT/scripts/verify-live.sh" ] && [ -f "$ROOT/scripts/live-markers.txt" ]; then
+  bash "$ROOT/scripts/verify-live.sh" "https://aethonforge.pages.dev/" || { echo "LIVE CONTENT VERIFICATION FAILED"; exit 1; }
 else
-  echo "the post-deploy preview check could not run here: /tmp/forge/site-preview does not exist on this box, and the deploy above is unaffected"
+  echo "the post-deploy content check could not run: scripts/verify-live.sh or scripts/live-markers.txt is missing from $ROOT, which is the prerequisite it needs"
   POSTDEPLOY_UNMEASURED=1
 fi
 if ! node tests/check-open-layer.js "https://aethonforge.pages.dev/"; then echo "LIVE OPENING LAYER CHECK FAILED after deploy"; exit 1; fi
