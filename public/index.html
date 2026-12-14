@@ -4448,10 +4448,11 @@ function pbMount(){var hostEl=document.getElementById('ovfi');if(!hostEl||docume
  box.innerHTML=PB_MARKUP;hostEl.appendChild(box);pbInit();}
 /* drawFi and openFi live inside the app's closure, so they cannot be wrapped from here. Hook the two
    things a person can do instead: tap the Files button, or the overlay gaining its "on" class. */
-function pbHook(){var btn=document.getElementById('tbfi');
- if(btn&&btn.dataset.pbHook!=='1'){btn.dataset.pbHook='1';btn.addEventListener('click',function(){setTimeout(pbMount,60)})}
- var ovl=document.getElementById('ovfi');
- if(ovl&&ovl.dataset.pbObs!=='1'){ovl.dataset.pbObs='1';try{new MutationObserver(function(){if(ovl.classList.contains('on'))setTimeout(pbMount,0)}).observe(ovl,{attributes:true,attributeFilter:['class']})}catch(e){}}}
+function pbHook(){var ovl=document.getElementById('ovfi');
+ if(ovl&&ovl.dataset.pbObs!=='1'){ovl.dataset.pbObs='1';try{new MutationObserver(function(){if(ovl.classList.contains('on'))setTimeout(pbMount,0)}).observe(ovl,{attributes:true,attributeFilter:['class']})}catch(e){}}
+ if(ovl&&ovl.classList.contains('on')&&!document.getElementById('fpagebuilder'))setTimeout(pbMount,0)}
+/* A capture listener on the document survives the shell being rebuilt, which the element-level hook did not. */
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('#tbfi'):null;if(t)setTimeout(pbMount,80)},true);
 try{new MutationObserver(pbHook).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 try{pbHook()}catch(e){}
 
