@@ -47,6 +47,17 @@ const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);return c};
   // and it is usable from there: selecting a block must enable the inspector
   if(seen.rows>0){await p.evaluate(()=>{document.querySelector('#fpbblocks > div button.chip.sm').click()});await sleep(300)}
   pass=ok(seen.rows>0 && await p.evaluate(()=>{const t=document.getElementById('fpbtext');return t?!t.disabled:false}),'selecting a block from that surface enables the inspector')&&pass;
+  /* The other side of the guard: a website project's files are generated and read-only, so the builder
+     must not appear there. A panel that shows up where it cannot save is the same defect as one that
+     cannot be reached. */
+  await p.evaluate(()=>{const s=window.site;s.kind='site';s.pages=[{title:'Home',slug:'index',secs:[]}];s.over=null;s.extra=null;
+    if(typeof preview==='function')preview();});
+  await p.evaluate(()=>{const by=document.getElementById('tbfi');if(by&&by.offsetParent!==null)by.click()});
+  await sleep(1200);
+  const siteCase=await p.evaluate(()=>{const el=document.getElementById('fpagebuilder');
+    const r=el?el.getBoundingClientRect():null;
+    return {there:!!el, shown: el? (el.checkVisibility?el.checkVisibility({checkVisibilityCSS:true}):(r.height>0)) : false};});
+  pass=ok(!siteCase.shown,'a website project does not show the builder, whose files are generated and read-only')&&pass;
   pass=ok(errs.length===0,'no JS errors '+errs.join('|'))&&pass;
   console.log(pass?'PAGE BUILDER IS REACHABLE':'PAGE BUILDER IS NOT REACHABLE');
   await b.close();srv.close();process.exit(pass?0:1);

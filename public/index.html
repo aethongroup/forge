@@ -4487,7 +4487,12 @@ function pbTidy(){var oh=document.querySelector("#ovfi .oh");if(!oh||oh.dataset.
  rest.forEach(function(e){(prim.indexOf(e.id)>=0?rows[1]:rows[2]).push(e)});
  oh.innerHTML="";rows.forEach(function(list){if(!list.length)return;var r=document.createElement("div");r.className="pbohrow";
   list.forEach(function(e){if(e)r.appendChild(e)});oh.appendChild(r)})}
-function pbMount(){var hostEl=document.getElementById('ovfi');if(!hostEl||document.getElementById('fpagebuilder'))return;
+function pbMount(){var hostEl=document.getElementById('ovfi');if(!hostEl)return;
+ var box=document.getElementById('pbhost');
+ /* A website project's files are generated and read-only, so the builder must not show there. Checked on
+    every mount, not only when it is created: a project can change under it. */
+ if(!site||site.kind!=='app'){if(box)box.style.display='none';return}
+ if(box){box.style.display='';return}
  var box=document.createElement('div');box.className='ob';box.id='pbhost';box.style.cssText='border-top:1px solid rgba(128,128,128,.3);padding-top:8px';
  box.innerHTML=PB_MARKUP;pbMark(box);hostEl.appendChild(box);pbTidy();pbInit();try{pbFadeHook()}catch(e){}}
 /* drawFi and openFi live inside the app's closure, so they cannot be wrapped from here. Hook the two
