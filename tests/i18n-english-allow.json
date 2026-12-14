@@ -14,7 +14,7 @@
   "WhatsApp": "brand name, acronym or technical token: the same string in every language",
   "by DATUM": "brand name, acronym or technical token: the same string in every language",
   "e.g. Nile Coffee": "brand name, acronym or technical token: the same string in every language",
-  "Drag & Drop Page Builder": "Feature name: the interface calls the tool this in every language, so it stays Latin (ruled by the user via main, 2026-12-14)."
+  "Drag & Drop Page Builder": "Feature name: the interface calls the tool this in every language, so it stays Latin (Instinct, main agent, 2026-12-14, on the owner's behalf)."
  },
  "locales": {
   "af": {
@@ -146,7 +146,7 @@
    "Sections": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Section": "Section is the French word for a section of a page; rubrique is a category. Ruled to keep it (fleet, via main, 2026-12-14)."
+   "Section": "Section is the French word for a section of a page; rubrique is a category. Ruled to keep it (Instinct, main agent, 2026-12-14)."
   },
   "fy": {
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -178,8 +178,8 @@
    "FAQ": "the same word in this language; translating it would be wrong",
    "Hero": "the same word in this language; translating it would be wrong",
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Element ID": "The translate route returns the English string for this cell and no candidate exists that either lane can stand behind. It is a named refusal, not a translation decision: the person sees English, and it is queued for a native reader (ruled by the user via main, 2026-12-14).",
-   "Padding": "The translate route returns the English string for this cell and no candidate exists that either lane can stand behind. It is a named refusal, not a translation decision: the person sees English, and it is queued for a native reader (ruled by the user via main, 2026-12-14)."
+   "Element ID": "The translate route returns the English string for this cell and no candidate exists that either lane can stand behind. It is a named refusal, not a translation decision: the person sees English, and it is queued for a native reader (Instinct, main agent, 2026-12-14, on the owner's behalf).",
+   "Padding": "The translate route returns the English string for this cell and no candidate exists that either lane can stand behind. It is a named refusal, not a translation decision: the person sees English, and it is queued for a native reader (Instinct, main agent, 2026-12-14, on the owner's behalf)."
   },
   "hr": {
    "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -244,7 +244,7 @@
    "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Testimonials": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Recover a store": "the fleet translator returned the English string for this one; recorded rather than shipping a guess, and queued for the native check",
-   "Padding": "The translate route returns the English string for this cell and no candidate exists that either lane can stand behind. It is a named refusal, not a translation decision: the person sees English, and it is queued for a native reader (ruled by the user via main, 2026-12-14)."
+   "Padding": "The translate route returns the English string for this cell and no candidate exists that either lane can stand behind. It is a named refusal, not a translation decision: the person sees English, and it is queued for a native reader (Instinct, main agent, 2026-12-14, on the owner's behalf)."
   },
   "la": {
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -261,7 +261,7 @@
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Pricing": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Products": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Button": "The translate route returns the English string for this cell and no candidate exists that either lane can stand behind. It is a named refusal, not a translation decision: the person sees English, and it is queued for a native reader (ruled by the user via main, 2026-12-14)."
+   "Button": "The translate route returns the English string for this cell and no candidate exists that either lane can stand behind. It is a named refusal, not a translation decision: the person sees English, and it is queued for a native reader (Instinct, main agent, 2026-12-14, on the owner's behalf)."
   },
   "lb": {
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -299,7 +299,7 @@
    "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Padding": "Ruled to keep it (user, via main, 2026-12-14): Malay interfaces keep padding as a loanword and jarak dalam reads as physical distance between things, which is not what this is."
+   "Padding": "Ruled to keep it (Instinct, main agent, 2026-12-14): Malay interfaces keep padding as a loanword and jarak dalam reads as physical distance between things, which is not what this is."
   },
   "mt": {
    "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -377,7 +377,7 @@
    "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Card": "Card is the standard Romanian word for a card block, not an anglicism standing in for a missing one. Ruled to keep it (fleet, via main, 2026-12-14)."
+   "Card": "Card is the standard Romanian word for a card block, not an anglicism standing in for a missing one. Ruled to keep it (Instinct, main agent, 2026-12-14)."
   },
   "rw": {
    "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
