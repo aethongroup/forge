@@ -432,5 +432,17 @@
  "Applied to the selected element": "Áp dụng cho phần tử đã chọn",
  "Save page to keep changes.": "Lưu trang để giữ các thay đổi.",
  "Block added": "Đã thêm khối",
- "Save page to apply it.": "Lưu trang để áp dụng nó."
+ "Save page to apply it.": "Lưu trang để áp dụng nó.",
+ "Added an empty page \"": "Đã thêm một trang trống \"",
+ "Default home app": "Ứng dụng màn hình chính mặc định",
+ "I could not build that. Try describing it a bit differently.": "Tôi không thể xây dựng nội dung đó. Hãy thử mô tả theo cách khác.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Tôi không thể tìm thấy trang đó, vì vậy tôi không thêm gì cả. Hãy nói \"thêm một trang có tên ...\" trước.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Tôi không hiểu: \"{s}\". Hãy thử ví dụ: \"đổi tiêu đề thành My Shop\", \"làm cho nó có màu xanh\", \"thêm phần giá với 3 gói\", \"thêm tính năng: Giao hàng miễn phí\", \"di chuyển FAQ lên đầu\", \"xóa phần thống kê\", \"thêm trang có tên Menu\", \"đặt liên hệ thành +201000000000\".",
+ "Removed page \"": "Đã xóa trang \"",
+ "Renamed the page to \"": "Đã đổi tên trang thành \"",
+ "Save currency": "Tiết kiệm tiền tệ",
+ "Site name is now \"": "Tên trang web hiện là \"",
+ "Tell me the real text, e.g. \"change ": "Hãy cho tôi biết văn bản thực, ví dụ: \"thay đổi ",
+ "Tell me the real text, e.g. \"change the text of the ": "Hãy cho tôi biết văn bản thực, ví dụ: \"thay đổi văn bản của ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Bật Forge AI?\n\nForge AI xây dựng dự án của bạn bằng các dịch vụ AI đám mây kết nối với DATUM. Nếu bạn bật tính năng này, những gì bạn viết, các tệp văn bản bạn đính kèm và văn bản gửi đi để dịch sẽ được gửi đến các dịch vụ đó và xử lý theo điều khoản riêng của họ. Không gửi dữ liệu cá nhân hoặc thông tin bí mật. Hình ảnh không bao giờ được gửi đi."
 }

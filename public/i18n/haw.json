@@ -432,5 +432,17 @@
  "Applied to the selected element": "Hoʻopili ʻia i ka mea i koho ʻia",
  "Save page to keep changes.": "E mālama i ka ʻaoʻao e mālama i nā loli.",
  "Block added": "Hoʻohui ʻia ka poloka",
- "Save page to apply it.": "E mālama i ka ʻaoʻao no ka hoʻohana ʻana."
+ "Save page to apply it.": "E mālama i ka ʻaoʻao no ka hoʻohana ʻana.",
+ "Added an empty page \"": "Ua hoʻohui ʻia kahi ʻaoʻao hakahaka \"",
+ "Default home app": "Polokalamu home paʻamau",
+ "I could not build that. Try describing it a bit differently.": "ʻAʻole hiki iaʻu ke kūkulu i kēlā. E hoʻāʻo e wehewehe iki ma ke ʻano ʻē aʻe.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ʻAʻole hiki iaʻu ke loaʻa kēlā ʻaoʻao, no laila ʻaʻole au i hoʻohui i kekahi mea. E ʻōlelo mua \"hoʻohui i kahi ʻaoʻao i kapa ʻia ʻo ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "ʻAʻole au i maopopo: \"{s}\". E hoʻāʻo i kēia mau laʻana: \"hoʻololi i ke poʻo inoa i My Shop\", \"hoʻolilo iā ia i polū\", \"hoʻohui i kahi pauku kumukūʻai me 3 mau hoʻolālā\", \"hoʻohui i kahi hiʻohiʻona: Free delivery\", \"hoʻoneʻe i ka FAQ i luna\", \"wehe i nā helu helu\", \"hoʻohui i kahi ʻaoʻao i kapa ʻia ʻo Menu\", \"hoʻonoho i ka pilina i +201000000000\".",
+ "Removed page \"": "Ua wehe ʻia ka ʻaoʻao \"",
+ "Renamed the page to \"": "Ua kapa hou ʻia ka ʻaoʻao i \"",
+ "Save currency": "E mālama i ke kālā",
+ "Site name is now \"": "ʻO ka inoa o ka pūnaewele i kēia manawa \"",
+ "Tell me the real text, e.g. \"change ": "E haʻi mai iaʻu i ka kikokikona maoli, e laʻa \"hoʻololi i ka ",
+ "Tell me the real text, e.g. \"change the text of the ": "E haʻi mai iaʻu i ka kikokikona maoli, e laʻa \"hoʻololi i ka kikokikona o ka ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "E hoʻā i ka Forge AI?\n\nHoʻokumu ʻo Forge AI i kāu papahana me nā lawelawe AI ao i hoʻopili ʻia me DATUM. Inā hoʻā ʻoe iā ia, ʻo kāu mea e kākau ai, nā faila kikokikona āu e hoʻopili ai a me nā kikokikona i hoʻouna ʻia no ka unuhi ʻana e hoʻouna ʻia i kēlā mau lawelawe a hana ʻia ma lalo o kā lākou mau ʻōlelo ponoʻī. Mai hoʻouna i nā ʻikepili pilikino a i ʻole nā mea huna. ʻAʻole hoʻouna ʻia nā kiʻi."
 }

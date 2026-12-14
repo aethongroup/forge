@@ -432,5 +432,17 @@
  "Applied to the selected element": "په ټاکل شوي عنصر کې پلي کیږي",
  "Save page to keep changes.": "د بدلونونو ساتلو لپاره پاڼه خوندي کړئ.",
  "Block added": "بلاک اضافه کړ",
- "Save page to apply it.": "د پلي کولو لپاره پاڼه خوندي کړئ."
+ "Save page to apply it.": "د پلي کولو لپاره پاڼه خوندي کړئ.",
+ "Added an empty page \"": "یوه خالي پاڼه اضافه شوه \"",
+ "Default home app": "برنامه پیش‌فرض صفحه اصلی",
+ "I could not build that. Try describing it a bit differently.": "زه دا نشم جوړولی. هڅه وکړئ یو څه په بل ډول یې تشریح کړئ.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ما هغه پاڼه ونه موندله، نو ما هیڅ شی اضافه نه کړ. لومړی ووایاست \"د ... په نوم یوه پاڼه اضافه کړئ\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "زه پوه نه شوم: \"{s}\". د بېلګې په توګه هڅه وکړئ: \"سرلیک My Shop ته بدل کړه\"، \"دا نیلي کړه\"، \"د ۳ پلانونو سره د نرخونو برخه اضافه کړه\"، \"یوه ځانګړنه اضافه کړه: وړیا لېږد\"، \"FAQ سر ته ولېږدوه\"، \"شمېرې لرې کړه\"، \"د مینو په نوم یوه پاڼه اضافه کړه\"، \"اړیکه په +201000000000 تنظیم کړه\".",
+ "Removed page \"": "پاڼه لرې شوه \"",
+ "Renamed the page to \"": "د پاڼې نوم بدل شو ته \"",
+ "Save currency": "د اسعارو خوندي کول",
+ "Site name is now \"": "د سایټ نوم اوس دی \"",
+ "Tell me the real text, e.g. \"change ": "اصلي متن ماته ووایاست، د مثال په توګه \"بدل کړئ ",
+ "Tell me the real text, e.g. \"change the text of the ": "اصلي متن ماته ووایاست، د مثال په توګه \"د متن بدلول د ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "د Forge AI فعال شي؟\n\nForge AI ستاسو پروژه د کلاوډ AI خدماتو په کارولو سره جوړوي چې له DATUM سره وصل دي. که تاسو دا فعال کړئ، هغه څه چې تاسو لیکئ، هغه متني فایلونه چې تاسو یې ضمیمه کوئ، او هغه متن چې د ژباړې لپاره لیږل کیږي، دې خدماتو ته لیږل کیږي او د دوی د شرایطو لاندې پروسس کیږي. شخصي معلومات یا پټ رازونه مه لیږئ. انځورونه هیڅکله نه لیږل کیږي.\n\nOK = فعالول او په یاد ساتل. Cancel = په اساسي حالت کې پاتې کیدل (هیڅ شی ستاسو له وسیلې نه وځي)."
 }

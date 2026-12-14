@@ -427,5 +427,17 @@
  "Applied to the selected element": "اتطبق على العنصر المختار",
  "Save page to keep changes.": "احفظ الصفحة عشان التغييرات تفضل.",
  "Block added": "اتضاف البلوك",
- "Save page to apply it.": "احفظ الصفحة عشان يتطبق."
+ "Save page to apply it.": "احفظ الصفحة عشان يتطبق.",
+ "Added an empty page \"": "ضفت صفحة فاضية \"",
+ "Default home app": "تطبيق الهوم الافتراضي",
+ "I could not build that. Try describing it a bit differently.": "مش قدرت أبني ده. جرّب توصفه بطريقة تانية شوية.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "مش لاقي الصفحة دي، فمضفتش حاجة. قول الأول \"ضيف صفحة اسمها ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "مفهمتش: \"{s}\". جرّب مثلاً: \"غيّر العنوان لـ متجري\"، \"خليه أزرق\"، \"ضيف قسم أسعار فيه 3 خطط\"، \"ضيف ميزة: توصيل مجاني\"، \"حرّك الأسئلة الشائعة لفوق\"، \"شيل الإحصائيات\"، \"ضيف صفحة اسمها المنيو\"، \"خلي جهة الاتصال +201000000000\".",
+ "Removed page \"": "شلت صفحة \"",
+ "Renamed the page to \"": "غيّرت اسم الصفحة لـ \"",
+ "Save currency": "احفظ العملة",
+ "Site name is now \"": "اسم الموقع بقى \"",
+ "Tell me the real text, e.g. \"change ": "قولي النص الحقيقي، مثلاً \"غيّر ",
+ "Tell me the real text, e.g. \"change the text of the ": "قولي النص الحقيقي، مثلاً \"غيّر نص ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "تشغّل Forge AI؟\n\nForge AI بيبني مشروعك بخدمات AI في السحابة متوصلة بـ DATUM. لو شغّلته، اللي بتكتبه وملفات النص اللي بترفقها والنص اللي بيتبعت للترجمة بيروحوا للخدمات دي وبيتعاملوا بشروطها. متبعتش بيانات خاصة أو أسرار. الصور مش بتتبعت أبدًا.\n\nتمام = شغّله وافتكره. إلغاء = خليك في الوضع الأساسي (مفيش حاجة بتطلع من جهازك)."
 }

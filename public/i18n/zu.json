@@ -432,5 +432,17 @@
  "Applied to the selected element": "Kusetshenziswe kusici esikhethiwe",
  "Save page to keep changes.": "Londoloza ikhasi ukuze ugcine izinguquko.",
  "Block added": "I-block yengeziwe",
- "Save page to apply it.": "Londoloza ikhasi ukuze ulisebenzise."
+ "Save page to apply it.": "Londoloza ikhasi ukuze ulisebenzise.",
+ "Added an empty page \"": "Kungezwe ikhasi elingenalutho \"",
+ "Default home app": "Uhlelo lokusebenza lasekhaya oluzenzakalelayo",
+ "I could not build that. Try describing it a bit differently.": "Angikwazanga ukwakha lokho. Zama ukukuchaza ngendlela ehlukile.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Angikwazanga ukuthola lelo khasi, ngakho angizange nginge lutho. Ithi \"engeza ikhasi elibizwa nge...\" kuqala.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Angikuqondi: \"{s}\". Zama isibonelo: \"shintsha isihloko sibe My Shop\", \"yenza kube luhlaza okwesibhakabhaka\", \"engeza isigaba samanani ngezinhlelo ezi-3\", \"engeza isici: Free delivery\", \"yisa i-FAQ phezulu\", \"susa izibalo\", \"engeza ikhasi elibizwa nge-Menu\", \"setha oxhumana naye abe +201000000000\".",
+ "Removed page \"": "Kususwe ikhasi \"",
+ "Renamed the page to \"": "Ikhasi liqanjwe kabusha ngokuthi \"",
+ "Save currency": "Londoloza uhlobo lwemali",
+ "Site name is now \"": "Igama lesayithi manje lithi \"",
+ "Tell me the real text, e.g. \"change ": "Ngitshele umbhalo wangempela, isb. \"shintsha ",
+ "Tell me the real text, e.g. \"change the text of the ": "Ngitshele umbhalo wangempela, isb. \"shintsha umbhalo we- ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Vula i-Forge AI?\n\nI-Forge AI yakha iphrojekthi yakho ngezinsizakalo ze-AI ezisekelwe efwini ezixhunywe ku-DATUM. Uma uyivula, lokho okubhalayo, amafayela ombhalo owanamathiselayo kanye nombhalo othunyelwe ukuze uhunyushwe kuthunyelwa kulezo zinsizakalo futhi kucutshungulwe ngaphansi kwemigomo yazo. Ungathumeli idatha eyimfihlo noma izimfihlo. Izithombe azikaze zithunyelwe.\n\nOK = vula futhi ukhumbule. Khansela = hlala kumodi eyisisekelo (akukho okushiya idivayisi yakho)."
 }

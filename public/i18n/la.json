@@ -432,5 +432,17 @@
  "Applied to the selected element": "Ad elementum lectus",
  "Save page to keep changes.": "Servare paginam servare mutationes.",
  "Block added": "Obstructionum additae",
- "Save page to apply it.": "Serva pagina utare."
+ "Save page to apply it.": "Serva pagina utare.",
+ "Added an empty page \"": "Addidi paginam vacuam \"",
+ "Default home app": "App domus defalta",
+ "I could not build that. Try describing it a bit differently.": "Id aedificare non potui. Conare aliter describere.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Non potui invenire illam paginam, ergo nihil addidi. Dic \"add paginam nomine ...\" primum.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Non intellexi: \"{s}\". Conare exempli gratia: \"muta titulum ad My Shop\", \"fac caeruleum\", \"adde sectionem pretii cum 3 consiliis\", \"adde lineamentum: Free delivery\", \"move FAQ ad summum\", \"remove stats\", \"adde paginam nomine Menu\", \"pone contactum ad +201000000000\".",
+ "Removed page \"": "Removi paginam \"",
+ "Renamed the page to \"": "Renominavi paginam ad \"",
+ "Save currency": "Servo monetæ",
+ "Site name is now \"": "Nomen situs nunc est \"",
+ "Tell me the real text, e.g. \"change ": "Dic mihi verum textum, e.g. \"muta ",
+ "Tell me the real text, e.g. \"change the text of the ": "Dic mihi verum textum, e.g. \"muta textum de ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Visne Forge AI movere?\n\nForge AI aedificat propositum tuum cum nubis servitiis AI ad DATUM connexis. Si moveris, id quod scribis, documenta textus quae adnectis et textus ad translationem missus ad illa servitia mittuntur et sub eorum condicionibus tractantur. Noli data privata vel arcana mittere. Imagines numquam mittuntur.\n\nOK = move et memento. Cancel = mane in modo simplici (nihil tuum instrumentum relinquit)."
 }

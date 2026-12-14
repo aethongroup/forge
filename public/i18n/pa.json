@@ -432,5 +432,17 @@
  "Applied to the selected element": "ਚੁਣੇ ਹੋਏ ਤੱਤ 'ਤੇ ਲਾਗੂ ਕੀਤਾ ਗਿਆ",
  "Save page to keep changes.": "ਬਦਲਾਅ ਰੱਖਣ ਲਈ ਪੰਨਾ ਸੁਰੱਖਿਅਤ ਕਰੋ।",
  "Block added": "ਬਲਾਕ ਸ਼ਾਮਲ ਕੀਤਾ ਗਿਆ",
- "Save page to apply it.": "ਇਸਨੂੰ ਲਾਗੂ ਕਰਨ ਲਈ ਪੇਜ ਨੂੰ ਸੇਵ ਕਰੋ।"
+ "Save page to apply it.": "ਇਸਨੂੰ ਲਾਗੂ ਕਰਨ ਲਈ ਪੇਜ ਨੂੰ ਸੇਵ ਕਰੋ।",
+ "Added an empty page \"": "ਇੱਕ ਖਾਲੀ ਪੰਨਾ ਜੋੜਿਆ ਗਿਆ \"",
+ "Default home app": "ਡਿਫੌਲਟ ਹੋਮ ਐਪ",
+ "I could not build that. Try describing it a bit differently.": "ਮੈਂ ਉਹ ਨਹੀਂ ਬਣਾ ਸਕਿਆ। ਇਸਨੂੰ ਥੋੜਾ ਵੱਖਰੇ ਤਰੀਕੇ ਨਾਲ ਦੱਸਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ਮੈਨੂੰ ਉਹ ਪੰਨਾ ਨਹੀਂ ਮਿਲਿਆ, ਇਸ ਲਈ ਮੈਂ ਕੁਝ ਵੀ ਨਹੀਂ ਜੋੜਿਆ। ਪਹਿਲਾਂ \"... ਨਾਮ ਦਾ ਇੱਕ ਪੰਨਾ ਜੋੜੋ\" ਕਹੋ।",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "ਮੈਨੂੰ ਸਮਝ ਨਹੀਂ ਆਇਆ: \"{s}\"। ਉਦਾਹਰਨ ਲਈ ਕੋਸ਼ਿਸ਼ ਕਰੋ: \"ਸਿਰਲੇਖ ਨੂੰ My Shop ਵਿੱਚ ਬਦਲੋ\", \"ਇਸਨੂੰ ਨੀਲਾ ਕਰੋ\", \"3 ਪਲਾਨ ਵਾਲਾ ਇੱਕ ਕੀਮਤ ਸੈਕਸ਼ਨ ਜੋੜੋ\", \"ਇੱਕ ਵਿਸ਼ੇਸ਼ਤਾ ਜੋੜੋ: Free delivery\", \"FAQ ਨੂੰ ਸਿਖਰ 'ਤੇ ਲਿਜਾਓ\", \"ਅੰਕੜੇ ਹਟਾਓ\", \"Menu ਨਾਮ ਦਾ ਇੱਕ ਪੰਨਾ ਜੋੜੋ\", \"ਸੰਪਰਕ ਨੂੰ +201000000000 'ਤੇ ਸੈੱਟ ਕਰੋ\".",
+ "Removed page \"": "ਪੰਨਾ ਹਟਾਇਆ ਗਿਆ \"",
+ "Renamed the page to \"": "ਪੰਨੇ ਦਾ ਨਾਮ ਬਦਲ ਕੇ ਰੱਖਿਆ ਗਿਆ \"",
+ "Save currency": "ਮੁਦਰਾ ਬਚਾਓ",
+ "Site name is now \"": "ਸਾਈਟ ਦਾ ਨਾਮ ਹੁਣ \" ਹੈ",
+ "Tell me the real text, e.g. \"change ": "ਮੈਨੂੰ ਅਸਲੀ ਟੈਕਸਟ ਦੱਸੋ, ਉਦਾਹਰਨ ਲਈ \"ਬਦਲੋ ",
+ "Tell me the real text, e.g. \"change the text of the ": "ਮੈਨੂੰ ਅਸਲੀ ਟੈਕਸਟ ਦੱਸੋ, ਉਦਾਹਰਨ ਲਈ \"ਇਸਦਾ ਟੈਕਸਟ ਬਦਲੋ ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI ਚਾਲੂ ਕਰੀਏ?\n\nForge AI DATUM ਨਾਲ ਜੁੜੀਆਂ ਕਲਾਉਡ AI ਸੇਵਾਵਾਂ ਨਾਲ ਤੁਹਾਡਾ ਪ੍ਰੋਜੈਕਟ ਬਣਾਉਂਦਾ ਹੈ। ਜੇਕਰ ਤੁਸੀਂ ਇਸਨੂੰ ਚਾਲੂ ਕਰਦੇ ਹੋ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਲਿਖਦੇ ਹੋ, ਜੋ ਟੈਕਸਟ ਫਾਈਲਾਂ ਤੁਸੀਂ ਅਟੈਚ ਕਰਦੇ ਹੋ ਅਤੇ ਅਨੁਵਾਦ ਲਈ ਭੇਜਿਆ ਗਿਆ ਟੈਕਸਟ ਉਹਨਾਂ ਸੇਵਾਵਾਂ ਨੂੰ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਉਹਨਾਂ ਦੀਆਂ ਆਪਣੀਆਂ ਸ਼ਰਤਾਂ ਅਧੀਨ ਪ੍ਰੋਸੈਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਨਿੱਜੀ ਡੇਟਾ ਜਾਂ ਗੁਪਤ ਜਾਣਕਾਰੀ ਨਾ ਭੇਜੋ। ਤਸਵੀਰਾਂ ਕਦੇ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ।\n\nਠੀਕ ਹੈ = ਚਾਲੂ ਕਰੋ ਅਤੇ ਯਾਦ ਰੱਖੋ। ਰੱਦ ਕਰੋ = ਬੇਸਿਕ ਮੋਡ ਵਿੱਚ ਰਹੋ (ਕੁਝ ਵੀ ਤੁਹਾਡੀ ਡਿਵਾਈਸ ਤੋਂ ਬਾਹਰ ਨਹੀਂ ਜਾਂਦਾ)।"
 }

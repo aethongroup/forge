@@ -432,5 +432,17 @@
  "Applied to the selected element": "Tapast op it selektearre elemint",
  "Save page to keep changes.": "Bewarje side om feroarings te bewarjen.",
  "Block added": "Blok tafoege",
- "Save page to apply it.": "Bewarje side om it oan te passen."
+ "Save page to apply it.": "Bewarje side om it oan te passen.",
+ "Added an empty page \"": "In lege side tafoege \"",
+ "Default home app": "Standert thúsapp",
+ "I could not build that. Try describing it a bit differently.": "Ik koe dat net bouwe. Besykje it wat oars te beskriuwen.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ik koe dy side net fine, dus ik haw neat tafoege. Sis earst \"foegje in side ta mei de namme ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ik begriep it net: \"{s}\". Besykje bygelyks: \"feroarje de titel nei My Shop\", \"meitsje it blau\", \"foegje in priisseksje ta mei 3 plannen\", \"foegje in funksje ta: Free delivery\", \"ferpleats de FAQ nei boppen\", \"helje de stats fuort\", \"foegje in side ta mei de namme Menu\", \"set kontakt op +201000000000\".",
+ "Removed page \"": "Side fuorthelle \"",
+ "Renamed the page to \"": "Side omneamd nei \"",
+ "Save currency": "Bewarje faluta",
+ "Site name is now \"": "Site namme is no \"",
+ "Tell me the real text, e.g. \"change ": "Fertel my de echte tekst, byg. \"feroarje ",
+ "Tell me the real text, e.g. \"change the text of the ": "Fertel my de echte tekst, byg. \"feroarje de tekst fan de ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI ynskeakelje?\n\nForge AI bout dyn projekt mei cloud AI-tsjinsten ferbûn oan DATUM. As jo it ynskeakelje, wurde wat jo skriuwe, tekstbestannen dy't jo tafoegje en tekst dy't foar oersetting ferstjoerd wurdt, nei dy tsjinsten stjoerd en ferwurke ûnder harren eigen betingsten. Stjoer gjin priveegegevens of geheimen. Ofbyldings wurde nea ferstjoerd.\n\nOK = ynskeakelje en ûnthâlde. Annulearje = yn basismodus bliuwe (neat ferlit dyn apparaat)."
 }

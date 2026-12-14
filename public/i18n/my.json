@@ -432,5 +432,17 @@
  "Applied to the selected element": "ရွေးချယ်ထားသော အစိတ်အပိုင်းသို့ အသုံးချပါ။",
  "Save page to keep changes.": "ပြောင်းလဲမှုများကို ထိန်းသိမ်းရန် စာမျက်နှာကို သိမ်းဆည်းပါ။",
  "Block added": "ပိတ်ဆို့ထည့်ထားသည်။",
- "Save page to apply it.": "၎င်းကိုအသုံးပြုရန် စာမျက်နှာကို သိမ်းဆည်းပါ။"
+ "Save page to apply it.": "၎င်းကိုအသုံးပြုရန် စာမျက်နှာကို သိမ်းဆည်းပါ။",
+ "Added an empty page \"": "စာမျက်နှာအလွတ်တစ်ခု ထည့်သွင်းပြီး \"",
+ "Default home app": "မူလပင်မအက်ပ်",
+ "I could not build that. Try describing it a bit differently.": "ဒါကို တည်ဆောက်လို့ မရပါဘူး။ နည်းနည်းလောက် ပြောင်းပြီး ဖော်ပြကြည့်ပါ။",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ထိုစာမျက်နှာကို ရှာမတွေ့သဖြင့် ဘာမျှ မထည့်သွင်းခဲ့ပါ။ \"... ဟုခေါ်သော စာမျက်နှာတစ်ခု ထည့်ပါ\" ဟု ဦးစွာ ပြောပါ။",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "ကျွန်ုပ် နားမလည်ပါ: \"{s}\"။ ဥပမာအားဖြင့် စမ်းကြည့်ပါ: \"ခေါင်းစဉ်ကို My Shop သို့ ပြောင်းပါ\"၊ \"အပြာရောင် ပြောင်းပါ\"၊ \"အစီအစဉ် ၃ ခုပါသော ဈေးနှုန်းကဏ္ဍကို ထည့်ပါ\"၊ \"အင်္ဂါရပ်တစ်ခု ထည့်ပါ: Free delivery\"၊ \"FAQ ကို အပေါ်ဆုံးသို့ ရွှေ့ပါ\"၊ \"စာရင်းအင်းများကို ဖယ်ရှားပါ\"၊ \"Menu ဟုခေါ်သော စာမျက်နှာတစ်ခု ထည့်ပါ\"၊ \"အဆက်အသွယ်ကို +201000000000 သို့ သတ်မှတ်ပါ\"။",
+ "Removed page \"": "စာမျက်နှာကို ဖယ်ရှားပြီး \"",
+ "Renamed the page to \"": "စာမျက်နှာအမည်ကို ပြောင်းလဲပြီး \"",
+ "Save currency": "ငွေကြေးကို သိမ်းဆည်းပါ။",
+ "Site name is now \"": "ဆိုက်အမည်ကို \" အဖြစ် ပြောင်းလဲလိုက်ပါပြီ",
+ "Tell me the real text, e.g. \"change ": "အမှန်တကယ် စာသားကို ပြောပြပါ၊ ဥပမာ \"ပြောင်းလဲရန် ",
+ "Tell me the real text, e.g. \"change the text of the ": "အမှန်တကယ် စာသားကို ပြောပြပါ၊ ဥပမာ \"စာသားကို ပြောင်းလဲရန် ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI ကို ဖွင့်မလား?\n\nForge AI သည် DATUM နှင့် ချိတ်ဆက်ထားသော cloud AI ဝန်ဆောင်မှုများကို အသုံးပြု၍ သင့်ပရောဂျက်ကို တည်ဆောက်ပေးပါသည်။ ၎င်းကို ဖွင့်လိုက်ပါက သင်ရေးသားသည့်အရာများ၊ သင်ပူးတွဲပေးပို့သည့် စာသားဖိုင်များနှင့် ဘာသာပြန်ရန် ပေးပို့သည့် စာသားများကို အဆိုပါဝန်ဆောင်မှုများထံ ပေးပို့ပြီး ၎င်းတို့၏ စည်းကမ်းချက်များအတိုင်း လုပ်ဆောင်သွားမည်ဖြစ်သည်။ ကိုယ်ရေးကိုယ်တာ အချက်အလက်များ သို့မဟုတ် လျှို့ဝှက်ချက်များကို မပေးပို့ပါနှင့်။ ပုံများကို မည်သည့်အခါမျှ ပေးပို့ခြင်းမရှိပါ။"
 }

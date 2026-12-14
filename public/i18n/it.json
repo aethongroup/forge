@@ -435,5 +435,17 @@
  "Applied to the selected element": "Applicato all'elemento selezionato",
  "Save page to keep changes.": "Salva la pagina per mantenere le modifiche.",
  "Block added": "Blocco aggiunto",
- "Save page to apply it.": "Salva la pagina per applicarla."
+ "Save page to apply it.": "Salva la pagina per applicarla.",
+ "Added an empty page \"": "Aggiunta una pagina vuota \"",
+ "Default home app": "App home predefinita",
+ "I could not build that. Try describing it a bit differently.": "Non sono riuscito a costruirlo. Prova a descriverlo in modo un po' diverso.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Non sono riuscito a trovare quella pagina, quindi non ho aggiunto nulla. Di' prima \"aggiungi una pagina chiamata ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Non ho capito: \"{s}\". Prova ad esempio: \"cambia il titolo in My Shop\", \"rendilo blu\", \"aggiungi una sezione prezzi con 3 piani\", \"aggiungi una funzionalità: Consegna gratuita\", \"sposta le FAQ in alto\", \"rimuovi le statistiche\", \"aggiungi una pagina chiamata Menu\", \"imposta il contatto a +201000000000\".",
+ "Removed page \"": "Pagina rimossa \"",
+ "Renamed the page to \"": "Pagina rinominata in \"",
+ "Save currency": "Risparmia valuta",
+ "Site name is now \"": "Il nome del sito ora è \"",
+ "Tell me the real text, e.g. \"change ": "Dimmi il testo reale, es. \"cambia ",
+ "Tell me the real text, e.g. \"change the text of the ": "Dimmi il testo reale, es. \"cambia il testo del ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Attivare Forge AI?\n\nForge AI costruisce il tuo progetto con servizi di IA cloud connessi a DATUM. Se lo attivi, ciò che scrivi, i file di testo che alleghi e il testo inviato per la traduzione vengono inviati a tali servizi ed elaborati secondo i loro termini. Non inviare dati privati o segreti. Le immagini non vengono mai inviate.\n\nOK = attiva e ricorda. Annulla = resta in modalità base (nulla lascia il tuo dispositivo)."
 }

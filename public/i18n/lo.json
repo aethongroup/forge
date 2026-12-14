@@ -434,5 +434,17 @@
  "Applied to the selected element": "ນຳໃຊ້ກັບອົງປະກອບທີ່ເລືອກ",
  "Save page to keep changes.": "ບັນທຶກໜ້າເພື່ອຮັກສາການປ່ຽນແປງ.",
  "Block added": "ເພີ່ມບລັອກແລ້ວ",
- "Save page to apply it.": "ບັນທຶກໜ້າເພື່ອນຳໃຊ້ມັນ."
+ "Save page to apply it.": "ບັນທຶກໜ້າເພື່ອນຳໃຊ້ມັນ.",
+ "Added an empty page \"": "ເພີ່ມໜ້າເປົ່າ \"",
+ "Default home app": "ແອັບໜ້າຫຼັກເລີ່ມຕົ້ນ",
+ "I could not build that. Try describing it a bit differently.": "ຂ້ອຍບໍ່ສາມາດສ້າງສິ່ງນັ້ນໄດ້. ລອງອະທິບາຍໃຫ້ແຕກຕ່າງກວ່າເກົ່າໜ້ອຍໜຶ່ງ.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ຂ້ອຍບໍ່ພົບໜ້ານັ້ນ, ສະນັ້ນຂ້ອຍບໍ່ໄດ້ເພີ່ມຫຍັງ. ໃຫ້ເວົ້າວ່າ \"ເພີ່ມໜ້າຊື່ວ່າ ...\" ກ່ອນ.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "ຂ້ອຍບໍ່ເຂົ້າໃຈ: \"{s}\". ລອງໃຊ້ຕົວຢ່າງເຊັ່ນ: \"ປ່ຽນຫົວຂໍ້ເປັນ My Shop\", \"ເຮັດໃຫ້ມັນເປັນສີຟ້າ\", \"ເພີ່ມພາກສ່ວນລາຄາທີ່ມີ 3 ແຜນ\", \"ເພີ່ມຄຸນສົມບັດ: ສົ່ງຟຣີ\", \"ຍ້າຍ FAQ ໄປໄວ້ເທິງສຸດ\", \"ລຶບສະຖິຕິອອກ\", \"ເພີ່ມໜ້າທີ່ຊື່ວ່າ Menu\", \"ຕັ້ງຄ່າການຕິດຕໍ່ເປັນ +201000000000\".",
+ "Removed page \"": "ລຶບໜ້າ \"",
+ "Renamed the page to \"": "ປ່ຽນຊື່ໜ້າເປັນ \"",
+ "Save currency": "ປະຢັດເງິນຕາ",
+ "Site name is now \"": "ຊື່ເວັບໄຊຕ໌ຕອນນີ້ແມ່ນ \"",
+ "Tell me the real text, e.g. \"change ": "ບອກຂໍ້ຄວາມທີ່ແທ້ຈິງໃຫ້ຂ້ອຍ, ເຊັ່ນ: \"ປ່ຽນ ",
+ "Tell me the real text, e.g. \"change the text of the ": "ບອກຂໍ້ຄວາມທີ່ແທ້ຈິງໃຫ້ຂ້ອຍ, ເຊັ່ນ: \"ປ່ຽນຂໍ້ຄວາມຂອງ ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "ເປີດໃຊ້ງານ Forge AI ບໍ?\n\nForge AI ສ້າງໂປຣເຈັກຂອງທ່ານດ້ວຍບໍລິການ AI ຄລາວທີ່ເຊື່ອມຕໍ່ກັບ DATUM. ຖ້າທ່ານເປີດໃຊ້ງານ, ສິ່ງທີ່ທ່ານຂຽນ, ໄຟລ໌ຂໍ້ຄວາມທີ່ທ່ານແນບ ແລະ ຂໍ້ຄວາມທີ່ສົ່ງໄປແປຈະຖືກສົ່ງໄປຍັງບໍລິການເຫຼົ່ານັ້ນ ແລະ ປະມວນຜົນພາຍໃຕ້ເງື່ອນໄຂຂອງພວກເຂົາ. ຢ່າສົ່ງຂໍ້ມູນສ່ວນຕົວ ຫຼື ຄວາມລັບ. ຮູບພາບຈະບໍ່ຖືກສົ່ງໄປເດັດຂາດ.\n\nOK = ເປີດໃຊ້ງານ ແລະ ຈື່ໄວ້. Cancel = ຢູ່ໃນໂໝດພື້ນຖານ (ບໍ່ມີຫຍັງອອກຈາກອຸປະກອນຂອງທ່ານ)."
 }

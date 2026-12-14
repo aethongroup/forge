@@ -431,5 +431,17 @@
  "Applied to the selected element": "選択した要素に適用されます",
  "Save page to keep changes.": "変更を保存するにはページを保存します。",
  "Block added": "ブロックが追加されました",
- "Save page to apply it.": "ページを保存して適用します。"
+ "Save page to apply it.": "ページを保存して適用します。",
+ "Added an empty page \"": "空のページを追加しました: 「",
+ "Default home app": "デフォルトのホームアプリ",
+ "I could not build that. Try describing it a bit differently.": "作成できませんでした。少し説明を変えて試してみてください。",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "そのページは見つかりませんでした。何も追加しませんでした。「...というページを追加」と先に指示してください。",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "理解できませんでした: \"{s}\"。例: \"タイトルをMy Shopに変更して\", \"青色にして\", \"3つのプランがある料金セクションを追加して\", \"機能を追加: 無料配送\", \"FAQを一番上に移動して\", \"統計を削除して\", \"Menuというページを追加して\", \"連絡先を+201000000000に設定して\" を試してみてください。",
+ "Removed page \"": "ページを削除しました: 「",
+ "Renamed the page to \"": "ページ名を変更しました: 「",
+ "Save currency": "通貨を節約する",
+ "Site name is now \"": "サイト名を「",
+ "Tell me the real text, e.g. \"change ": "実際のテキストを教えてください（例: 「変更 ",
+ "Tell me the real text, e.g. \"change the text of the ": "実際のテキストを教えてください（例: 「テキストを変更 ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AIを有効にしますか？\n\nForge AIは、DATUMに接続されたクラウドAIサービスを使用してプロジェクトを構築します。有効にすると、入力した内容、添付したテキストファイル、翻訳のために送信されたテキストが各サービスに送信され、各サービスの利用規約に基づいて処理されます。個人情報や機密情報は送信しないでください。画像は送信されません。\n\nOK = 有効にして記憶する。キャンセル = 基本モードのままにする（デバイスからデータは送信されません）。"
 }

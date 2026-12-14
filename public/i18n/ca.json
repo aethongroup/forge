@@ -432,5 +432,17 @@
  "Applied to the selected element": "S'aplica a l'element seleccionat",
  "Save page to keep changes.": "Desa la pàgina per mantenir els canvis.",
  "Block added": "Bloc afegit",
- "Save page to apply it.": "Desa la pàgina per aplicar-la."
+ "Save page to apply it.": "Desa la pàgina per aplicar-la.",
+ "Added an empty page \"": "S'ha afegit una pàgina buida \"",
+ "Default home app": "Aplicació d'inici predeterminada",
+ "I could not build that. Try describing it a bit differently.": "No he pogut construir això. Prova de descriure-ho d'una manera una mica diferent.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "No he pogut trobar aquesta pàgina, així que no he afegit res. Digues primer \"afegeix una pàgina anomenada ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "No he entès: \"{s}\". Prova per exemple: \"canvia el títol a My Shop\", \"fes-ho blau\", \"afegeix una secció de preus amb 3 plans\", \"afegeix una funcionalitat: Enviament gratuït\", \"mou les FAQ a la part superior\", \"elimina les estadístiques\", \"afegeix una pàgina anomenada Menu\", \"estableix el contacte a +201000000000\".",
+ "Removed page \"": "Pàgina eliminada \"",
+ "Renamed the page to \"": "S'ha reanomenat la pàgina a \"",
+ "Save currency": "Estalviar moneda",
+ "Site name is now \"": "El nom del lloc ara és \"",
+ "Tell me the real text, e.g. \"change ": "Digues-me el text real, p. ex. \"canvia ",
+ "Tell me the real text, e.g. \"change the text of the ": "Digues-me el text real, p. ex. \"canvia el text del ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Vols activar Forge AI?\n\nForge AI construeix el teu projecte amb serveis d'IA al núvol connectats a DATUM. Si l'actives, el que escriguis, els fitxers de text que adjuntis i el text enviat per a traducció s'enviaran a aquests serveis i es processaran segons els seus propis termes. No enviïs dades privades ni secrets. Les imatges no s'envien mai.\n\nOK = activar i recordar. Cancel·la = mantenir en mode bàsic (res surt del teu dispositiu)."
 }

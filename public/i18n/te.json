@@ -432,5 +432,17 @@
  "Applied to the selected element": "ఎంచుకున్న మూలకానికి వర్తింపజేయబడింది",
  "Save page to keep changes.": "మార్పులను ఉంచడానికి పేజీని సేవ్ చేయండి.",
  "Block added": "బ్లాక్ జోడించబడింది",
- "Save page to apply it.": "దీన్ని వర్తింపజేయడానికి పేజీని సేవ్ చేయండి."
+ "Save page to apply it.": "దీన్ని వర్తింపజేయడానికి పేజీని సేవ్ చేయండి.",
+ "Added an empty page \"": "ఖాళీ పేజీని జోడించాను \"",
+ "Default home app": "డిఫాల్ట్ హోమ్ యాప్",
+ "I could not build that. Try describing it a bit differently.": "నేను దానిని నిర్మించలేకపోయాను. కొంచెం భిన్నంగా వివరించడానికి ప్రయత్నించండి.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ఆ పేజీని నేను కనుగొనలేకపోయాను, కాబట్టి దేనినీ జోడించలేదు. ముందుగా \"... అని పేరు గల పేజీని జోడించు\" అని చెప్పండి.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "నాకు అర్థం కాలేదు: \"{s}\". ఉదాహరణకు ఇలా ప్రయత్నించండి: \"శీర్షికను My Shopగా మార్చు\", \"దీనిని నీలం రంగులోకి మార్చు\", \"3 ప్లాన్‌లతో కూడిన ధరల విభాగాన్ని జోడించు\", \"ఫీచర్‌ను జోడించు: ఉచిత డెలివరీ\", \"FAQని పైకి తరలించు\", \"గణాంకాలను తొలగించు\", \"Menu అనే పేజీని జోడించు\", \"కాంటాక్ట్‌ను +201000000000కి సెట్ చేయి\".",
+ "Removed page \"": "పేజీని తొలగించాను \"",
+ "Renamed the page to \"": "పేజీని ఇలా పేరు మార్చాను \"",
+ "Save currency": "కరెన్సీని ఆదా చేయండి",
+ "Site name is now \"": "సైట్ పేరు ఇప్పుడు \"",
+ "Tell me the real text, e.g. \"change ": "నిజమైన టెక్స్ట్ చెప్పండి, ఉదాహరణకు \"మార్చు ",
+ "Tell me the real text, e.g. \"change the text of the ": "నిజమైన టెక్స్ట్ చెప్పండి, ఉదాహరణకు \"దీని టెక్స్ట్‌ను మార్చు ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AIని ఆన్ చేయాలా?\n\nForge AI మీ ప్రాజెక్ట్‌ను DATUMకి కనెక్ట్ చేయబడిన క్లౌడ్ AI సేవలతో నిర్మిస్తుంది. మీరు దీన్ని ఆన్ చేస్తే, మీరు రాసేవి, మీరు అటాచ్ చేసే టెక్స్ట్ ఫైళ్లు మరియు అనువాదం కోసం పంపే టెక్స్ట్ ఆ సేవలకు పంపబడతాయి మరియు వాటి నిబంధనల ప్రకారం ప్రాసెస్ చేయబడతాయి. ప్రైవేట్ డేటా లేదా రహస్యాలను పంపవద్దు. చిత్రాలు ఎప్పటికీ పంపబడవు.\n\nOK = ఆన్ చేసి గుర్తుంచుకో. Cancel = బేసిక్ మోడ్‌లోనే ఉండు (ఏదీ మీ పరికరం నుండి బయటకు వెళ్లదు)."
 }

@@ -432,5 +432,17 @@
  "Applied to the selected element": "Inilapat sa napiling elemento",
  "Save page to keep changes.": "I-save ang pahina upang mapanatili ang mga pagbabago.",
  "Block added": "Idinagdag ang block",
- "Save page to apply it.": "I-save ang page para ilapat ito."
+ "Save page to apply it.": "I-save ang page para ilapat ito.",
+ "Added an empty page \"": "Nagdagdag ng bakanteng page na \"",
+ "Default home app": "Default na home app",
+ "I could not build that. Try describing it a bit differently.": "Hindi ko magawa iyon. Subukang ilarawan ito nang kaiba.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Hindi ko mahanap ang page na iyon, kaya wala akong idinagdag. Sabihin muna ang \"add a page called ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Hindi ko naintindihan: \"{s}\". Subukan ang halimbawa: \"palitan ang pamagat sa My Shop\", \"gawin itong asul\", \"magdagdag ng pricing section na may 3 plans\", \"magdagdag ng feature: Free delivery\", \"ilipat ang FAQ sa itaas\", \"alisin ang stats\", \"magdagdag ng page na tinatawag na Menu\", \"i-set ang contact sa +201000000000\".",
+ "Removed page \"": "Inalis ang page na \"",
+ "Renamed the page to \"": "Pinalitan ang pangalan ng page sa \"",
+ "Save currency": "I-save ang pera",
+ "Site name is now \"": "Ang pangalan ng site ay \"",
+ "Tell me the real text, e.g. \"change ": "Sabihin sa akin ang totoong text, halimbawa \"change ",
+ "Tell me the real text, e.g. \"change the text of the ": "Sabihin sa akin ang totoong text, halimbawa \"change the text of the ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "I-on ang Forge AI?\n\nBinubuo ng Forge AI ang iyong proyekto gamit ang mga cloud AI service na konektado sa DATUM. Kung i-on mo ito, ang iyong isinusulat, mga text file na kalakip, at text na ipinapadala para sa pagsasalin ay ipapadala sa mga serbisyong iyon at ipoproseso sa ilalim ng kanilang sariling mga tuntunin. Huwag magpadala ng pribadong data o mga sikreto. Hindi kailanman ipinapadala ang mga larawan.\n\nOK = i-on at tandaan. Cancel = manatili sa basic mode (walang lumalabas sa iyong device)."
 }

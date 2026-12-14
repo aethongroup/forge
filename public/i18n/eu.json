@@ -432,5 +432,17 @@
  "Applied to the selected element": "Hautatutako elementuari aplikatuta",
  "Save page to keep changes.": "Gorde orria aldaketak mantentzeko.",
  "Block added": "Blokea gehitu da",
- "Save page to apply it.": "Gorde orria aplikatzeko."
+ "Save page to apply it.": "Gorde orria aplikatzeko.",
+ "Added an empty page \"": "Orrialde huts bat gehitu da: \"",
+ "Default home app": "Hasierako aplikazio lehenetsia",
+ "I could not build that. Try describing it a bit differently.": "Ezin izan dut hori eraiki. Saiatu apur bat desberdin deskribatzen.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ezin izan dut orrialde hori aurkitu, beraz ez dut ezer gehitu. Esan \"gehitu ... izeneko orrialde bat\" lehenik.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ez dut ulertu: \"{s}\". Saiatu adibidez: \"aldatu izenburua My Shop-era\", \"egin ezazu urdina\", \"gehitu prezioen atal bat 3 planekin\", \"gehitu ezaugarri bat: Doako bidalketa\", \"mugitu FAQ goialdera\", \"kendu estatistikak\", \"gehitu Menu izeneko orri bat\", \"ezarri kontaktua +201000000000 zenbakian\".",
+ "Removed page \"": "Orrialdea kendu da: \"",
+ "Renamed the page to \"": "Orrialdea honela berrizendatu da: \"",
+ "Save currency": "Gorde moneta",
+ "Site name is now \"": "Gunearen izena orain \" da",
+ "Tell me the real text, e.g. \"change ": "Esan iezadazu benetako testua, adibidez \"aldatu ",
+ "Tell me the real text, e.g. \"change the text of the ": "Esan iezadazu benetako testua, adibidez \"aldatu honen testua: ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Aktibatu Forge AI?\n\nForge AI-k zure proiektua DATUM-era konektatutako hodeiko AI zerbitzuekin eraikitzen du. Aktibatzen baduzu, idazten duzuna, erantsitako testu-fitxategiak eta itzulpenetarako bidalitako testua zerbitzu horietara bidali eta haien baldintzen arabera prozesatuko dira. Ez bidali datu pribaturik edo sekreturik. Irudiak ez dira inoiz bidaltzen.\n\nOK = aktibatu eta gogoratu. Utzi = mantendu oinarrizko moduan (ezer ez da zure gailutik irteten)."
 }

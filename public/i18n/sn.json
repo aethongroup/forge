@@ -429,5 +429,17 @@
  "Applied to the selected element": "Inoshandiswa kune chinhu chakasarudzwa",
  "Save page to keep changes.": "Sevha peji kuti uchengetedze shanduko.",
  "Block added": "Block yakawedzerwa",
- "Save page to apply it.": "Sevha peji kuti uishandise."
+ "Save page to apply it.": "Sevha peji kuti uishandise.",
+ "Added an empty page \"": "Yakawedzera peji risina chinhu \"",
+ "Default home app": "App yekutanga",
+ "I could not build that. Try describing it a bit differently.": "Handina kukwanisa kuvaka izvozvo. Edza kuzvitsanangura zvishoma zvakasiyana.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Handina kukwanisa kuwana peji iroro, saka handina kuwedzera chinhu. Ti \"wedzera peji rinonzi ...\" kutanga.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Handina kunzwisisa: \"{s}\". Edza semuenzaniso: \"chinja zita rive My Shop\", \"riite bhuruu\", \"wedzera chikamu chemitengo chine zvirongwa zvitatu\", \"wedzera chimiro: Free delivery\", \"fambisa FAQ kumusoro\", \"bvisa manhamba\", \"wedzera peji inonzi Menu\", \"isa contact ku +201000000000\".",
+ "Removed page \"": "Peji yabviswa \"",
+ "Renamed the page to \"": "Peji rakatumidzwa zita patsva ku \"",
+ "Save currency": "Chengetedza mari",
+ "Site name is now \"": "Zita resaiti rava \"",
+ "Tell me the real text, e.g. \"change ": "Ndiudze zvinyorwa zvechokwadi, semuenzaniso \"chinja ",
+ "Tell me the real text, e.g. \"change the text of the ": "Ndiudze zvinyorwa zvechokwadi, semuenzaniso \"chinja zvinyorwa zve ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Batidza Forge AI?\n\nForge AI inovaka purojekiti yako nemasevhisi e-cloud AI akabatana ne DATUM. Kana ukai batidza, zvaunonyora, mafaera etsamba aunonamatira uye zvinyorwa zvinotumirwa kuti zvishandurwe zvinotumirwa kumasevhisi iwayo uye zvinogadziriswa pasi pemitemo yavo. Usatumira data rakavanzika kana zvakavanzika. Mifananidzo haimbotumirwi.\n\nOK = batidza uye rangarira. Cancel = gara mumodhi yakakosha (hapana chinobuda pachishandiso chako)."
 }

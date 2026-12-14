@@ -432,5 +432,17 @@
  "Applied to the selected element": "Aplike nan eleman chwazi a",
  "Save page to keep changes.": "Sove paj pou kenbe chanjman yo.",
  "Block added": "Blòk te ajoute",
- "Save page to apply it.": "Sove paj pou aplike li."
+ "Save page to apply it.": "Sove paj pou aplike li.",
+ "Added an empty page \"": "Te ajoute yon paj vid \"",
+ "Default home app": "Aplikasyon lakay pa defo",
+ "I could not build that. Try describing it a bit differently.": "Mwen pa t ka bati sa. Eseye dekri l yon ti jan diferan.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Mwen pa t ka jwenn paj sa a, kidonk mwen pa t ajoute anyen. Di \"ajoute yon paj ki rele ...\" anvan.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Mwen pa t konprann: \"{s}\". Eseye pa egzanp: \"chanje tit la pou My Shop\", \"fè l an ble\", \"ajoute yon seksyon pri ak 3 plan\", \"ajoute yon karakteristik: Livrezon gratis\", \"deplase FAQ a anlè\", \"retire estatistik yo\", \"ajoute yon paj ki rele Menu\", \"mete kontak la sou +201000000000\".",
+ "Removed page \"": "Te retire paj \"",
+ "Renamed the page to \"": "Te chanje non paj la an \"",
+ "Save currency": "Sove lajan",
+ "Site name is now \"": "Non sit la se kounye a \"",
+ "Tell me the real text, e.g. \"change ": "Di m tèks reyèl la, pa egzanp \"chanje ",
+ "Tell me the real text, e.g. \"change the text of the ": "Di m tèks reyèl la, pa egzanp \"chanje tèks la nan ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Aktive Forge AI?\n\nForge AI bati pwojè w la avèk sèvis AI nan nwaj ki konekte ak DATUM. Si w aktive l, sa w ekri, fichye tèks w ap tache, ak tèks yo voye pou tradiksyon yo voye bay sèvis sa yo epi yo trete yo dapre kondisyon pa yo. Pa voye done prive oswa sekrè. Imaj yo pa janm voye.\n\nOK = aktive epi sonje. Anile = rete nan mòd debaz (pa gen anyen ki kite aparèy ou an)."
 }

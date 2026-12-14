@@ -432,5 +432,17 @@
  "Applied to the selected element": "Anvendt på det valgte element",
  "Save page to keep changes.": "Gem siden for at beholde ændringer.",
  "Block added": "Blok tilføjet",
- "Save page to apply it.": "Gem siden for at anvende den."
+ "Save page to apply it.": "Gem siden for at anvende den.",
+ "Added an empty page \"": "Tilføjede en tom side \"",
+ "Default home app": "Standard startskærm-app",
+ "I could not build that. Try describing it a bit differently.": "Jeg kunne ikke bygge det. Prøv at beskrive det lidt anderledes.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Jeg kunne ikke finde den side, så jeg tilføjede intet. Sig \"tilføj en side kaldet ...\" først.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Jeg forstod ikke: \"{s}\". Prøv for eksempel: \"skift titlen til Min Butik\", \"gør den blå\", \"tilføj en prissektion med 3 planer\", \"tilføj en funktion: Gratis levering\", \"flyt FAQ til toppen\", \"fjern statistikken\", \"tilføj en side kaldet Menu\", \"sæt kontakt til +201000000000\".",
+ "Removed page \"": "Fjernede side \"",
+ "Renamed the page to \"": "Omdøbte siden til \"",
+ "Save currency": "Gem valuta",
+ "Site name is now \"": "Sidenavnet er nu \"",
+ "Tell me the real text, e.g. \"change ": "Fortæl mig den rigtige tekst, f.eks. \"skift ",
+ "Tell me the real text, e.g. \"change the text of the ": "Fortæl mig den rigtige tekst, f.eks. \"skift teksten på ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Vil du aktivere Forge AI?\n\nForge AI bygger dit projekt med cloud-AI-tjenester forbundet til DATUM. Hvis du aktiverer det, bliver det, du skriver, tekstfiler du vedhæfter, og tekst sendt til oversættelse, sendt til disse tjenester og behandlet under deres egne vilkår. Send ikke private data eller hemmeligheder. Billeder bliver aldrig sendt.\n\nOK = aktiver og husk. Annuller = bliv i grundlæggende tilstand (intet forlader din enhed)."
 }

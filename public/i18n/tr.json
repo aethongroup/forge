@@ -435,5 +435,17 @@
  "Applied to the selected element": "Seçilen öğeye uygulandı",
  "Save page to keep changes.": "Değişiklikleri korumak için sayfayı kaydedin.",
  "Block added": "Blok eklendi",
- "Save page to apply it.": "Uygulamak için sayfayı kaydedin."
+ "Save page to apply it.": "Uygulamak için sayfayı kaydedin.",
+ "Added an empty page \"": "Boş bir sayfa eklendi \"",
+ "Default home app": "Varsayılan ana ekran uygulaması",
+ "I could not build that. Try describing it a bit differently.": "Bunu inşa edemedim. Biraz farklı tarif etmeyi dene.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Bu sayfayı bulamadım, bu yüzden hiçbir şey eklemedim. Önce \"... adında bir sayfa ekle\" deyin.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Anlayamadım: \"{s}\". Şunu deneyin: \"başlığı Mağazam olarak değiştir\", \"mavi yap\", \"3 planlı bir fiyatlandırma bölümü ekle\", \"bir özellik ekle: Ücretsiz teslimat\", \"SSS'yi en üste taşı\", \"istatistikleri kaldır\", \"Menü adında bir sayfa ekle\", \"iletişimi +201000000000 olarak ayarla\".",
+ "Removed page \"": "Sayfa kaldırıldı \"",
+ "Renamed the page to \"": "Sayfa adı şuna değiştirildi: \"",
+ "Save currency": "Para birimini kaydet",
+ "Site name is now \"": "Site adı artık \"",
+ "Tell me the real text, e.g. \"change ": "Bana gerçek metni söyle, örn. \"değiştir ",
+ "Tell me the real text, e.g. \"change the text of the ": "Bana gerçek metni söyle, örn. \"... metnini değiştir ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI'yi aç?\n\nForge AI, projenizi DATUM'a bağlı bulut AI servisleriyle oluşturur. Açarsanız, yazdıklarınız, eklediğiniz metin dosyaları ve çeviri için gönderilen metinler bu servislere gönderilir ve kendi şartları altında işlenir. Özel verileri veya sırları göndermeyin. Görseller asla gönderilmez.\n\nOK = aç ve hatırla. İptal = temel modda kal (cihazınızdan hiçbir şey çıkmaz)."
 }

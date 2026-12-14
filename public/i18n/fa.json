@@ -435,5 +435,17 @@
  "Applied to the selected element": "روی عنصر انتخاب شده اعمال شد",
  "Save page to keep changes.": "برای حفظ تغییرات صفحه را ذخیره کنید.",
  "Block added": "بلوک اضافه شد",
- "Save page to apply it.": "صفحه را برای اعمال آن ذخیره کنید."
+ "Save page to apply it.": "صفحه را برای اعمال آن ذخیره کنید.",
+ "Added an empty page \"": "یک صفحه خالی اضافه شد \"",
+ "Default home app": "برنامه پیش‌فرض صفحه اصلی",
+ "I could not build that. Try describing it a bit differently.": "نتوانستم آن را بسازم. سعی کنید کمی متفاوت توصیفش کنید.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "آن صفحه را پیدا نکردم، بنابراین چیزی اضافه نشد. ابتدا بگویید \"add a page called ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "متوجه نشدم: \"{s}\". برای مثال امتحان کنید: \"عنوان را به My Shop تغییر بده\"، \"آن را آبی کن\"، \"یک بخش قیمت‌گذاری با ۳ طرح اضافه کن\"، \"یک ویژگی اضافه کن: ارسال رایگان\"، \"بخش سوالات متداول را به بالا منتقل کن\"، \"آمارها را حذف کن\"، \"یک صفحه به نام Menu اضافه کن\"، \"تماس را روی +201000000000 تنظیم کن\".",
+ "Removed page \"": "صفحه حذف شد \"",
+ "Renamed the page to \"": "نام صفحه تغییر یافت به \"",
+ "Save currency": "صرفه جویی در ارز",
+ "Site name is now \"": "نام سایت اکنون این است: \"",
+ "Tell me the real text, e.g. \"change ": "متن واقعی را به من بگویید، مثلاً \"change ",
+ "Tell me the real text, e.g. \"change the text of the ": "متن واقعی را به من بگویید، مثلاً \"change the text of the ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "آیا Forge AI روشن شود؟\n\nForge AI پروژه شما را با سرویس‌های ابری هوش مصنوعی متصل به DATUM می‌سازد. اگر آن را روشن کنید، آنچه می‌نویسید، فایل‌های متنی که پیوست می‌کنید و متنی که برای ترجمه ارسال می‌شود به آن سرویس‌ها فرستاده شده و تحت شرایط خودشان پردازش می‌شوند. داده‌های خصوصی یا رمزها را ارسال نکنید. تصاویر هرگز ارسال نمی‌شوند.\n\nOK = روشن کردن و به خاطر سپردن. Cancel = ماندن در حالت پایه (هیچ‌چیز دستگاه شما را ترک نمی‌کند)."
 }

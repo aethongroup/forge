@@ -432,5 +432,17 @@
  "Applied to the selected element": "Digunakan pada elemen yang dipilih",
  "Save page to keep changes.": "Simpan halaman untuk menyimpan perubahan.",
  "Block added": "Blok ditambah",
- "Save page to apply it.": "Simpan halaman untuk menggunakannya."
+ "Save page to apply it.": "Simpan halaman untuk menggunakannya.",
+ "Added an empty page \"": "Menambah halaman kosong \"",
+ "Default home app": "Apl utama lalai",
+ "I could not build that. Try describing it a bit differently.": "Saya tidak dapat membina perkara itu. Cuba terangkan dengan cara yang sedikit berbeza.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Saya tidak dapat mencari halaman itu, jadi saya tidak menambah apa-apa. Sebut \"tambah halaman bernama ...\" dahulu.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Saya tidak faham: \"{s}\". Cuba contohnya: \"tukar tajuk kepada My Shop\", \"jadikan ia biru\", \"tambah bahagian harga dengan 3 pelan\", \"tambah ciri: Penghantaran percuma\", \"alihkan FAQ ke bahagian atas\", \"buang statistik\", \"tambah halaman bernama Menu\", \"tetapkan kenalan kepada +201000000000\".",
+ "Removed page \"": "Mengalih keluar halaman \"",
+ "Renamed the page to \"": "Menamakan semula halaman kepada \"",
+ "Save currency": "Simpan mata wang",
+ "Site name is now \"": "Nama tapak kini \"",
+ "Tell me the real text, e.g. \"change ": "Beritahu saya teks sebenar, contohnya \"tukar ",
+ "Tell me the real text, e.g. \"change the text of the ": "Beritahu saya teks sebenar, contohnya \"tukar teks bagi ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Hidupkan Forge AI?\n\nForge AI membina projek anda dengan perkhidmatan AI awan yang disambungkan ke DATUM. Jika anda menghidupkannya, apa yang anda tulis, fail teks yang anda lampirkan dan teks yang dihantar untuk terjemahan akan dihantar ke perkhidmatan tersebut dan diproses di bawah terma mereka sendiri. Jangan hantar data peribadi atau rahsia. Imej tidak akan dihantar.\n\nOK = hidupkan dan ingat. Batal = kekal dalam mod asas (tiada apa yang keluar dari peranti anda)."
 }

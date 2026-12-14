@@ -432,5 +432,17 @@
  "Applied to the selected element": "Toegepas op die geselekteerde element",
  "Save page to keep changes.": "Stoor bladsy om veranderinge te hou.",
  "Block added": "Blok bygevoeg",
- "Save page to apply it.": "Stoor bladsy om dit toe te pas."
+ "Save page to apply it.": "Stoor bladsy om dit toe te pas.",
+ "Added an empty page \"": "Het 'n leë bladsy bygevoeg \"",
+ "Default home app": "Verstek tuistoepassing",
+ "I could not build that. Try describing it a bit differently.": "Ek kon dit nie bou nie. Probeer om dit ’n bietjie anders te beskryf.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ek kon nie daardie bladsy vind nie, so ek het niks bygevoeg nie. Sê eers \"voeg 'n bladsy genaamd ... by\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ek het nie verstaan nie: \"{s}\". Probeer byvoorbeeld: \"verander die titel na My Shop\", \"maak dit blou\", \"voeg 'n prysafdeling met 3 planne by\", \"voeg 'n kenmerk by: Free delivery\", \"skuif die FAQ na bo\", \"verwyder die stats\", \"voeg 'n bladsy genaamd Menu by\", \"stel kontak na +201000000000\".",
+ "Removed page \"": "Bladsy verwyder \"",
+ "Renamed the page to \"": "Bladsy hernoem na \"",
+ "Save currency": "Bespaar geldeenheid",
+ "Site name is now \"": "Werfnaam is nou \"",
+ "Tell me the real text, e.g. \"change ": "Vertel my die regte teks, bv. \"verander ",
+ "Tell me the real text, e.g. \"change the text of the ": "Vertel my die regte teks, bv. \"verander die teks van die ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Skakel Forge AI aan?\n\nForge AI bou jou projek met wolk-KI-dienste wat aan DATUM gekoppel is. As jy dit aanskakel, word wat jy skryf, tekslêers wat jy aanheg en teks wat vir vertaling gestuur word, na daardie dienste gestuur en onder hul eie bepalings verwerk. Moenie privaat data of geheime stuur nie. Prente word nooit gestuur nie.\n\nOK = skakel aan en onthou. Kanselleer = bly in basiese modus (niks verlaat jou toestel nie)."
 }

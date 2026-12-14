@@ -432,5 +432,17 @@
  "Applied to the selected element": "પસંદ કરેલ ઘટક પર લાગુ",
  "Save page to keep changes.": "ફેરફારો રાખવા માટે પૃષ્ઠ સાચવો.",
  "Block added": "બ્લોક ઉમેર્યો",
- "Save page to apply it.": "તેને લાગુ કરવા માટે પૃષ્ઠ સાચવો."
+ "Save page to apply it.": "તેને લાગુ કરવા માટે પૃષ્ઠ સાચવો.",
+ "Added an empty page \"": "ખાલી પેજ ઉમેર્યું \"",
+ "Default home app": "ડિફોલ્ટ હોમ એપ",
+ "I could not build that. Try describing it a bit differently.": "હું તે બનાવી શક્યો નથી. તેને થોડું અલગ રીતે વર્ણવવાનો પ્રયાસ કરો.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "મને તે પેજ મળ્યું નથી, તેથી મેં કંઈ ઉમેર્યું નથી. પહેલા \"... નામનું પેજ ઉમેરો\" કહો.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "મને સમજાયું નહીં: \"{s}\". ઉદાહરણ તરીકે પ્રયાસ કરો: \"શીર્ષક બદલીને My Shop કરો\", \"તેને વાદળી બનાવો\", \"3 પ્લાન સાથે પ્રાઇસિંગ સેક્શન ઉમેરો\", \"ફીચર ઉમેરો: Free delivery\", \"FAQ ને ટોચ પર ખસેડો\", \"આંકડા દૂર કરો\", \"Menu નામનું પેજ ઉમેરો\", \"સંપર્ક +201000000000 પર સેટ કરો\".",
+ "Removed page \"": "પેજ દૂર કર્યું \"",
+ "Renamed the page to \"": "પેજનું નામ બદલીને \" કર્યું",
+ "Save currency": "ચલણ બચાવો",
+ "Site name is now \"": "સાઇટનું નામ હવે \" છે",
+ "Tell me the real text, e.g. \"change ": "મને સાચું લખાણ કહો, દા.ત. \"બદલો ",
+ "Tell me the real text, e.g. \"change the text of the ": "મને સાચું લખાણ કહો, દા.ત. \"આનું લખાણ બદલો ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI ચાલુ કરવું છે?\n\nForge AI DATUM સાથે જોડાયેલ ક્લાઉડ AI સેવાઓનો ઉપયોગ કરીને તમારો પ્રોજેક્ટ બનાવે છે. જો તમે તેને ચાલુ કરો છો, તો તમે જે લખો છો, તમે જોડેલી ટેક્સ્ટ ફાઇલો અને અનુવાદ માટે મોકલેલ ટેક્સ્ટ તે સેવાઓને મોકલવામાં આવે છે અને તેમની શરતો હેઠળ પ્રોસેસ થાય છે. ખાનગી ડેટા કે રહસ્યો મોકલશો નહીં. છબીઓ ક્યારેય મોકલવામાં આવતી નથી.\n\nOK = ચાલુ કરો અને યાદ રાખો. Cancel = બેઝિક મોડમાં રહો (કંઈ પણ તમારા ઉપકરણમાંથી બહાર જતું નથી)."
 }

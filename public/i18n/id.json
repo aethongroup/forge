@@ -435,5 +435,17 @@
  "Applied to the selected element": "Diterapkan ke elemen yang dipilih",
  "Save page to keep changes.": "Simpan halaman untuk menyimpan perubahan.",
  "Block added": "Blokir ditambahkan",
- "Save page to apply it.": "Simpan halaman untuk menerapkannya."
+ "Save page to apply it.": "Simpan halaman untuk menerapkannya.",
+ "Added an empty page \"": "Menambahkan halaman kosong \"",
+ "Default home app": "Aplikasi beranda default",
+ "I could not build that. Try describing it a bit differently.": "Saya tidak dapat membangun itu. Coba jelaskan sedikit berbeda.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Saya tidak dapat menemukan halaman tersebut, jadi saya tidak menambahkan apa pun. Ucapkan \"tambahkan halaman bernama ...\" terlebih dahulu.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Saya tidak mengerti: \"{s}\". Coba contohnya: \"ubah judul menjadi My Shop\", \"buat warnanya biru\", \"tambahkan bagian harga dengan 3 paket\", \"tambahkan fitur: Pengiriman gratis\", \"pindahkan FAQ ke atas\", \"hapus statistik\", \"tambahkan halaman bernama Menu\", \"atur kontak ke +201000000000\".",
+ "Removed page \"": "Menghapus halaman \"",
+ "Renamed the page to \"": "Mengubah nama halaman menjadi \"",
+ "Save currency": "Simpan mata uang",
+ "Site name is now \"": "Nama situs sekarang adalah \"",
+ "Tell me the real text, e.g. \"change ": "Beri tahu saya teks aslinya, contoh: \"ubah ",
+ "Tell me the real text, e.g. \"change the text of the ": "Beri tahu saya teks aslinya, contoh: \"ubah teks dari ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Aktifkan Forge AI?\n\nForge AI membangun proyek Anda dengan layanan AI cloud yang terhubung ke DATUM. Jika Anda mengaktifkannya, apa yang Anda tulis, file teks yang Anda lampirkan, dan teks yang dikirim untuk diterjemahkan akan dikirim ke layanan tersebut dan diproses sesuai ketentuan mereka. Jangan kirim data pribadi atau rahasia. Gambar tidak pernah dikirim.\n\nOK = aktifkan dan ingat. Batal = tetap dalam mode dasar (tidak ada yang meninggalkan perangkat Anda)."
 }

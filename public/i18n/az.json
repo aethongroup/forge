@@ -432,5 +432,17 @@
  "Applied to the selected element": "Seçilmiş elementə tətbiq olunur",
  "Save page to keep changes.": "Dəyişiklikləri saxlamaq üçün səhifəni yadda saxlayın.",
  "Block added": "Blok əlavə edildi",
- "Save page to apply it.": "Tətbiq etmək üçün səhifəni yadda saxlayın."
+ "Save page to apply it.": "Tətbiq etmək üçün səhifəni yadda saxlayın.",
+ "Added an empty page \"": "Boş səhifə əlavə edildi \"",
+ "Default home app": "Varsayılan ana ekran tətbiqi",
+ "I could not build that. Try describing it a bit differently.": "Bunu qura bilmədim. Bir az fərqli şəkildə təsvir etməyə çalışın.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Bu səhifəni tapa bilmədim, ona görə də heç nə əlavə etmədim. Əvvəlcə \"... adlı səhifə əlavə et\" deyin.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Anlamadım: \"{s}\". Məsələn, bunları sınayın: \"başlığı Mənim Mağazam olaraq dəyiş\", \"onu mavi et\", \"3 planlı qiymət bölməsi əlavə et\", \"xüsusiyyət əlavə et: Pulsuz çatdırılma\", \"FAQ-ı yuxarıya daşı\", \"statistikanı sil\", \"Menyu adlı səhifə əlavə et\", \"əlaqəni +201000000000 olaraq təyin et\".",
+ "Removed page \"": "Səhifə silindi \"",
+ "Renamed the page to \"": "Səhifənin adı dəyişdirildi: \"",
+ "Save currency": "Valyutaya qənaət edin",
+ "Site name is now \"": "Saytın adı indi \"",
+ "Tell me the real text, e.g. \"change ": "Mənə real mətni deyin, məsələn: \"dəyiş ",
+ "Tell me the real text, e.g. \"change the text of the ": "Mənə real mətni deyin, məsələn: \"... mətnini dəyiş ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI-ni aktivləşdirin?\n\nForge AI, DATUM-a qoşulmuş bulud AI xidmətləri ilə layihənizi qurur. Əgər onu aktivləşdirsəniz, yazdıqlarınız, əlavə etdiyiniz mətn faylları və tərcümə üçün göndərilən mətnlər həmin xidmətlərə göndərilir və onların öz şərtləri altında emal olunur. Şəxsi məlumatları və ya gizli məlumatları göndərməyin. Şəkillər heç vaxt göndərilmir.\n\nOK = aktivləşdir və yadda saxla. Ləğv et = əsas rejimdə qal (heç nə cihazınızdan çıxmır)."
 }

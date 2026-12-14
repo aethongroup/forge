@@ -432,5 +432,17 @@
  "Applied to the selected element": "អនុវត្តចំពោះធាតុដែលបានជ្រើសរើស",
  "Save page to keep changes.": "រក្សាទុកទំព័រដើម្បីរក្សាការផ្លាស់ប្តូរ។",
  "Block added": "ប្លុកត្រូវបានបន្ថែម",
- "Save page to apply it.": "រក្សាទុកទំព័រដើម្បីអនុវត្តវា។"
+ "Save page to apply it.": "រក្សាទុកទំព័រដើម្បីអនុវត្តវា។",
+ "Added an empty page \"": "បានបន្ថែមទំព័រទទេ \"",
+ "Default home app": "កម្មវិធីដើម",
+ "I could not build that. Try describing it a bit differently.": "ខ្ញុំមិនអាចបង្កើតវាបានទេ។ សូមព្យាយាមពិពណ៌នាវាខុសពីនេះបន្តិច។",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ខ្ញុំរកមិនឃើញទំព័រនោះទេ ដូច្នេះខ្ញុំមិនបានបន្ថែមអ្វីឡើយ។ សូមនិយាយថា \"add a page called ...\" ជាមុនសិន។",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "ខ្ញុំមិនយល់ពី៖ \"{s}\" ទេ។ សូមសាកល្បងឧទាហរណ៍៖ \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\"។",
+ "Removed page \"": "បានលុបទំព័រ \"",
+ "Renamed the page to \"": "បានប្តូរឈ្មោះទំព័រទៅជា \"",
+ "Save currency": "រក្សាទុករូបិយប័ណ្ណ",
+ "Site name is now \"": "ឈ្មោះគេហទំព័រឥឡូវនេះគឺ \"",
+ "Tell me the real text, e.g. \"change ": "ប្រាប់ខ្ញុំពីអត្ថបទពិតប្រាកដ ឧទាហរណ៍ \"change ",
+ "Tell me the real text, e.g. \"change the text of the ": "ប្រាប់ខ្ញុំពីអត្ថបទពិតប្រាកដ ឧទាហរណ៍ \"change the text of the ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "បើកដំណើរការ Forge AI?\n\nForge AI បង្កើតគម្រោងរបស់អ្នកជាមួយសេវាកម្ម Cloud AI ដែលភ្ជាប់ទៅ DATUM។ ប្រសិនបើអ្នកបើកវា អ្វីដែលអ្នកសរសេរ ឯកសារអត្ថបទដែលអ្នកភ្ជាប់ និងអត្ថបទដែលផ្ញើសម្រាប់ការបកប្រែ នឹងត្រូវបញ្ជូនទៅសេវាកម្មទាំងនោះ ហើយដំណើរការក្រោមលក្ខខណ្ឌរបស់ពួកគេ។ កុំផ្ញើទិន្នន័យឯកជន ឬការសម្ងាត់។ រូបភាពមិនត្រូវបានផ្ញើឡើយ។\n\nOK = បើកដំណើរការ និងចងចាំ។ Cancel = បន្តប្រើរបៀបមូលដ្ឋាន (គ្មានអ្វីចាកចេញពីឧបករណ៍របស់អ្នកទេ)។"
 }

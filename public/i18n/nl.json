@@ -432,5 +432,17 @@
  "Applied to the selected element": "Toegepast op het geselecteerde element",
  "Save page to keep changes.": "Pagina opslaan om wijzigingen te behouden.",
  "Block added": "Blok toegevoegd",
- "Save page to apply it.": "Pagina opslaan om deze toe te passen."
+ "Save page to apply it.": "Pagina opslaan om deze toe te passen.",
+ "Added an empty page \"": "Lege pagina toegevoegd \"",
+ "Default home app": "Standaard startscherm-app",
+ "I could not build that. Try describing it a bit differently.": "Ik kon dat niet bouwen. Probeer het eens anders te omschrijven.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ik kon die pagina niet vinden, dus ik heb niets toegevoegd. Zeg eerst \"voeg een pagina toe genaamd ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ik begreep het niet: \"{s}\". Probeer bijvoorbeeld: \"verander de titel naar My Shop\", \"maak het blauw\", \"voeg een prijssectie toe met 3 plannen\", \"voeg een functie toe: Gratis bezorging\", \"verplaats de FAQ naar boven\", \"verwijder de statistieken\", \"voeg een pagina toe genaamd Menu\", \"stel contact in op +201000000000\".",
+ "Removed page \"": "Pagina verwijderd \"",
+ "Renamed the page to \"": "Pagina hernoemd naar \"",
+ "Save currency": "Bespaar valuta",
+ "Site name is now \"": "Sitenaam is nu \"",
+ "Tell me the real text, e.g. \"change ": "Vertel me de echte tekst, bijv. \"verander ",
+ "Tell me the real text, e.g. \"change the text of the ": "Vertel me de echte tekst, bijv. \"verander de tekst van de ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI inschakelen?\n\nForge AI bouwt je project met cloud-AI-services die verbonden zijn met DATUM. Als je dit inschakelt, worden wat je schrijft, tekstbestanden die je bijvoegt en tekst die voor vertaling wordt verzonden, naar die services gestuurd en verwerkt volgens hun eigen voorwaarden. Verstuur geen privégegevens of geheimen. Afbeeldingen worden nooit verzonden.\n\nOK = inschakelen en onthouden. Annuleren = in basismodus blijven (niets verlaat je apparaat)."
 }

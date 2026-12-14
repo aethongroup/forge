@@ -432,5 +432,17 @@
  "Applied to the selected element": "Ikugwiritsidwa ntchito ku chinthu chosankhidwa",
  "Save page to keep changes.": "Sungani tsamba kuti musunge zosintha.",
  "Block added": "Block anawonjezedwa",
- "Save page to apply it.": "Sungani tsamba kuti mugwiritse ntchito."
+ "Save page to apply it.": "Sungani tsamba kuti mugwiritse ntchito.",
+ "Added an empty page \"": "Yawonjezeredwa tsamba lopanda kanthu \"",
+ "Default home app": "Pulogalamu yoyambira",
+ "I could not build that. Try describing it a bit differently.": "Sindingathe kumanga zimenezo. Yesani kufotokoza mwanjira ina.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Sindinathe kupeza tsamba limenelo, choncho sindinawonjezere chilichonse. Nenani \"add a page called ...\" poyamba.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Sindinamvetse: \"{s}\". Yesani mwachitsanzo: \"sinthani mutu kukhala My Shop\", \"ipangeni kukhala ya buluu\", \"onjezani gawo la mitengo yokhala ndi mapulani 3\", \"onjezani mbali: Free delivery\", \"sunthirani FAQ pamwamba\", \"chotsani ziwerengero\", \"onjezani tsamba lotchedwa Menu\", \"khazikitsani contact kukhala +201000000000\".",
+ "Removed page \"": "Tsamba lachotsedwa \"",
+ "Renamed the page to \"": "Tsamba latcheranso dzina kukhala \"",
+ "Save currency": "Sungani ndalama",
+ "Site name is now \"": "Dzina la tsamba tsopano ndi \"",
+ "Tell me the real text, e.g. \"change ": "Niuze malemba enieni, mwachitsanzo \"change ",
+ "Tell me the real text, e.g. \"change the text of the ": "Niuze malemba enieni, mwachitsanzo \"change the text of the ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Yatsani Forge AI?\n\nForge AI imapanga pulojekiti yanu pogwiritsa ntchito ma seva a cloud AI olumikizidwa ku DATUM. Mukayatsa, zomwe mulemba, mafayilo amalemba omwe mwaika, ndi malemba otumizidwa kuti amasuliridwe zitumizidwa ku mautumiki amenewo ndipo zidzakonzedwa malinga ndi malamulo awo. Musatumize zinsinsi kapena deta yachinsinsi. Zithunzi sizitumizidwa konse.\n\nOK = yatsani ndikusunga. Cancel = khalani mu basic mode (palibe chomwe chimachoka pa chipangizo chanu)."
 }

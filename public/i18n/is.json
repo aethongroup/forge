@@ -432,5 +432,17 @@
  "Applied to the selected element": "Notað á valinn þátt",
  "Save page to keep changes.": "Vistaðu síðu til að halda breytingum.",
  "Block added": "Blokk bætt við",
- "Save page to apply it.": "Vistaðu síðu til að nota hana."
+ "Save page to apply it.": "Vistaðu síðu til að nota hana.",
+ "Added an empty page \"": "Bætti við tómri síðu „",
+ "Default home app": "Sjálfgefið heimaskjásforrit",
+ "I could not build that. Try describing it a bit differently.": "Ég gat ekki smíðað þetta. Prófaðu að lýsa því aðeins öðruvísi.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ég fann ekki þá síðu, svo ég bætti engu við. Segðu „bæta við síðu sem heitir ...“ fyrst.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ég skildi ekki: \"{s}\". Prófaðu til dæmis: \"breyttu titlinum í My Shop\", \"gerðu það blátt\", \"bættu við verðskrá með 3 áætlunum\", \"bættu við eiginleika: Free delivery\", \"færðu FAQ efst\", \"fjarlægðu tölfræðina\", \"bættu við síðu sem heitir Menu\", \"stilltu tengilið á +201000000000\".",
+ "Removed page \"": "Fjarlægði síðu „",
+ "Renamed the page to \"": "Endurnefndi síðuna í „",
+ "Save currency": "Sparaðu gjaldeyri",
+ "Site name is now \"": "Nafn síðu er nú \"",
+ "Tell me the real text, e.g. \"change ": "Segðu mér raunverulegan texta, t.d. „breyta ",
+ "Tell me the real text, e.g. \"change the text of the ": "Segðu mér raunverulegan texta, t.d. „breyta textanum á ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Virkja Forge AI?\n\nForge AI smíðar verkefnið þitt með skýjaþjónustum sem tengjast DATUM. Ef þú virkjar það, verður það sem þú skrifar, textaskrár sem þú hengir við og texti sem sendur er til þýðingar sent til þessara þjónustna og unnið samkvæmt þeirra skilmálum. Ekki senda viðkvæm gögn eða leyndarmál. Myndir eru aldrei sendar.\n\nOK = virkja og muna. Hætta við = vera í grunnstillingu (ekkert fer út af tækinu þínu)."
 }

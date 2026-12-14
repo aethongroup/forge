@@ -432,5 +432,17 @@
  "Applied to the selected element": "Lagu dabaqay qaybta la doortay",
  "Save page to keep changes.": "Keydi bogga si aad u ilaaliso isbeddelada",
  "Block added": "Block ayaa lagu daray",
- "Save page to apply it.": "Keydi bogga si aad u isticmaasho"
+ "Save page to apply it.": "Keydi bogga si aad u isticmaasho",
+ "Added an empty page \"": "Waxaa lagu daray bog madhan \"",
+ "Default home app": "App-ka guriga ee caadiga ah",
+ "I could not build that. Try describing it a bit differently.": "Kuma dhisi karin taas. Isku day inaad xoogaa si kale u sharaxdo.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ma heli karin boggaas, markaa waxba kuma darin. Marka hore dhe \"ku dar bog la yiraahdo ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ma aanan fahmin: \"{s}\". Isku day tusaale ahaan: \"u beddel cinwaanka My Shop\", \"ka dhig midab buluug ah\", \"ku dar qayb qiimayn ah oo leh 3 qorshe\", \"ku dar muuqaal: Free delivery\", \"u rar FAQ xagga sare\", \"ka saar stats\", \"ku dar bog la yiraahdo Menu\", \"u dhig xiriirka +201000000000\".",
+ "Removed page \"": "Bogga waa laga saaray \"",
+ "Renamed the page to \"": "Bogga waxaa loo beddelay \"",
+ "Save currency": "Kaydi lacagta",
+ "Site name is now \"": "Magaca goobta hadda waa \"",
+ "Tell me the real text, e.g. \"change ": "I sii qoraalka dhabta ah, tusaale \"beddel ",
+ "Tell me the real text, e.g. \"change the text of the ": "I sii qoraalka dhabta ah, tusaale \"beddel qoraalka ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Ma rabtaa in aad shiddo Forge AI?\n\nForge AI waxay ku dhisaysaa mashruucaaga adeegyada daruuriga ah ee AI ee ku xiran DATUM. Haddii aad shiddo, waxa aad qorto, faylasha qoraalka ah ee aad soo geliso iyo qoraalka loo diro turjumaadda waxaa loo dirayaa adeegyadaas waxaana lagu farsameynayaa shuruudahooda. Ha dirin xog gaar ah ama sir ah. Sawirrada marnaba lama diro.\n\nOK = shid oo xasuuso. Cancel = ku sii jir qaabka aasaasiga ah (waxba kama baxayaan qalabkaaga)."
 }

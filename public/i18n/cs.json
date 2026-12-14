@@ -432,5 +432,17 @@
  "Applied to the selected element": "Aplikováno na vybraný prvek",
  "Save page to keep changes.": "Chcete-li zachovat změny, uložte stránku.",
  "Block added": "Blok přidán",
- "Save page to apply it.": "Chcete-li ji použít, uložte stránku."
+ "Save page to apply it.": "Chcete-li ji použít, uložte stránku.",
+ "Added an empty page \"": "Přidána prázdná stránka „",
+ "Default home app": "Výchozí aplikace plochy",
+ "I could not build that. Try describing it a bit differently.": "To se mi nepodařilo postavit. Zkus to popsat trochu jinak.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Tuto stránku jsem nenašel, takže jsem nic nepřidal. Nejdříve řekněte „přidej stránku s názvem ...“.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Nerozuměl jsem: „{s}“. Zkuste například: „změň název na Můj obchod“, „udělej to modré“, „přidej sekci ceník se 3 tarify“, „přidej funkci: Doprava zdarma“, „přesuň FAQ nahoru“, „odstraň statistiky“, „přidej stránku s názvem Menu“, „nastav kontakt na +201000000000“.",
+ "Removed page \"": "Odstraněna stránka „",
+ "Renamed the page to \"": "Přejmenována stránka na „",
+ "Save currency": "Uložit měnu",
+ "Site name is now \"": "Název webu je nyní \"",
+ "Tell me the real text, e.g. \"change ": "Řekněte mi skutečný text, např. „změň ",
+ "Tell me the real text, e.g. \"change the text of the ": "Řekněte mi skutečný text, např. „změň text na ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Zapnout Forge AI?\n\nForge AI vytvoří váš projekt pomocí cloudových AI služeb připojených k DATUM. Pokud ji zapnete, to, co napíšete, textové soubory, které připojíte, a text odeslaný k překladu budou odeslány těmto službám a zpracovány podle jejich vlastních podmínek. Neposílejte soukromá data ani tajné informace. Obrázky se nikdy neodesílají.\n\nOK = zapnout a zapamatovat. Zrušit = zůstat v základním režimu (nic neopustí vaše zařízení)."
 }

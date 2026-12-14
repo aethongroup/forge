@@ -432,5 +432,17 @@
  "Applied to the selected element": "გამოიყენება არჩეულ ელემენტზე",
  "Save page to keep changes.": "შეინახეთ გვერდი ცვლილებების შესანარჩუნებლად.",
  "Block added": "დამატებულია ბლოკი",
- "Save page to apply it.": "შეინახეთ გვერდი მის გამოსაყენებლად."
+ "Save page to apply it.": "შეინახეთ გვერდი მის გამოსაყენებლად.",
+ "Added an empty page \"": "დაემატა ცარიელი გვერდი \"",
+ "Default home app": "ნაგულისხმევი მთავარი აპი",
+ "I could not build that. Try describing it a bit differently.": "ამის აშენება ვერ შევძელი. სცადე ცოტა სხვანაირად აღწერა.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ვერ ვიპოვე ეს გვერდი, ამიტომ არაფერი დამიმატებია. ჯერ თქვით \"დაამატე გვერდი სახელად ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "ვერ გავიგე: \"{s}\". სცადეთ მაგალითად: \"შეცვალე სათაური My Shop-ით\", \"გახადე ლურჯი\", \"დაამატე ფასების სექცია 3 გეგმით\", \"დაამატე ფუნქცია: უფასო მიტანა\", \"გადაიტანე FAQ თავში\", \"წაშალე სტატისტიკა\", \"დაამატე გვერდი სახელად Menu\", \"დააყენე კონტაქტი +201000000000-ზე\".",
+ "Removed page \"": "წაიშალა გვერდი \"",
+ "Renamed the page to \"": "გვერდს სახელი გადაერქვა და გახდა \"",
+ "Save currency": "ვალუტის დაზოგვა",
+ "Site name is now \"": "საიტის სახელი ახლა არის \"",
+ "Tell me the real text, e.g. \"change ": "მითხარით რეალური ტექსტი, მაგ. \"შეცვალე ",
+ "Tell me the real text, e.g. \"change the text of the ": "მითხარით რეალური ტექსტი, მაგ. \"შეცვალე ტექსტი ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "ჩავრთოთ Forge AI?\n\nForge AI აშენებს თქვენს პროექტს DATUM-თან დაკავშირებული ღრუბლოვანი AI სერვისების გამოყენებით. თუ მას ჩართავთ, თქვენს მიერ დაწერილი ტექსტი, მიმაგრებული ტექსტური ფაილები და თარგმნისთვის გაგზავნილი ტექსტი გაიგზავნება ამ სერვისებში და დამუშავდება მათი პირობების შესაბამისად. არ გაგზავნოთ პირადი მონაცემები ან საიდუმლო ინფორმაცია. სურათები არასდროს იგზავნება.\n\nOK = ჩართვა და დამახსოვრება. Cancel = ძირითად რეჟიმში დარჩენა (არაფერი ტოვებს თქვენს მოწყობილობას)."
 }

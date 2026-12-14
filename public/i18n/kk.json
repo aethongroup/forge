@@ -432,5 +432,17 @@
  "Applied to the selected element": "Таңдалған элементке қолданылады",
  "Save page to keep changes.": "Өзгерістерді сақтау үшін бетті сақтаңыз.",
  "Block added": "Блок қосылды",
- "Save page to apply it.": "Қолдану үшін бетті сақтаңыз."
+ "Save page to apply it.": "Қолдану үшін бетті сақтаңыз.",
+ "Added an empty page \"": "Бос бет қосылды \"",
+ "Default home app": "Әдепкі басты қолданба",
+ "I could not build that. Try describing it a bit differently.": "Мен оны жасай алмадым. Басқаша сипаттап көріңіз.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Бұл бетті таба алмадым, сондықтан ештеңе қосқан жоқпын. Алдымен \"... деп аталатын бетті қосу\" деп айтыңыз.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Мен түсінбедім: \"{s}\". Мысалы, мынаны қолданып көріңіз: \"тақырыпты My Shop деп өзгерту\", \"оны көк түске бояу\", \"3 жоспары бар баға бөлімін қосу\", \"мүмкіндік қосу: Тегін жеткізу\", \"FAQ бөлімін жоғарыға жылжыту\", \"статистиканы жою\", \"Menu атты бет қосу\", \"байланыс нөмірін +201000000000 деп орнату\".",
+ "Removed page \"": "Бет жойылды \"",
+ "Renamed the page to \"": "Бет аты өзгертілді: \"",
+ "Save currency": "Валютаны сақтаңыз",
+ "Site name is now \"": "Сайт атауы енді \"",
+ "Tell me the real text, e.g. \"change ": "Маған нақты мәтінді айтыңыз, мысалы: \"өзгерту ",
+ "Tell me the real text, e.g. \"change the text of the ": "Маған нақты мәтінді айтыңыз, мысалы: \"мәтінді өзгерту: ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI қосылсын ба?\n\nForge AI жобаңызды DATUM-ға қосылған бұлтты AI қызметтері арқылы құрады. Егер оны қоссаңыз, жазғандарыңыз, тіркеген мәтіндік файлдарыңыз және аудармаға жіберілген мәтіндер сол қызметтерге жіберіледі және олардың шарттарына сәйкес өңделеді. Жеке деректерді немесе құпия ақпаратты жібермеңіз. Суреттер ешқашан жіберілмейді.\n\nOK = қосу және есте сақтау. Болдырмау = негізгі режимде қалу (ешнәрсе құрылғыңыздан шықпайды)."
 }

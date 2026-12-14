@@ -432,5 +432,17 @@
  "Applied to the selected element": "A kiválasztott elemre alkalmazva",
  "Save page to keep changes.": "Mentse az oldalt a változtatások megtartásához.",
  "Block added": "Blokk hozzáadva",
- "Save page to apply it.": "Az alkalmazáshoz mentse az oldalt."
+ "Save page to apply it.": "Az alkalmazáshoz mentse az oldalt.",
+ "Added an empty page \"": "Üres oldal hozzáadva: \"",
+ "Default home app": "Alapértelmezett kezdőképernyő",
+ "I could not build that. Try describing it a bit differently.": "Ezt nem tudtam megépíteni. Próbáld meg egy kicsit másképp leírni.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Nem találtam ezt az oldalt, így nem adtam hozzá semmit. Előbb mondja azt, hogy „adj hozzá egy oldalt ezzel a névvel: ...”.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Nem értettem: \"{s}\". Próbáld például: \"változtasd a címet erre: My Shop\", \"legyen kék\", \"adj hozzá egy árazási szakaszt 3 csomaggal\", \"adj hozzá egy funkciót: Ingyenes szállítás\", \"mozgasd a GYIK-et a tetejére\", \"távolítsd el a statisztikákat\", \"adj hozzá egy oldalt Menü néven\", \"állítsd a kapcsolatot erre: +201000000000\".",
+ "Removed page \"": "Oldal eltávolítva: \"",
+ "Renamed the page to \"": "Oldal átnevezve erre: \"",
+ "Save currency": "Mentse valutát",
+ "Site name is now \"": "A webhely neve mostantól: \"",
+ "Tell me the real text, e.g. \"change ": "Mondja meg a valódi szöveget, pl. „változtasd meg a ...”",
+ "Tell me the real text, e.g. \"change the text of the ": "Mondja meg a valódi szöveget, pl. „változtasd meg a szövegét: ”",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Bekapcsolja a Forge AI-t?\n\nA Forge AI a DATUM-hoz csatlakoztatott felhőalapú AI-szolgáltatásokkal építi fel a projektjét. Ha bekapcsolja, az Ön által írt szövegek, a csatolt szöveges fájlok és a fordításra küldött szövegek továbbításra kerülnek ezekhez a szolgáltatásokhoz, és azok saját feltételei szerint kerülnek feldolgozásra. Ne küldjön bizalmas adatokat vagy titkokat. Képeket a rendszer sosem küld."
 }

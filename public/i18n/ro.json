@@ -432,5 +432,17 @@
  "Applied to the selected element": "Se aplică elementului selectat",
  "Save page to keep changes.": "Salvați pagina pentru a păstra modificările.",
  "Block added": "Bloc adăugat",
- "Save page to apply it.": "Salvați pagina pentru ao aplica."
+ "Save page to apply it.": "Salvați pagina pentru ao aplica.",
+ "Added an empty page \"": "Adăugat o pagină goală \"",
+ "Default home app": "Aplicație principală implicită",
+ "I could not build that. Try describing it a bit differently.": "Nu am putut construi asta. Încearcă să descrii puțin diferit.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Nu am putut găsi acea pagină, așa că nu am adăugat nimic. Spune mai întâi „adaugă o pagină numită ...”.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Nu am înțeles: „{s}”. Încearcă de exemplu: „schimbă titlul în My Shop”, „fă-l albastru”, „adaugă o secțiune de prețuri cu 3 planuri”, „adaugă o funcție: Livrare gratuită”, „mută FAQ sus”, „elimină statisticile”, „adaugă o pagină numită Menu”, „setează contactul la +201000000000”.",
+ "Removed page \"": "Eliminat pagina \"",
+ "Renamed the page to \"": "Redenumit pagina în \"",
+ "Save currency": "Salvați moneda",
+ "Site name is now \"": "Numele site-ului este acum \"",
+ "Tell me the real text, e.g. \"change ": "Spune-mi textul real, de ex. „schimbă ",
+ "Tell me the real text, e.g. \"change the text of the ": "Spune-mi textul real, de ex. „schimbă textul din ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Activezi Forge AI?\n\nForge AI îți construiește proiectul folosind servicii AI în cloud conectate la DATUM. Dacă îl activezi, ceea ce scrii, fișierele text pe care le atașezi și textul trimis pentru traducere sunt trimise către acele servicii și procesate conform termenilor lor. Nu trimite date private sau secrete. Imaginile nu sunt niciodată trimise.\n\nOK = activează și reține. Anulare = rămâi în modul de bază (nimic nu părăsește dispozitivul tău)."
 }

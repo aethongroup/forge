@@ -432,5 +432,17 @@
  "Applied to the selected element": "Li ser hêmana hilbijartî hate sepandin",
  "Save page to keep changes.": "Rûpelê hilînin da ku guhartinan biparêzin.",
  "Block added": "Block lê zêde kirin",
- "Save page to apply it.": "Rûpelê hilînin da ku wê bicîh bikin."
+ "Save page to apply it.": "Rûpelê hilînin da ku wê bicîh bikin.",
+ "Added an empty page \"": "Rûpelek vala hate zêdekirin \"",
+ "Default home app": "ئەپی سەرەکیی ماڵەوە",
+ "I could not build that. Try describing it a bit differently.": "نەمتوانی ئەوە دروست بکەم. هەوڵ بدە کەمێک بە شێوازێکی جیاواز باسی بکەیت.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Min nikarîbû wê rûpelê bibînim, ji ber vê yekê min tiştek lê zêde nekir. Pêşî bibêjin \"rûpelek bi navê ... lê zêde bike\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "نەمتوانی تێبگەم: \"{s}\". بۆ نموونە تاقی بکەرەوە: \"ناونیشانەکە بگۆڕە بۆ My Shop\"، \"ڕەنگەکەی شین بکە\"، \"بەشێکی نرخەکان بە ٣ پلان زیاد بکە\"، \"تایبەتمەندییەک زیاد بکە: گەیاندنی بێ بەرامبەر\"، \"بەشی FAQ ببە بۆ سەرەوە\"، \"ئامارەکان بسڕەوە\"، \"پەڕەیەک بە ناوی Menu زیاد بکە\"، \"ژمارەی پەیوەندی دابنێ بۆ +201000000000\".",
+ "Removed page \"": "Rûpel hate rakirin \"",
+ "Renamed the page to \"": "Navê rûpelê hate guhertin bo \"",
+ "Save currency": "Pereyê hilîne",
+ "Site name is now \"": "Navê malperê niha ev e \"",
+ "Tell me the real text, e.g. \"change ": "Nivîsa rast ji min re bibêjin, mînak \"biguherîne ",
+ "Tell me the real text, e.g. \"change the text of the ": "Nivîsa rast ji min re bibêjin, mînak \"nivîsa ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI çalak bibe?\n\nForge AI projeya we bi karûbarên ewr ên AI-yê yên bi DATUM ve girêdayî ava dike. Heke hûn wê çalak bikin, tiştên ku hûn dinivîsin, pelên nivîsê yên ku hûn pêve dikin û nivîsa ji bo wergerê tê şandin, ji wan karûbaran re têne şandin û li gorî şertên wan têne pêvajoy kirin. Daneyên taybet an نهێنیyan neşînin. Wêne qet nayên şandin.\n\nOK = çalak bike û bîr bîne. Betal = di moda bingehîn de bimîne (tiştek ji cîhaza we dernakeve)."
 }

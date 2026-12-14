@@ -432,5 +432,17 @@
  "Applied to the selected element": "Aiwatar da abin da aka zaɓa",
  "Save page to keep changes.": "Ajiye shafi don kiyaye canje-canje.",
  "Block added": "Block ya kara",
- "Save page to apply it.": "Ajiye shafi don amfani da shi."
+ "Save page to apply it.": "Ajiye shafi don amfani da shi.",
+ "Added an empty page \"": "An ƙara shafi fanko \"",
+ "Default home app": "Aikace-aikacen gida na asali",
+ "I could not build that. Try describing it a bit differently.": "Ban iya gina hakan ba. Gwada bayyana shi da ɗan bambanci.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ban iya samun wannan shafin ba, don haka ban ƙara komai ba. Ka ce \"ƙara shafi mai suna ...\" da farko.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ban gane ba: \"{s}\". Gwada misali: \"canza taken zuwa My Shop\", \"sanya shi ya zama shudi\", \"ƙara sashin farashi mai tsari 3\", \"ƙara fasali: Free delivery\", \"motsa FAQ zuwa sama\", \"cire ƙididdiga\", \"ƙara shafi mai suna Menu\", \"saita lambar sadarwa zuwa +201000000000\".",
+ "Removed page \"": "An cire shafi \"",
+ "Renamed the page to \"": "An sake sunan shafin zuwa \"",
+ "Save currency": "Ajiye kuɗi",
+ "Site name is now \"": "Sunan shafin yanzu shine \"",
+ "Tell me the real text, e.g. \"change ": "Faɗa mini ainihin rubutun, misali \"canza ",
+ "Tell me the real text, e.g. \"change the text of the ": "Faɗa mini ainihin rubutun, misali \"canza rubutun ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Kunna Forge AI?\n\nForge AI yana gina aikin ka tare da ayyukan cloud AI da aka haɗa da DATUM. Idan ka kunna shi, abin da ka rubuta, fayilolin rubutu da ka haɗa da rubutun da aka aika don fassara ana aika su zuwa waɗannan ayyukan kuma ana sarrafa su ƙarƙashin sharuɗɗansu. Kada ka aika bayanan sirri ko asiri. Ba a taɓa aika hotuna ba."
 }

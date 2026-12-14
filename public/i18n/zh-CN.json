@@ -435,5 +435,17 @@
  "Applied to the selected element": "应用于所选元素",
  "Save page to keep changes.": "保存页面以保留更改。",
  "Block added": "添加了块",
- "Save page to apply it.": "保存页面以应用它。"
+ "Save page to apply it.": "保存页面以应用它。",
+ "Added an empty page \"": "已添加空白页面 \"",
+ "Default home app": "默认主屏幕应用",
+ "I could not build that. Try describing it a bit differently.": "无法构建该内容。请尝试换一种描述方式。",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "找不到该页面，因此未添加任何内容。请先说“添加一个名为...的页面”。",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "我没听懂：“{s}”。请尝试例如：“将标题改为我的商店”、“把它变成蓝色”、“添加一个包含3个方案的价格部分”、“添加一个功能：免费送货”、“将常见问题移到顶部”、“删除统计数据”、“添加一个名为菜单的页面”、“将联系方式设置为+201000000000”。",
+ "Removed page \"": "已移除页面 \"",
+ "Renamed the page to \"": "已重命名页面为 \"",
+ "Save currency": "节省货币",
+ "Site name is now \"": "站点名称现为 \"",
+ "Tell me the real text, e.g. \"change ": "请告诉我真实文本，例如“更改 ",
+ "Tell me the real text, e.g. \"change the text of the ": "请告诉我真实文本，例如“更改以下文本：",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "开启 Forge AI？\n\nForge AI 使用连接到 DATUM 的云端 AI 服务来构建您的项目。如果您开启此功能，您输入的内容、上传的文本文件以及发送翻译的文本将被发送到这些服务，并根据其各自的条款进行处理。请勿发送私密数据或机密信息。图片绝不会被发送。"
 }

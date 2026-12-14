@@ -432,5 +432,17 @@
  "Applied to the selected element": "Wedi'i gymhwyso i'r elfen a ddewiswyd",
  "Save page to keep changes.": "Cadw tudalen i gadw newidiadau.",
  "Block added": "Bloc wedi'i ychwanegu",
- "Save page to apply it.": "Arbedwch dudalen i'w chymhwyso."
+ "Save page to apply it.": "Arbedwch dudalen i'w chymhwyso.",
+ "Added an empty page \"": "Wedi ychwanegu tudalen wag \"",
+ "Default home app": "Ap cartref diofyn",
+ "I could not build that. Try describing it a bit differently.": "Ni allwn adeiladu hynny. Ceisiwch ei ddisgrifio ychydig yn wahanol.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ni allwn ddod o hyd i'r dudalen honno, felly ni ychwanegais ddim. Dywedwch \"ychwanegu tudalen o'r enw ...\" yn gyntaf.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ni ddeallais: \"{s}\". Rhowch gynnig ar: \"newid y teitl i My Shop\", \"gwnewch ef yn las\", \"ychwanegu adran brisiau gyda 3 chynllun\", \"ychwanegu nodwedd: Free delivery\", \"symud yr FAQ i'r brig\", \"dileu'r stats\", \"ychwanegu tudalen o'r enw Menu\", \"gosod y cyswllt i +201000000000\".",
+ "Removed page \"": "Wedi tynnu tudalen \"",
+ "Renamed the page to \"": "Wedi ailenwi'r dudalen i \"",
+ "Save currency": "Arbed arian cyfred",
+ "Site name is now \"": "Enw'r safle yw \"",
+ "Tell me the real text, e.g. \"change ": "Dywedwch y testun go iawn wrthyf, e.e. \"newid ",
+ "Tell me the real text, e.g. \"change the text of the ": "Dywedwch y testun go iawn wrthyf, e.e. \"newid testun y ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Troi Forge AI ymlaen?\n\nMae Forge AI yn adeiladu eich prosiect gyda gwasanaethau AI cwmwl wedi'u cysylltu â DATUM. Os trowch chi ef ymlaen, mae'r hyn rydych chi'n ei ysgrifennu, ffeiliau testun rydych chi'n eu hatodi a thestun a anfonir i'w gyfieithu yn cael eu hanfon i'r gwasanaethau hynny a'u prosesu o dan eu telerau eu hunain. Peidiwch ag anfon data preifat na chyfrinachau. Ni anfonir delweddau byth.\n\nOK = troi ymlaen a chofio. Cancel = aros yn y modd sylfaenol (does dim yn gadael eich dyfais)."
 }

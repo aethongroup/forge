@@ -435,5 +435,17 @@
  "Applied to the selected element": "منتخب کردہ عنصر پر لاگو ہوتا ہے۔",
  "Save page to keep changes.": "تبدیلیاں رکھنے کے لیے صفحہ محفوظ کریں۔",
  "Block added": "بلاک شامل کر دیا گیا۔",
- "Save page to apply it.": "اسے لاگو کرنے کے لیے صفحہ کو محفوظ کریں۔"
+ "Save page to apply it.": "اسے لاگو کرنے کے لیے صفحہ کو محفوظ کریں۔",
+ "Added an empty page \"": "ایک خالی صفحہ شامل کیا گیا \"",
+ "Default home app": "ڈیفالٹ ہوم ایپ",
+ "I could not build that. Try describing it a bit differently.": "میں اسے نہیں بنا سکا۔ اسے تھوڑا مختلف انداز میں بیان کرنے کی کوشش کریں۔",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "مجھے وہ صفحہ نہیں ملا، اس لیے میں نے کچھ شامل نہیں کیا۔ پہلے \"... نام کا صفحہ شامل کریں\" کہیں۔",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "میں سمجھ نہیں سکا: \"{s}\"۔ مثال کے طور پر کوشش کریں: \"عنوان کو My Shop میں تبدیل کریں\"، \"اسے نیلا کریں\"، \"3 پلانز کے ساتھ ایک پرائسنگ سیکشن شامل کریں\"، \"ایک فیچر شامل کریں: مفت ڈیلیوری\"، \"FAQ کو اوپر منتقل کریں\"، \"اسٹیٹس کو ہٹائیں\"، \"Menu نام کا ایک صفحہ شامل کریں\"، \"رابطہ کو +201000000000 پر سیٹ کریں\"۔",
+ "Removed page \"": "صفحہ ہٹا دیا گیا \"",
+ "Renamed the page to \"": "صفحے کا نام تبدیل کر کے \" رکھ دیا گیا",
+ "Save currency": "کرنسی بچائیں۔",
+ "Site name is now \"": "سائٹ کا نام اب \" ہے",
+ "Tell me the real text, e.g. \"change ": "مجھے اصل ٹیکسٹ بتائیں، مثلاً \"تبدیل کریں ",
+ "Tell me the real text, e.g. \"change the text of the ": "مجھے اصل ٹیکسٹ بتائیں، مثلاً \"ٹیکسٹ تبدیل کریں ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI کو آن کریں؟\n\nForge AI آپ کے پروجیکٹ کو DATUM سے منسلک کلاؤڈ AI سروسز کے ساتھ بناتا ہے۔ اگر آپ اسے آن کرتے ہیں، تو آپ جو کچھ لکھتے ہیں، جو ٹیکسٹ فائلیں آپ منسلک کرتے ہیں اور ترجمے کے لیے بھیجا گیا ٹیکسٹ ان سروسز کو بھیجا جاتا ہے اور ان کی اپنی شرائط کے تحت پروسیس کیا جاتا ہے۔ نجی ڈیٹا یا خفیہ معلومات نہ بھیجیں۔ تصاویر کبھی نہیں بھیجی جاتیں۔"
 }

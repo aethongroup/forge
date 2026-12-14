@@ -432,5 +432,17 @@
  "Applied to the selected element": "Zbatohet në elementin e zgjedhur",
  "Save page to keep changes.": "Ruaje faqen për të mbajtur ndryshimet.",
  "Block added": "Blloku u shtua",
- "Save page to apply it.": "Ruani faqen për ta aplikuar."
+ "Save page to apply it.": "Ruani faqen për ta aplikuar.",
+ "Added an empty page \"": "Shtova një faqe bosh \"",
+ "Default home app": "Aplikacioni i paracaktuar i ekranit bazë",
+ "I could not build that. Try describing it a bit differently.": "Nuk munda ta ndërtoj atë. Provo ta përshkruash pak më ndryshe.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Nuk munda ta gjej atë faqe, kështu që nuk shtova asgjë. Thuaj \"shto një faqe të quajtur ...\" së pari.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Nuk e kuptova: \"{s}\". Provo për shembull: \"ndrysho titullin në My Shop\", \"bëje blu\", \"shto një seksion çmimesh me 3 plane\", \"shto një veçori: Transport falas\", \"lëvize FAQ në krye\", \"hiq statistikat\", \"shto një faqe të quajtur Menu\", \"vendos kontaktin në +201000000000\".",
+ "Removed page \"": "Hoqa faqen \"",
+ "Renamed the page to \"": "E riemërtova faqen në \"",
+ "Save currency": "Kurseni monedhën",
+ "Site name is now \"": "Emri i faqes tani është \"",
+ "Tell me the real text, e.g. \"change ": "Më thuaj tekstin e vërtetë, p.sh. \"ndrysho ",
+ "Tell me the real text, e.g. \"change the text of the ": "Më thuaj tekstin e vërtetë, p.sh. \"ndrysho tekstin e ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Të aktivizoj Forge AI?\n\nForge AI e ndërton projektin tuaj me shërbime të cloud AI të lidhura me DATUM. Nëse e aktivizoni, ajo që shkruani, skedarët e tekstit që bashkëngjitni dhe teksti i dërguar për përkthim dërgohen në ato shërbime dhe përpunohen sipas kushteve të tyre. Mos dërgoni të dhëna private ose sekrete. Imazhet nuk dërgohen kurrë.\n\nOK = aktivizo dhe mbaj mend. Anulo = qëndro në modalitetin bazë (asgjë nuk largohet nga pajisja juaj)."
 }

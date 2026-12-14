@@ -432,5 +432,17 @@
  "Applied to the selected element": "Curtha i bhfeidhm ar an eilimint roghnaithe",
  "Save page to keep changes.": "Sábháil an leathanach chun athruithe a choinneáil.",
  "Block added": "Bloc curtha leis",
- "Save page to apply it.": "Sábháil an leathanach chun é a chur i bhfeidhm."
+ "Save page to apply it.": "Sábháil an leathanach chun é a chur i bhfeidhm.",
+ "Added an empty page \"": "Leathanach folamh curtha leis \"",
+ "Default home app": "Aip bhaile réamhshocraithe",
+ "I could not build that. Try describing it a bit differently.": "Níorbh fhéidir liom é sin a thógáil. Bain triail as cur síos a dhéanamh air beagán níos difriúla.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Níorbh fhéidir liom an leathanach sin a fháil, mar sin níor chuir mé aon rud leis. Abair \"cuir leathanach leis darb ainm ...\" ar dtús.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Níor thuig mé: \"{s}\". Bain triail as, mar shampla: \"athraigh an teideal go My Shop\", \"déan é gorm\", \"cuir rannán praghsála le 3 phlean leis\", \"cuir gné leis: Free delivery\", \"bog an FAQ go dtí an barr\", \"bain na stats\", \"cuir leathanach dar teideal Menu leis\", \"socraigh an teagmháil go +201000000000\".",
+ "Removed page \"": "Leathanach bainte \"",
+ "Renamed the page to \"": "Athainmníodh an leathanach go \"",
+ "Save currency": "Sábháil airgeadra",
+ "Site name is now \"": "Tá ainm an tsuímh anois \"",
+ "Tell me the real text, e.g. \"change ": "Inis dom an téacs fíor, m.sh. \"athraigh ",
+ "Tell me the real text, e.g. \"change the text of the ": "Inis dom an téacs fíor, m.sh. \"athraigh téacs an ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Anraigh Forge AI?\n\nTógann Forge AI do thionscadal le seirbhísí néal-AI atá nasctha le DATUM. Má chuireann tú ar siúl é, seolfar an méid a scríobhann tú, comhaid téacs a cheanglaíonn tú, agus téacs a sheoltar lena aistriú chuig na seirbhísí sin agus próiseálfar iad faoina dtéarmaí féin. Ná seol sonraí príobháideacha ná rúin. Ní sheoltar íomhánna riamh.\n\nOK = cuir ar siúl agus cuimhnigh. Cealaigh = fan i mód bunúsach (ní fhágann aon rud do ghléas)."
 }

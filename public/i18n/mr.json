@@ -432,5 +432,17 @@
  "Applied to the selected element": "निवडलेल्या घटकावर लागू केले",
  "Save page to keep changes.": "बदल ठेवण्यासाठी पृष्ठ जतन करा.",
  "Block added": "ब्लॉक जोडले",
- "Save page to apply it.": "ते लागू करण्यासाठी पृष्ठ जतन करा."
+ "Save page to apply it.": "ते लागू करण्यासाठी पृष्ठ जतन करा.",
+ "Added an empty page \"": "रिकामे पेज जोडले \"",
+ "Default home app": "डिफॉल्ट होम ॲप",
+ "I could not build that. Try describing it a bit differently.": "मी ते बनवू शकलो नाही. थोड्या वेगळ्या पद्धतीने वर्णन करून पहा.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "मला ते पेज सापडले नाही, म्हणून मी काहीही जोडले नाही. आधी \"... नावाचे पेज जोडा\" असे म्हणा.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "मला समजले नाही: \"{s}\". उदाहरणार्थ प्रयत्न करा: \"शीर्षक My Shop मध्ये बदला\", \"ते निळे करा\", \"३ प्लॅनसह किंमत विभाग जोडा\", \"वैशिष्ट्य जोडा: मोफत डिलिव्हरी\", \"FAQ वर हलवा\", \"आकडेवारी काढा\", \"Menu नावाचे पान जोडा\", \"संपर्क +201000000000 वर सेट करा\".",
+ "Removed page \"": "पेज काढून टाकले \"",
+ "Renamed the page to \"": "पेजचे नाव बदलून \" केले",
+ "Save currency": "चलन वाचवा",
+ "Site name is now \"": "साइटचे नाव आता \" आहे",
+ "Tell me the real text, e.g. \"change ": "मला खरा मजकूर सांगा, उदा. \"बदला ",
+ "Tell me the real text, e.g. \"change the text of the ": "मला खरा मजकूर सांगा, उदा. \"याचा मजकूर बदला ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI सुरू करायचे का?\n\nForge AI DATUM शी कनेक्ट केलेल्या क्लाउड AI सेवा वापरून तुमचा प्रोजेक्ट तयार करते. जर तुम्ही ते सुरू केले, तर तुम्ही जे लिहिता, तुम्ही जोडलेल्या टेक्स्ट फाइल्स आणि भाषांतरासाठी पाठवलेला मजकूर त्या सेवांकडे पाठवला जातो आणि त्यांच्या अटींनुसार त्यावर प्रक्रिया केली जाते. खाजगी डेटा किंवा गुपिते पाठवू नका. प्रतिमा कधीही पाठवल्या जात नाहीत.\n\nOK = सुरू करा आणि लक्षात ठेवा. Cancel = बेसिक मोडमध्ये राहा (काहीही तुमच्या डिव्हाइसवरून बाहेर जात नाही)."
 }

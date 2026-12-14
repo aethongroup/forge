@@ -432,5 +432,17 @@
  "Applied to the selected element": "ለተመረጠው አካል ተተግብሯል",
  "Save page to keep changes.": "ለውጦችን ለማቆየት ገጽን ያስቀምጡ።",
  "Block added": "እገዳ ታክሏል።",
- "Save page to apply it.": "እሱን ለመተግበር ገጹን ያስቀምጡ።"
+ "Save page to apply it.": "እሱን ለመተግበር ገጹን ያስቀምጡ።",
+ "Added an empty page \"": "ባዶ ገጽ ተጨምሯል \"",
+ "Default home app": "ነባሪ የመነሻ መተግበሪያ",
+ "I could not build that. Try describing it a bit differently.": "ያንን መገንባት አልቻልኩም። ትንሽ ለየት ባለ መልኩ ለመግለጽ ሞክር።",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ያንን ገጽ ማግኘት አልቻልኩም፣ ስለዚህ ምንም አልጨመርኩም። በመጀመሪያ \"... የሚባል ገጽ ጨምር\" ይበሉ።",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "አልገባኝም: \"{s}\"። ለምሳሌ ሞክር: \"ርዕሱን ወደ My Shop ቀይር\", \"ሰማያዊ አድርገው\", \"3 እቅዶች ያሉት የዋጋ አወጣጥ ክፍል ጨምር\", \"ባህሪ ጨምር: ነፃ ማድረስ\", \"FAQ ወደ ላይ አንቀሳቅስ\", \"ስታቲስቲክስን አስወግድ\", \"Menu የሚባል ገጽ ጨምር\", \"እውቂያን ወደ +201000000000 አዘጋጅ\"።",
+ "Removed page \"": "ገጽ ተወግዷል \"",
+ "Renamed the page to \"": "ገጹ እንደገና ተሰይሟል ወደ \"",
+ "Save currency": "ምንዛሬ ይቆጥቡ",
+ "Site name is now \"": "የጣቢያ ስም አሁን \" ነው",
+ "Tell me the real text, e.g. \"change ": "እውነተኛውን ጽሑፍ ንገረኝ፣ ለምሳሌ \"ቀይር ",
+ "Tell me the real text, e.g. \"change the text of the ": "እውነተኛውን ጽሑፍ ንገረኝ፣ ለምሳሌ \"የጽሑፉን ጽሑፍ ቀይር ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AIን ያብሩ?\n\nForge AI ከ DATUM ጋር በተገናኙ የደመና AI አገልግሎቶች ፕሮጀክትዎን ይገነባል። ካበሩት፣ የጻፉት፣ ያያያዙት የጽሑፍ ፋይሎች እና ለትርጉም የተላኩ ጽሑፎች ወደ እነዚያ አገልግሎቶች ይላካሉ እና በእነሱ ውል መሰረት ይከናወናሉ። የግል መረጃ ወይም ሚስጥሮችን አይላኩ። ምስሎች በጭራሽ አይላኩም።"
 }

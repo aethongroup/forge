@@ -432,5 +432,17 @@
  "Applied to the selected element": "Сонгосон элементэд хэрэглэсэн",
  "Save page to keep changes.": "Өөрчлөлтүүдийг хадгалахын тулд хуудсыг хадгална уу.",
  "Block added": "Блок нэмсэн",
- "Save page to apply it.": "Хэрэглэхийн тулд хуудсыг хадгална уу."
+ "Save page to apply it.": "Хэрэглэхийн тулд хуудсыг хадгална уу.",
+ "Added an empty page \"": "Хоосон хуудас нэмлээ \"",
+ "Default home app": "Үндсэн нүүрний апп",
+ "I could not build that. Try describing it a bit differently.": "Би үүнийг бүтээж чадсангүй. Өөрөөр тайлбарлаж үзнэ үү.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Би тэр хуудсыг олсонгүй, тиймээс юу ч нэмсэнгүй. Эхлээд \"... нэртэй хуудас нэмэх\" гэж хэлнэ үү.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Би ойлгосонгүй: \"{s}\". Жишээ нь: \"гарчигийг My Shop болгох\", \"цэнхэр өнгөтэй болгох\", \"3 төлөвлөгөөтэй үнийн хэсэг нэмэх\", \"онцлог нэмэх: Үнэгүй хүргэлт\", \"FAQ-г дээш нь зөөх\", \"статистикийг устгах\", \"Menu нэртэй хуудас нэмэх\", \"холбоо барих дугаарыг +201000000000 болгох\" гэж оролдоод үзээрэй.",
+ "Removed page \"": "Хуудас устгагдлаа \"",
+ "Renamed the page to \"": "Хуудасны нэрийг өөрчиллөө \"",
+ "Save currency": "Валют хэмнэх",
+ "Site name is now \"": "Сайтын нэр одоо \"",
+ "Tell me the real text, e.g. \"change ": "Бодит текстийг хэлнэ үү, жишээ нь: \"өөрчлөх ",
+ "Tell me the real text, e.g. \"change the text of the ": "Бодит текстийг хэлнэ үү, жишээ нь: \"текстийг өөрчлөх ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI-г идэвхжүүлэх үү?\n\nForge AI нь DATUM-д холбогдсон үүлэн AI үйлчилгээг ашиглан таны төслийг бүтээдэг. Хэрэв та үүнийг идэвхжүүлбэл таны бичсэн зүйл, хавсаргасан текст файл болон орчуулгад илгээсэн текстийг тухайн үйлчилгээний нөхцөлийн дагуу боловсруулна. Хувийн мэдээлэл эсвэл нууц зүйл илгээж болохгүй. Зургийг хэзээ ч илгээдэггүй.\n\nOK = идэвхжүүлж санах. Цуцлах = үндсэн горимд үлдэх (юу ч таны төхөөрөмжөөс гарахгүй)."
 }

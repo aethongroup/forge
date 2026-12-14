@@ -432,5 +432,17 @@
  "Applied to the selected element": "Primijenjeno na odabrani element",
  "Save page to keep changes.": "Sačuvajte stranicu da zadržite promjene.",
  "Block added": "Blok dodan",
- "Save page to apply it.": "Sačuvajte stranicu da je primijenite."
+ "Save page to apply it.": "Sačuvajte stranicu da je primijenite.",
+ "Added an empty page \"": "Dodata prazna stranica \"",
+ "Default home app": "Zadana početna aplikacija",
+ "I could not build that. Try describing it a bit differently.": "Nisam mogao to napraviti. Pokušaj opisati malo drugačije.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Nisam mogao da pronađem tu stranicu, pa nisam ništa dodao. Prvo recite \"dodaj stranicu pod nazivom ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Nisam razumio: \"{s}\". Pokušajte na primjer: \"promijeni naslov u My Shop\", \"oboji ga u plavo\", \"dodaj sekciju s cijenama s 3 plana\", \"dodaj značajku: Besplatna dostava\", \"pomakni FAQ na vrh\", \"ukloni statistiku\", \"dodaj stranicu pod nazivom Menu\", \"postavi kontakt na +201000000000\".",
+ "Removed page \"": "Uklonjena stranica \"",
+ "Renamed the page to \"": "Preimenovana stranica u \"",
+ "Save currency": "Uštedite valutu",
+ "Site name is now \"": "Naziv sajta je sada \"",
+ "Tell me the real text, e.g. \"change ": "Recite mi pravi tekst, npr. \"promijeni ",
+ "Tell me the real text, e.g. \"change the text of the ": "Recite mi pravi tekst, npr. \"promijeni tekst ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Uključiti Forge AI?\n\nForge AI gradi vaš projekat pomoću cloud AI servisa povezanih sa DATUM-om. Ako ga uključite, ono što napišete, tekstualne datoteke koje priložite i tekst poslat na prevod biće poslati tim servisima i obrađeni pod njihovim uslovima. Ne šaljite privatne podatke ili tajne. Slike se nikada ne šalju.\n\nOK = uključi i zapamti. Otkaži = ostani u osnovnom režimu (ništa ne napušta vaš uređaj)."
 }

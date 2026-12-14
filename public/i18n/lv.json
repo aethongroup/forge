@@ -432,5 +432,17 @@
  "Applied to the selected element": "Lietots atlasītajam elementam",
  "Save page to keep changes.": "Saglabājiet lapu, lai saglabātu izmaiņas.",
  "Block added": "Bloks ir pievienots",
- "Save page to apply it.": "Saglabājiet lapu, lai to lietotu."
+ "Save page to apply it.": "Saglabājiet lapu, lai to lietotu.",
+ "Added an empty page \"": "Pievienota tukša lapa \"",
+ "Default home app": "Noklusējuma sākuma ekrāna lietotne",
+ "I could not build that. Try describing it a bit differently.": "Nevarēju to izveidot. Pamēģini aprakstīt nedaudz citādāk.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Es nevarēju atrast šo lapu, tāpēc neko nepievienoju. Vispirms sakiet \"pievienot lapu ar nosaukumu ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Es nesapratu: \"{s}\". Izmēģiniet, piemēram: \"mainīt virsrakstu uz My Shop\", \"padarīt to zilu\", \"pievienot cenu sadaļu ar 3 plāniem\", \"pievienot funkciju: Free delivery\", \"pārvietot FAQ uz augšu\", \"noņemt statistiku\", \"pievienot lapu ar nosaukumu Menu\", \"iestatīt kontaktu uz +201000000000\".",
+ "Removed page \"": "Noņemta lapa \"",
+ "Renamed the page to \"": "Pārdēvēta lapa uz \"",
+ "Save currency": "Ietaupiet valūtu",
+ "Site name is now \"": "Vietnes nosaukums tagad ir \"",
+ "Tell me the real text, e.g. \"change ": "Pasakiet man īsto tekstu, piemēram, \"mainīt ",
+ "Tell me the real text, e.g. \"change the text of the ": "Pasakiet man īsto tekstu, piemēram, \"mainīt tekstu ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Ieslēgt Forge AI?\n\nForge AI izveido jūsu projektu, izmantojot mākoņa AI pakalpojumus, kas savienoti ar DATUM. Ja ieslēgsiet to, jūsu rakstītais, pievienotie teksta faili un tulkošanai nosūtītais teksts tiks nosūtīts uz šiem pakalpojumiem un apstrādāts saskaņā ar to noteikumiem. Nesūtiet privātus datus vai noslēpumus. Attēli nekad netiek sūtīti.\n\nOK = ieslēgt un atcerēties. Atcelt = palikt pamata režīmā (nekas neatstāj jūsu ierīci)."
 }

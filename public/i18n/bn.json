@@ -432,5 +432,17 @@
  "Applied to the selected element": "নির্বাচিত উপাদান প্রয়োগ করা হয়েছে",
  "Save page to keep changes.": "পরিবর্তন রাখা পৃষ্ঠা সংরক্ষণ করুন.",
  "Block added": "ব্লক যোগ করা হয়েছে",
- "Save page to apply it.": "এটি প্রয়োগ করতে পৃষ্ঠা সংরক্ষণ করুন।"
+ "Save page to apply it.": "এটি প্রয়োগ করতে পৃষ্ঠা সংরক্ষণ করুন।",
+ "Added an empty page \"": "একটি খালি পেজ যোগ করা হয়েছে \"",
+ "Default home app": "ডিফল্ট হোম অ্যাপ",
+ "I could not build that. Try describing it a bit differently.": "আমি এটি তৈরি করতে পারিনি। একটু ভিন্নভাবে বর্ণনা করার চেষ্টা করুন।",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "আমি সেই পেজটি খুঁজে পাইনি, তাই কিছুই যোগ করিনি। প্রথমে \"... নামে একটি পেজ যোগ করুন\" বলুন।",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "আমি বুঝতে পারিনি: \"{s}\"। উদাহরণস্বরূপ চেষ্টা করুন: \"শিরোনামটি My Shop-এ পরিবর্তন করুন\", \"এটি নীল করুন\", \"৩টি প্ল্যানসহ একটি প্রাইসিং সেকশন যোগ করুন\", \"একটি ফিচার যোগ করুন: Free delivery\", \"FAQ-কে উপরে সরিয়ে নিন\", \"পরিসংখ্যানগুলো মুছে ফেলুন\", \"Menu নামে একটি পেজ যোগ করুন\", \"যোগাযোগের নম্বর +201000000000 সেট করুন\"।",
+ "Removed page \"": "পেজ সরানো হয়েছে \"",
+ "Renamed the page to \"": "পেজের নাম পরিবর্তন করে রাখা হয়েছে \"",
+ "Save currency": "মুদ্রা সংরক্ষণ করুন",
+ "Site name is now \"": "সাইটের নাম এখন \"",
+ "Tell me the real text, e.g. \"change ": "আমাকে আসল টেক্সটটি বলুন, যেমন \"পরিবর্তন করুন ",
+ "Tell me the real text, e.g. \"change the text of the ": "আমাকে আসল টেক্সটটি বলুন, যেমন \"এর টেক্সট পরিবর্তন করুন ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI চালু করবেন?\n\nForge AI আপনার প্রজেক্টটিকে DATUM-এর সাথে সংযুক্ত ক্লাউড AI পরিষেবার মাধ্যমে তৈরি করে। আপনি যদি এটি চালু করেন, তবে আপনার লেখা, সংযুক্ত টেক্সট ফাইল এবং অনুবাদের জন্য পাঠানো টেক্সট সেই পরিষেবাগুলোতে পাঠানো হবে এবং তাদের শর্তানুযায়ী প্রসেস করা হবে। ব্যক্তিগত ডেটা বা গোপন তথ্য পাঠাবেন না। ছবি কখনোই পাঠানো হয় না।\n\nOK = চালু করুন এবং মনে রাখুন। Cancel = বেসিক মোডে থাকুন (আপনার ডিভাইস থেকে কিছুই বাইরে যাবে না)।"
 }

@@ -432,5 +432,17 @@
  "Applied to the selected element": "தேர்ந்தெடுக்கப்பட்ட உறுப்புக்கு பயன்படுத்தப்பட்டது",
  "Save page to keep changes.": "மாற்றங்களைச் செய்ய பக்கத்தைச் சேமிக்கவும்.",
  "Block added": "தொகுதி சேர்க்கப்பட்டது",
- "Save page to apply it.": "அதைப் பயன்படுத்த பக்கத்தைச் சேமிக்கவும்."
+ "Save page to apply it.": "அதைப் பயன்படுத்த பக்கத்தைச் சேமிக்கவும்.",
+ "Added an empty page \"": "வெற்றுப் பக்கத்தைச் சேர்த்தது \"",
+ "Default home app": "இயல்புநிலை முகப்பு ஆப்",
+ "I could not build that. Try describing it a bit differently.": "அதை என்னால் உருவாக்க முடியவில்லை. சற்று வித்தியாசமாக விவரிக்க முயற்சிக்கவும்.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "அந்தப் பக்கத்தை என்னால் கண்டறிய முடியவில்லை, எனவே எதையும் சேர்க்கவில்லை. முதலில் \"... என்ற பெயரில் ஒரு பக்கத்தைச் சேர்\" என்று சொல்லுங்கள்.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "எனக்கு புரியவில்லை: \"{s}\". உதாரணமாக முயற்சி செய்யவும்: \"தலைப்பை My Shop என மாற்று\", \"இதை நீல நிறமாக்கு\", \"3 திட்டங்களுடன் கூடிய விலை நிர்ணய பகுதியைச் சேர்\", \"ஒரு அம்சத்தைச் சேர்: Free delivery\", \"FAQ-வை மேலே நகர்த்து\", \"புள்ளிவிவரங்களை நீக்கு\", \"Menu என்ற பக்கத்தைச் சேர்\", \"தொடர்பு எண்ணை +201000000000 என அமை\".",
+ "Removed page \"": "பக்கம் நீக்கப்பட்டது \"",
+ "Renamed the page to \"": "பக்கத்தின் பெயர் மாற்றப்பட்டது: \"",
+ "Save currency": "நாணயத்தை சேமிக்கவும்",
+ "Site name is now \"": "தளத்தின் பெயர் இப்போது \"",
+ "Tell me the real text, e.g. \"change ": "உண்மையான உரையைச் சொல்லுங்கள், எ.கா. \"மாற்று",
+ "Tell me the real text, e.g. \"change the text of the ": "உண்மையான உரையைச் சொல்லுங்கள், எ.கா. \"இதன் உரையை மாற்று",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI-ஐ இயக்கவா?\n\nForge AI உங்கள் திட்டத்தை DATUM உடன் இணைக்கப்பட்ட கிளவுட் AI சேவைகளைக் கொண்டு உருவாக்குகிறது. நீங்கள் இதை இயக்கினால், நீங்கள் எழுதும் விஷயங்கள், நீங்கள் இணைக்கும் உரைக் கோப்புகள் மற்றும் மொழிபெயர்ப்பிற்காக அனுப்பப்படும் உரைகள் அந்தச் சேவைகளுக்கு அனுப்பப்பட்டு, அவற்றின் விதிமுறைகளின்படி செயலாக்கப்படும். தனிப்பட்ட தரவு அல்லது ரகசியங்களை அனுப்ப வேண்டாம். படங்கள் ஒருபோதும் அனுப்பப்படுவதில்லை.\n\nசரி = இயக்கி நினைவில் கொள்க. ரத்துசெய் = அடிப்படை பயன்முறையில் இருங்கள் (எதுவும் உங்கள் சாதனத்தை விட்டு வெளியேறாது)."
 }

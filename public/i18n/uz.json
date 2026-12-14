@@ -432,5 +432,17 @@
  "Applied to the selected element": "Bu elementni seçib",
  "Save page to keep changes.": "O'zgarishlarni saqlab qolish uchun sahifani saqlang.",
  "Block added": "Blok qo'shildi",
- "Save page to apply it.": "Uni qo'llash uchun sahifani saqlang."
+ "Save page to apply it.": "Uni qo'llash uchun sahifani saqlang.",
+ "Added an empty page \"": "Bo'sh sahifa qo'shildi: \"",
+ "Default home app": "Standart bosh ekran ilovasi",
+ "I could not build that. Try describing it a bit differently.": "Buni qura olmadim. Boshqacharoq tasvirlab ko'ring.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Bu sahifani topa olmadim, shuning uchun hech narsa qo'shmadim. Avval \"... nomli sahifa qo'sh\" deb ayting.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Men tushunmadim: \"{s}\". Masalan, quyidagilarni sinab ko'ring: \"sarlavhani My Shop deb o'zgartir\", \"uni ko'k rangga bo'y\", \"3 ta tarif rejasi bilan narxlar bo'limini qo'sh\", \"funksiya qo'sh: Bepul yetkazib berish\", \"FAQ ni tepaga ko'chir\", \"statistika qismini olib tashla\", \"Menu nomli sahifa qo'sh\", \"kontaktni +201000000000 ga o'rnat\".",
+ "Removed page \"": "Sahifa o'chirildi: \"",
+ "Renamed the page to \"": "Sahifa nomi o'zgartirildi: \"",
+ "Save currency": "Valyutani tejash",
+ "Site name is now \"": "Sayt nomi endi \"",
+ "Tell me the real text, e.g. \"change ": "Haqiqiy matnni ayting, masalan: \"o'zgartirish ",
+ "Tell me the real text, e.g. \"change the text of the ": "Haqiqiy matnni ayting, masalan: \"... matnini o'zgartirish ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI yoqilsinmi?\n\nForge AI loyihangizni DATUM'ga ulangan bulutli AI xizmatlari yordamida yaratadi. Agar uni yoqsangiz, yozganlaringiz, ilova qilgan matnli fayllaringiz va tarjima uchun yuborilgan matnlar ushbu xizmatlarga yuboriladi va ularning shartlari asosida qayta ishlanadi. Shaxsiy ma'lumotlar yoki maxfiy narsalarni yubormang. Rasmlar hech qachon yuborilmaydi.\n\nOK = yoqish va eslab qolish. Bekor qilish = asosiy rejimda qolish (hech narsa qurilmangizdan chiqmaydi)."
 }

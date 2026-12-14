@@ -435,5 +435,17 @@
  "Applied to the selected element": "Wird auf das ausgewählte Element angewendet",
  "Save page to keep changes.": "Seite speichern, um die Änderungen beizubehalten.",
  "Block added": "Block hinzugefügt",
- "Save page to apply it.": "Speichern Sie die Seite, um sie anzuwenden."
+ "Save page to apply it.": "Speichern Sie die Seite, um sie anzuwenden.",
+ "Added an empty page \"": "Leere Seite hinzugefügt: \"",
+ "Default home app": "Standard-Start-App",
+ "I could not build that. Try describing it a bit differently.": "Das konnte ich nicht erstellen. Versuche, es etwas anders zu beschreiben.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ich konnte diese Seite nicht finden, also habe ich nichts hinzugefügt. Sag zuerst \"füge eine Seite namens ... hinzu\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ich habe \"{s}\" nicht verstanden. Versuche es zum Beispiel mit: \"ändere den Titel zu My Shop\", \"mach es blau\", \"füge einen Preisbereich mit 3 Plänen hinzu\", \"füge ein Feature hinzu: Free delivery\", \"verschiebe die FAQ nach oben\", \"entferne die Statistiken\", \"füge eine Seite namens Menu hinzu\", \"setze den Kontakt auf +201000000000\".",
+ "Removed page \"": "Seite entfernt: \"",
+ "Renamed the page to \"": "Seite umbenannt in \"",
+ "Save currency": "Währung sparen",
+ "Site name is now \"": "Seitenname ist jetzt \"",
+ "Tell me the real text, e.g. \"change ": "Nenne mir den richtigen Text, z. B. \"ändere ",
+ "Tell me the real text, e.g. \"change the text of the ": "Nenne mir den richtigen Text, z. B. \"ändere den Text der ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI aktivieren?\n\nForge AI erstellt dein Projekt mit Cloud-KI-Diensten, die mit DATUM verbunden sind. Wenn du es einschaltest, werden deine Eingaben, angehängte Textdateien und für die Übersetzung gesendete Texte an diese Dienste gesendet und gemäß deren Bedingungen verarbeitet. Sende keine privaten Daten oder Geheimnisse. Bilder werden niemals gesendet.\n\nOK = aktivieren und merken. Abbrechen = im Basis-Modus bleiben (nichts verlässt dein Gerät)."
 }

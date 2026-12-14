@@ -432,5 +432,17 @@
  "Applied to the selected element": "चयन गरिएको तत्वमा लागू गरियो",
  "Save page to keep changes.": "परिवर्तनहरू राख्नको लागि पृष्ठ बचत गर्नुहोस्।",
  "Block added": "Block थप्नुभयो",
- "Save page to apply it.": "यसलाई लागू गर्न पृष्ठ बचत गर्नुहोस्।"
+ "Save page to apply it.": "यसलाई लागू गर्न पृष्ठ बचत गर्नुहोस्।",
+ "Added an empty page \"": "एउटा खाली पृष्ठ थपियो \"",
+ "Default home app": "पूर्वनिर्धारित गृह एप",
+ "I could not build that. Try describing it a bit differently.": "म त्यो बनाउन सकिनँ। यसलाई अलि फरक तरिकाले वर्णन गर्ने प्रयास गर्नुहोस्।",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "मैले त्यो पृष्ठ फेला पार्न सकिन, त्यसैले मैले केही पनि थपिन। पहिले \"... नामको पृष्ठ थप्नुहोस्\" भन्नुहोस्।",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "मैले बुझिन: \"{s}\"। उदाहरणका लागि प्रयास गर्नुहोस्: \"शीर्षकलाई My Shop मा परिवर्तन गर्नुहोस्\", \"यसलाई निलो बनाउनुहोस्\", \"३ योजनाहरू भएको मूल्य निर्धारण खण्ड थप्नुहोस्\", \"एउटा सुविधा थप्नुहोस्: Free delivery\", \"FAQ लाई शीर्षमा सार्नुहोस्\", \"तथ्याङ्कहरू हटाउनुहोस्\", \"Menu नामको पृष्ठ थप्नुहोस्\", \"सम्पर्कलाई +201000000000 मा सेट गर्नुहोस्\"।",
+ "Removed page \"": "पृष्ठ हटाइयो \"",
+ "Renamed the page to \"": "पृष्ठको नाम परिवर्तन गरेर \" राखियो",
+ "Save currency": "मुद्रा बचत गर्नुहोस्",
+ "Site name is now \"": "साइटको नाम अब \"",
+ "Tell me the real text, e.g. \"change ": "मलाई वास्तविक टेक्स्ट भन्नुहोस्, उदाहरणका लागि \"परिवर्तन गर्नुहोस् ",
+ "Tell me the real text, e.g. \"change the text of the ": "मलाई वास्तविक टेक्स्ट भन्नुहोस्, उदाहरणका लागि \"यसको टेक्स्ट परिवर्तन गर्नुहोस् ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI अन गर्नुहोस्?\n\nForge AI ले DATUM सँग जोडिएका क्लाउड AI सेवाहरू प्रयोग गरेर तपाईंको प्रोजेक्ट निर्माण गर्छ। यदि तपाईंले यसलाई अन गर्नुभयो भने, तपाईंले लेख्नुभएका कुराहरू, तपाईंले संलग्न गर्नुभएका टेक्स्ट फाइलहरू र अनुवादका लागि पठाइएका टेक्स्टहरू ती सेवाहरूमा पठाइन्छन् र तिनीहरूको आफ्नै सर्तहरू अन्तर्गत प्रशोधन गरिन्छन्। निजी डेटा वा गोप्य जानकारी नपठाउनुहोस्। तस्बिरहरू कहिल्यै पठाइँदैनन्।\n\nOK = अन गर्नुहोस् र सम्झनुहोस्। Cancel = आधारभूत मोडमा रहनुहोस् (तपाईंको यन्त्रबाट केही पनि बाहिर जाँदैन)।"
 }

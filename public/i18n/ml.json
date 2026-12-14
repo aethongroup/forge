@@ -432,5 +432,17 @@
  "Applied to the selected element": "തിരഞ്ഞെടുത്ത ഘടകത്തിലേക്ക് പ്രയോഗിച്ചു",
  "Save page to keep changes.": "മാറ്റങ്ങൾ നിലനിർത്താൻ പേജ് സംരക്ഷിക്കുക.",
  "Block added": "ബ്ലോക്ക് ചേർത്തു",
- "Save page to apply it.": "ഇത് പ്രയോഗിക്കാൻ പേജ് സംരക്ഷിക്കുക."
+ "Save page to apply it.": "ഇത് പ്രയോഗിക്കാൻ പേജ് സംരക്ഷിക്കുക.",
+ "Added an empty page \"": "ഒരു ശൂന്യമായ പേജ് ചേർത്തു \"",
+ "Default home app": "ഡിഫോൾട്ട് ഹോം ആപ്പ്",
+ "I could not build that. Try describing it a bit differently.": "അത് നിർമ്മിക്കാൻ എനിക്ക് കഴിഞ്ഞില്ല. കുറച്ചുകൂടി വ്യത്യസ്തമായി വിവരിക്കാൻ ശ്രമിക്കുക.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ആ പേജ് കണ്ടെത്താനായില്ല, അതിനാൽ ഒന്നും ചേർത്തില്ല. ആദ്യം \"... എന്ന പേരിൽ ഒരു പേജ് ചേർക്കുക\" എന്ന് പറയുക.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "എനിക്ക് മനസ്സിലായില്ല: \"{s}\". ഉദാഹരണത്തിന് ഇങ്ങനെ ശ്രമിക്കൂ: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".",
+ "Removed page \"": "പേജ് നീക്കം ചെയ്തു \"",
+ "Renamed the page to \"": "പേജിന്റെ പേര് മാറ്റി \"",
+ "Save currency": "കറൻസി സംരക്ഷിക്കുക",
+ "Site name is now \"": "സൈറ്റിന്റെ പേര് ഇപ്പോൾ \"",
+ "Tell me the real text, e.g. \"change ": "യഥാർത്ഥ ടെക്സ്റ്റ് പറയുക, ഉദാഹരണത്തിന് \"മാറ്റുക ",
+ "Tell me the real text, e.g. \"change the text of the ": "യഥാർത്ഥ ടെക്സ്റ്റ് പറയുക, ഉദാഹരണത്തിന് \"ഇതിലെ ടെക്സ്റ്റ് മാറ്റുക ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI ഓൺ ചെയ്യണോ?\n\nForge AI നിങ്ങളുടെ പ്രോജക്റ്റ് DATUM-മായി ബന്ധിപ്പിച്ചിട്ടുള്ള ക്ലൗഡ് AI സേവനങ്ങൾ ഉപയോഗിച്ച് നിർമ്മിക്കുന്നു. നിങ്ങൾ ഇത് ഓൺ ചെയ്താൽ, നിങ്ങൾ എഴുതുന്ന കാര്യങ്ങൾ, നിങ്ങൾ അറ്റാച്ച് ചെയ്യുന്ന ടെക്സ്റ്റ് ഫയലുകൾ, വിവർത്തനത്തിനായി അയക്കുന്ന ടെക്സ്റ്റ് എന്നിവ ആ സേവനങ്ങളിലേക്ക് അയക്കുകയും അവയുടെ നിബന്ധനകൾക്ക് വിധേയമായി പ്രോസസ്സ് ചെയ്യുകയും ചെയ്യും. സ്വകാര്യ വിവരങ്ങളോ രഹസ്യങ്ങളോ അയക്കരുത്. ചിത്രങ്ങൾ ഒരിക്കലും അയക്കില്ല.\n\nOK = ഓൺ ചെയ്ത് ഓർമ്മിക്കുക. Cancel = ബേസിക് മോഡിൽ തുടരുക (ഒന്നും നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് പുറത്തുപോകില്ല)."
 }

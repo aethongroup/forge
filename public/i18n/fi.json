@@ -432,5 +432,17 @@
  "Applied to the selected element": "Käytetään valittuun elementtiin",
  "Save page to keep changes.": "Tallenna sivu säilyttääksesi muutokset.",
  "Block added": "Esto lisätty",
- "Save page to apply it.": "Tallenna sivu ottaaksesi sen käyttöön."
+ "Save page to apply it.": "Tallenna sivu ottaaksesi sen käyttöön.",
+ "Added an empty page \"": "Lisätty tyhjä sivu \"",
+ "Default home app": "Oletussovellus",
+ "I could not build that. Try describing it a bit differently.": "En voinut rakentaa tuota. Kokeile kuvailla se hieman eri tavalla.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "En löytänyt kyseistä sivua, joten en lisännyt mitään. Sano ensin \"lisää sivu nimeltä ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "En ymmärtänyt: \"{s}\". Kokeile esimerkiksi: \"muuta otsikoksi My Shop\", \"tee siitä sininen\", \"lisää hintataulukko 3 suunnitelmalla\", \"lisää ominaisuus: Free delivery\", \"siirrä FAQ alkuun\", \"poista tilastot\", \"lisää sivu nimeltä Menu\", \"aseta yhteystiedoksi +201000000000\".",
+ "Removed page \"": "Poistettu sivu \"",
+ "Renamed the page to \"": "Sivun nimeksi muutettu \"",
+ "Save currency": "Säästä valuuttaa",
+ "Site name is now \"": "Sivuston nimi on nyt \"",
+ "Tell me the real text, e.g. \"change ": "Kerro oikea teksti, esim. \"muuta ",
+ "Tell me the real text, e.g. \"change the text of the ": "Kerro oikea teksti, esim. \"muuta teksti kohdassa ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Otetaanko Forge AI käyttöön?\n\nForge AI rakentaa projektisi DATUM yhdistetyillä pilvi-tekoälypalveluilla. Jos otat sen käyttöön, kirjoittamasi teksti, liittämäsi tekstitiedostot ja käännettäväksi lähetetty teksti lähetetään kyseisille palveluille ja käsitellään niiden omien ehtojen mukaisesti. Älä lähetä yksityisiä tietoja tai salaisuuksia. Kuvia ei koskaan lähetetä.\n\nOK = ota käyttöön ja muista valinta. Peruuta = pysy perustilassa (mikään ei poistu laitteeltasi)."
 }

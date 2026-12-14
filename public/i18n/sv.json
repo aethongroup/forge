@@ -432,5 +432,17 @@
  "Applied to the selected element": "Tillämpas på det valda elementet",
  "Save page to keep changes.": "Spara sidan för att behålla ändringar.",
  "Block added": "Block har lagts till",
- "Save page to apply it.": "Spara sidan för att tillämpa den."
+ "Save page to apply it.": "Spara sidan för att tillämpa den.",
+ "Added an empty page \"": "Lade till en tom sida \"",
+ "Default home app": "Standardapp för hem",
+ "I could not build that. Try describing it a bit differently.": "Jag kunde inte bygga det. Prova att beskriva det lite annorlunda.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Jag kunde inte hitta den sidan, så jag lade inte till något. Säg \"lägg till en sida som heter ...\" först.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Jag förstod inte: \"{s}\". Prova till exempel: \"ändra titeln till My Shop\", \"gör den blå\", \"lägg till en prissektion med 3 planer\", \"lägg till en funktion: Free delivery\", \"flytta FAQ till toppen\", \"ta bort statistiken\", \"lägg till en sida som heter Menu\", \"ställ in kontakt till +201000000000\".",
+ "Removed page \"": "Tog bort sidan \"",
+ "Renamed the page to \"": "Döpte om sidan till \"",
+ "Save currency": "Spara valuta",
+ "Site name is now \"": "Webbplatsens namn är nu \"",
+ "Tell me the real text, e.g. \"change ": "Berätta den riktiga texten, t.ex. \"ändra ",
+ "Tell me the real text, e.g. \"change the text of the ": "Berätta den riktiga texten, t.ex. \"ändra texten på ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Aktivera Forge AI?\n\nForge AI bygger ditt projekt med molnbaserade AI-tjänster anslutna till DATUM. Om du aktiverar detta skickas det du skriver, textfiler du bifogar och text som skickas för översättning till dessa tjänster och behandlas enligt deras egna villkor. Skicka inte privat data eller hemligheter. Bilder skickas aldrig.\n\nOK = aktivera och kom ihåg. Avbryt = stanna i grundläge (inget lämnar din enhet)."
 }

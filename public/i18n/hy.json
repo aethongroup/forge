@@ -432,5 +432,17 @@
  "Applied to the selected element": "Կիրառվել է ընտրված տարրին",
  "Save page to keep changes.": "Պահպանեք էջը՝ փոփոխությունները պահպանելու համար:",
  "Block added": "Արգելափակումն ավելացվեց",
- "Save page to apply it.": "Պահպանեք էջը՝ այն կիրառելու համար:"
+ "Save page to apply it.": "Պահպանեք էջը՝ այն կիրառելու համար:",
+ "Added an empty page \"": "Ավելացված է դատարկ էջ՝ \"",
+ "Default home app": "Լռելյայն գլխավոր հավելված",
+ "I could not build that. Try describing it a bit differently.": "Չկարողացա կառուցել դա։ Փորձիր մի փոքր այլ կերպ նկարագրել։",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Չկարողացա գտնել այդ էջը, ուստի ոչինչ չավելացրի։ Նախ ասեք «ավելացնել էջ ... անունով»։",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ես չհասկացա՝ «{s}»։ Փորձեք, օրինակ՝ «change the title to My Shop», «make it blue», «add a pricing section with 3 plans», «add a feature: Free delivery», «move the FAQ to the top», «remove the stats», «add a page called Menu», «set contact to +201000000000»։",
+ "Removed page \"": "Հեռացված է էջ՝ \"",
+ "Renamed the page to \"": "Էջը վերանվանվել է՝ \"",
+ "Save currency": "Պահպանել արժույթը",
+ "Site name is now \"": "Կայքի անունը այժմ է՝ \"",
+ "Tell me the real text, e.g. \"change ": "Ասեք ինձ իրական տեքստը, օրինակ՝ «փոխել ",
+ "Tell me the real text, e.g. \"change the text of the ": "Ասեք ինձ իրական տեքստը, օրինակ՝ «փոխել տեքստը՝ ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Միացնե՞լ Forge AI-ն։\n\nForge AI-ն կառուցում է ձեր նախագիծը՝ օգտագործելով DATUM-ին միացված ամպային AI ծառայություններ։ Եթե միացնեք այն, ձեր գրածը, կցված տեքստային ֆայլերը և թարգմանության համար ուղարկված տեքստը կուղարկվեն այդ ծառայություններին և կմշակվեն դրանց պայմաններին համապատասխան։ Մի՛ ուղարկեք գաղտնի տվյալներ կամ գաղտնաբառեր։ Նկարները երբեք չեն ուղարկվում։\n\nOK = միացնել և հիշել։ Cancel = մնալ հիմնական ռեժիմում (ոչինչ չի դուրս գալիս ձեր սարքից)։"
 }

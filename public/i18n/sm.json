@@ -432,5 +432,17 @@
  "Applied to the selected element": "Fa'aoga i le elemene filifilia",
  "Save page to keep changes.": "Faasaoina itulau e teu ai suiga.",
  "Block added": "Ua faaopoopo poloka",
- "Save page to apply it.": "Faasaoina itulau e fa'aoga ai."
+ "Save page to apply it.": "Faasaoina itulau e fa'aoga ai.",
+ "Added an empty page \"": "Ua fa'aopoopo se itulau gaogao \"",
+ "Default home app": "App autu mo le fale",
+ "I could not build that. Try describing it a bit differently.": "Sa le mafai ona ou fauina lena mea. Taumafai e fa'amatala i se isi auala.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "E le'i maua lea itulau, o lea e leai se mea na ou fa'aopoopoina. Fai mai \"fa'aopoopo se itulau e igoa ia ...\" muamua.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ou te leʻi malamalama: \"{s}\". Taumafai mo se faʻataʻitaʻiga: \"suia le ulutala i My Shop\", \"fai ia lanumoana\", \"faʻaopoopo se vaega o tau ma fuafuaga e 3\", \"faʻaopoopo se vaega: Free delivery\", \"siʻi le FAQ i le pito i luga\", \"aveese fuainumera\", \"faʻaopoopo se itulau e igoa ia Menu\", \"seti le faʻafesoʻotaʻiga i +201000000000\".",
+ "Removed page \"": "Ua aveese le itulau \"",
+ "Renamed the page to \"": "Ua toe fa'aigoa le itulau i le \"",
+ "Save currency": "Faasaoina tupe",
+ "Site name is now \"": "Ua suia le igoa o le saite i le \"",
+ "Tell me the real text, e.g. \"change ": "Ta'u mai le tusitusiga moni, fa'ata'ita'iga \"suia ",
+ "Tell me the real text, e.g. \"change the text of the ": "Ta'u mai le tusitusiga moni, fa'ata'ita'iga \"suia le tusitusiga o le ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "E fa'aola le Forge AI?\n\nE fausia e le Forge AI lau poloketi fa'atasi ma 'au'aunaga o le ao (cloud AI) e feso'ota'i ma le DATUM. Afai e te fa'aola, o mea e te tusia, faila o tusitusiga e te fa'apipi'i, ma tusitusiga e lafo mo le fa'aliliuga o le a lafo atu i na 'au'aunaga ma fa'agasolo i lalo o a latou lava tuutuuga. Aua le lafoina ni fa'amatalaga patino po'o ni mea lilo. E le'o lafoina lava ni ata."
 }

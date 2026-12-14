@@ -434,5 +434,17 @@
  "Applied to the selected element": "තෝරාගත් මූලද්රව්යයට යොදන ලදී",
  "Save page to keep changes.": "වෙනස්කම් තබා ගැනීමට පිටුව සුරකින්න.",
  "Block added": "වාරණ එකතු කරන ලදී",
- "Save page to apply it.": "එය යෙදීමට පිටුව සුරකින්න."
+ "Save page to apply it.": "එය යෙදීමට පිටුව සුරකින්න.",
+ "Added an empty page \"": "හිස් පිටුවක් එකතු කරන ලදී \"",
+ "Default home app": "පෙරනිමි මුල් පිටු යෙදුම",
+ "I could not build that. Try describing it a bit differently.": "මට එය ගොඩනගා ගැනීමට නොහැකි විය. එය ටිකක් වෙනස් ලෙස විස්තර කිරීමට උත්සාහ කරන්න.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "මට එම පිටුව සොයාගත නොහැකි විය, එබැවින් මම කිසිවක් එකතු කළේ නැත. පළමුව \"... නමින් පිටුවක් එක් කරන්න\" යැයි පවසන්න.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "මට තේරුණේ නැහැ: \"{s}\". උදාහරණයක් ලෙස උත්සාහ කරන්න: \"මාතෘකාව My Shop ලෙස වෙනස් කරන්න\", \"එය නිල් පැහැයට හරවන්න\", \"සැලසුම් 3ක් සහිත මිලකරණ කොටසක් එක් කරන්න\", \"විශේෂාංගයක් එක් කරන්න: නොමිලේ බෙදා හැරීම\", \"FAQ ඉහළට ගෙන යන්න\", \"සංඛ්‍යාලේඛන ඉවත් කරන්න\", \"Menu නමින් පිටුවක් එක් කරන්න\", \"සම්බන්ධතා අංකය +201000000000 ලෙස සකසන්න\".",
+ "Removed page \"": "පිටුව ඉවත් කරන ලදී \"",
+ "Renamed the page to \"": "පිටුවේ නම මෙසේ වෙනස් කරන ලදී \"",
+ "Save currency": "මුදල් ඉතිරි කරන්න",
+ "Site name is now \"": "අඩවි නාමය දැන් \"",
+ "Tell me the real text, e.g. \"change ": "මට සැබෑ පෙළ පවසන්න, උදා: \"වෙනස් කරන්න ",
+ "Tell me the real text, e.g. \"change the text of the ": "මට සැබෑ පෙළ පවසන්න, උදා: \"පෙළ වෙනස් කරන්න ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI සක්‍රිය කරන්නද?\n\nForge AI මගින් DATUM වෙත සම්බන්ධ කර ඇති ක්ලවුඩ් AI සේවාවන් භාවිතයෙන් ඔබේ ව්‍යාපෘතිය ගොඩනගයි. ඔබ මෙය සක්‍රිය කළහොත්, ඔබ ලියන දේ, ඔබ අමුණන පෙළ ගොනු සහ පරිවර්තනය සඳහා යවන පෙළ එම සේවාවන් වෙත යවා ඒවායේ නියමයන් යටතේ සැකසෙනු ඇත. පුද්ගලික දත්ත හෝ රහස් යවන්න එපා. පින්තූර කිසිවිටෙකත් යවනු නොලැබේ.\n\nOK = සක්‍රිය කර මතක තබා ගන්න. Cancel = මූලික මාදිලියේම සිටින්න (කිසිවක් ඔබේ උපාංගයෙන් පිටතට නොයයි)."
 }

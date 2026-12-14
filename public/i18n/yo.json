@@ -432,5 +432,17 @@
  "Applied to the selected element": "Ti a lo si eroja ti o yan",
  "Save page to keep changes.": "Fi oju-iwe pamọ lati tọju awọn ayipada.",
  "Block added": "Àkọsílẹ kun",
- "Save page to apply it.": "Fi oju-iwe pamọ lati lo."
+ "Save page to apply it.": "Fi oju-iwe pamọ lati lo.",
+ "Added an empty page \"": "A fi ojú-ewé òfo kún un \"",
+ "Default home app": "Ohun elo ile aiyipada",
+ "I could not build that. Try describing it a bit differently.": "Mi ò lè kọ ohun yẹn. Gbìyànjú láti ṣàpèjúwe rẹ̀ ní ọ̀nà mìíràn.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Mi ò rí ojú-ewé yẹn, nítorí náà mi ò fi nǹkan kún un. Sọ pé \"fi ojú-ewé kan tí a pè ní ... kún un\" kọ́kọ́.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Nko ye: \"{s}\". Gbiyanju fun apere: \"yi akole pada si My Shop\", \"so di awon\", \"fi apakan owo kun pelu eto 3\", \"fi ẹya kun: Free delivery\", \"gbe FAQ lo si oke\", \"yo awon stats kuro\", \"fi oju-iwe kan kun ti a npe ni Menu\", \"set contact to +201000000000\".",
+ "Removed page \"": "Yọ ojú-ewé \"",
+ "Renamed the page to \"": "A tún orúkọ ojú-ewé náà sọ di \"",
+ "Save currency": "Fi owo pamọ",
+ "Site name is now \"": "Orúkọ ààyè náà báyìí ni \"",
+ "Tell me the real text, e.g. \"change ": "Sọ ọ̀rọ̀ gangan fún mi, fún àpẹẹrẹ \"yí ",
+ "Tell me the real text, e.g. \"change the text of the ": "Sọ ọ̀rọ̀ gangan fún mi, fún àpẹẹrẹ \"yí ọ̀rọ̀ inú ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Ṣe àtúnṣe Forge AI?\n\nForge AI kọ iṣẹ́ rẹ pẹ̀lú àwọn iṣẹ́ ẹ̀rọ àwọsánmà (cloud AI) tí ó sopọ̀ mọ́ DATUM. Tí o bá tan-an, ohun tí o kọ, àwọn fáìlì ọ̀rọ̀ tí o fi kún un, àti ọ̀rọ̀ tí a ránṣẹ́ fún ìtumọ̀ ni a ó ránṣẹ́ sí àwọn iṣẹ́ náà, a ó sì ṣiṣẹ́ lórí wọn lábẹ́ àwọn ìlànà tiwọn. Má ṣe rán àwọn ìsọfúnni àṣírí tàbí ohun ìkọ̀kọ̀. A kì í rán àwọn àwòrán."
 }

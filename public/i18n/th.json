@@ -432,5 +432,17 @@
  "Applied to the selected element": "นำไปใช้กับองค์ประกอบที่เลือก",
  "Save page to keep changes.": "บันทึกหน้าเพื่อเก็บการเปลี่ยนแปลง",
  "Block added": "เพิ่มบล็อกแล้ว",
- "Save page to apply it.": "บันทึกหน้าเพื่อนำไปใช้"
+ "Save page to apply it.": "บันทึกหน้าเพื่อนำไปใช้",
+ "Added an empty page \"": "เพิ่มหน้าว่างชื่อ \"",
+ "Default home app": "แอปหน้าหลักเริ่มต้น",
+ "I could not build that. Try describing it a bit differently.": "ฉันไม่สามารถสร้างสิ่งนั้นได้ ลองอธิบายให้แตกต่างออกไปเล็กน้อย",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "ฉันไม่พบหน้านั้น จึงไม่ได้เพิ่มอะไรลงไป ลองพูดว่า \"เพิ่มหน้าชื่อ...\" ก่อน",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "ฉันไม่เข้าใจ: \"{s}\" ลองใช้ตัวอย่างเช่น: \"เปลี่ยนชื่อเป็น My Shop\", \"ทำให้เป็นสีฟ้า\", \"เพิ่มส่วนราคาที่มี 3 แผน\", \"เพิ่มฟีเจอร์: ส่งฟรี\", \"ย้าย FAQ ไปไว้ด้านบน\", \"ลบสถิติออก\", \"เพิ่มหน้าชื่อว่า Menu\", \"ตั้งค่าการติดต่อเป็น +201000000000\"",
+ "Removed page \"": "ลบหน้า \"",
+ "Renamed the page to \"": "เปลี่ยนชื่อหน้าเป็น \"",
+ "Save currency": "บันทึกสกุลเงิน",
+ "Site name is now \"": "ชื่อเว็บไซต์คือ \"",
+ "Tell me the real text, e.g. \"change ": "บอกข้อความจริงมา เช่น \"เปลี่ยน ",
+ "Tell me the real text, e.g. \"change the text of the ": "บอกข้อความจริงมา เช่น \"เปลี่ยนข้อความของ ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "เปิดใช้งาน Forge AI?\n\nForge AI จะสร้างโปรเจกต์ของคุณด้วยบริการ Cloud AI ที่เชื่อมต่อกับ DATUM หากคุณเปิดใช้งาน สิ่งที่คุณเขียน ไฟล์ข้อความที่คุณแนบ และข้อความที่ส่งเพื่อแปลจะถูกส่งไปยังบริการเหล่านั้นและประมวลผลภายใต้ข้อกำหนดของบริการนั้นๆ ห้ามส่งข้อมูลส่วนตัวหรือความลับ รูปภาพจะไม่ถูกส่งไปเด็ดขาด\n\nตกลง = เปิดใช้งานและจดจำค่านี้ ยกเลิก = อยู่ในโหมดพื้นฐาน (ไม่มีข้อมูลใดออกจากอุปกรณ์ของคุณ)"
 }

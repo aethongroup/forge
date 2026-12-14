@@ -432,5 +432,17 @@
  "Applied to the selected element": "הוחל על הרכיב שנבחר",
  "Save page to keep changes.": "שמור את הדף כדי לשמור שינויים.",
  "Block added": "בלוק נוסף",
- "Save page to apply it.": "שמור דף כדי להחיל אותו."
+ "Save page to apply it.": "שמור דף כדי להחיל אותו.",
+ "Added an empty page \"": "הוספתי דף ריק \"",
+ "Default home app": "אפליקציית בית כברירת מחדל",
+ "I could not build that. Try describing it a bit differently.": "לא הצלחתי לבנות את זה. נסה לתאר זאת קצת אחרת.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "לא הצלחתי למצוא את הדף הזה, לכן לא הוספתי דבר. אמור/י קודם \"add a page called ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "לא הבנתי: \"{s}\". נסה למשל: \"שנה את הכותרת ל-My Shop\", \"הפוך את זה לכחול\", \"הוסף מקטע מחירים עם 3 תוכניות\", \"הוסף תכונה: משלוח חינם\", \"העבר את ה-FAQ לראש העמוד\", \"הסר את הסטטיסטיקה\", \"הוסף עמוד בשם Menu\", \"הגדר איש קשר ל-+201000000000\".",
+ "Removed page \"": "הסרתי את הדף \"",
+ "Renamed the page to \"": "שיניתי את שם הדף ל-\"",
+ "Save currency": "שמור מטבע",
+ "Site name is now \"": "שם האתר הוא כעת \"",
+ "Tell me the real text, e.g. \"change ": "אמור/י לי את הטקסט האמיתי, למשל \"change ",
+ "Tell me the real text, e.g. \"change the text of the ": "אמור/י לי את הטקסט האמיתי, למשל \"change the text of the ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "להפעיל את Forge AI?\n\nForge AI בונה את הפרויקט שלך בעזרת שירותי ענן המחוברים ל-DATUM. אם תפעיל/י זאת, מה שתכתוב/י, קבצי טקסט שתצרף/י וטקסט שיישלח לתרגום יישלחו לשירותים אלו ויעובדו לפי התנאים שלהם. אין לשלוח מידע פרטי או סודי. תמונות לעולם לא נשלחות.\n\nOK = הפעלה ושמירה. Cancel = הישארות במצב בסיסי (שום דבר לא עוזב את המכשיר שלך)."
 }

@@ -432,5 +432,17 @@
  "Applied to the selected element": "Byakoreshejwe Kuri Byahiswemo Ikintu",
  "Save page to keep changes.": "Bika page kugirango ukomeze impinduka.",
  "Block added": "Guhagarika byongeyeho",
- "Save page to apply it.": "Bika page kugirango uyishyire mubikorwa."
+ "Save page to apply it.": "Bika page kugirango uyishyire mubikorwa.",
+ "Added an empty page \"": "Yongereweho paji ubusa \"",
+ "Default home app": "Porogaramu y'ibanze y'ahabanza",
+ "I could not build that. Try describing it a bit differently.": "Sinashoboye kubaka ibyo. Gerageza kubisobanura mu buryo butandukanye.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Sinashoboye kubona iyo paji, bityo nta cyo nongereyeho. Banza uvuge \"ongeraho paji yitwa ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Sinumvise neza: \"{s}\". Gerageza nk'urugero: \"hindura umutwe ube My Shop\", \"wuhindure ube ubururu\", \"ongeramo igice cy'ibiciro gifite gahunda 3\", \"ongeramo ibiranga: Free delivery\", \"imura FAQ uyishyire hejuru\", \"kuraho imibare\", \"ongeramo ipaji yitwa Menu\", \"shyiraho contact kuri +201000000000\".",
+ "Removed page \"": "Paji yakuweho \"",
+ "Renamed the page to \"": "Paji yiswe \"",
+ "Save currency": "Bika amafaranga",
+ "Site name is now \"": "Izina ry'urubuga ubu ni \"",
+ "Tell me the real text, e.g. \"change ": "Mbwira inyandiko nyayo, urugero \"hindura ",
+ "Tell me the real text, e.g. \"change the text of the ": "Mbwira inyandiko nyayo, urugero \"hindura inyandiko ya ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Wacana Forge AI?\n\nForge AI yubaka umushinga wawe ikoresheje serivisi z'ubwenge bw'ubukorikori (AI) zihuza na DATUM. Nuyicana, ibyo wandika, dosiye z'inyandiko wohereza n'inyandiko wohereje ngo zihindurwe mu zindi ndimi bizoherezwa kuri izo serivisi kandi bitunganywe hakurikijwe amasezerano yazo. Ntukohereze amakuru y'ibanga cyangwa ibintu by'ibanga. Amafoto ntiyoherezwa na rimwe.\n\nOK = wacana kandi wibuke. Cancel = guma mu buryo busanzwe (nta kintu kiva ku gikoresho cyawe)."
 }

@@ -435,5 +435,17 @@
  "Applied to the selected element": "Применяется к выбранному элементу",
  "Save page to keep changes.": "Сохраните страницу, чтобы сохранить изменения.",
  "Block added": "Блок добавлен",
- "Save page to apply it.": "Сохраните страницу, чтобы применить ее."
+ "Save page to apply it.": "Сохраните страницу, чтобы применить ее.",
+ "Added an empty page \"": "Добавлена пустая страница \"",
+ "Default home app": "Приложение главного экрана по умолчанию",
+ "I could not build that. Try describing it a bit differently.": "Не удалось это создать. Попробуйте описать иначе.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Не удалось найти эту страницу, поэтому я ничего не добавил. Сначала скажите \"добавь страницу с названием ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Я не понял: \"{s}\". Попробуйте, например: \"измени заголовок на My Shop\", \"сделай его синим\", \"добавь раздел с ценами из 3 тарифов\", \"добавь функцию: Free delivery\", \"перемести FAQ в начало\", \"удали статистику\", \"добавь страницу под названием Menu\", \"установи контакт на +201000000000\".",
+ "Removed page \"": "Удалена страница \"",
+ "Renamed the page to \"": "Страница переименована в \"",
+ "Save currency": "Экономьте валюту",
+ "Site name is now \"": "Название сайта теперь \"",
+ "Tell me the real text, e.g. \"change ": "Напишите настоящий текст, например, \"измени ",
+ "Tell me the real text, e.g. \"change the text of the ": "Напишите настоящий текст, например, \"измени текст на ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Включить Forge AI?\n\nForge AI создает ваш проект с помощью облачных ИИ-сервисов, подключенных к DATUM. Если вы включите его, то, что вы пишете, прикрепленные текстовые файлы и текст, отправленный для перевода, будут переданы этим сервисам и обработаны в соответствии с их условиями. Не отправляйте личные данные или секреты. Изображения никогда не отправляются.\n\nOK = включить и запомнить. Отмена = остаться в базовом режиме (ничего не покидает ваше устройство)."
 }

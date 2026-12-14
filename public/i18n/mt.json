@@ -432,5 +432,17 @@
  "Applied to the selected element": "Applikat għall-element magħżul",
  "Save page to keep changes.": "Issejvja l-paġna biex iżżomm il-bidliet.",
  "Block added": "Blokk miżjud",
- "Save page to apply it.": "Issejvja l-paġna biex tapplikaha."
+ "Save page to apply it.": "Issejvja l-paġna biex tapplikaha.",
+ "Added an empty page \"": "Żidt paġna vojta \"",
+ "Default home app": "App default tal-home",
+ "I could not build that. Try describing it a bit differently.": "Ma stajtx nibni dak. Ipprova ddeskrivih ftit b'mod differenti.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Ma stajtx insib dik il-paġna, għalhekk ma żidt xejn. Għid \"żid paġna msejħa ...\" l-ewwel.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Ma fhimtx: \"{s}\". Ipprova pereżempju: \"biddel it-titlu għal My Shop\", \"agħmlu blu\", \"żid taqsima tal-prezzijiet bi 3 pjanijiet\", \"żid karatteristika: Free delivery\", \"mexxi l-FAQ fil-quċċata\", \"neħħi l-istatistika\", \"żid paġna msejħa Menu\", \"issettja l-kuntatt għal +201000000000\".",
+ "Removed page \"": "Neħħejt il-paġna \"",
+ "Renamed the page to \"": "Semmejt mill-ġdid il-paġna għal \"",
+ "Save currency": "Ħlief munita",
+ "Site name is now \"": "Isem is-sit issa huwa \"",
+ "Tell me the real text, e.g. \"change ": "Għidli t-test reali, eż. \"biddel ",
+ "Tell me the real text, e.g. \"change the text of the ": "Għidli t-test reali, eż. \"biddel it-test tal-",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Tixgħel Forge AI?\n\nForge AI tibni l-proġett tiegħek b'servizzi ta' AI fil-cloud konnessi ma' DATUM. Jekk tixgħelha, dak li tikteb, fajls tat-test li tehmeż u test mibgħut għat-traduzzjoni jintbagħtu lil dawk is-servizzi u jiġu pproċessati skont it-termini tagħhom. Tibgħatx data privata jew sigrieti. L-immaġini qatt ma jintbagħtu.\n\nOK = ixgħel u ftakar. Ikkanċella = ibqa' fil-modalità bażika (xejn ma joħroġ mit-tagħmir tiegħek)."
 }

@@ -432,5 +432,17 @@
  "Applied to the selected element": "Εφαρμόστηκε στο επιλεγμένο στοιχείο",
  "Save page to keep changes.": "Αποθηκεύστε τη σελίδα για να διατηρήσετε τις αλλαγές.",
  "Block added": "Ο αποκλεισμός προστέθηκε",
- "Save page to apply it.": "Αποθηκεύστε τη σελίδα για να την εφαρμόσετε."
+ "Save page to apply it.": "Αποθηκεύστε τη σελίδα για να την εφαρμόσετε.",
+ "Added an empty page \"": "Προστέθηκε μια κενή σελίδα \"",
+ "Default home app": "Προεπιλεγμένη εφαρμογή αρχικής οθόνης",
+ "I could not build that. Try describing it a bit differently.": "Δεν μπόρεσα να το φτιάξω. Δοκιμάστε να το περιγράψετε λίγο διαφορετικά.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Δεν μπόρεσα να βρω αυτή τη σελίδα, οπότε δεν πρόσθεσα τίποτα. Πείτε πρώτα \"πρόσθεσε μια σελίδα με όνομα ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Δεν κατάλαβα: \"{s}\". Δοκιμάστε για παράδειγμα: \"άλλαξε τον τίτλο σε My Shop\", \"κάντο μπλε\", \"πρόσθεσε μια ενότητα τιμολόγησης με 3 πλάνα\", \"πρόσθεσε ένα χαρακτηριστικό: Δωρεάν παράδοση\", \"μετακίνησε τις συχνές ερωτήσεις στην κορυφή\", \"αφαίρεσε τα στατιστικά\", \"πρόσθεσε μια σελίδα με όνομα Menu\", \"όρισε την επαφή στο +201000000000\".",
+ "Removed page \"": "Αφαιρέθηκε η σελίδα \"",
+ "Renamed the page to \"": "Η σελίδα μετονομάστηκε σε \"",
+ "Save currency": "Εξοικονόμηση νομίσματος",
+ "Site name is now \"": "Το όνομα του ιστότοπου είναι τώρα \"",
+ "Tell me the real text, e.g. \"change ": "Πείτε μου το πραγματικό κείμενο, π.χ. \"άλλαξε ",
+ "Tell me the real text, e.g. \"change the text of the ": "Πείτε μου το πραγματικό κείμενο, π.χ. \"άλλαξε το κείμενο του ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Ενεργοποίηση του Forge AI;\n\nΤο Forge AI κατασκευάζει το έργο σας με υπηρεσίες cloud AI συνδεδεμένες στο DATUM. Αν το ενεργοποιήσετε, όσα γράφετε, τα αρχεία κειμένου που επισυνάπτετε και το κείμενο που στέλνετε για μετάφραση αποστέλλονται σε αυτές τις υπηρεσίες και υποβάλλονται σε επεξεργασία σύμφωνα με τους δικούς τους όρους. Μην στέλνετε προσωπικά δεδομένα ή μυστικά. Οι εικόνες δεν αποστέλλονται ποτέ.\n\nOK = ενεργοποίηση και απομνημόνευση. Άκυρο = παραμονή στη βασική λειτουργία (τίποτα δεν φεύγει από τη συσκευή σας)."
 }

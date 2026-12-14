@@ -432,5 +432,17 @@
  "Applied to the selected element": "Inatumika kwa kipengele kilichochaguliwa",
  "Save page to keep changes.": "Hifadhi ukurasa ili kuweka mabadiliko.",
  "Block added": "Kizuizi kimeongezwa",
- "Save page to apply it.": "Hifadhi ukurasa ili kuutumia."
+ "Save page to apply it.": "Hifadhi ukurasa ili kuutumia.",
+ "Added an empty page \"": "Imeongeza ukurasa mtupu \"",
+ "Default home app": "Programu chaguo-msingi ya nyumbani",
+ "I could not build that. Try describing it a bit differently.": "Sikuweza kujenga hiyo. Jaribu kuielezea kwa njia tofauti kidogo.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Sikuweza kupata ukurasa huo, kwa hivyo sijaongeza chochote. Sema \"ongeza ukurasa uitwao ...\" kwanza.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Sijaelewa: \"{s}\". Jaribu kwa mfano: \"badilisha kichwa kuwa My Shop\", \"ifanye iwe ya bluu\", \"ongeza sehemu ya bei yenye mipango 3\", \"ongeza kipengele: Free delivery\", \"hamisha FAQ juu\", \"ondoa takwimu\", \"ongeza ukurasa uitwao Menu\", \"weka mawasiliano kuwa +201000000000\".",
+ "Removed page \"": "Imeondoa ukurasa \"",
+ "Renamed the page to \"": "Imebadilisha jina la ukurasa kuwa \"",
+ "Save currency": "Hifadhi sarafu",
+ "Site name is now \"": "Jina la tovuti sasa ni \"",
+ "Tell me the real text, e.g. \"change ": "Niambie maandishi halisi, mf. \"badilisha ",
+ "Tell me the real text, e.g. \"change the text of the ": "Niambie maandishi halisi, mf. \"badilisha maandishi ya ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Washa Forge AI?\n\nForge AI hujenga mradi wako kwa huduma za AI za wingu zilizounganishwa na DATUM. Ukiiwasha, unachoandika, faili za maandishi unazoambatisha na maandishi yanayotumwa kwa tafsiri hutumwa kwa huduma hizo na kuchakatwa chini ya masharti yao. Usitume data binafsi au siri. Picha hazitumwi kamwe.\n\nOK = washa na ukumbuke. Cancel = baki katika hali ya msingi (hakuna kinachoondoka kwenye kifaa chako)."
 }

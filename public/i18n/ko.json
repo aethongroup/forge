@@ -435,5 +435,17 @@
  "Applied to the selected element": "선택한 요소에 적용",
  "Save page to keep changes.": "변경사항을 유지하려면 페이지를 저장하세요.",
  "Block added": "블록이 추가됨",
- "Save page to apply it.": "적용하려면 페이지를 저장하세요."
+ "Save page to apply it.": "적용하려면 페이지를 저장하세요.",
+ "Added an empty page \"": "빈 페이지 추가 \"",
+ "Default home app": "기본 홈 앱",
+ "I could not build that. Try describing it a bit differently.": "해당 내용을 만들 수 없습니다. 다르게 설명해 보세요.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "해당 페이지를 찾을 수 없어 아무것도 추가하지 않았습니다. 먼저 \"...라는 페이지 추가\"라고 말해주세요.",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "이해하지 못했습니다: \"{s}\". 다음 예시를 시도해 보세요: \"제목을 My Shop으로 변경\", \"파란색으로 변경\", \"3개의 플랜이 포함된 가격 섹션 추가\", \"기능 추가: 무료 배송\", \"FAQ를 맨 위로 이동\", \"통계 제거\", \"Menu라는 페이지 추가\", \"연락처를 +201000000000으로 설정\".",
+ "Removed page \"": "페이지 제거 \"",
+ "Renamed the page to \"": "페이지 이름 변경: \"",
+ "Save currency": "통화 저장",
+ "Site name is now \"": "사이트 이름이 \"(으)로 변경되었습니다.",
+ "Tell me the real text, e.g. \"change ": "실제 텍스트를 알려주세요. 예: \"변경 ",
+ "Tell me the real text, e.g. \"change the text of the ": "실제 텍스트를 알려주세요. 예: \"텍스트 변경 ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Forge AI를 켜시겠습니까?\n\nForge AI는 DATUM에 연결된 클라우드 AI 서비스를 사용하여 프로젝트를 구축합니다. 기능을 켜면 작성한 내용, 첨부한 텍스트 파일, 번역을 위해 전송된 텍스트가 해당 서비스로 전송되어 각 서비스의 약관에 따라 처리됩니다. 개인 정보나 비밀 정보를 전송하지 마십시오. 이미지는 절대 전송되지 않습니다.\n\n확인 = 켜고 기억하기. 취소 = 기본 모드 유지(기기 외부로 데이터가 나가지 않음)."
 }

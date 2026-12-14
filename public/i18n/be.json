@@ -432,5 +432,17 @@
  "Applied to the selected element": "Ужываецца да абранага элемента",
  "Save page to keep changes.": "Захавайце старонку, каб захаваць змены.",
  "Block added": "Блок дададзены",
- "Save page to apply it.": "Захавайце старонку, каб прымяніць яе."
+ "Save page to apply it.": "Захавайце старонку, каб прымяніць яе.",
+ "Added an empty page \"": "Дададзена пустая старонка \"",
+ "Default home app": "Галоўная праграма па змаўчанні",
+ "I could not build that. Try describing it a bit differently.": "Не атрымалася гэта пабудаваць. Паспрабуйце апісаць крыху інакш.",
+ "I could not find that page, so I added nothing. Say \"add a page called ...\" first.": "Я не змог знайсці гэтую старонку, таму нічога не дадаў. Спачатку скажыце \"дадаць старонку пад назвай ...\".",
+ "I did not understand: \"{s}\". Try for example: \"change the title to My Shop\", \"make it blue\", \"add a pricing section with 3 plans\", \"add a feature: Free delivery\", \"move the FAQ to the top\", \"remove the stats\", \"add a page called Menu\", \"set contact to +201000000000\".": "Я не зразумеў: \"{s}\". Паспрабуйце, напрыклад: \"змяніць загаловак на My Shop\", \"зрабіць яго сінім\", \"дадаць раздзел цэн з 3 планамі\", \"дадаць функцыю: Free delivery\", \"перамясціць FAQ уверх\", \"выдаліць статыстыку\", \"дадаць старонку пад назвай Menu\", \"усталяваць кантакт на +201000000000\".",
+ "Removed page \"": "Выдалена старонка \"",
+ "Renamed the page to \"": "Перайменавана старонка ў \"",
+ "Save currency": "Эканомце валюту",
+ "Site name is now \"": "Назва сайта цяпер \"",
+ "Tell me the real text, e.g. \"change ": "Скажыце мне сапраўдны тэкст, напрыклад, \"змяніць ",
+ "Tell me the real text, e.g. \"change the text of the ": "Скажыце мне сапраўдны тэкст, напрыклад, \"змяніць тэкст ",
+ "Turn on Forge AI?\n\nForge AI builds your project with cloud AI services connected to DATUM. If you turn it on, what you write, text files you attach and text sent for translation are sent to those services and processed under their own terms. Do not send private data or secrets. Images are never sent.\n\nOK = turn on and remember. Cancel = stay in basic mode (nothing leaves your device).": "Уключыць Forge AI?\n\nForge AI стварае ваш праект з дапамогай воблачных AI-сэрвісаў, падлучаных да DATUM. Калі вы ўключыце гэта, тое, што вы пішаце, тэкставыя файлы, якія вы прымацоўваеце, і тэкст, адпраўлены для перакладу, будуць адпраўлены ў гэтыя сэрвісы і апрацаваны паводле іх уласных умоў. Не адпраўляйце прыватныя даныя або сакрэты. Выявы ніколі не адпраўляюцца.\n\nOK = уключыць і запомніць. Cancel = застацца ў базавым рэжыме (нічога не пакідае вашу прыладу)."
 }
