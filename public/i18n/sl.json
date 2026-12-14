@@ -442,5 +442,11 @@
  "Feature card": "Funkcijska kartica",
  "Describe a useful feature or benefit here.": "Tukaj opišite uporabno funkcijo ali ugodnost.",
  "New section": "Nova rubrika",
- "Section content goes here.": "Vsebina razdelka je tukaj."
+ "Section content goes here.": "Vsebina razdelka je tukaj.",
+ "Select a link to edit its URL.": "Izberite povezavo, da uredite njen URL.",
+ "Applied to the selected element. Save page to keep changes.": "Uporabljeno za izbrani element. Shranite stran, da ohranite spremembe.",
+ "Block added. Save page to apply it.": "Blok dodan. Shranite stran, da jo uporabite.",
+ "Select an image to edit its properties.": "Izberite sliko, da uredite njene lastnosti.",
+ "Loaded {f}: {n} blocks.": "Naloženo {f}: {n} blokov.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Shranjenih {f}: {n} blokov. Predogled projekta posodobljen."
 }

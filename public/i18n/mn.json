@@ -442,5 +442,11 @@
  "Feature card": "Онцлог карт",
  "Describe a useful feature or benefit here.": "Ашигтай шинж чанар эсвэл ашиг тусыг энд тайлбарлана уу.",
  "New section": "Шинэ хэсэг",
- "Section content goes here.": "Хэсгийн агуулга энд байна."
+ "Section content goes here.": "Хэсгийн агуулга энд байна.",
+ "Select a link to edit its URL.": "URL-г засах холбоосыг сонгоно уу.",
+ "Applied to the selected element. Save page to keep changes.": "Сонгосон элементэд хэрэглэсэн. Өөрчлөлтүүдийг хадгалахын тулд хуудсыг хадгална уу.",
+ "Block added. Save page to apply it.": "Блок нэмсэн. Хэрэглэхийн тулд хуудсыг хадгална уу.",
+ "Select an image to edit its properties.": "Түүний шинж чанарыг засахын тулд зургийг сонгоно уу.",
+ "Loaded {f}: {n} blocks.": "Ачаалагдсан {f}: {n} блок.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Хадгалсан {f}: {n} блок. Төслийн урьдчилан харах шинэчлэгдсэн."
 }

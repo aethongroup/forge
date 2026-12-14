@@ -445,5 +445,11 @@
  "Feature card": "Özellik kartı",
  "Describe a useful feature or benefit here.": "Yararlı bir özelliği veya avantajı burada açıklayın.",
  "New section": "Yeni bölüm",
- "Section content goes here.": "Bölüm içeriği buraya gelecek."
+ "Section content goes here.": "Bölüm içeriği buraya gelecek.",
+ "Select a link to edit its URL.": "URL'sini düzenlemek için bir bağlantı seçin.",
+ "Applied to the selected element. Save page to keep changes.": "Seçilen öğeye uygulanır. Değişiklikleri korumak için sayfayı kaydedin.",
+ "Block added. Save page to apply it.": "Blok eklendi. Uygulamak için sayfayı kaydedin.",
+ "Select an image to edit its properties.": "Özelliklerini düzenlemek için bir görüntü seçin.",
+ "Loaded {f}: {n} blocks.": "{f} yüklendi: {n} blok.",
+ "Saved {f}: {n} blocks. Project preview updated.": "{f} kaydedildi: {n} blok. Proje önizlemesi güncellendi."
 }

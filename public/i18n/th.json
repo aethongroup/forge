@@ -442,5 +442,11 @@
  "Feature card": "การ์ดฟีเจอร์",
  "Describe a useful feature or benefit here.": "อธิบายคุณสมบัติหรือคุณประโยชน์ที่เป็นประโยชน์ที่นี่",
  "New section": "ส่วนใหม่",
- "Section content goes here.": "เนื้อหาส่วนอยู่ที่นี่"
+ "Section content goes here.": "เนื้อหาส่วนอยู่ที่นี่",
+ "Select a link to edit its URL.": "เลือกลิงค์เพื่อแก้ไข URL",
+ "Applied to the selected element. Save page to keep changes.": "นำไปใช้กับองค์ประกอบที่เลือก บันทึกหน้าเพื่อเก็บการเปลี่ยนแปลง",
+ "Block added. Save page to apply it.": "เพิ่มบล็อกแล้ว บันทึกหน้าเพื่อนำไปใช้",
+ "Select an image to edit its properties.": "เลือกรูปภาพเพื่อแก้ไขคุณสมบัติ",
+ "Loaded {f}: {n} blocks.": "โหลด {f}: {n} บล็อกแล้ว",
+ "Saved {f}: {n} blocks. Project preview updated.": "บันทึก {f}: {n} บล็อก อัปเดตตัวอย่างโครงการแล้ว"
 }

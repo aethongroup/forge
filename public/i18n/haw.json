@@ -442,5 +442,11 @@
  "Feature card": "Kāleka hiʻona",
  "Describe a useful feature or benefit here.": "E wehewehe i kahi hiʻohiʻona pono a i ʻole pōmaikaʻi ma aneʻi.",
  "New section": "Pauku hou",
- "Section content goes here.": "Hele ka ʻāpana ma ʻaneʻi."
+ "Section content goes here.": "Hele ka ʻāpana ma ʻaneʻi.",
+ "Select a link to edit its URL.": "E koho i kahi loulou e hoʻoponopono i kāna URL.",
+ "Applied to the selected element. Save page to keep changes.": "Hoʻopili ʻia i ka mea i koho ʻia. E mālama i ka ʻaoʻao e mālama i nā loli.",
+ "Block added. Save page to apply it.": "Hoʻohui ʻia ka poloka. E mālama i ka ʻaoʻao no ka hoʻohana ʻana.",
+ "Select an image to edit its properties.": "E koho i kiʻi e hoʻoponopono i kona mau waiwai.",
+ "Loaded {f}: {n} blocks.": "Hoʻouka ʻia {f}: {n} poloka.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Mālama ʻia {f}: {n} poloka. Hōʻano hou ʻia ka namu o ka papahana."
 }

@@ -445,5 +445,11 @@
  "Feature card": "기능 카드",
  "Describe a useful feature or benefit here.": "여기에 유용한 기능이나 이점을 설명하세요.",
  "New section": "새로운 섹션",
- "Section content goes here.": "섹션 내용이 여기에 표시됩니다."
+ "Section content goes here.": "섹션 내용이 여기에 표시됩니다.",
+ "Select a link to edit its URL.": "URL을 편집하려면 링크를 선택하세요.",
+ "Applied to the selected element. Save page to keep changes.": "선택한 요소에 적용됩니다. 변경사항을 유지하려면 페이지를 저장하세요.",
+ "Block added. Save page to apply it.": "블록이 추가되었습니다. 적용하려면 페이지를 저장하세요.",
+ "Select an image to edit its properties.": "속성을 편집할 이미지를 선택하세요.",
+ "Loaded {f}: {n} blocks.": "{f} 로드됨: {n} 블록.",
+ "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} 블록을 저장했습니다. 프로젝트 미리보기가 업데이트되었습니다."
 }

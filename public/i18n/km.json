@@ -442,5 +442,11 @@
  "Feature card": "កាតលក្ខណៈពិសេស",
  "Describe a useful feature or benefit here.": "ពិពណ៌នាអំពីមុខងារមានប្រយោជន៍ ឬអត្ថប្រយោជន៍នៅទីនេះ។",
  "New section": "ផ្នែកថ្មី។",
- "Section content goes here.": "ខ្លឹមសារនៃផ្នែកគឺនៅទីនេះ។"
+ "Section content goes here.": "ខ្លឹមសារនៃផ្នែកគឺនៅទីនេះ។",
+ "Select a link to edit its URL.": "ជ្រើសរើសតំណដើម្បីកែសម្រួល URL របស់វា។",
+ "Applied to the selected element. Save page to keep changes.": "បានអនុវត្តចំពោះធាតុដែលបានជ្រើសរើស។ រក្សាទុកទំព័រដើម្បីរក្សាការផ្លាស់ប្តូរ។",
+ "Block added. Save page to apply it.": "ប្លុកត្រូវបានបន្ថែម។ រក្សាទុកទំព័រដើម្បីអនុវត្តវា។",
+ "Select an image to edit its properties.": "ជ្រើសរើសរូបភាពដើម្បីកែសម្រួលលក្ខណៈសម្បត្តិរបស់វា។",
+ "Loaded {f}: {n} blocks.": "ផ្ទុក {f}៖ {n} ប្លុក។",
+ "Saved {f}: {n} blocks. Project preview updated.": "បានរក្សាទុក {f}៖ {n} ប្លុក។ បានធ្វើបច្ចុប្បន្នភាពការមើលគម្រោងជាមុន។"
 }

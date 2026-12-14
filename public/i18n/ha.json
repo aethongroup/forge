@@ -442,5 +442,11 @@
  "Feature card": "Katin fasali",
  "Describe a useful feature or benefit here.": "Bayyana fasali mai amfani ko fa'ida anan.",
  "New section": "Sabon sashe",
- "Section content goes here.": "Abun cikin sashe yana zuwa nan."
+ "Section content goes here.": "Abun cikin sashe yana zuwa nan.",
+ "Select a link to edit its URL.": "Zaɓi hanyar haɗi don gyara URL ɗin sa.",
+ "Applied to the selected element. Save page to keep changes.": "Aiwatar da abin da aka zaɓa. Ajiye shafi don kiyaye canje-canje.",
+ "Block added. Save page to apply it.": "Block ya kara. Ajiye shafi don amfani da shi.",
+ "Select an image to edit its properties.": "Zaɓi hoto don gyara kayan sa.",
+ "Loaded {f}: {n} blocks.": "Loaded {f}: {n} tubalan.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Ajiye {f}: {n} tubalan. An sabunta samfotin aikin."
 }

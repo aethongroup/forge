@@ -442,5 +442,11 @@
  "Feature card": "Funktsioonikaart",
  "Describe a useful feature or benefit here.": "Kirjeldage siin mõnda kasulikku funktsiooni või eelist.",
  "New section": "Uus jaotis",
- "Section content goes here.": "Jaotise sisu läheb siia."
+ "Section content goes here.": "Jaotise sisu läheb siia.",
+ "Select a link to edit its URL.": "Valige link selle URL-i muutmiseks.",
+ "Applied to the selected element. Save page to keep changes.": "Rakendatud valitud elemendile. Muudatuste säilitamiseks salvestage leht.",
+ "Block added. Save page to apply it.": "Blokk lisatud. Selle rakendamiseks salvestage leht.",
+ "Select an image to edit its properties.": "Valige pilt, mille atribuute redigeerida.",
+ "Loaded {f}: {n} blocks.": "Laaditud {f}: {n} plokki.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Salvestatud {f}: {n} plokki. Projekti eelvaadet värskendati."
 }

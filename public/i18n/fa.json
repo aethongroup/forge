@@ -445,5 +445,11 @@
  "Feature card": "کارت ویژگی",
  "Describe a useful feature or benefit here.": "یک ویژگی یا مزیت مفید را در اینجا شرح دهید.",
  "New section": "بخش جدید",
- "Section content goes here.": "محتوای بخش به اینجا می رود."
+ "Section content goes here.": "محتوای بخش به اینجا می رود.",
+ "Select a link to edit its URL.": "پیوندی را برای ویرایش URL آن انتخاب کنید.",
+ "Applied to the selected element. Save page to keep changes.": "روی عنصر انتخاب شده اعمال شد. برای حفظ تغییرات صفحه را ذخیره کنید.",
+ "Block added. Save page to apply it.": "بلوک اضافه شد. صفحه را برای اعمال آن ذخیره کنید.",
+ "Select an image to edit its properties.": "یک تصویر را برای ویرایش ویژگی های آن انتخاب کنید.",
+ "Loaded {f}: {n} blocks.": "بارگذاری شده {f}: {n} بلوک.",
+ "Saved {f}: {n} blocks. Project preview updated.": "ذخیره شده {f}: {n} بلوک. پیش نمایش پروژه به روز شد."
 }

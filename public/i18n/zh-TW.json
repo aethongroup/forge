@@ -445,5 +445,11 @@
  "Feature card": "功能卡",
  "Describe a useful feature or benefit here.": "在此描述一個有用的功能或優點。",
  "New section": "新版塊",
- "Section content goes here.": "該部分內容位於此處。"
+ "Section content goes here.": "該部分內容位於此處。",
+ "Select a link to edit its URL.": "選擇一個連結以編輯其 URL。",
+ "Applied to the selected element. Save page to keep changes.": "應用於所選元素。儲存頁面以保留變更。",
+ "Block added. Save page to apply it.": "添加了塊。保存頁面以應用它。",
+ "Select an image to edit its properties.": "選擇圖像以編輯其屬性。",
+ "Loaded {f}: {n} blocks.": "已載入 {f}：{n} 個區塊。",
+ "Saved {f}: {n} blocks. Project preview updated.": "已儲存 {f}：{n} 個區塊。專案預覽已更新。"
 }

@@ -442,5 +442,11 @@
  "Feature card": "Kaadi ẹya-ara",
  "Describe a useful feature or benefit here.": "Ṣe apejuwe ẹya ti o wulo tabi anfani nibi.",
  "New section": "New apakan",
- "Section content goes here.": "Akoonu apakan lọ nibi."
+ "Section content goes here.": "Akoonu apakan lọ nibi.",
+ "Select a link to edit its URL.": "Yan ọna asopọ kan lati ṣatunkọ URL rẹ.",
+ "Applied to the selected element. Save page to keep changes.": "Ti a lo si eroja ti o yan. Fi oju-iwe pamọ lati tọju awọn ayipada.",
+ "Block added. Save page to apply it.": "Àkọsílẹ kun. Fi oju-iwe pamọ lati lo.",
+ "Select an image to edit its properties.": "Yan aworan kan lati ṣatunkọ awọn ohun-ini rẹ.",
+ "Loaded {f}: {n} blocks.": "Ti kojọpọ {f}: awọn bulọọki {n}.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Ti fipamọ {f}: awọn bulọọki {n}. Awotẹlẹ ise agbese imudojuiwọn."
 }

@@ -442,5 +442,11 @@
  "Feature card": "Карта с характеристики",
  "Describe a useful feature or benefit here.": "Опишете полезна функция или полза тук.",
  "New section": "Нов раздел",
- "Section content goes here.": "Съдържанието на раздела отива тук."
+ "Section content goes here.": "Съдържанието на раздела отива тук.",
+ "Select a link to edit its URL.": "Изберете връзка, за да редактирате нейния URL адрес.",
+ "Applied to the selected element. Save page to keep changes.": "Прилага се към избрания елемент. Запазете страницата, за да запазите промените.",
+ "Block added. Save page to apply it.": "Блокът е добавен. Запазете страницата, за да я приложите.",
+ "Select an image to edit its properties.": "Изберете изображение, за да редактирате свойствата му.",
+ "Loaded {f}: {n} blocks.": "Заредени {f}: {n} блока.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Запазени {f}: {n} блока. Визуализацията на проекта е актуализирана."
 }

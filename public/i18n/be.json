@@ -442,5 +442,11 @@
  "Feature card": "Карта характарыстыкі",
  "Describe a useful feature or benefit here.": "Апішыце тут карысную функцыю або карысць.",
  "New section": "Новы раздзел",
- "Section content goes here.": "Змесціва раздзела змяшчаецца сюды."
+ "Section content goes here.": "Змесціва раздзела змяшчаецца сюды.",
+ "Select a link to edit its URL.": "Выберыце спасылку, каб адрэдагаваць яе URL.",
+ "Applied to the selected element. Save page to keep changes.": "Ужываецца да абранага элемента. Захавайце старонку, каб захаваць змены.",
+ "Block added. Save page to apply it.": "Блок дададзены. Захавайце старонку, каб прымяніць яе.",
+ "Select an image to edit its properties.": "Выберыце малюнак, каб змяніць яго ўласцівасці.",
+ "Loaded {f}: {n} blocks.": "Загружана {f}: {n} блокаў.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Захавана {f}: {n} блокаў. Папярэдні прагляд праекта абноўлены."
 }

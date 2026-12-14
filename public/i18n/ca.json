@@ -442,5 +442,11 @@
  "Feature card": "Targeta de funcions",
  "Describe a useful feature or benefit here.": "Descriu una característica o benefici útil aquí.",
  "New section": "Nova secció",
- "Section content goes here.": "El contingut de la secció arriba aquí."
+ "Section content goes here.": "El contingut de la secció arriba aquí.",
+ "Select a link to edit its URL.": "Seleccioneu un enllaç per editar-ne l'URL.",
+ "Applied to the selected element. Save page to keep changes.": "S'aplica a l'element seleccionat. Desa la pàgina per mantenir els canvis.",
+ "Block added. Save page to apply it.": "Bloc afegit. Desa la pàgina per aplicar-la.",
+ "Select an image to edit its properties.": "Seleccioneu una imatge per editar-ne les propietats.",
+ "Loaded {f}: {n} blocks.": "Carregat {f}: {n} blocs.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Desat {f}: {n} blocs. S'ha actualitzat la vista prèvia del projecte."
 }

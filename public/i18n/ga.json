@@ -442,5 +442,11 @@
  "Feature card": "Gné-chárta",
  "Describe a useful feature or benefit here.": "Déan cur síos anseo ar ghné nó ar thairbhe úsáideach.",
  "New section": "Alt nua",
- "Section content goes here.": "Téann ábhar alt anseo."
+ "Section content goes here.": "Téann ábhar alt anseo.",
+ "Select a link to edit its URL.": "Roghnaigh nasc chun a URL a chur in eagar.",
+ "Applied to the selected element. Save page to keep changes.": "Curtha i bhfeidhm ar an eilimint roghnaithe. Sábháil an leathanach chun athruithe a choinneáil.",
+ "Block added. Save page to apply it.": "Bloc curtha leis. Sábháil an leathanach chun é a chur i bhfeidhm.",
+ "Select an image to edit its properties.": "Roghnaigh íomhá chun a hairíonna a chur in eagar.",
+ "Loaded {f}: {n} blocks.": "Luchtaithe {f}: {n} bloic.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Sábháilte {f}: {n} bloic. Réamhamharc tionscadail nuashonraithe."
 }

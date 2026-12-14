@@ -442,5 +442,11 @@
  "Feature card": "Kaarka muuqaalka",
  "Describe a useful feature or benefit here.": "Halkan ku sharax sifo faa'iido leh ama faa'iido leh.",
  "New section": "Qayb cusub",
- "Section content goes here.": "Nuxurka qaybta ayaa halkan tagaya."
+ "Section content goes here.": "Nuxurka qaybta ayaa halkan tagaya.",
+ "Select a link to edit its URL.": "Dooro isku xirka si aad u saxdo URLkeeda.",
+ "Applied to the selected element. Save page to keep changes.": "Lagu dabaqay qaybta la doortay. Keydi bogga si aad u ilaaliso isbeddelada",
+ "Block added. Save page to apply it.": "Block ayaa lagu daray. Keydi bogga si aad u isticmaasho",
+ "Select an image to edit its properties.": "Dooro sawir si aad wax uga beddesho hantidiisa.",
+ "Loaded {f}: {n} blocks.": "La raray {f}: {n} blocks.",
+ "Saved {f}: {n} blocks. Project preview updated.": "La kaydiyay {f}: {n} blocks. Aragtida mashruuca waa la cusboonaysiiyay"
 }

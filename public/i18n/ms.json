@@ -442,5 +442,11 @@
  "Feature card": "Kad ciri",
  "Describe a useful feature or benefit here.": "Terangkan ciri atau faedah yang berguna di sini.",
  "New section": "Bahagian baharu",
- "Section content goes here.": "Kandungan bahagian pergi ke sini."
+ "Section content goes here.": "Kandungan bahagian pergi ke sini.",
+ "Select a link to edit its URL.": "Pilih pautan untuk mengedit URLnya.",
+ "Applied to the selected element. Save page to keep changes.": "Digunakan pada elemen yang dipilih. Simpan halaman untuk menyimpan perubahan.",
+ "Block added. Save page to apply it.": "Blok ditambah. Simpan halaman untuk menggunakannya.",
+ "Select an image to edit its properties.": "Pilih imej untuk mengedit sifatnya.",
+ "Loaded {f}: {n} blocks.": "{f} dimuatkan: {n} blok.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Disimpan {f}: {n} blok. Pratonton projek dikemas kini."
 }

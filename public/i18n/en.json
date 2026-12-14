@@ -437,5 +437,11 @@
  "Feature card": "Feature card",
  "Describe a useful feature or benefit here.": "Describe a useful feature or benefit here.",
  "New section": "New section",
- "Section content goes here.": "Section content goes here."
+ "Section content goes here.": "Section content goes here.",
+ "Select a link to edit its URL.": "Select a link to edit its URL.",
+ "Applied to the selected element. Save page to keep changes.": "Applied to the selected element. Save page to keep changes.",
+ "Block added. Save page to apply it.": "Block added. Save page to apply it.",
+ "Select an image to edit its properties.": "Select an image to edit its properties.",
+ "Loaded {f}: {n} blocks.": "Loaded {f}: {n} blocks.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Saved {f}: {n} blocks. Project preview updated."
 }

@@ -442,5 +442,11 @@
  "Feature card": "Funkcijų kortelė",
  "Describe a useful feature or benefit here.": "Čia apibūdinkite naudingą funkciją ar pranašumą.",
  "New section": "Nauja skiltis",
- "Section content goes here.": "Skilties turinys patenka čia."
+ "Section content goes here.": "Skilties turinys patenka čia.",
+ "Select a link to edit its URL.": "Pasirinkite nuorodą, kad galėtumėte redaguoti jos URL.",
+ "Applied to the selected element. Save page to keep changes.": "Taikoma pasirinktam elementui. Išsaugokite puslapį, kad išlaikytumėte pakeitimus.",
+ "Block added. Save page to apply it.": "Blokas pridėtas. Išsaugokite puslapį, kad jį pritaikytumėte.",
+ "Select an image to edit its properties.": "Pasirinkite vaizdą, kad galėtumėte redaguoti jo savybes.",
+ "Loaded {f}: {n} blocks.": "Įkelta {f}: {n} blokai.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Išsaugota {f}: {n} blokai. Projekto peržiūra atnaujinta."
 }

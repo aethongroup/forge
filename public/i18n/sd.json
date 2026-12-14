@@ -442,5 +442,11 @@
  "Feature card": "خصوصيت ڪارڊ",
  "Describe a useful feature or benefit here.": "هتي هڪ مفيد خصوصيت يا فائدي بيان ڪريو.",
  "New section": "نئون سيڪشن",
- "Section content goes here.": "سيڪشن جو مواد هتي وڃي ٿو."
+ "Section content goes here.": "سيڪشن جو مواد هتي وڃي ٿو.",
+ "Select a link to edit its URL.": "ان جي URL کي ايڊٽ ڪرڻ لاءِ لنڪ چونڊيو.",
+ "Applied to the selected element. Save page to keep changes.": "منتخب ٿيل عنصر تي لاڳو ٿئي ٿو. تبديليون رکڻ لاءِ صفحو محفوظ ڪريو.",
+ "Block added. Save page to apply it.": "بلاڪ شامل ڪيو ويو. ان کي لاڳو ڪرڻ لاء صفحو محفوظ ڪريو.",
+ "Select an image to edit its properties.": "ھڪڙي تصوير کي منتخب ڪريو ان جي ملڪيت کي تبديل ڪرڻ لاء.",
+ "Loaded {f}: {n} blocks.": "لوڊ ٿيل {f}: {n} بلاڪ.",
+ "Saved {f}: {n} blocks. Project preview updated.": "محفوظ ٿيل {f}: {n} بلاڪ. پروجيڪٽ جو ڏيک اپڊيٽ ڪيو ويو."
 }

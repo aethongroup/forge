@@ -437,5 +437,11 @@
  "Feature card": "كارت ميزة",
  "Describe a useful feature or benefit here.": "اكتب ميزة أو فايدة هنا.",
  "New section": "قسم جديد",
- "Section content goes here.": "محتوى القسم هنا."
+ "Section content goes here.": "محتوى القسم هنا.",
+ "Select a link to edit its URL.": "اختار لينك عشان تعدّل عنوانه.",
+ "Applied to the selected element. Save page to keep changes.": "اتطبق على العنصر المختار. احفظ الصفحة عشان التغييرات تفضل.",
+ "Block added. Save page to apply it.": "اتضاف البلوك. احفظ الصفحة عشان يتطبق.",
+ "Select an image to edit its properties.": "اختار صورة عشان تعدّل خصائصها.",
+ "Loaded {f}: {n} blocks.": "اتحمّل {f}: {n} بلوك.",
+ "Saved {f}: {n} blocks. Project preview updated.": "اتحفظ {f}: {n} بلوك. معاينة المشروع اتحدثت."
 }

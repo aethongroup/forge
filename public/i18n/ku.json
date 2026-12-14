@@ -442,5 +442,11 @@
  "Feature card": "Karta taybetmendiyê",
  "Describe a useful feature or benefit here.": "Li vir taybetmendiyek an feydeyek kêrhatî rave bikin.",
  "New section": "Beşa nû",
- "Section content goes here.": "Naveroka beşê li vir diçe."
+ "Section content goes here.": "Naveroka beşê li vir diçe.",
+ "Select a link to edit its URL.": "Zencîreyek hilbijêrin ku URL-ya wê biguherînin.",
+ "Applied to the selected element. Save page to keep changes.": "Li ser hêmana hilbijartî hate sepandin. Rûpelê hilînin da ku guhartinan biparêzin.",
+ "Block added. Save page to apply it.": "Block lê zêde kirin. Rûpelê hilînin da ku wê bicîh bikin.",
+ "Select an image to edit its properties.": "Wêneyek hilbijêrin ku taybetmendiyên wê biguherînin.",
+ "Loaded {f}: {n} blocks.": "Barkirin {f}: {n} blokên.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Save {f}: {n} asteng dike. Pêşdîtina projeyê hate nûve kirin."
 }

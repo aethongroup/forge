@@ -442,5 +442,11 @@
  "Feature card": "அம்ச அட்டை",
  "Describe a useful feature or benefit here.": "பயனுள்ள அம்சம் அல்லது பலனை இங்கே விவரிக்கவும்.",
  "New section": "புதிய பிரிவு",
- "Section content goes here.": "பகுதி உள்ளடக்கம் இங்கே செல்கிறது."
+ "Section content goes here.": "பகுதி உள்ளடக்கம் இங்கே செல்கிறது.",
+ "Select a link to edit its URL.": "அதன் URL ஐத் திருத்த இணைப்பைத் தேர்ந்தெடுக்கவும்.",
+ "Applied to the selected element. Save page to keep changes.": "தேர்ந்தெடுக்கப்பட்ட உறுப்புக்கு பயன்படுத்தப்பட்டது. மாற்றங்களைச் செய்ய பக்கத்தைச் சேமிக்கவும்.",
+ "Block added. Save page to apply it.": "தொகுதி சேர்க்கப்பட்டது. அதைப் பயன்படுத்த பக்கத்தைச் சேமிக்கவும்.",
+ "Select an image to edit its properties.": "ஒரு படத்தை அதன் பண்புகளை திருத்த தேர்ந்தெடுக்கவும்.",
+ "Loaded {f}: {n} blocks.": "ஏற்றப்பட்டது {f}: {n} தொகுதிகள்.",
+ "Saved {f}: {n} blocks. Project preview updated.": "சேமிக்கப்பட்டது {f}: {n} தொகுதிகள். திட்ட முன்னோட்டம் புதுப்பிக்கப்பட்டது."
 }

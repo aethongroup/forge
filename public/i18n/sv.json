@@ -442,5 +442,11 @@
  "Feature card": "Funktionskort",
  "Describe a useful feature or benefit here.": "Beskriv en användbar funktion eller fördel här.",
  "New section": "Nytt avsnitt",
- "Section content goes here.": "Avsnittets innehåll går här."
+ "Section content goes here.": "Avsnittets innehåll går här.",
+ "Select a link to edit its URL.": "Välj en länk för att redigera dess URL.",
+ "Applied to the selected element. Save page to keep changes.": "Tillämpas på det valda elementet. Spara sidan för att behålla ändringar.",
+ "Block added. Save page to apply it.": "Block har lagts till. Spara sidan för att tillämpa den.",
+ "Select an image to edit its properties.": "Välj en bild för att redigera dess egenskaper.",
+ "Loaded {f}: {n} blocks.": "Laddade {f}: {n} block.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Sparade {f}: {n} block. Projektförhandsvisning uppdaterad."
 }

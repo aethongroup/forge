@@ -442,5 +442,11 @@
  "Feature card": "فیچر کارت",
  "Describe a useful feature or benefit here.": "دلته یو ګټور خصوصیت یا ګټه تشریح کړئ.",
  "New section": "نوې برخه",
- "Section content goes here.": "د برخې محتوا دلته ځي."
+ "Section content goes here.": "د برخې محتوا دلته ځي.",
+ "Select a link to edit its URL.": "یو لینک وټاکئ چې د هغې URL ایډیټ کړئ.",
+ "Applied to the selected element. Save page to keep changes.": "په ټاکل شوي عنصر کې پلي کیږي. د بدلونونو ساتلو لپاره پاڼه خوندي کړئ.",
+ "Block added. Save page to apply it.": "بلاک اضافه کړ. د پلي کولو لپاره پاڼه خوندي کړئ.",
+ "Select an image to edit its properties.": "یو عکس غوره کړئ ترڅو د هغې ملکیتونه سم کړئ.",
+ "Loaded {f}: {n} blocks.": "بار شوی {f}: {n} بلاکونه.",
+ "Saved {f}: {n} blocks. Project preview updated.": "خوندي شوي {f}: {n} بلاکونه. د پروژې مخکتنه تازه شوه."
 }

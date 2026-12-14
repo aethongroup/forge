@@ -442,5 +442,11 @@
  "Feature card": "Hlavní karta",
  "Describe a useful feature or benefit here.": "Zde popište užitečnou funkci nebo výhodu.",
  "New section": "Nová sekce",
- "Section content goes here.": "Obsah sekce je zde."
+ "Section content goes here.": "Obsah sekce je zde.",
+ "Select a link to edit its URL.": "Vyberte odkaz, jehož URL chcete upravit.",
+ "Applied to the selected element. Save page to keep changes.": "Aplikováno na vybraný prvek. Chcete-li zachovat změny, uložte stránku.",
+ "Block added. Save page to apply it.": "Blok přidán. Chcete-li ji použít, uložte stránku.",
+ "Select an image to edit its properties.": "Vyberte obrázek a upravte jeho vlastnosti.",
+ "Loaded {f}: {n} blocks.": "Načteno {f}: {n} bloků.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Uloženo {f}: {n} bloků. Náhled projektu aktualizován."
 }

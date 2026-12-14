@@ -442,5 +442,11 @@
  "Feature card": "ವೈಶಿಷ್ಟ್ಯ ಕಾರ್ಡ್",
  "Describe a useful feature or benefit here.": "ಇಲ್ಲಿ ಉಪಯುಕ್ತ ವೈಶಿಷ್ಟ್ಯ ಅಥವಾ ಪ್ರಯೋಜನವನ್ನು ವಿವರಿಸಿ.",
  "New section": "ಹೊಸ ವಿಭಾಗ",
- "Section content goes here.": "ವಿಭಾಗದ ವಿಷಯವು ಇಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ."
+ "Section content goes here.": "ವಿಭಾಗದ ವಿಷಯವು ಇಲ್ಲಿಗೆ ಹೋಗುತ್ತದೆ.",
+ "Select a link to edit its URL.": "ಅದರ URL ಅನ್ನು ಸಂಪಾದಿಸಲು ಲಿಂಕ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+ "Applied to the selected element. Save page to keep changes.": "ಆಯ್ಕೆಮಾಡಿದ ಅಂಶಕ್ಕೆ ಅನ್ವಯಿಸಲಾಗಿದೆ. ಬದಲಾವಣೆಗಳನ್ನು ಇರಿಸಿಕೊಳ್ಳಲು ಪುಟವನ್ನು ಉಳಿಸಿ.",
+ "Block added. Save page to apply it.": "ಬ್ಲಾಕ್ ಸೇರಿಸಲಾಗಿದೆ. ಅದನ್ನು ಅನ್ವಯಿಸಲು ಪುಟವನ್ನು ಉಳಿಸಿ.",
+ "Select an image to edit its properties.": "ಅದರ ಗುಣಲಕ್ಷಣಗಳನ್ನು ಸಂಪಾದಿಸಲು ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+ "Loaded {f}: {n} blocks.": "ಲೋಡ್ ಮಾಡಲಾಗಿದೆ {f}: {n} ಬ್ಲಾಕ್ಗಳು.",
+ "Saved {f}: {n} blocks. Project preview updated.": "ಉಳಿಸಲಾಗಿದೆ {f}: {n} ಬ್ಲಾಕ್ಗಳು. ಪ್ರಾಜೆಕ್ಟ್ ಪೂರ್ವವೀಕ್ಷಣೆ ನವೀಕರಿಸಲಾಗಿದೆ."
 }

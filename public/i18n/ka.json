@@ -442,5 +442,11 @@
  "Feature card": "მხატვრული ბარათი",
  "Describe a useful feature or benefit here.": "აქ აღწერეთ სასარგებლო ფუნქცია ან სარგებელი.",
  "New section": "ახალი განყოფილება",
- "Section content goes here.": "განყოფილების შინაარსი მიდის აქ."
+ "Section content goes here.": "განყოფილების შინაარსი მიდის აქ.",
+ "Select a link to edit its URL.": "აირჩიეთ ბმული მისი URL-ის რედაქტირებისთვის.",
+ "Applied to the selected element. Save page to keep changes.": "გამოიყენება არჩეულ ელემენტზე. შეინახეთ გვერდი ცვლილებების შესანარჩუნებლად.",
+ "Block added. Save page to apply it.": "დამატებულია ბლოკი. შეინახეთ გვერდი მის გამოსაყენებლად.",
+ "Select an image to edit its properties.": "აირჩიეთ სურათი მისი თვისებების შესაცვლელად.",
+ "Loaded {f}: {n} blocks.": "ჩაიტვირთა {f}: {n} ბლოკი.",
+ "Saved {f}: {n} blocks. Project preview updated.": "შენახულია {f}: {n} ბლოკი. პროექტის გადახედვა განახლდა."
 }

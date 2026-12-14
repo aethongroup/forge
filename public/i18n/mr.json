@@ -442,5 +442,11 @@
  "Feature card": "वैशिष्ट्य कार्ड",
  "Describe a useful feature or benefit here.": "येथे उपयुक्त वैशिष्ट्य किंवा फायद्याचे वर्णन करा.",
  "New section": "नवीन विभाग",
- "Section content goes here.": "विभाग सामग्री येथे जाते."
+ "Section content goes here.": "विभाग सामग्री येथे जाते.",
+ "Select a link to edit its URL.": "URL संपादित करण्यासाठी दुवा निवडा.",
+ "Applied to the selected element. Save page to keep changes.": "निवडलेल्या घटकावर लागू केले. बदल ठेवण्यासाठी पृष्ठ जतन करा.",
+ "Block added. Save page to apply it.": "ब्लॉक जोडले. ते लागू करण्यासाठी पृष्ठ जतन करा.",
+ "Select an image to edit its properties.": "त्याचे गुणधर्म संपादित करण्यासाठी प्रतिमा निवडा.",
+ "Loaded {f}: {n} blocks.": "लोड केले {f}: {n} ब्लॉक.",
+ "Saved {f}: {n} blocks. Project preview updated.": "सेव्ह केलेले {f}: {n} ब्लॉक. प्रकल्प पूर्वावलोकन अद्यतनित केले."
 }

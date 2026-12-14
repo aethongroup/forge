@@ -444,5 +444,11 @@
  "Feature card": "ບັດຄຸນສົມບັດ",
  "Describe a useful feature or benefit here.": "ອະທິບາຍລັກສະນະທີ່ເປັນປະໂຫຍດ ຫຼືປະໂຫຍດຢູ່ທີ່ນີ້.",
  "New section": "ພາກໃໝ່",
- "Section content goes here.": "ເນື້ອໃນພາກສ່ວນໄປທີ່ນີ້."
+ "Section content goes here.": "ເນື້ອໃນພາກສ່ວນໄປທີ່ນີ້.",
+ "Select a link to edit its URL.": "ເລືອກລິ້ງເພື່ອແກ້ໄຂ URL ຂອງມັນ.",
+ "Applied to the selected element. Save page to keep changes.": "ນຳໃຊ້ກັບອົງປະກອບທີ່ເລືອກ. ບັນທຶກໜ້າເພື່ອຮັກສາການປ່ຽນແປງ.",
+ "Block added. Save page to apply it.": "ເພີ່ມບລັອກແລ້ວ. ບັນທຶກໜ້າເພື່ອນຳໃຊ້ມັນ.",
+ "Select an image to edit its properties.": "ເລືອກຮູບເພື່ອແກ້ໄຂຄຸນສົມບັດຂອງມັນ.",
+ "Loaded {f}: {n} blocks.": "ໂຫຼດແລ້ວ {f}: {n} ບລັອກ.",
+ "Saved {f}: {n} blocks. Project preview updated.": "ບັນທຶກ {f}: {n} ບລັອກ. ອັບເດດຕົວຢ່າງໂຄງການແລ້ວ."
 }

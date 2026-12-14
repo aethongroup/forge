@@ -445,5 +445,11 @@
  "Feature card": "Kartu fitur",
  "Describe a useful feature or benefit here.": "Jelaskan fitur atau manfaat yang berguna di sini.",
  "New section": "Bagian baru",
- "Section content goes here.": "Konten bagian ada di sini."
+ "Section content goes here.": "Konten bagian ada di sini.",
+ "Select a link to edit its URL.": "Pilih tautan untuk mengedit URL-nya.",
+ "Applied to the selected element. Save page to keep changes.": "Diterapkan ke elemen yang dipilih. Simpan halaman untuk menyimpan perubahan.",
+ "Block added. Save page to apply it.": "Blokir ditambahkan. Simpan halaman untuk menerapkannya.",
+ "Select an image to edit its properties.": "Pilih gambar untuk diedit propertinya.",
+ "Loaded {f}: {n} blocks.": "Dimuat {f}: {n} blok.",
+ "Saved {f}: {n} blocks. Project preview updated.": "{f} yang disimpan: {n} blok. Pratinjau proyek diperbarui."
 }

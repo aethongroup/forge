@@ -442,5 +442,11 @@
  "Feature card": "Feature card",
  "Describe a useful feature or benefit here.": "Ilarawan ang isang kapaki-pakinabang na tampok o benepisyo dito.",
  "New section": "Bagong seksyon",
- "Section content goes here.": "Napupunta dito ang nilalaman ng seksyon."
+ "Section content goes here.": "Napupunta dito ang nilalaman ng seksyon.",
+ "Select a link to edit its URL.": "Pumili ng link para i-edit ang URL nito.",
+ "Applied to the selected element. Save page to keep changes.": "Inilapat sa napiling elemento. I-save ang pahina upang mapanatili ang mga pagbabago.",
+ "Block added. Save page to apply it.": "Idinagdag ang block. I-save ang page para ilapat ito.",
+ "Select an image to edit its properties.": "Pumili ng larawan upang i-edit ang mga katangian nito.",
+ "Loaded {f}: {n} blocks.": "Na-load ang {f}: {n} mga bloke.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Nai-save ang {f}: {n} mga bloke. Na-update ang preview ng proyekto."
 }

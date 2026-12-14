@@ -442,5 +442,11 @@
  "Feature card": "Featurekort",
  "Describe a useful feature or benefit here.": "Beskriv en nyttig funktion eller fordel her.",
  "New section": "Nyt afsnit",
- "Section content goes here.": "Sektionsindhold går her."
+ "Section content goes here.": "Sektionsindhold går her.",
+ "Select a link to edit its URL.": "Vælg et link for at redigere dets URL.",
+ "Applied to the selected element. Save page to keep changes.": "Anvendt på det valgte element. Gem siden for at beholde ændringer.",
+ "Block added. Save page to apply it.": "Blok tilføjet. Gem siden for at anvende den.",
+ "Select an image to edit its properties.": "Vælg et billede for at redigere dets egenskaber.",
+ "Loaded {f}: {n} blocks.": "Indlæst {f}: {n} blokke.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Gemt {f}: {n} blokke. Projektforhåndsvisning opdateret."
 }

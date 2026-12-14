@@ -442,5 +442,11 @@
  "Feature card": "Thẻ tính năng",
  "Describe a useful feature or benefit here.": "Mô tả một tính năng hoặc lợi ích hữu ích ở đây.",
  "New section": "Phần mới",
- "Section content goes here.": "Nội dung phần ở đây."
+ "Section content goes here.": "Nội dung phần ở đây.",
+ "Select a link to edit its URL.": "Chọn một liên kết để chỉnh sửa URL của nó.",
+ "Applied to the selected element. Save page to keep changes.": "Áp dụng cho phần tử đã chọn. Lưu trang để giữ các thay đổi.",
+ "Block added. Save page to apply it.": "Đã thêm khối. Lưu trang để áp dụng nó.",
+ "Select an image to edit its properties.": "Chọn một hình ảnh để chỉnh sửa thuộc tính của nó.",
+ "Loaded {f}: {n} blocks.": "Đã tải {f}: {n} khối.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Đã lưu {f}: {n} khối. Đã cập nhật bản xem trước dự án."
 }

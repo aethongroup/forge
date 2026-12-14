@@ -442,5 +442,11 @@
  "Feature card": "ഫീച്ചർ കാർഡ്",
  "Describe a useful feature or benefit here.": "ഒരു ഉപയോഗപ്രദമായ സവിശേഷത അല്ലെങ്കിൽ പ്രയോജനം ഇവിടെ വിവരിക്കുക.",
  "New section": "പുതിയ വിഭാഗം",
- "Section content goes here.": "വിഭാഗത്തിൻ്റെ ഉള്ളടക്കം ഇവിടെ പോകുന്നു."
+ "Section content goes here.": "വിഭാഗത്തിൻ്റെ ഉള്ളടക്കം ഇവിടെ പോകുന്നു.",
+ "Select a link to edit its URL.": "അതിൻ്റെ URL എഡിറ്റ് ചെയ്യാൻ ഒരു ലിങ്ക് തിരഞ്ഞെടുക്കുക.",
+ "Applied to the selected element. Save page to keep changes.": "തിരഞ്ഞെടുത്ത ഘടകത്തിലേക്ക് പ്രയോഗിച്ചു. മാറ്റങ്ങൾ നിലനിർത്താൻ പേജ് സംരക്ഷിക്കുക.",
+ "Block added. Save page to apply it.": "ബ്ലോക്ക് ചേർത്തു. ഇത് പ്രയോഗിക്കാൻ പേജ് സംരക്ഷിക്കുക.",
+ "Select an image to edit its properties.": "ഒരു ഇമേജ് അതിൻ്റെ പ്രോപ്പർട്ടികൾ എഡിറ്റ് ചെയ്യാൻ തിരഞ്ഞെടുക്കുക.",
+ "Loaded {f}: {n} blocks.": "ലോഡ് ചെയ്ത {f}: {n} ബ്ലോക്കുകൾ.",
+ "Saved {f}: {n} blocks. Project preview updated.": "സംരക്ഷിച്ച {f}: {n} ബ്ലോക്കുകൾ. പ്രോജക്റ്റ് പ്രിവ്യൂ അപ്ഡേറ്റ് ചെയ്തു."
 }

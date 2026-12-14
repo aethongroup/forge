@@ -442,5 +442,11 @@
  "Feature card": "Card de caracteristici",
  "Describe a useful feature or benefit here.": "Descrieți aici o caracteristică sau un beneficiu util.",
  "New section": "Secțiune nouă",
- "Section content goes here.": "Conținutul secțiunii merge aici."
+ "Section content goes here.": "Conținutul secțiunii merge aici.",
+ "Select a link to edit its URL.": "Selectați un link pentru a-i edita adresa URL.",
+ "Applied to the selected element. Save page to keep changes.": "Aplicat elementului selectat. Salvați pagina pentru a păstra modificările.",
+ "Block added. Save page to apply it.": "Bloc adăugat. Salvați pagina pentru ao aplica.",
+ "Select an image to edit its properties.": "Selectați o imagine pentru a-i edita proprietățile.",
+ "Loaded {f}: {n} blocks.": "Încărcate {f}: {n} blocuri.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Salvat {f}: {n} blocuri. Previzualizarea proiectului a fost actualizată."
 }

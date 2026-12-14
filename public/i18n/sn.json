@@ -439,5 +439,11 @@
  "Feature card": "Feature kadhi",
  "Describe a useful feature or benefit here.": "Rondedzera chinhu chinobatsira kana kubatsirwa pano.",
  "New section": "Chikamu chitsva",
- "Section content goes here.": "Chikamu chemukati chinoenda pano."
+ "Section content goes here.": "Chikamu chemukati chinoenda pano.",
+ "Select a link to edit its URL.": "Sarudza chinongedzo chekugadzirisa URL yayo.",
+ "Applied to the selected element. Save page to keep changes.": "Inoshandiswa kune chinhu chakasarudzwa. Sevha peji kuti uchengetedze shanduko.",
+ "Block added. Save page to apply it.": "Block yakawedzerwa. Sevha peji kuti uishandise.",
+ "Select an image to edit its properties.": "Sarudza mufananidzo kuti ugadzirise zvimiro zvayo.",
+ "Loaded {f}: {n} blocks.": "Yakareyiwa {f}: {n} mabhuroko.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Yakachengetwa {f}: {n} mabhuroko. Kuongorora kweprojekiti kwakagadziridzwa."
 }

@@ -444,5 +444,11 @@
  "Feature card": "Kaadị atụmatụ",
  "Describe a useful feature or benefit here.": "Kọwaa njirimara bara uru ma ọ bụ uru ebe a.",
  "New section": "Ngalaba ọhụrụ",
- "Section content goes here.": "Ọdịnaya ngalaba na-aga ebe a."
+ "Section content goes here.": "Ọdịnaya ngalaba na-aga ebe a.",
+ "Select a link to edit its URL.": "Họrọ njikọ iji dezie URL ya.",
+ "Applied to the selected element. Save page to keep changes.": "Tinyere na mmewere ahọpụtara. Chekwa ibe ka idowe mgbanwe.",
+ "Block added. Save page to apply it.": "Agbakwunyere ngọngọ. Chekwa ibe ka itinye ya n'ọrụ.",
+ "Select an image to edit its properties.": "Họrọ onyonyo iji dezie akụrụngwa ya.",
+ "Loaded {f}: {n} blocks.": "Ebuuru {f}: {n} ngọngọ.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Echekwara {f}: {n} ngọngọ. Emelitere nhụchalụ ọrụ."
 }

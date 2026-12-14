@@ -442,5 +442,11 @@
  "Feature card": "Functiekaart",
  "Describe a useful feature or benefit here.": "Beschrijf hier een nuttige functie of voordeel.",
  "New section": "Nieuwe sectie",
- "Section content goes here.": "De inhoud van de sectie komt hier."
+ "Section content goes here.": "De inhoud van de sectie komt hier.",
+ "Select a link to edit its URL.": "Selecteer een link om de URL ervan te bewerken.",
+ "Applied to the selected element. Save page to keep changes.": "Toegepast op het geselecteerde element. Pagina opslaan om wijzigingen te behouden.",
+ "Block added. Save page to apply it.": "Blok toegevoegd. Pagina opslaan om deze toe te passen.",
+ "Select an image to edit its properties.": "Selecteer een afbeelding om de eigenschappen ervan te bewerken.",
+ "Loaded {f}: {n} blocks.": "Geladen {f}: {n} blokken.",
+ "Saved {f}: {n} blocks. Project preview updated.": "{f} opgeslagen: {n} blokken. Projectvoorbeeld bijgewerkt."
 }

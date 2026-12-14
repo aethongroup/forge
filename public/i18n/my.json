@@ -442,5 +442,11 @@
  "Feature card": "ထူးခြားချက်ကတ်",
  "Describe a useful feature or benefit here.": "အသုံးဝင်သော အင်္ဂါရပ် သို့မဟုတ် အကျိုးကျေးဇူးကို ဤနေရာတွင် ဖော်ပြပါ။",
  "New section": "ကဏ္ဍသစ်",
- "Section content goes here.": "အပိုင်းပါ အကြောင်းအရာက ဒီမှာပါ။"
+ "Section content goes here.": "အပိုင်းပါ အကြောင်းအရာက ဒီမှာပါ။",
+ "Select a link to edit its URL.": "၎င်း၏ URL ကို တည်းဖြတ်ရန် လင့်ခ်တစ်ခုကို ရွေးပါ။",
+ "Applied to the selected element. Save page to keep changes.": "ရွေးချယ်ထားသော အစိတ်အပိုင်းသို့ အသုံးချပါ။ ပြောင်းလဲမှုများကို ထိန်းသိမ်းရန် စာမျက်နှာကို သိမ်းဆည်းပါ။",
+ "Block added. Save page to apply it.": "ပိတ်ဆို့ထည့်ထားသည်။ ၎င်းကိုအသုံးပြုရန် စာမျက်နှာကို သိမ်းဆည်းပါ။",
+ "Select an image to edit its properties.": "၎င်း၏ ဂုဏ်သတ္တိများကို တည်းဖြတ်ရန် ပုံတစ်ပုံကို ရွေးပါ။",
+ "Loaded {f}: {n} blocks.": "တင်ထားသော {f}- {n} ဘလောက်များ။",
+ "Saved {f}: {n} blocks. Project preview updated.": "သိမ်းဆည်းထားသော {f}- {n} ဘလောက်များ။ ပရောဂျက်အကြိုကြည့်ရှုမှုကို အပ်ဒိတ်လုပ်ထားသည်။"
 }

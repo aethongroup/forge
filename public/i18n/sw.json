@@ -442,5 +442,11 @@
  "Feature card": "Kadi ya kipengele",
  "Describe a useful feature or benefit here.": "Eleza kipengele muhimu au manufaa hapa.",
  "New section": "Sehemu mpya",
- "Section content goes here.": "Maudhui ya sehemu huenda hapa."
+ "Section content goes here.": "Maudhui ya sehemu huenda hapa.",
+ "Select a link to edit its URL.": "Chagua kiungo ili kuhariri URL yake.",
+ "Applied to the selected element. Save page to keep changes.": "Inatumika kwa kipengele kilichochaguliwa. Hifadhi ukurasa ili kuweka mabadiliko.",
+ "Block added. Save page to apply it.": "Kizuizi kimeongezwa. Hifadhi ukurasa ili kuutumia.",
+ "Select an image to edit its properties.": "Chagua picha ili kuhariri sifa zake.",
+ "Loaded {f}: {n} blocks.": "Imepakia {f}: {n} vitalu.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Imehifadhiwa {f}: {n} vitalu. Onyesho la kuchungulia la mradi limesasishwa."
 }

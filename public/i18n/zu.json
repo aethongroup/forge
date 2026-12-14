@@ -442,5 +442,11 @@
  "Feature card": "Ikhadi lesici",
  "Describe a useful feature or benefit here.": "Chaza isici esiwusizo noma inzuzo lapha.",
  "New section": "Isigaba esisha",
- "Section content goes here.": "Okuqukethwe kwesigaba kuza lapha."
+ "Section content goes here.": "Okuqukethwe kwesigaba kuza lapha.",
+ "Select a link to edit its URL.": "Khetha isixhumanisi ukuze uhlele i-URL yaso.",
+ "Applied to the selected element. Save page to keep changes.": "Kusetshenziswe kusici esikhethiwe. Londoloza ikhasi ukuze ugcine izinguquko.",
+ "Block added. Save page to apply it.": "I-block yengeziwe. Londoloza ikhasi ukuze ulisebenzise.",
+ "Select an image to edit its properties.": "Khetha isithombe ukuze uhlele izici zaso.",
+ "Loaded {f}: {n} blocks.": "Kulayishwe {f}: {n} amabhulokhi.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Kulondoloziwe {f}: {n} amabhulokhi. Ukubuka kuqala kwephrojekthi kubuyekeziwe."
 }

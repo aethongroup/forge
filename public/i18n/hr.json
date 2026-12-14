@@ -442,5 +442,11 @@
  "Feature card": "Istaknuta kartica",
  "Describe a useful feature or benefit here.": "Ovdje opišite korisnu značajku ili korist.",
  "New section": "Novi odjeljak",
- "Section content goes here.": "Ovdje ide sadržaj odjeljka."
+ "Section content goes here.": "Ovdje ide sadržaj odjeljka.",
+ "Select a link to edit its URL.": "Odaberite vezu da biste uredili njen URL.",
+ "Applied to the selected element. Save page to keep changes.": "Primijenjeno na odabrani element. Spremite stranicu da biste zadržali promjene.",
+ "Block added. Save page to apply it.": "Blok je dodan. Spremite stranicu da biste je primijenili.",
+ "Select an image to edit its properties.": "Odaberite sliku za uređivanje njezinih svojstava.",
+ "Loaded {f}: {n} blocks.": "Učitano {f}: {n} blokova.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Spremljeno {f}: {n} blokova. Pregled projekta ažuriran."
 }

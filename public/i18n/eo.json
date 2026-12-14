@@ -442,5 +442,11 @@
  "Feature card": "Karto de karakterizaĵo",
  "Describe a useful feature or benefit here.": "Priskribu utilan funkcion aŭ avantaĝon ĉi tie.",
  "New section": "Nova sekcio",
- "Section content goes here.": "Sekcia enhavo iras ĉi tie."
+ "Section content goes here.": "Sekcia enhavo iras ĉi tie.",
+ "Select a link to edit its URL.": "Elektu ligilon por redakti ĝian URL.",
+ "Applied to the selected element. Save page to keep changes.": "Aplikita al la elektita elemento. Konservu paĝon por konservi ŝanĝojn.",
+ "Block added. Save page to apply it.": "Bloko aldonita. Konservu paĝon por apliki ĝin.",
+ "Select an image to edit its properties.": "Elektu bildon por redakti ĝiajn ecojn.",
+ "Loaded {f}: {n} blocks.": "Ŝargita {f}: {n} blokoj.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Savita {f}: {n} blokoj. Antaŭrigardo de projekto ĝisdatigita."
 }

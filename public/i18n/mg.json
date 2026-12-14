@@ -444,5 +444,11 @@
  "Feature card": "Karazana endri-javatra",
  "Describe a useful feature or benefit here.": "Farito ny endri-javatra mahasoa na tombontsoa iray eto.",
  "New section": "Fizarana vaovao",
- "Section content goes here.": "Ny votoatin'ny fizarana dia mandeha eto."
+ "Section content goes here.": "Ny votoatin'ny fizarana dia mandeha eto.",
+ "Select a link to edit its URL.": "Misafidiana rohy hanitsiana ny URL-ny.",
+ "Applied to the selected element. Save page to keep changes.": "Ampiharo amin'ny singa voafantina. Tehirizo ny pejy hitazomana ny fanovana.",
+ "Block added. Save page to apply it.": "Nampiana sakana. Tehirizo ny pejy hampiharana azy.",
+ "Select an image to edit its properties.": "Misafidiana sary hanitsiana ny toetrany.",
+ "Loaded {f}: {n} blocks.": "Nofonosina {f}: {n} sakana.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Voatahiry {f}: {n} sakana. Nohavaozina ny fijerena ny tetikasa."
 }

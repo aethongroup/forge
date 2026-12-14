@@ -442,5 +442,11 @@
  "Feature card": "כרטיס תכונה",
  "Describe a useful feature or benefit here.": "תאר כאן תכונה או הטבה שימושית.",
  "New section": "מדור חדש",
- "Section content goes here.": "תוכן המדור נכנס לכאן."
+ "Section content goes here.": "תוכן המדור נכנס לכאן.",
+ "Select a link to edit its URL.": "בחר קישור כדי לערוך את כתובת האתר שלו.",
+ "Applied to the selected element. Save page to keep changes.": "הוחל על הרכיב שנבחר. שמור את הדף כדי לשמור שינויים.",
+ "Block added. Save page to apply it.": "בלוק נוסף. שמור דף כדי להחיל אותו.",
+ "Select an image to edit its properties.": "בחר תמונה כדי לערוך את המאפיינים שלה.",
+ "Loaded {f}: {n} blocks.": "טעון {f}: {n} בלוקים.",
+ "Saved {f}: {n} blocks. Project preview updated.": "שמירת {f}: {n} בלוקים. התצוגה המקדימה של הפרויקט עודכנה."
 }

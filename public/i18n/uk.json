@@ -442,5 +442,11 @@
  "Feature card": "Картка ознак",
  "Describe a useful feature or benefit here.": "Опишіть тут корисну функцію чи перевагу.",
  "New section": "Новий розділ",
- "Section content goes here.": "Вміст розділу міститься тут."
+ "Section content goes here.": "Вміст розділу міститься тут.",
+ "Select a link to edit its URL.": "Виберіть посилання, щоб змінити його URL-адресу.",
+ "Applied to the selected element. Save page to keep changes.": "Застосовується до вибраного елемента. Збережіть сторінку, щоб зберегти зміни.",
+ "Block added. Save page to apply it.": "Блок додано. Збережіть сторінку, щоб застосувати її.",
+ "Select an image to edit its properties.": "Виберіть зображення, щоб змінити його властивості.",
+ "Loaded {f}: {n} blocks.": "Завантажено {f}: {n} блоків.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Збережено {f}: {n} блоків. Попередній перегляд проекту оновлено."
 }

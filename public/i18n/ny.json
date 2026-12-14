@@ -442,5 +442,11 @@
  "Feature card": "Khadi lodziwika",
  "Describe a useful feature or benefit here.": "Fotokozani zothandiza kapena phindu apa.",
  "New section": "Gawo latsopano",
- "Section content goes here.": "Zomwe zili mugawo zikupita apa."
+ "Section content goes here.": "Zomwe zili mugawo zikupita apa.",
+ "Select a link to edit its URL.": "Sankhani ulalo kuti musinthe ulalo wake.",
+ "Applied to the selected element. Save page to keep changes.": "Ikugwiritsidwa ntchito ku chinthu chosankhidwa. Sungani tsamba kuti musunge zosintha.",
+ "Block added. Save page to apply it.": "Block anawonjezedwa. Sungani tsamba kuti mugwiritse ntchito.",
+ "Select an image to edit its properties.": "Sankhani chithunzi kuti musinthe mawonekedwe ake.",
+ "Loaded {f}: {n} blocks.": "Yokwezedwa {f}: {n} midadada.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Zosungidwa {f}: {n} midadada. Chiwonetsero cha polojekiti chasinthidwa."
 }

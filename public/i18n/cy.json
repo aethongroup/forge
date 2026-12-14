@@ -442,5 +442,11 @@
  "Feature card": "Cerdyn nodwedd",
  "Describe a useful feature or benefit here.": "Disgrifiwch nodwedd neu fudd defnyddiol yma.",
  "New section": "Adran newydd",
- "Section content goes here.": "Mae cynnwys yr adran yn mynd yma."
+ "Section content goes here.": "Mae cynnwys yr adran yn mynd yma.",
+ "Select a link to edit its URL.": "Dewiswch ddolen i olygu ei URL.",
+ "Applied to the selected element. Save page to keep changes.": "Wedi'i gymhwyso i'r elfen a ddewiswyd. Cadw tudalen i gadw newidiadau.",
+ "Block added. Save page to apply it.": "Bloc wedi'i ychwanegu. Arbedwch dudalen i'w chymhwyso.",
+ "Select an image to edit its properties.": "Dewiswch ddelwedd i olygu ei phriodweddau.",
+ "Loaded {f}: {n} blocks.": "Llwytho {f}: {n} blociau.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Wedi cadw {f}: {n} blociau. Rhagolwg prosiect wedi'i ddiweddaru."
 }

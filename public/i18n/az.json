@@ -442,5 +442,11 @@
  "Feature card": "Xüsusiyyət kartı",
  "Describe a useful feature or benefit here.": "Burada faydalı xüsusiyyət və ya fayda təsvir edin.",
  "New section": "Yeni bölmə",
- "Section content goes here.": "Bölmə məzmunu bura gedir."
+ "Section content goes here.": "Bölmə məzmunu bura gedir.",
+ "Select a link to edit its URL.": "URL-ni redaktə etmək üçün keçid seçin.",
+ "Applied to the selected element. Save page to keep changes.": "Seçilmiş elementə tətbiq olunur. Dəyişiklikləri saxlamaq üçün səhifəni yadda saxlayın.",
+ "Block added. Save page to apply it.": "Blok əlavə edildi. Tətbiq etmək üçün səhifəni yadda saxlayın.",
+ "Select an image to edit its properties.": "Xüsusiyyətlərini redaktə etmək üçün bir şəkil seçin.",
+ "Loaded {f}: {n} blocks.": "Yüklənmiş {f}: {n} bloklar.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Saxlanılan {f}: {n} blok. Layihənin önizləməsi yeniləndi."
 }

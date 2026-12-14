@@ -442,5 +442,11 @@
  "Feature card": "Ominaisuuskortti",
  "Describe a useful feature or benefit here.": "Kuvaile tässä hyödyllinen ominaisuus tai etu.",
  "New section": "Uusi jakso",
- "Section content goes here.": "Osion sisältö menee tänne."
+ "Section content goes here.": "Osion sisältö menee tänne.",
+ "Select a link to edit its URL.": "Valitse linkki muokataksesi sen URL-osoitetta.",
+ "Applied to the selected element. Save page to keep changes.": "Käytetään valittuun elementtiin. Tallenna sivu säilyttääksesi muutokset.",
+ "Block added. Save page to apply it.": "Esto lisätty. Tallenna sivu ottaaksesi sen käyttöön.",
+ "Select an image to edit its properties.": "Valitse kuva muokataksesi sen ominaisuuksia.",
+ "Loaded {f}: {n} blocks.": "Ladattu {f}: {n} lohkoa.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Tallennettu {f}: {n} lohkoa. Projektin esikatselu päivitetty."
 }

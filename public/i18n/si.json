@@ -444,5 +444,11 @@
  "Feature card": "විශේෂාංග කාඩ්පත",
  "Describe a useful feature or benefit here.": "මෙහි ප්රයෝජනවත් විශේෂාංගයක් හෝ ප්රතිලාභයක් විස්තර කරන්න.",
  "New section": "නව අංශය",
- "Section content goes here.": "කොටසේ අන්තර්ගතය මෙතැනට යයි."
+ "Section content goes here.": "කොටසේ අන්තර්ගතය මෙතැනට යයි.",
+ "Select a link to edit its URL.": "එහි URL සංස්කරණය කිරීමට සබැඳියක් තෝරන්න.",
+ "Applied to the selected element. Save page to keep changes.": "තෝරාගත් මූලද්රව්යයට යොදන ලදී. වෙනස්කම් තබා ගැනීමට පිටුව සුරකින්න.",
+ "Block added. Save page to apply it.": "වාරණ එකතු කරන ලදී. එය යෙදීමට පිටුව සුරකින්න.",
+ "Select an image to edit its properties.": "එහි ගුණාංග සංස්කරණය කිරීමට රූපයක් තෝරන්න.",
+ "Loaded {f}: {n} blocks.": "පූරණය වූ {f}: {n} වාරණ.",
+ "Saved {f}: {n} blocks. Project preview updated.": "සුරැකි {f}: {n} වාරණ. ව්යාපෘති පෙරදසුන යාවත්කාලීන කරන ලදී."
 }

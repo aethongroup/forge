@@ -442,5 +442,11 @@
  "Feature card": "Tarxeta de características",
  "Describe a useful feature or benefit here.": "Describe aquí unha función ou beneficio útil.",
  "New section": "Nova sección",
- "Section content goes here.": "O contido da sección vai aquí."
+ "Section content goes here.": "O contido da sección vai aquí.",
+ "Select a link to edit its URL.": "Seleccione unha ligazón para editar o seu URL.",
+ "Applied to the selected element. Save page to keep changes.": "Aplicado ao elemento seleccionado. Garda a páxina para manter os cambios.",
+ "Block added. Save page to apply it.": "Bloque engadido. Garda a páxina para aplicala.",
+ "Select an image to edit its properties.": "Seleccione unha imaxe para editar as súas propiedades.",
+ "Loaded {f}: {n} blocks.": "Cargados {f}: {n} bloques.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Gardados {f}: {n} bloques. Actualizouse a vista previa do proxecto."
 }

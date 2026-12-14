@@ -442,5 +442,11 @@
  "Feature card": "የባህሪ ካርድ",
  "Describe a useful feature or benefit here.": "አንድ ጠቃሚ ባህሪ ወይም ጥቅም እዚህ ይግለጹ።",
  "New section": "አዲስ ክፍል",
- "Section content goes here.": "የክፍል ይዘት እዚህ ይሄዳል።"
+ "Section content goes here.": "የክፍል ይዘት እዚህ ይሄዳል።",
+ "Select a link to edit its URL.": "ዩአርኤሉን ለማርትዕ አገናኝ ይምረጡ።",
+ "Applied to the selected element. Save page to keep changes.": "ለተመረጠው አካል ተተግብሯል. ለውጦችን ለማቆየት ገጽን ያስቀምጡ።",
+ "Block added. Save page to apply it.": "እገዳ ታክሏል። እሱን ለመተግበር ገጹን ያስቀምጡ።",
+ "Select an image to edit its properties.": "ንብረቶቹን ለማርትዕ ምስል ይምረጡ።",
+ "Loaded {f}: {n} blocks.": "{f}: {n} ብሎኮች ተጭነዋል።",
+ "Saved {f}: {n} blocks. Project preview updated.": "ተቀምጧል {f}፡ {n} ብሎኮች። የፕሮጀክት ቅድመ እይታ ተዘምኗል።"
 }

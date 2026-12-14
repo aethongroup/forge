@@ -442,5 +442,11 @@
  "Feature card": "Pluma card",
  "Describe a useful feature or benefit here.": "Describere utilem plumam vel beneficium hic.",
  "New section": "Novae sectionis",
- "Section content goes here.": "Sequitur hic sectionis contentus."
+ "Section content goes here.": "Sequitur hic sectionis contentus.",
+ "Select a link to edit its URL.": "Vinculum eligere ut URL suum emendet.",
+ "Applied to the selected element. Save page to keep changes.": "Etiam id elementum lectus. Servare paginam servare mutationes.",
+ "Block added. Save page to apply it.": "Obstructionum addit. Serva pagina utare.",
+ "Select an image to edit its properties.": "Lego imaginem ad proprietates recensendas.",
+ "Loaded {f}: {n} blocks.": "{f}: {n} caudices.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Servata {f}: {n} caudices. Project praevisum renovatum est."
 }

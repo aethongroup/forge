@@ -442,5 +442,11 @@
  "Feature card": "Корти хусусият",
  "Describe a useful feature or benefit here.": "Дар ин ҷо хусусият ё манфиати муфидро тавсиф кунед.",
  "New section": "Бахши нав",
- "Section content goes here.": "Мундариҷаи бахш дар ин ҷо меравад."
+ "Section content goes here.": "Мундариҷаи бахш дар ин ҷо меравад.",
+ "Select a link to edit its URL.": "Барои таҳрири URL-и он истиноди интихоб кунед.",
+ "Applied to the selected element. Save page to keep changes.": "Ба элементи интихобшуда татбиқ карда мешавад. Барои нигоҳ доштани тағирот саҳифаро захира кунед.",
+ "Block added. Save page to apply it.": "Блок илова карда шуд. Барои татбиқ кардани он саҳифаро захира кунед.",
+ "Select an image to edit its properties.": "Барои таҳрир кардани хосиятҳои он тасвирро интихоб кунед.",
+ "Loaded {f}: {n} blocks.": "{f}: {n} блокҳои боршуда.",
+ "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} блокҳои захирашуда. Пешнамоиши лоиҳа нав карда шуд."
 }

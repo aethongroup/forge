@@ -442,5 +442,11 @@
  "Feature card": "Funkciju karte",
  "Describe a useful feature or benefit here.": "Šeit aprakstiet kādu noderīgu funkciju vai ieguvumu.",
  "New section": "Jauna sadaļa",
- "Section content goes here.": "Sadaļas saturs atrodas šeit."
+ "Section content goes here.": "Sadaļas saturs atrodas šeit.",
+ "Select a link to edit its URL.": "Atlasiet saiti, lai rediģētu tās URL.",
+ "Applied to the selected element. Save page to keep changes.": "Lietots atlasītajam elementam. Saglabājiet lapu, lai saglabātu izmaiņas.",
+ "Block added. Save page to apply it.": "Bloks ir pievienots. Saglabājiet lapu, lai to lietotu.",
+ "Select an image to edit its properties.": "Atlasiet attēlu, lai rediģētu tā rekvizītus.",
+ "Loaded {f}: {n} blocks.": "Ielādēts {f}: {n} bloki.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Saglabāts {f}: {n} bloki. Projekta priekšskatījums atjaunināts."
 }

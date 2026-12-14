@@ -445,5 +445,11 @@
  "Feature card": "फ़ीचर कार्ड",
  "Describe a useful feature or benefit here.": "यहां किसी उपयोगी सुविधा या लाभ का वर्णन करें.",
  "New section": "नया अनुभाग",
- "Section content goes here.": "अनुभाग सामग्री यहां जाती है."
+ "Section content goes here.": "अनुभाग सामग्री यहां जाती है.",
+ "Select a link to edit its URL.": "किसी लिंक का URL संपादित करने के लिए उसे चुनें.",
+ "Applied to the selected element. Save page to keep changes.": "चयनित तत्व पर लागू किया गया. परिवर्तन रखने के लिए पृष्ठ सहेजें.",
+ "Block added. Save page to apply it.": "ब्लॉक जोड़ा गया. इसे लागू करने के लिए पेज सहेजें.",
+ "Select an image to edit its properties.": "इसके गुणों को संपादित करने के लिए एक छवि का चयन करें।",
+ "Loaded {f}: {n} blocks.": "लोड किए गए {f}: {n} ब्लॉक।",
+ "Saved {f}: {n} blocks. Project preview updated.": "सहेजे गए {f}: {n} ब्लॉक। प्रोजेक्ट पूर्वावलोकन अपडेट किया गया."
 }

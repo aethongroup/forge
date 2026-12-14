@@ -445,5 +445,11 @@
  "Feature card": "Карточка функции",
  "Describe a useful feature or benefit here.": "Опишите здесь полезную функцию или преимущество.",
  "New section": "Новый раздел",
- "Section content goes here.": "Содержимое раздела находится здесь."
+ "Section content goes here.": "Содержимое раздела находится здесь.",
+ "Select a link to edit its URL.": "Выберите ссылку, чтобы изменить ее URL-адрес.",
+ "Applied to the selected element. Save page to keep changes.": "Применяется к выбранному элементу. Сохраните страницу, чтобы сохранить изменения.",
+ "Block added. Save page to apply it.": "Блок добавлен. Сохраните страницу, чтобы применить ее.",
+ "Select an image to edit its properties.": "Выберите изображение, чтобы изменить его свойства.",
+ "Loaded {f}: {n} blocks.": "Загружено {f}: {n} блоков.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Сохранено {f}: {n} блоков. Обновлен предварительный просмотр проекта."
 }

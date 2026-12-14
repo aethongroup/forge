@@ -441,5 +441,11 @@
  "Feature card": "フィーチャーカード",
  "Describe a useful feature or benefit here.": "ここに便利な機能や利点について説明します。",
  "New section": "新しいセクション",
- "Section content goes here.": "セクションの内容がここに入ります。"
+ "Section content goes here.": "セクションの内容がここに入ります。",
+ "Select a link to edit its URL.": "リンクを選択して URL を編集します。",
+ "Applied to the selected element. Save page to keep changes.": "選択した要素に適用されます。変更を保存するにはページを保存します。",
+ "Block added. Save page to apply it.": "ブロックが追加されました。ページを保存して適用します。",
+ "Select an image to edit its properties.": "画像を選択してそのプロパティを編集します。",
+ "Loaded {f}: {n} blocks.": "ロードされた {f}: {n} ブロック。",
+ "Saved {f}: {n} blocks. Project preview updated.": "{f}: {n} ブロックを保存しました。プロジェクトのプレビューが更新されました。"
 }

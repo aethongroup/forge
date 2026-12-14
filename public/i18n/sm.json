@@ -442,5 +442,11 @@
  "Feature card": "Fa'ailoga pepa",
  "Describe a useful feature or benefit here.": "Fa'amatala se mea aoga po'o se fa'amanuiaga iinei.",
  "New section": "Vaega fou",
- "Section content goes here.": "O le anotusi vaega e alu iinei."
+ "Section content goes here.": "O le anotusi vaega e alu iinei.",
+ "Select a link to edit its URL.": "Filifili se so'oga e fa'asa'o lona URL.",
+ "Applied to the selected element. Save page to keep changes.": "Fa'aoga i le elemene filifilia. Faasaoina itulau e teu ai suiga.",
+ "Block added. Save page to apply it.": "Ua faaopoopo poloka. Faasaoina itulau e fa'aoga ai.",
+ "Select an image to edit its properties.": "Filifili se ata e teuteu ai ona meatotino.",
+ "Loaded {f}: {n} blocks.": "uta {f}: {n} poloka.",
+ "Saved {f}: {n} blocks. Project preview updated.": "Fa'asaoina {f}: {n} poloka. Fa'afou le va'aiga o le poloketi."
 }
