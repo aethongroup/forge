@@ -641,7 +641,7 @@ function askBox(msg,onYes,one){
  var r=document.createElement("div");r.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
  function b2(label,primary,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.style.cssText="padding:10px 18px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;"+(primary?"border:0;background:var(--acc);color:#121413":"border:1px solid var(--line);background:var(--in);color:var(--fg)");b.onclick=fn;return b}
  function close(){if(d.parentNode)d.parentNode.removeChild(d)}
- r.appendChild(b2(one?T2("OK","موافق"):T2("Continue","كمّل"),true,function(){close();if(typeof onYes==="function")onYes()}));
+ r.appendChild(b2(T2("OK","موافق"),true,function(){close();if(typeof onYes==="function")onYes()}));
  if(!one)r.appendChild(b2(T2("Cancel","إلغاء"),false,close));
  c.append(p,r);d.appendChild(c);document.body.appendChild(d);
  var f=r.querySelector("button");if(f)f.focus();
