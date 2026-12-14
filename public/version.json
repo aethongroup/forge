@@ -2,7 +2,7 @@
   "product": "forge",
   "build": "forge-vd387304",
   "version": "1.0.42",
-  "source_commit": "78469995ec8282ff0df468b126beb9154dcd8e69",
+  "source_commit": "3028489be9cb3bf643473887abd02238fcd64866",
   "server": "v1f8ebf1",
   "id_def": 3
 }
