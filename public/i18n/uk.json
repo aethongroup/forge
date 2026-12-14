@@ -442,5 +442,9 @@
  "Select a link to edit its URL.": "Виберіть посилання, щоб змінити його URL-адресу.",
  "Select an image to edit its properties.": "Виберіть зображення, щоб змінити його властивості.",
  "Loaded {f}: {n} blocks.": "Завантажено {f}: {n} блоків.",
- "Saved {f}: {n} blocks. Project preview updated.": "Збережено {f}: {n} блоків. Попередній перегляд проекту оновлено."
+ "Saved {f}: {n} blocks. Project preview updated.": "Збережено {f}: {n} блоків. Попередній перегляд проекту оновлено.",
+ "Applied to the selected element": "Застосовується до вибраного елемента",
+ "Block added": "Блок Додаток",
+ "Save page to apply it.": "Зберегти сторінку, щоб застосувати його.",
+ "Save page to keep changes.": "Зберегти сторінку, щоб зберегти зміни."
 }

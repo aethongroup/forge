@@ -444,5 +444,6 @@
  "Applied to the selected element": "Byakoreshejwe Kuri Byahiswemo Ikintu",
  "Save page to keep changes.": "Bika page kugirango ukomeze impinduka.",
  "Block added": "Guhagarika byongeyeho",
- "Save page to apply it.": "Bika page kugirango uyishyire mubikorwa."
+ "Save page to apply it.": "Bika page kugirango uyishyire mubikorwa.",
+ "Added {t} block. Save page to apply it.": "Wongeyeho {t} guhagarika. Bika page kugirango uyishyire mubikorwa."
 }

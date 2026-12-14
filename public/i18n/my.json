@@ -406,7 +406,7 @@
  "Element ID": "ဒြပ်စင် ID",
  "Text color": "စာသားအရောင်",
  "Background": "နောက်ခံ",
- "Padding": "Padding",
+ "Padding": "နေအိမ်",
  "Corner radius": "ထောင့်အချင်းဝက်",
  "Duplicate selected block": "ရွေးချယ်ထားသော ဘလောက်ကို ပွားပါ။",
  "Text editing replaces the selected element's child markup. URL fields accept safe web, mail, telephone and relative links. Styling changes are applied inline to the selected element.": "စာသားတည်းဖြတ်ခြင်းသည် ရွေးထားသောဒြပ်စင်၏ ကလေးမှတ်အသားကို အစားထိုးသည်။ URL အကွက်များသည် ဘေးကင်းသော ဝဘ်၊ မေးလ်၊ တယ်လီဖုန်းနှင့် ဆွေမျိုးလင့်ခ်များကို လက်ခံသည်။ ပုံစံပြောင်းလဲမှုများကို ရွေးချယ်ထားသော အစိတ်အပိုင်းတွင် လိုင်းထည့်သွင်းထားသည်။",

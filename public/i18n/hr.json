@@ -406,7 +406,7 @@
  "Element ID": "ID elementa",
  "Text color": "Boja teksta",
  "Background": "Pozadina",
- "Padding": "Padding",
+ "Padding": "popuna",
  "Corner radius": "Radijus kuta",
  "Duplicate selected block": "Dupliciraj odabrani blok",
  "Text editing replaces the selected element's child markup. URL fields accept safe web, mail, telephone and relative links. Styling changes are applied inline to the selected element.": "Uređivanje teksta zamjenjuje podređeno označavanje odabranog elementa. URL polja prihvaćaju sigurne web veze, mail, telefon i relativne veze. Promjene stila primjenjuju se izravno na odabrani element.",

@@ -406,7 +406,7 @@
  "Element ID": "Kitambulisho cha kipengele",
  "Text color": "Rangi ya maandishi",
  "Background": "Usuli",
- "Padding": "Padding",
+ "Padding": "Nafasi ya ndani",
  "Corner radius": "Radi ya kona",
  "Duplicate selected block": "Rudufu kizuizi kilichochaguliwa",
  "Text editing replaces the selected element's child markup. URL fields accept safe web, mail, telephone and relative links. Styling changes are applied inline to the selected element.": "Kuhariri maandishi kunachukua nafasi ya lebo ya mtoto ya kipengele kilichochaguliwa. Sehemu za URL zinakubali wavuti salama, barua pepe, simu na viungo vya jamaa. Mabadiliko ya mitindo yanatumika kulingana na kipengee kilichochaguliwa.",

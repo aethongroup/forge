@@ -13,7 +13,8 @@
   "QR code": "brand name, acronym or technical token: the same string in every language",
   "WhatsApp": "brand name, acronym or technical token: the same string in every language",
   "by DATUM": "brand name, acronym or technical token: the same string in every language",
-  "e.g. Nile Coffee": "brand name, acronym or technical token: the same string in every language"
+  "e.g. Nile Coffee": "brand name, acronym or technical token: the same string in every language",
+  "Drag & Drop Page Builder": "Feature name: the interface calls the tool this in every language, so it stays Latin (ruled by the user via main, 2026-12-14)."
  },
  "locales": {
   "af": {
@@ -144,7 +145,8 @@
    "Quiz": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Sections": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Type": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Section": "Section is the French word for a section of a page; rubrique is a category. Ruled to keep it (fleet, via main, 2026-12-14)."
   },
   "fy": {
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -292,7 +294,8 @@
    "Auto": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Desktop": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Menu": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Padding": "Ruled to keep it (user, via main, 2026-12-14): Malay interfaces keep padding as a loanword and jarak dalam reads as physical distance between things, which is not what this is."
   },
   "mt": {
    "Chat": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
@@ -336,7 +339,8 @@
   },
   "ny": {
    "FAQ": "the same word in this language; translating it would be wrong",
-   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Padding": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14)."
   },
   "pa": {
    "FAQ": "the same word in this language; translating it would be wrong"
@@ -368,10 +372,14 @@
    "Modern": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Split": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
    "Text": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
-   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Total": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Card": "Card is the standard Romanian word for a card block, not an anglicism standing in for a missing one. Ruled to keep it (fleet, via main, 2026-12-14)."
   },
   "rw": {
-   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value"
+   "Portfolio": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
+   "Applied to selected {t}. Save page to keep changes.": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Button": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Padding": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14)."
   },
   "sd": {
    "FAQ": "the same word in this language; translating it would be wrong"
@@ -403,7 +411,16 @@
    "Store id": "loanword: \"ID\" is the word this language uses for an identifier, so the English-identical value is the correct translation here, not a gap",
    "Tracking": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings",
    "Facebook pixel ID (optional)": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings",
-   "Google Analytics ID (optional)": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings"
+   "Google Analytics ID (optional)": "Shona is not hand-written by decision: the value is the English one until the worker pass fills it at the next quota window, the same arrangement tests/i18n-allow.txt records for the course strings",
+   "Hero": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Card": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Heading": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Link URL (anchor)": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Image alt text": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Element ID": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Padding": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Corner radius": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14).",
+   "Element text": "No model for this language on the translate route, so the English string is what a reader of this language sees. It is not a translation decision: it is a gap in the tooling, and it is queued for the native-check pass (recorded by the language lane, 2026-12-14)."
   },
   "so": {
    "Classic": "the fleet translator returned the English string for this one; left in English rather than ship a wrong value",
