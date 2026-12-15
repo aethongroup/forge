@@ -63,6 +63,12 @@ jobs:
         run: node tools/i18n-placeholders.mjs --surface forge --root .
       - name: The placeholder rule still refuses what it exists for
         run: node tools/i18n-placeholders.mjs --self-test
+      # The copy in this tree is the upstream rule, and this proves it without a cross-repo token: the
+      # digest in tools/i18n-placeholders.pin is recomputed from the file here. It is the half that runs
+      # offline; tests/check-desktop-copy.mjs is the half that proves the pin against upstream and says
+      # NOT RUN (78) when it cannot read that repository.
+      - name: The placeholder rule here is the upstream rule, byte for byte
+        run: node tests/check-placeholder-copy.mjs
       - name: Ship
         env:
           # The desktop-copy gate reads aethon-desktop to prove the two copies match. The default token

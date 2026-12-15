@@ -1,0 +1,7 @@
+{
+ "upstream": "aethongroup/aethon-desktop tools/release/i18n-placeholders.mjs",
+ "sha256": "1a5f5add20aa92ef026307b68858c209536d0f3bdea072b150a3328aba387169",
+ "pinned_at": "2026-12-15T05:19:29Z",
+ "upstream_commit": "399b9fe",
+ "_note": "This file is a verbatim copy of the upstream rule, and this digest is what makes it provably the same: tests/check-placeholder-copy.mjs recomputes it from the file in this tree and fails on any difference. The cross-repo gate (tests/check-desktop-copy.mjs) proves the pin itself against upstream when it can read that repository, and reports NOT RUN 78 when it cannot."
+}
