@@ -1,5 +1,14 @@
 name: The tree carries the id its own bytes derive
 
+# KNOWN LIMIT, 2026-12-15: this job does not start in this repository. aethongroup/forge is private, its
+# Actions minutes are billed, and the account's limit blocks every job at setup with zero steps:
+# "The job was not started because recent account payments have failed or your spending limit needs to be
+# increased" - run 49575247450 on e9b5d6f, 11 seconds, no steps. The same block is recorded in
+# forge-web-artifact.yml and forge-daily-sweep.yml, which are dispatch-only for the same reason: a workflow
+# that is red on every push for a reason that is not the workflow teaches everyone that red here means
+# nothing. So this file is the runner for when the repository can start jobs again, and what enforces the
+# rule today is the gate in scripts/ship.sh, which runs in the sandbox on every ship.
+
 # A push that leaves a stale id cannot land quietly. The restamp happens at ship time, so a commit that
 # touches public/ and is pushed without shipping used to leave public/sw.js naming the previous build:
 # on 15 Dec the tree carried forge-vd387304 while its bytes derived forge-v90b66e5, and the payload cut
@@ -7,15 +16,6 @@ name: The tree carries the id its own bytes derive
 #
 # The same check as the gate in scripts/ship.sh, so there is one rule and two places that run it.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'public/**'
-      - 'scripts/build-id.sh'
-      - 'scripts/check-id-stamp.sh'
-  pull_request:
-    paths:
-      - 'public/**'
   workflow_dispatch:
 
 concurrency:
