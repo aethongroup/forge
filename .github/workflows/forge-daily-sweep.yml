@@ -33,7 +33,7 @@ on:
 
 concurrency:
   group: forge-daily-sweep
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 permissions:
   contents: read
