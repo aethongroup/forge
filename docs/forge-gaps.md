@@ -101,3 +101,24 @@ themselves and the manual proof stops being the only one.
 
 One dispatch per change is the limit while the wall is up. Dispatching again to watch it fail costs a run
 and proves what the last four runs already proved.
+
+## The placeholder-rule copy: built and hand-proved, not proved by a run
+
+`tools/i18n-placeholders.mjs` in this tree is a verbatim copy of aethon-desktop's
+`tools/release/i18n-placeholders.mjs`, pinned by sha256 and upstream commit in
+`tools/i18n-placeholders.pin`. Two checks stand beside it:
+
+- `tests/check-placeholder-copy.mjs` - the copy here is the pinned file. No network, no token. Runs in
+  `forge-ship.yml` beside the rule's own steps.
+- `tests/check-placeholder-upstream.mjs` - the pin is still upstream. Reads aethon-desktop; exit 1 when the
+  pin no longer matches (a red, never a note), exit 78 when the token cannot read that repository (NOT RUN,
+  which is not a pass).
+
+Both are proved by hand: the rule runs on this file (97 of 98 pack files, source 441, no stray
+placeholder), the self-test is 10/10, the digest check passes and turns into COPY DRIFTED with both
+digests when one line is appended, and the upstream check answers 0 / 1 / 78 on a correct pin, a planted
+wrong pin, and no token.
+
+The two workflow steps are **built and hand-proved but unproved by a run**: this repository's Actions start
+zero steps - an account-level block on private repositories, not a fault in the workflow - so no run has
+executed them. Do not read them as tested until a run does.

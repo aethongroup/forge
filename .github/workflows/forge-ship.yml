@@ -64,11 +64,24 @@ jobs:
       - name: The placeholder rule still refuses what it exists for
         run: node tools/i18n-placeholders.mjs --self-test
       # The copy in this tree is the upstream rule, and this proves it without a cross-repo token: the
-      # digest in tools/i18n-placeholders.pin is recomputed from the file here. It is the half that runs
-      # offline; tests/check-desktop-copy.mjs is the half that proves the pin against upstream and says
-      # NOT RUN (78) when it cannot read that repository.
+      # digest in tools/i18n-placeholders.pin is recomputed from the file here.
       - name: The placeholder rule here is the upstream rule, byte for byte
         run: node tests/check-placeholder-copy.mjs
+      # The other half, and the only place the pin is checked against upstream. A pin that no longer
+      # matches is a red; a token that cannot read upstream is NOT RUN (78), which is not a pass and is not
+      # a red about this tree either.
+      - name: The pin beside the placeholder rule is still upstream
+        env:
+          FORGE_ORG_READ_TOKEN: ${{ secrets.FORGE_ORG_READ_TOKEN }}
+        run: |
+          set +e
+          node tests/check-placeholder-upstream.mjs
+          rc=$?
+          if [ "$rc" = "78" ]; then
+            echo "::warning::NOT RUN - the pin was not compared with upstream; FORGE_ORG_READ_TOKEN could not read aethongroup/aethon-desktop"
+            exit 0
+          fi
+          exit "$rc"
       - name: Ship
         env:
           # The desktop-copy gate reads aethon-desktop to prove the two copies match. The default token
