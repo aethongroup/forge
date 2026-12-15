@@ -15,7 +15,10 @@
 # 8c682c54 printed build v1964d28 / server v8b2c381 / deploy v3cbee95 with no tree line, and this pin prints
 # the same three plus tree 73f4f457 - a reporting change, not a new derivation.
 set -uo pipefail
-PIN=c0e0e951
+# 2026-12-15: moved from c0e0e951 to 9821065. The old pin ran ID_DEF 2, two definitions behind the tool's own
+# (definition 3 hashes the product version in, definition 4 covers every git-tracked byte instead of a
+# hand-maintained skip list), and its server and deploy numbers were derived under that older recipe.
+PIN=9821065
 TOKEN=${GITHUB_TOKEN:-$(cat /home/sandbox/.vault/github-pat-aethon-ci-agent-b4ca71/password 2>/dev/null)}
 DIR=/tmp/forge-build-id-$PIN
 OUT=$DIR/build-id.py
@@ -33,4 +36,21 @@ if [ ! -s "$OUT" ] || [ ! -s "$DIR/products.json" ]; then
   python3 -c "import ast,sys;ast.parse(open('$OUT').read())" || { echo "FAIL: the fetched build-id.py does not parse"; exit 1; }
   grep -q "from-roots" "$OUT" || { echo "FAIL: the pinned build-id.py has no --from-roots, so it predates the roles split"; exit 1; }
 fi
-python3 "$OUT" forge --from-roots "${1:-.}"
+ROOT="${1:-.}"
+# 2026-12-15: the BUILD id comes from --from-tree, the mode the payload guard reads, because the two modes
+# disagree on one tree and only one of them can be what the tree is. Measured on forge 93352dc, same tool:
+#   --from-tree public   v13bb264   244 files: every git-tracked file under public/, _headers and _redirects
+#                                   included
+#   --from-roots .       v90b66e5   241 files: products.json's `excluded` list (_*) still drops version.json,
+#                                   _headers and _redirects
+# Same bytes, different file set, so a different hash. Definition 4 says the id covers every tracked byte that
+# ships, and _headers/_redirects change what Pages serves, so --from-tree asks the right question and
+# --from-roots is stale: product_ids() still passes spec["excluded"], the list definition 4 removed. The fix
+# belongs in aethon-desktop's tool; until it lands this wrapper asks the correct question and says so.
+BUILD=$(python3 "$OUT" forge --from-tree "$ROOT/public")
+[ -n "$BUILD" ] || { echo "FAIL: the pinned tool printed no build id for $ROOT/public"; exit 1; }
+echo "id_def $(python3 "$OUT" forge --current-def 2>/dev/null || echo unknown)"
+echo "build $BUILD"
+# The other two roles are printed only by --from-roots; the worker roots are walked there with no exclusion
+# list, so the server id is unaffected by the disagreement above.
+python3 "$OUT" forge --from-roots "$ROOT" 2>/dev/null | awk '/^server /{print} /^deploy /{print} /^tree /{print}'

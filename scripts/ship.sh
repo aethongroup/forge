@@ -102,6 +102,9 @@ if [ "${1:-}" = "--gates-a" ]; then
   # about the ones that publish. Text only and fast, so it runs before the browser gates: a workflow added
   # without a group is found in the first second rather than after fifty gates have gone green.
   run python3 tools/ci/concurrency-audit.py --root . --min-workflows 3
+  # The tree must carry the id its own bytes derive: it was pushed stale on 15 Dec (vd387304
+  # carried, v13bb264 derived) because the restamp only happens on this path.
+  run bash scripts/check-id-stamp.sh
   # An Arabic business description must build from one message. This one is red on the build that shipped
   # 1.0.42: "محل ملابس اسمه الأناقة" got the AI offer instead of a site, while "متجر ملابس" built.
   run node tests/check-arabic-business.js
@@ -155,6 +158,7 @@ if [ "$SKIP_GATES" != "1" ]; then
   # Same audit as half A: this is the path that stages and deploys, so a rule checked only on the
   # gates-only path would be a guard missing from the one path that can write.
   run python3 tools/ci/concurrency-audit.py --root . --min-workflows 3
+  run bash scripts/check-id-stamp.sh
   run node tests/check-rename.js
   run node tests/check-dicts.js
   run node tests/check-brand-names.js

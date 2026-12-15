@@ -1,0 +1,45 @@
+name: The tree carries the id its own bytes derive
+
+# A push that leaves a stale id cannot land quietly. The restamp happens at ship time, so a commit that
+# touches public/ and is pushed without shipping used to leave public/sw.js naming the previous build:
+# on 15 Dec the tree carried forge-vd387304 while its bytes derived forge-v90b66e5, and the payload cut
+# refused it hours later. The guard that caught it ran at payload time; nothing on the push path did.
+#
+# The same check as the gate in scripts/ship.sh, so there is one rule and two places that run it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'scripts/build-id.sh'
+      - 'scripts/check-id-stamp.sh'
+  pull_request:
+    paths:
+      - 'public/**'
+  workflow_dispatch:
+
+concurrency:
+  # It checks and reports and publishes nothing, so a new push supersedes its predecessor.
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  stamp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: The check tells its carriers apart before it grades the tree
+        run: bash scripts/check-id-stamp.sh --self-test
+
+      - name: The three carriers agree with the derivation
+        # scripts/build-id.sh fetches the fleet tool at a pinned commit and needs a token to read it.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/check-id-stamp.sh
