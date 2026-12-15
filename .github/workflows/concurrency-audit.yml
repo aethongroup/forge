@@ -1,0 +1,43 @@
+name: Workflow concurrency rule
+
+# tools/ci/concurrency-rule.md is the rule; tools/ci/concurrency-audit.py is the check. This job runs
+# the check on a clean runner so the rule is graded by something that can fail, not only by whoever
+# remembers to run it.
+#
+# It follows the rule it enforces: one run per workflow per ref, and a new push supersedes its
+# predecessor, because this checks and reports and publishes nothing.
+#
+# KNOWN LIMIT, 2026-12-15: aethongroup/forge is private and the account's Actions spending limit is
+# blocked, so a job here does not start - every run since 2026-12-10 has failed at job setup with zero
+# steps (forge-web-artifact.yml and forge-daily-sweep.yml carry the same note with the run ids). Until
+# that is fixed this workflow is the runner for whenever the repository can start jobs again; the
+# proof that the audit works today is the by-hand run recorded in the commit that added it, plus the
+# same audit as a gate in scripts/ship.sh, which does run here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  concurrency:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: The audit tells its states apart before it grades anything
+        run: python3 tools/ci/concurrency-audit.py --self-test
+
+      - name: Every workflow states a group, and cancels what it is safe to cancel
+        # The floor is one fewer than the tree holds today, so deleting one workflow on purpose does not
+        # trip it, and a scan that has lost most of its subject still does.
+        run: python3 tools/ci/concurrency-audit.py --root . --min-workflows 3
