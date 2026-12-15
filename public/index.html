@@ -663,11 +663,46 @@ function shade(h,a){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;fun
 function pairs(arr){return arr.map(function(s){var p=s.split("|");return [p[0]||"",p[1]||"",p[2]||""]})}
 
 /* ---------- generation (templates) ---------- */
+/* What the description says the business actually sells or serves.
+   The site already quoted the person's sentences in the hero and the about text, but every type still got
+   the same four sections under the same headings, so a restaurant that named grilled fish and a bakery
+   that named sourdough produced the same page. These two functions are the plan: what the words name
+   decides the substance section's heading and items, and the type decides the shape.
+   Conservative on purpose - an item is only claimed when the words name at least two things after a
+   selling verb. Nothing here invents a product, a price or a customer; stripInvented still drops the
+   sections that would need facts the person never gave. */
+var SELLV=/(?:\b(?:we\s+)?(?:serve|sell|offer|make|bake|provide|have|speciali[sz]e in)\b|بنبيع|بنقدم|بنعمل|بنخبز|بنصنع|عندنا|منتجاتنا|خدماتنا)\s*([^.;!?،؛\n]{3,120})/i;
+function factsOf(d){
+ var out={items:[]},t=String(d||""),m=SELLV.exec(t);
+ if(m){
+  var tail=m[1].replace(/\s+(?:and|with|plus)\s+/gi,",").replace(/\s+و(?=[\u0600-\u06FF])/g,",");
+  var parts=tail.split(",").map(function(x){return x.trim().replace(/^(?:the|a|an|some)\s+/i,"").replace(/^ال(?=[\u0600-\u06FF])/,"")}).filter(function(x){return x.length>1&&x.length<40});
+  if(parts.length>=2)out.items=parts.slice(0,6);
+ }
+ return out;
+}
+/* The heading for the section that carries the substance. A menu is not a features grid. */
+function headFor(type,lang,f){
+ var A=lang==="ar",has=!!(f&&f.items&&f.items.length);
+ switch(type){
+  case "food":return has?(A?"المنيو":"Menu"):(A?"اللي بنقدمه":"What we serve");
+  case "shop":return has?(A?"اللي بنبيعه":"What we sell"):(A?"المنتجات":"Products");
+  case "clinic":return A?"الخدمات":"Services";
+  case "gym":return A?"الحصص":"Classes";
+  case "school":return A?"الكورسات":"Courses";
+  case "realestate":return A?"العقارات":"Listings";
+  case "portfolio":return A?"المشاريع":"Projects";
+  case "event":return A?"الجدول":"Schedule";
+  default:return has?(A?"اللي بنقدمه":"What we offer"):(A?"المميزات":"Features");
+ }
+}
 function defSec(type,o,lang){
  var tl=lang==="ar"?"ar":"en";var P=PRE[o.type][tl],G=GEN[tl],n=o.name,ideas=ideasOf(o.desc);
  switch(type){
  case "hero":return {img:"",title:P.tag.replace("{n}",n),sub:ideas.length?ideas.slice(0,2).join(". ")+".":P.sub,cta:P.cta,link:"",layout:["left","center","split"][o.take%3]};
- case "features":var fs=ideas.length>=3?ideas.slice(0,6):ideas.concat(P.f).slice(0,3);return {title:G.ftitle,items:fs.map(function(f,i){return [f,G.fd[(i+o.take)%G.fd.length],""]})};
+ case "features":var fct=factsOf(o.desc),hd=headFor(o.type,tl,fct);
+  if(fct.items.length)return {title:hd,items:fct.items.map(function(f){return [f,"",""]})};
+  var fs=ideas.length>=3?ideas.slice(0,6):ideas.concat(P.f).slice(0,3);return {title:hd,items:fs.map(function(f,i){return [f,G.fd[(i+o.take)%G.fd.length],""]})};
  case "about":return {title:P.about,text:ideas.length>2?ideas.slice(2).join(". ")+".":(ideas[0]||P.sub)};
  case "steps":return {title:G.steps,items:pairs(P.s)};
  case "stats":return {items:pairs(G.st)};
