@@ -454,6 +454,24 @@ while :; do
   fi
   sleep 3; WAITED=$((WAITED+3))
 done
+# sw.js and the document do not move together. On the 1.0.44 ship the sw poll saw the new id at 8s and the
+# site gate then graded a document that was still the previous deployment's page: "/index.html is served with a
+# different sha256 than public/index.html". A minute later the same gate passed with the served bytes hashing
+# identical to the tree. So the document is polled in its own right before anything grades it - the gate is
+# what says whether the deploy is right, and it must not be handed a page from the deploy before it.
+WAITED=0
+while :; do
+  DOC=$(curl -s "https://aethonforge.pages.dev/?cb=$WAITED" | grep -o '<meta name="build" content="[^"]*"' | head -1)
+  case "$DOC" in
+    *"$NEW"*) echo "live document carries $NEW (waited ${WAITED}s)"; break;;
+  esac
+  if [ "$WAITED" -ge 90 ]; then
+    echo "SITE GATE NOT RUN: after ${WAITED}s the live document carries ${DOC:-nothing}, not $NEW."
+    echo "     sw.js already served it, so this is the document alias, not the upload. Nothing here grades the new build."
+    exit 1
+  fi
+  sleep 3; WAITED=$((WAITED+3))
+done
 python3 /tmp/forge-site-gate.py --site https://aethonforge.pages.dev --health /api/health \
   --auth '/auth' --canonical 'datumhq.pages.dev/datum-oauth.v1.js' --stale '/datum-oauth.v1.js' \
   --document public/index.html --stamp-meta || { echo "SITE GATE FAILED after deploy"; exit 1; }
