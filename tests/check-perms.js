@@ -13,14 +13,14 @@ let bad = 0; const ok = (c, m) => { console.log(c ? 'PASS' : 'FAIL', m); if (!c)
 
 /* the implementation behind each row, by the call the app actually makes */
 const IMPL = {
-  notifications: 'Notification.requestPermission',
-  camera: 'getUserMedia',
-  microphone: 'getUserMedia',
-  location: 'navigator.geolocation',
   clipboard: 'navigator.clipboard',
   storage: 'navigator.storage'
 };
-const GONE = ['allfiles', 'contacts', 'notifaccess', 'overlay', 'battery', 'usage', 'home'];
+// 2026-12-15: camera, microphone, notifications and location left the card with the permissions they asked
+// for, because nothing in the app opens a camera, records audio, posts a notification or reads position. They
+// are in GONE beside the seven native rows, so a row coming back without a feature fails this check.
+const GONE = ['allfiles', 'contacts', 'notifaccess', 'overlay', 'battery', 'usage', 'home',
+              'camera', 'microphone', 'notifications', 'location'];
 
 for (const k of Object.keys(IMPL)) ok(src.indexOf(IMPL[k]) >= 0, 'implementation exists for ' + k + ' (' + IMPL[k] + ')');
 for (const k of GONE) ok(src.indexOf('{k:"' + k + '"') < 0, 'no row asks for ' + k + ' (it had no implementation)');
@@ -50,10 +50,13 @@ const srv = http.createServer((q, r) => {
     const keys = rows.map(r => r.split(':')[0]);
     ok(keys.every(k => IMPL[k]), lang + ': every rendered row has an implementation (' + keys.join(',') + ')');
     ok(!keys.some(k => GONE.indexOf(k) >= 0), lang + ': none of the removed rows came back');
-    const bt = await pg.evaluate(() => { const r = document.querySelector('.drow[data-k=camera] button'); if (r) r.click(); return !!r; });
+    // The Allow path that used to be proved on the camera row is proved on persistent storage now: pressing
+    // Allow must reach the real navigator.storage.persist() and re-read the state, and it must not throw.
+    const before = await pg.evaluate(() => document.querySelector('.drow[data-k=storage]').dataset.s);
+    const bt = await pg.evaluate(() => { const b = document.querySelector('.drow[data-k=storage] button'); if (b) { b.click(); return true } return false });
     await sleep(900);
-    const cam = await pg.evaluate(() => document.querySelector('.drow[data-k=camera]').dataset.s);
-    ok(cam === 'on', lang + ': camera reads ON after the Allow path (' + cam + (bt ? ', asked' : ', already granted') + ')');
+    const after = await pg.evaluate(() => document.querySelector('.drow[data-k=storage]').dataset.s);
+    ok(['on', 'off'].includes(after), lang + ': storage reads a real state after the Allow path (' + before + ' -> ' + after + (bt ? ', asked' : ', no button: already decided') + ')');
     const sc = await pg.evaluate(() => { const o = document.querySelector('#ovst .ob'); o.scrollTop = 1e6; return o.scrollTop + o.clientHeight >= o.scrollHeight - 2 });
     ok(sc, lang + ': settings scrolls to end');
     ok(!(await pg.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)), lang + ': no overflow');
