@@ -1482,7 +1482,7 @@ function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new I
 var redoS=[];
 function commit(){var cs=JSON.stringify(site);if(cs===committed)return;if(committed){hist.push(committed);if(hist.length>40)hist.shift()}committed=cs;redoS=[];autosave();autoProj()}
 /* every committed project lands in the project list by itself, so it can be reopened without pressing Save */
-var apt;function autoProj(){clearTimeout(apt);apt=setTimeout(function(){if(!site||!site.name)return;try{var l=projects().filter(function(x){return x.name!==site.name});l.unshift(JSON.parse(JSON.stringify(site)));localStorage.setItem("forge-projects",JSON.stringify(l.slice(0,12)));histUI()}catch(e){}},900)}
+var apt;function autoProj(){clearTimeout(apt);apt=setTimeout(function(){if(!site||!site.name)return;try{var l=projects().filter(function(x){return x.name!==site.name});l.unshift(JSON.parse(JSON.stringify(site)));if(window.forgePersistOnce)window.forgePersistOnce();localStorage.setItem("forge-projects",JSON.stringify(l.slice(0,12)));histUI()}catch(e){}},900)}
 function autosave(){try{localStorage.setItem("forge-cur",committed)}catch(e){}}
 var lt;function lazy(){clearTimeout(lt);lt=setTimeout(preview,180)}
 var pvY=0;
@@ -1505,7 +1505,7 @@ window.addEventListener("message",function(e){var d=e.data;if(!d||!d.forgeKV)ret
  else if(d.op==="del"&&d.k!=null)localStorage.removeItem(p+String(d.k));
  else if(d.op==="clear")fgWipe(String(d.forgeKV));
 }catch(x){}});
-function saveProj(){
+function saveProj(){if(window.forgePersistOnce)window.forgePersistOnce();
  var l=projects().filter(function(x){return x.name!==site.name});l.unshift(site);
  try{localStorage.setItem("forge-projects",JSON.stringify(l.slice(0,12)));flash($("save"),t("saved"));histUI()}catch(e){say(String(e))}
 }
@@ -2205,20 +2205,21 @@ var od=drawChat;drawChat=function(){od();var last=CHAT[CHAT.length-1];if(!last||
 (function(){
 var NB=function(){return window.AethonNative||window.ForgeNative||window.OmniNative||null};
 var ROWS=[
- {k:"notifications",en:"Notifications",ar:"الإشعارات",web:"notifications"},
- {k:"camera",en:"Camera",ar:"الكاميرا",web:"camera"},
- {k:"microphone",en:"Microphone",ar:"الميكروفون",web:"microphone"},
- {k:"location",en:"Location",ar:"الموقع",web:"geolocation"},
  {k:"clipboard",en:"Clipboard (copy)",ar:"الحافظة (نسخ)",web:"clipboard-write"},
  {k:"storage",en:"Persistent storage",ar:"تخزين دائم",web:"persistent-storage"},
- /* Only what the app actually implements. Seven rows used to sit here asking for All files, Contacts,
-    Notification access, Display over other apps, Battery optimisation, Usage access and Default home
-    app; nothing in Forge reads any of them, and a row that asks for a capability with no code behind it
-    is what gets an app flagged as dangerous. Each row below has a call site: notifications, camera and
-    microphone and location through the browser prompt at the moment a project uses them, clipboard
-    through navigator.clipboard, storage through navigator.storage.persist. */];
+ /* Only capabilities this app actually uses, and each one has a first use that asks for it: the
+    clipboard is the copy buttons on invoices, sales, orders and the publish link, and persistent storage
+    is asked for by the first save (persistOnce, from saveProj and from the autosave), so the browser
+    cannot evict the person's projects without a word.
+    REMOVED 15 Dec 2026 - camera, microphone, notifications, location. Nothing in Forge opens a camera,
+    records audio, shows a notification or reads the device position: the map section links to Google Maps
+    instead of asking for geolocation. Those four rows asked the OS for hardware and access with no code
+    behind them, the same defect as the seven rows removed before them (All files, Contacts, Notification
+    access, Display over other apps, Battery optimisation, Usage access, Default home app). A permission
+    row is a promise. They come back only as features - voice input, scan a code, an alert that really
+    fires - each asking at its own first use. */];
 var ST={};
-function say(m){try{if(typeof chatSay==="function")chatSay("a",m)}catch(e){}}
+function say(m){function persistOnce(){try{if(!window.__ps&&navigator.storage&&navigator.storage.persist){window.__ps=1;navigator.storage.persist().catch(function(){})}}catch(e){}} window.forgePersistOnce=persistOnce; try{if(typeof chatSay==="function")chatSay("a",m)}catch(e){}}
 function webState(r){return new Promise(function(res){
  if(r.k==="notifications"&&"Notification" in window&&!navigator.permissions){res(Notification.permission==="granted"?"on":Notification.permission==="denied"?"blocked":"off");return}
  if(r.k==="storage"&&navigator.storage&&navigator.storage.persisted){navigator.storage.persisted().then(function(p){res(p?"on":"off")},function(){res("na")});return}
