@@ -6,7 +6,7 @@ that measures something else.
 
 | file | source | commit | sha256 |
 | --- | --- | --- | --- |
-| tools/release/assert-pages-api.sh | aethon-desktop tools/release/assert-pages-api.sh | a3790aca | b5c919f2d83d685fd1493f30c8c0ce60dd2dcaa7ef324a42eb59e2480e1dc7f9 |
+| tools/release/assert-pages-api.sh | aethon-desktop tools/release/assert-pages-api.sh | f0e794b | 5123d753d070f88cc083ec1de83e4148b37faa0f495c44c173f0a6bbcd6c88ef |
 | tools/ci/require-binaries.sh | aethon-desktop tools/ci/require-binaries.sh | a3790aca | c1c7f93667d58f2567d11599d12004c2a8370e1f15b78f1975d659e9702b356c |
 
 The layout is the source layout on purpose: assert-pages-api.sh calls `$(dirname "$0")/../../tools/ci/
