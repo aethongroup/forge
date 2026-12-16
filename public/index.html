@@ -4709,6 +4709,21 @@ try{pbHook()}catch(e){}
  function place(){var r=b.getBoundingClientRect();pop.style.top=Math.round(r.bottom+6)+'px';
   var right=Math.round(window.innerWidth-r.right);pop.style.right=(right<8?8:right)+'px';pop.style.left='auto'}
  function close(){pop.classList.remove('on');b.setAttribute('aria-expanded','false')}
+ /* "new" sits one button from undo and used to reload straight away. Measured before deciding what to say:
+    the open project is already in forge-projects (My projects) before the press and still there after it,
+    so the honest question is not "lose it?" but "start another, this one stays in My projects?". Cancel
+    keeps the site open; the press only happens on OK. */
+ var nb=document.getElementById('tbnw');
+ if(nb&&nb.onclick){
+  var nb0=nb.onclick;
+  nb.onclick=function(ev){
+   if(!window.site)return nb0.call(nb,ev);
+   var nm=(window.site&&window.site.name)||'';
+   var msg=T2("Start a new project?\n\n"+(nm?nm+" stays in My projects":"This one stays in My projects")+", so you can open it again from the projects button.",
+              "تبدأ مشروع جديد؟\n\n"+(nm?"«"+nm+"» هيفضل في مشاريعي":"هيفضل في مشاريعي")+"، وتقدر تفتحه تاني من زرار المشاريع.");
+   askBox(msg,function(){nb0.call(nb,ev)});
+  };
+ }
  b.onclick=function(e){e.stopPropagation();if(pop.classList.contains('on'))return close();place();pop.classList.add('on');b.setAttribute('aria-expanded','true')};
  document.addEventListener('click',function(e){if(!pop.classList.contains('on'))return;if(pop.contains(e.target)||e.target===b)return;close()},true);
  window.addEventListener('resize',function(){if(pop.classList.contains('on'))place()});
