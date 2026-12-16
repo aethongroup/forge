@@ -4724,8 +4724,8 @@ try{pbHook()}catch(e){}
     keeps the site open; the press only happens on OK. */
  (function(){
  var log=document.getElementById('cxlog');if(!log)return;
- function align(){var cc=log.querySelector('.cc');if(!cc)return;
-  var t=cc.offsetTop-log.offsetTop-6;if(t>0&&Math.abs(log.scrollTop-t)>4)log.scrollTop=t}
+ function align(){var ms=log.querySelectorAll('.cm.a'),last=ms[ms.length-1];if(!last)return;
+  var t=last.offsetTop-log.offsetTop-6;if(t>0&&Math.abs(log.scrollTop-t)>4)log.scrollTop=t}
  var ta=document.getElementById('cxin');
  if(ta)ta.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.shiftKey)return;
   var n=0,iv=setInterval(function(){align();if(++n>40)clearInterval(iv)},100)});
