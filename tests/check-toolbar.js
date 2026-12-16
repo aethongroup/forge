@@ -41,7 +41,7 @@ function serve(){return new Promise(res=>{const s=http.createServer((q,r)=>{cons
      return {toolH:Math.round(r.height),rows:Math.round(r.height/44),vp:window.innerHeight,
        overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
        publish:box('tbpb'),preview:box('tbpv'),files:box('tbfi'),undo:box('tbun'),more:box('tbmore'),
-       moved:['wabt','stb'].map(id=>({id,inDom:!!document.getElementById(id)}))};
+       moved:['cxacct','tbnw','cxset','wabt','stb'].map(id=>({id,inDom:!!document.getElementById(id)}))};
    });
    const tag=w+'x'+h;
    ck(errs.length===0,tag+': no uncaught error'+(errs.length?' - '+JSON.stringify(errs):''));
@@ -54,7 +54,7 @@ function serve(){return new Promise(res=>{const s=http.createServer((q,r)=>{cons
    const reach=await p.evaluate(()=>{const b=document.getElementById('tbmore');if(!b)return {no:1};b.click();
      const pop=document.getElementById('tbpop');if(!pop)return {nopop:1};
      const open=pop.classList.contains('on');
-     const out=['wabt','stb'].map(id=>{const e=document.getElementById(id);
+     const out=['cxacct','tbnw','cxset','wabt','stb'].map(id=>{const e=document.getElementById(id);
        if(!e)return id+':missing';const r=e.getBoundingClientRect();
        const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
        return id+':'+(r.width>0&&r.height>0&&(hit===e||e.contains(hit))?'ok':'unreachable')});
