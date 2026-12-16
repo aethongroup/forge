@@ -34,19 +34,24 @@ function serve(){return new Promise(res=>{const s=http.createServer((q,r)=>{cons
  fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end('no')}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(b)})});s.listen(0,'127.0.0.1',()=>res({s,port:s.address().port}))})}
 async function build(b,base,desc){
  const cx=await b.createBrowserContext();const p=await cx.newPage();await p.setViewport({width:390,height:844});
+ /* A harness that applies a patch must fail on the patched page's uncaught errors before it measures
+    anything. A fix that throws otherwise masquerades as the product misbehaving: that is exactly how a
+    ReferenceError in this file's own helper read as "the reply is sometimes lost" for an hour. */
+ const pageErrs=[];p.on('pageerror',e=>pageErrs.push(String(e).slice(0,140)));
  await p.goto(base,{waitUntil:'load'});await new Promise(r=>setTimeout(r,1200));
  await p.click('#cxin');await p.type('#cxin',desc);await p.keyboard.press('Enter');
  await new Promise(r=>setTimeout(r,5000));
  const read=()=>p.evaluate(()=>{const k=document.getElementById('cxlog').children;
    return {site:!!window.site,n:k.length,cls:k[2]?k[2].className:'',text:k[2]?(k[2].innerText||'').trim():'',chat:(window.CHAT||[]).length}});
  const a=await read();await new Promise(r=>setTimeout(r,1500));const c=await read();
- await cx.close();return {a,c};
+ await cx.close();a.errs=pageErrs;c.errs=pageErrs;return {a,c,errs:pageErrs};
 }
 (async()=>{
  const {s,port}=await serve();const base='http://127.0.0.1:'+port+'/';
  const b=await puppeteer.launch({executablePath:CHROME,headless:'new',args:['--no-sandbox','--disable-dev-shm-usage']});
  let bad=0;const ck=(ok,m)=>{if(!ok){bad++;console.log('FAIL '+m)}else console.log('PASS '+m)};
- const pre=(r,who)=>{const ok=r.site&&r.n>=3&&/\ba\b/.test(r.cls)&&r.text.length>20&&r.chat>=3;
+ const pre=(r,who)=>{ck(r.errs.length===0,who+': no uncaught error on the page'+(r.errs.length?' - '+JSON.stringify(r.errs):''));
+   const ok=r.site&&r.n>=3&&/\ba\b/.test(r.cls)&&r.text.length>20&&r.chat>=3;
    ck(ok,who+': the reply is where it is supposed to be ('+r.n+' children, third "'+r.cls+'", '+r.text.length+' chars, CHAT '+r.chat+')');return ok};
  try{
   const x=await build(b,base,'موقع لمخبز اسمه سنابل، بنبيع خبز بلدي وكرواسون');
