@@ -4688,6 +4688,10 @@ try{pbHook()}catch(e){}
    nowhere. The list gets its own rounded edge with a gap at top and bottom, so a scroll boundary reads as
    the container's edge rather than as broken text. The glass stays: it is the look. */
 #cxlog{margin:6px 8px;border-radius:14px}
+/* The card opens at the top of the site, not mid-hero: after a build the list was left scrolled to the
+   bottom, so the newest card's own title bar sat above the list's edge and its first visible line was a
+   clipped headline - which reads as a bug even though it is only a scroll position. */
+
 #cxbar{margin-bottom:2px}
 #tbpop .chip::before,#tbpop .chip::after{content:none!important}
 #tbpop .chip{justify-content:flex-start!important;width:100%;background:rgba(163,230,53,.12)!important;color:#e9f7cd!important;border-color:rgba(163,230,53,.5)!important}
@@ -4718,7 +4722,17 @@ try{pbHook()}catch(e){}
     the open project is already in forge-projects (My projects) before the press and still there after it,
     so the honest question is not "lose it?" but "start another, this one stays in My projects?". Cancel
     keeps the site open; the press only happens on OK. */
- var nb=document.getElementById('tbnw');
+ (function(){
+ var log=document.getElementById('cxlog');if(!log)return;
+ function align(){var cc=log.querySelector('.cc');if(!cc)return;
+  var t=cc.offsetTop-log.offsetTop-6;if(t>0&&Math.abs(log.scrollTop-t)>4)log.scrollTop=t}
+ var ta=document.getElementById('cxin');
+ if(ta)ta.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.shiftKey)return;
+  var n=0,iv=setInterval(function(){align();if(++n>40)clearInterval(iv)},100)});
+ var ob=new MutationObserver(function(){if(log.querySelector('.cc'))align()});
+ ob.observe(log,{childList:true,subtree:true});
+})();
+var nb=document.getElementById('tbnw');
  if(nb&&nb.onclick){
   var nb0=nb.onclick;
   nb.onclick=function(ev){
