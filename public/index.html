@@ -3629,7 +3629,10 @@ function arm(){all();setTimeout(all,300);setTimeout(all,1200)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arm);else arm();
 window.addEventListener('resize',function(){all()});window.addEventListener('load',arm);
 try{new MutationObserver(function(){all()}).observe(document.body,{childList:true,subtree:true})}catch(e){}})();</script>
-<script>window.basicDone=function(){return T2("Done. This is the basic template: a fixed layout, not built from your description, so the text on it is placeholder for you to change. Tap Preview to see it full screen, Files for the code, Download to get the project. Tell me what to change, or turn on Forge AI to build from what you described.","تمام. دي النسخة الأساسية: تخطيط جاهز مش مبني من وصفك، فالكلام اللي عليها مكان مؤقت تغيّره. دوس معاينة تشوفه بالشاشة الكاملة، ملفات للكود، وتنزيل تاخد المشروع. قوللي تغيّر إيه، أو شغّل الذكاء الاصطناعي يبني من اللي وصفته.")};</script><script>/* Glass language: sheets, panels and cards are translucent with a real blur behind them, in both
+<script>/* The reply follows the words the person wrote, not the interface toggle. */
+window.chatLang=function(){var v=String(window.__lastReq||"");return /[\u0600-\u06FF]/.test(v)?"ar":(S.lang==="ar"?"ar":"en")};
+window.T3=function(en,ar){return iso(window.chatLang()==="ar"?ar:((window.TLD&&window.TLD[en])||en))};
+window.basicDone=function(){return window.T3("Done. This is the basic template: a fixed layout, not built from your description, so the text on it is placeholder for you to change. Tap Preview to see it full screen, Files for the code, Download to get the project. Tell me what to change, or turn on Forge AI to build from what you described.","تمام. دي النسخة الأساسية: تخطيط جاهز مش مبني من وصفك، فالكلام اللي عليها مكان مؤقت تغيّره. دوس معاينة تشوفه بالشاشة الكاملة، ملفات للكود، وتنزيل تاخد المشروع. قوللي تغيّر إيه، أو شغّل الذكاء الاصطناعي يبني من اللي وصفته.")};</script><script>/* Glass language: sheets, panels and cards are translucent with a real blur behind them, in both
    themes. Injected after everything else so a look's own opaque .ov background cannot win by order,
    and the row fills follow the theme instead of a hardcoded white wash that vanishes in light mode. */
 (function(){var s=document.createElement('style');s.id='forgeglass';
