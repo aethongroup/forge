@@ -1,7 +1,0 @@
-node tests/check-arabic-tracking.js
-node tests/check-no-ai-site.js
-node tests/check-theme-contrast.js
-node tests/check-wa-number.js
-node tests/check-complete-site.js
-node tests/check-hostile-zip.js
-node tests/check-hidden.js
