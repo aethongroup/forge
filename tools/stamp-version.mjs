@@ -3,7 +3,7 @@
 // then misattributes the site - which is how aethonforge.pages.dev came to look like it was
 // deployed from 4c96fa19. Run this in the deploy, at the commit being deployed:
 //
-//   BUILD_ID_PY=/path/to/tools/release/build-id.py node tools/stamp-version.mjs public "$GITHUB_SHA"
+//   node tools/stamp-version.mjs public "$GITHUB_SHA"
 //
 // The build id comes from the same derivation the deploy uses for build.json (build-id.py
 // --from-tree), so the two documents cannot disagree. Exit: 0 written and read back, 1 refused,
@@ -25,14 +25,9 @@ if (!fs.existsSync(path.join(dir, 'index.html'))) die(1, dir + ' has no index.ht
 try { execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dir, stdio: 'pipe' }); }
 catch (e) { die(3, dir + ' is not in a git work tree, so the id cannot be a fact about the committed bytes: ' + String(e.message).slice(0, 120)); }
 
-// WHERE THE DERIVATION LIVES. build-id.py is the deploy's own tool and it lives in the repository that runs the
-// deploy, not in this one: a copy here would be a second derivation that could drift from the one build.json is
-// written with, and the whole point of this stamp is that the two documents cannot disagree. So the caller names
-// it with BUILD_ID_PY, and the default is the path this tree would have if the tool ever moves in.
-const buildIdPy = process.env.BUILD_ID_PY || path.join(here, 'release', 'build-id.py');
 let id;
 try {
-  id = execFileSync('python3', [buildIdPy, product, '--from-tree', dir], { encoding: 'utf8' }).trim();
+  id = execFileSync('python3', [path.join(here, 'release', 'build-id.py'), product, '--from-tree', dir], { encoding: 'utf8' }).trim();
 } catch (e) {
   const msg = (e.stdout || '') + (e.stderr || '') + e.message;
   if (/not in a git work tree/.test(msg)) die(3, 'build-id.py could not derive an id: ' + msg.trim().split('\n')[0]);

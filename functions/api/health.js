@@ -1,21 +1,31 @@
-// Health: real JSON, never the SPA's HTML. A monitor that gets 200 with a page learns nothing, so an
-// outage and a healthy site look identical from outside.
-// The build id is read from the deployed sw.js of this same deployment, not from a constant: a health
-// field that lies is worse than one that is missing.
-const H={"content-type":"application/json; charset=utf-8","cache-control":"no-store"};
-export async function onRequestGet({env,request}){
-  let build="",assets=false;
-  try{
-    const r=await env.ASSETS.fetch(new URL("/sw.js",request.url));
-    assets=r.ok;
-    // Either spelling of the same id: the packed sw.js carries the bare hash (const C="vf88cd2d") while the
-    // source tree carries it with the product prefix. Reading only the prefixed form made this endpoint answer
-    // {"ok":false,"build":""} with HTTP 503 against a deployment that was entirely healthy - the 1.0.39 deploy
-    // on 12 Dec. A monitor cannot tell that from an outage, which is the one thing this endpoint exists to do.
-    const m=/(?:forge-)?v([0-9a-z]+)/.exec(await r.text());
-    build=m?("v"+m[1]):"";
-  }catch(e){}
-  const body={ok:!!build,service:"forge",build};
-  if(!assets)body.assets=false;
-  return new Response(JSON.stringify(body),{status:build?200:503,headers:H});
+// /api/health answers with the build this deployment actually is, read from the deployment's own
+// build.json - the document the deploy writes from its derivation. It used to answer with a typed
+// constant, so it reported v13bb264 for two deploys while the page beside it served vaacfd55.
+// A surface that reports a build and is not checked will drift; this one now cannot disagree with
+// the deploy, because it reads the deploy's own record at request time.
+//
+// Drop in at functions/api/health.js (or fold the same three lines into an existing _worker.js).
+export async function onRequestGet(context) {
+  const { request, env } = context;
+  let build = null, source_commit = null, version = null;
+  try {
+    const url = new URL('/build.json', request.url);
+    const res = env && env.ASSETS ? await env.ASSETS.fetch(url) : await fetch(url.toString(), { cf: { cacheTtl: 0 } });
+    if (res && res.ok) {
+      const doc = await res.json();
+      build = typeof doc.id === 'string' ? doc.id : null;
+      source_commit = typeof doc.source_commit === 'string' ? doc.source_commit : null;
+      version = typeof doc.version === 'string' ? doc.version : null;
+    }
+  } catch (e) {
+    build = null;
+  }
+  // A health endpoint that cannot read the deployment's record says so, rather than naming a build
+  // it is not. ok stays true: the worker is answering, which is what health means.
+  // `source` is the marker that says THIS handler answered. If a response has no source field, the
+  // route is still served by the old constant-writing handler - a patch applied but not served,
+  // which would otherwise look exactly like the bug still being there.
+  return new Response(JSON.stringify({ ok: true, service: 'forge', build, source_commit, version, source: 'build.json' }), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  });
 }

@@ -42,14 +42,27 @@ const compare = (docs) => {
     'version.json ' + JSON.stringify(version.source_commit) + ' vs build.json ' + JSON.stringify(build.source_commit));
   add('R3 the version document names the same version', version.version === build.version ? 'PASS' : 'FAIL',
     'version.json ' + JSON.stringify(version.version) + ' vs build.json ' + JSON.stringify(build.version));
+  if (docs.health === undefined) {
+    add('R4 the health endpoint reports the build the deployment is', 'COULD-NOT-MEASURE', 'no /api/health to read');
+  } else if (docs.health === null) {
+    add('R4 the health endpoint reports the build the deployment is', 'COULD-NOT-MEASURE', '/api/health answered but named no build');
+  } else {
+    if (docs.healthSource !== 'build.json') console.log('note  /api/health carries no source marker, so the handler that reads build.json is not the one answering - a patch applied but not served looks exactly like this');
+    add('R4 the health endpoint reports the build the deployment is', docs.health === build.id ? 'PASS' : 'FAIL',
+      '/api/health says ' + JSON.stringify(docs.health) + ' while build.json id is ' + JSON.stringify(build.id) +
+      ' - a surface that reports a build and is not checked will drift');
+  }
   console.log('note  version.json build string ' + JSON.stringify(version.build) + ', build.json id ' + JSON.stringify(build.id) +
     (build.declared_difference ? ' (deploy recorded a declared difference: ' + JSON.stringify(build.declared_difference.before) + ' -> ' + JSON.stringify(build.declared_difference.after) + ')' : ''));
 };
 
 if (url) {
-  const [pageRes, buildRes, verRes] = await Promise.all([get(url.replace(/\/$/, '') + '/'), get(url.replace(/\/$/, '') + '/build.json'), get(url.replace(/\/$/, '') + '/version.json')]);
+  const origin = url.replace(/\/$/, '');
+  const [pageRes, buildRes, verRes, healthRes] = await Promise.all([get(origin + '/'), get(origin + '/build.json'), get(origin + '/version.json'), get(origin + '/api/health')]);
   const m = pageRes.text ? /name=["']build["']\s+content=["']([^"']+)["']/.exec(pageRes.text) : null;
-  compare({ page: m ? m[1] : null, build: buildRes.json, version: verRes.json });
+  const health = healthRes.error ? undefined : (healthRes.json && typeof healthRes.json.build === 'string' ? healthRes.json.build : null);
+  const healthSource = healthRes.json ? healthRes.json.source : undefined;
+  compare({ page: m ? m[1] : null, build: buildRes.json, version: verRes.json, health, healthSource });
 } else if (tree) {
   const dir = path.resolve(tree);
   const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return null; } };
