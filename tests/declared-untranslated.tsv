@@ -1,0 +1,351 @@
+# App-name and description cells that are still English, one per line as <lang>\t<key>.
+#
+# THIS LIST MAY ONLY SHRINK. Every line is a reader seeing an English word in their own
+# language. A language-lane pass that fills a cell deletes its line; nothing adds one back
+# except a new product string that has not been translated yet, and that is a temporary line
+# with the reason on it. A check that goes red 339 times on its first honest run is a check
+# that gets waived wholesale by Friday, so it starts as this list and the number is visible
+# rather than remembered.
+#
+# EGP and WhatsApp never appear here: they are loan terms and stay Latin on purpose.
+#
+# Measured 2026-12-18 against public/i18n/apps/*.json: 339 cells, 90 keys, 97 packs.
+af	Admin
+af	Item
+af	Pomodoro timer
+af	items
+af	min
+az	Admin
+az	min
+az	of
+bs	Admin
+bs	Cart
+bs	Out of stock
+bs	Transport
+bs	min
+ca	Admin
+ca	Client
+ca	Clients
+ca	Cost
+ca	Net
+ca	Quiz
+ca	Subtotal
+ca	Total
+ca	Transport
+ca	min
+ca	present
+ceb	Address
+ceb	Admin
+ceb	BMI calculator
+ceb	Calculator
+ceb	Cart
+ceb	Cash on delivery
+ceb	Checkout
+ceb	Edit
+ceb	Stock
+ceb	Subtotal
+ceb	min
+cs	Admin
+cs	Student
+cs	min
+cy	Cart
+cy	Cost
+cy	min
+da	Admin
+da	Checkout
+da	Pause
+da	Pomodoro timer
+da	Quiz
+da	Shopping
+da	Subtotal
+da	Timer
+da	min
+de	Admin
+de	Countdown
+de	Name
+de	Pause
+de	Quiz
+de	Start
+de	Timer
+de	Transport
+de	min
+eo	Admin
+eo	Checkout
+eo	min
+es	Total
+et	Admin
+et	Transport
+et	min
+eu	Admin
+eu	min
+fi	Admin
+fi	Store
+fi	min
+fr	Client
+fr	Contacts
+fr	Date
+fr	Pause
+fr	Question
+fr	Score
+fr	Total
+fr	Transport
+fr	min
+fy	A course platform: lessons with real content, progress saved on the device, and a sample course you can open right away.
+fy	A working shop: a real catalogue, a cart, delivery details, orders saved on the device, and an admin screen that adds and edits products.
+fy	Add to cart
+fy	Address
+fy	Admin
+fy	All lessons
+fy	Back
+fy	Bills
+fy	Cart
+fy	Cash on delivery
+fy	Category
+fy	Checkout
+fy	Contents
+fy	Continue
+fy	Copy order
+fy	Course
+fy	Course finished
+fy	Courses
+fy	Delivery
+fy	Done
+fy	Edit
+fy	Food
+fy	Fun
+fy	In stock
+fy	Lesson
+fy	Lessons
+fy	Mark done
+fy	Mark not done
+fy	New product
+fy	Next lesson
+fy	No orders yet. Place one and it shows here.
+fy	Nothing here yet.
+fy	Order
+fy	Order saved
+fy	Orders
+fy	Other
+fy	Out of stock
+fy	Product name
+fy	Progress
+fy	Remove
+fy	Reset progress
+fy	Sample course
+fy	Search courses
+fy	Search products
+fy	Send order
+fy	Shop
+fy	Start
+fy	Store
+fy	Thank you, we will call you to confirm.
+fy	Timer
+fy	Transport
+fy	Your cart is empty.
+fy	Your name
+fy	Your progress
+fy	completed
+fy	lessons done
+fy	min
+fy	of
+ga	Cart
+gl	Admin
+gl	Checkout
+gl	Stock
+gl	Subtotal
+gl	Total
+gl	min
+ha	Admin
+ha	Store
+ha	min
+haw	Admin
+haw	min
+hr	Video player
+hr	min
+ht	Admin
+ht	Edit
+ht	Net
+ht	Total
+ht	min
+hu	Admin
+hu	min
+id	Admin
+id	Subtotal
+id	Target
+id	Total
+ig	Admin
+ig	Net
+ig	min
+is	Admin
+it	Quiz
+it	Timer
+it	min
+ku	A course platform: lessons with real content, progress saved on the device, and a sample course you can open right away.
+ku	A working shop: a real catalogue, a cart, delivery details, orders saved on the device, and an admin screen that adds and edits products.
+ku	Add to cart
+ku	Address
+ku	Admin
+ku	All lessons
+ku	Back
+ku	Bills
+ku	Cart
+ku	Cash on delivery
+ku	Category
+ku	Checkout
+ku	Contents
+ku	Continue
+ku	Copy order
+ku	Course
+ku	Course finished
+ku	Courses
+ku	Delivery
+ku	Done
+ku	Edit
+ku	Food
+ku	Fun
+ku	In stock
+ku	Lesson
+ku	Lessons
+ku	Mark done
+ku	Mark not done
+ku	New product
+ku	Next lesson
+ku	No orders yet. Place one and it shows here.
+ku	Nothing here yet.
+ku	Order
+ku	Order saved
+ku	Orders
+ku	Other
+ku	Out of stock
+ku	Product name
+ku	Progress
+ku	Quiz
+ku	Remove
+ku	Reset
+ku	Reset progress
+ku	Sample course
+ku	Search courses
+ku	Search products
+ku	Send order
+ku	Shop
+ku	Store
+ku	Thank you, we will call you to confirm.
+ku	Transport
+ku	Your cart is empty.
+ku	Your name
+ku	Your progress
+ku	completed
+ku	lessons done
+ku	min
+ku	of
+la	BMI calculator
+la	Subtotal
+la	min
+lb	Admin
+lb	All
+lb	Client
+lb	Client (optional)
+lb	Countdown
+lb	Quiz
+lb	Score
+lb	Start
+lb	Stock
+lb	Timer
+lb	Total
+lb	Transport
+lt	Admin
+lt	min
+lv	Progress
+lv	min
+mg	Admin
+mg	Delivery
+mg	Pomodoro timer
+mg	Sample course
+mg	Store
+mg	Transport
+mg	min
+ms	Admin
+ms	Checkout
+ms	Unit
+ms	min
+mt	Flashcards
+mt	Out of stock
+mt	Progress
+mt	Student
+mt	Subtotal
+mt	Timer
+mt	Total
+mt	min
+nl	Product
+nl	Quiz
+nl	Timer
+nl	min
+no	Admin
+no	Pause
+no	Pomodoro timer
+no	Quiz
+no	Start
+no	Timer
+no	min
+ny	Admin
+ny	Order
+ny	Transport
+ny	min
+pl	Start
+pl	Student
+pl	Transport
+pl	min
+pt	Item
+pt	Subtotal
+pt	Total
+pt	min
+ro	Admin
+ro	Calculator
+ro	Cart
+ro	Client
+ro	Cost
+ro	Net
+ro	Subtotal
+ro	Total
+ro	Transport
+ro	min
+rw	Pomodoro timer
+rw	min
+sk	Admin
+sk	min
+sl	Transport
+sl	min
+sm	BMI calculator
+sm	Pomodoro timer
+sm	min
+sn	Stock
+so	Admin
+so	In stock
+so	min
+sq	Admin
+sq	Timer
+sq	min
+sv	Student
+sv	Timer
+sv	Transport
+sv	min
+sw	min
+tl	Address
+tl	Admin
+tl	BMI calculator
+tl	Calculator
+tl	Cart
+tl	Countdown
+tl	Counter
+tl	Item
+tl	Order
+tl	Stock
+tl	Subtotal
+tl	min
+uz	Admin
+uz	Transport
+uz	min
+xh	Admin
+yo	Fun
+yo	min
+zu	Admin
