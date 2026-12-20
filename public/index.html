@@ -4771,8 +4771,16 @@ try{pbHook()}catch(e){}
  var pop=document.createElement('div');pop.id='tbpop';
  moved.forEach(function(el){pop.appendChild(el)});
  tools.appendChild(b);document.body.appendChild(pop);
+ /* THE PANEL STAYS INSIDE THE VIEWPORT. It used to be placed by its right edge alone: right = innerWidth - the
+    button's right, floored at 8. That is correct at desktop widths and it leaves the phone, because the toolbar
+    scrolls horizontally and at 390 the ⋯ button can sit near its left end - a 181-wide panel anchored to that
+    button's right edge opened at x=-97, so its second column was off the left of the screen and could not be
+    tapped while the DOM said the link was there. The position below is the same right-aligned one, clamped to
+    [8, innerWidth - 8]; wherever the old position already fit, the two produce the same left. */
  function place(){var r=b.getBoundingClientRect();pop.style.top=Math.round(r.bottom+6)+'px';
-  var right=Math.round(window.innerWidth-r.right);pop.style.right=(right<8?8:right)+'px';pop.style.left='auto'}
+  var w=pop.offsetWidth||0;var left=Math.round(r.right)-w;var maxLeft=window.innerWidth-w-8;
+  if(left>maxLeft)left=maxLeft;if(left<8)left=8;
+  pop.style.right='auto';pop.style.left=left+'px'}
  function close(){pop.classList.remove('on');b.setAttribute('aria-expanded','false')}
  /* "new" sits one button from undo and used to reload straight away. Measured before deciding what to say:
     the open project is already in forge-projects (My projects) before the press and still there after it,
@@ -4799,7 +4807,7 @@ var nb=document.getElementById('tbnw');
    askBox(msg,function(){nb0.call(nb,ev)});
   };
  }
- b.onclick=function(e){e.stopPropagation();if(pop.classList.contains('on'))return close();place();pop.classList.add('on');b.setAttribute('aria-expanded','true')};
+ b.onclick=function(e){e.stopPropagation();if(pop.classList.contains('on'))return close();pop.classList.add('on');place();b.setAttribute('aria-expanded','true')};
  document.addEventListener('click',function(e){if(!pop.classList.contains('on'))return;if(pop.contains(e.target)||e.target===b)return;close()},true);
  window.addEventListener('resize',function(){if(pop.classList.contains('on'))place()});
  }
