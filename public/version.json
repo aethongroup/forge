@@ -1,7 +1,7 @@
 {
   "product": "forge",
   "build": "vbbeb887",
-  "version": "1.0.47",
+  "version": "1.0.48",
   "source_commit": "069b74d3e05a5dacc87dbde9c05125f4cf0ec573",
   "server": "v1f8ebf1",
   "id_def": 4
