@@ -564,6 +564,43 @@ html :is(#gen,#chatsend,#cxbar #cxsend):is(:disabled,[aria-disabled="true"]){
  <p class="note" style="font-size:14px" data-i="ai"></p>
 </section>
 </div>
+<section id="getforge" aria-labelledby="getforge-h" style="max-width:1000px;margin:40px auto 8px;padding:0 16px">
+<h2 id="getforge-h" style="font-size:20px;margin:0 0 6px"><span class="lonly-en">Get FORGE on your device</span><span class="lonly-ar">نزّل FORGE على جهازك</span></h2>
+<p style="opacity:.75;font-size:13px;margin:0 0 14px"><span class="lonly-en">Each button is the published file for that platform, and the version beside it is the version of that file.</span><span class="lonly-ar">كل زر هو الملف المنشور للنظام ده، والنسخة اللي جنبه هي نسخة الملف نفسه.</span></p>
+<div id="getforge-row" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<p id="getforge-note" style="opacity:.6;font-size:12px;margin:10px 0 0"></p>
+</section>
+<script>
+/* THE DOWNLOAD ROW IS BUILT FROM THE FEED, NOT TYPED.
+   2026-12-21: FORGE's own site offered no way to install FORGE - no link to any file, no reference to the
+   download route, and no install prompt either. A person on the product's own page had nowhere to go, which is
+   the Al-Mahdi defect one step further: not a substitute offered, but nothing at all.
+   The row reads the same feed the hub reads, so each platform prints the version of the file its own link hands
+   over. That matters here: the feed carries 1.0.53 for windows, linux, linux-deb and android and 1.0.47 for mac
+   and mac-intel, and one number printed over all six would be a lie about four of them. A platform the feed does
+   not carry is not drawn, so the row cannot link to a file that does not exist. */
+(function(){
+  var PL=[['windows','Windows'],['mac','macOS (Apple silicon)'],['mac-intel','macOS (Intel)'],['linux','Linux (AppImage)'],['linux-deb','Linux (.deb)'],['android','Android']];
+  var row=document.getElementById('getforge-row'), note=document.getElementById('getforge-note');
+  if(!row)return;
+  function say(en,ar){if(note)note.innerHTML='<span class="lonly-en">'+en+'</span><span class="lonly-ar">'+ar+'</span>';}
+  fetch('https://datum-dl.pages.dev/versions.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    var p=((j.products||{}).forge)||{}, plats=p.platforms||{}, drew=0;
+    PL.forEach(function(x){
+      var b=plats[x[0]];
+      if(!b||b.state!=='build'||!b.version)return;
+      var a=document.createElement('a');
+      a.href='https://datum-dl.pages.dev/dl/forge/'+x[0];
+      a.rel='noopener';
+      a.style.cssText='display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid currentColor;border-radius:10px;text-decoration:none;color:inherit;font-size:13px';
+      var nm=document.createElement('b');nm.textContent=x[1];
+      var vr=document.createElement('span');vr.style.opacity='.7';vr.setAttribute('translate','no');vr.textContent=b.version;
+      a.appendChild(nm);a.appendChild(vr);row.appendChild(a);drew++;
+    });
+    if(!drew)say('No build is published on the download route right now.','مفيش نسخة منشورة على مسار التحميل دلوقتي.');
+  }).catch(function(){say('The download list could not be read just now. The route itself is datum-dl.pages.dev.','مش قادرين نقرا قائمة التحميل دلوقتي. المسار نفسه على datum-dl.pages.dev.');});
+})();
+</script>
 <footer><img class='dmk dmk-m' src='datum-mark-mono-light.svg' alt=''><img class='dmk dmk-l' src='datum-mark-mono-dark.svg' alt=''>© DATUM Technology Group · <a href="https://datumhq.pages.dev" data-i="home">Back to DATUM</a> · <a href="https://datum-legal.pages.dev/forge/privacy" rel="noopener"><span class="lonly-ar">الخصوصية</span><span class="lonly-en">Privacy</span></a> · <a href="https://datum-legal.pages.dev/forge/terms" rel="noopener"><span class="lonly-ar">الشروط</span><span class="lonly-en">Terms</span></a> · <span id="ftver" translate="no"></span></footer>
 <script id="firstpaint">/* The Arabic the first frame shows, and the direction that belongs to it, written in one step as the
    last thing parsed before the app's own scripts. Without this the first frame was English text in an rtl
