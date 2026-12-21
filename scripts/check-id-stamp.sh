@@ -47,7 +47,15 @@ compare(){ # compare <want>, carrier lines on stdin
     if [ "$k" = "absent" ]; then
       echo "FAIL: $v - the carrier is missing, so nothing here says which build this tree is"; bad=1; continue
     fi
-    if [ "$v" = "$want" ]; then echo "  ok    $k carries $v"
+    # ONE ID, TWO SPELLINGS. The derivation prints the prefixed form (forge-v...), sw.js carries it
+    # that way, and the meta and the record carry the bare id - which is what the live site serves and
+    # what the site's own readers (the payload comparison, the feed's surface document) compare against.
+    # Measured 2026-12-21: a restamp that wrote the prefixed form into all three carriers passed this
+    # check and then refused at the payload cut, because the tree's index.html no longer matched the
+    # page the site serves. The prefix is normalised on both sides, so either spelling agrees with the
+    # derivation and a genuinely different id still differs.
+    nv=${v#forge-}; nw=${want#forge-}
+    if [ "$nv" = "$nw" ]; then echo "  ok    $k carries $v"
     else echo "  FAIL  $k carries $v, the tree derives $want"; bad=1; fi
   done
   return $bad
@@ -72,6 +80,7 @@ if [ "$SELF" = "1" ]; then
   case_run "a stale sw.js fails" 1 forge-v2222222 forge-v1111111 forge-v1111111
   case_run "a stale meta build fails" 1 forge-v1111111 forge-v2222222 forge-v1111111
   case_run "a stale version record fails" 1 forge-v1111111 forge-v1111111 forge-v2222222
+  case_run "the bare spelling agrees with the prefixed derivation" 0 forge-v1111111 v1111111 v1111111
   case_run "the control: the same fixture passes when nothing is stale" 0 forge-v1111111 forge-v1111111 forge-v1111111
   rm -rf "$T"
   if [ "$fails" != "0" ]; then echo "self-test: $fails of $total cases FAILED"; exit 1; fi
