@@ -18,6 +18,20 @@ const b = html.indexOf('</script>', a);
 if (a < 0 || b < 0) { console.log('FAIL the download row script is not in public/index.html where this test looks for it'); process.exit(1); }
 const code = html.slice(a, b);
 
+/* WHERE THE ROW MUST NOT BE. The first attempt at this row was inserted before a `<footer>` that turned out
+   to belong to pageHtml() - the template for the sites FORGE's users generate - so it would have shipped my
+   markup inside every customer's page and broken the builder. A careful read caught it; this case is what
+   catches it next time. The row belongs in the site's own document, which is above that function. */
+const pageHtmlAt = html.indexOf('function pageHtml');
+if (pageHtmlAt >= 0 && a > pageHtmlAt) {
+  console.log('FAIL the download row sits inside pageHtml(), the generated-site template, so it would ship in every customer page');
+  process.exit(1);
+}
+if (html.split('/* THE DOWNLOAD ROW IS BUILT FROM THE FEED').length !== 2) {
+  console.log('FAIL the row marker appears more than once, so one copy can drift from the other');
+  process.exit(1);
+}
+
 const FEED = { products: { forge: { platforms: {
   windows: { state: 'build', version: '1.0.53' }, linux: { state: 'build', version: '1.0.53' },
   'linux-deb': { state: 'build', version: '1.0.53' }, android: { state: 'build', version: '1.0.49' },

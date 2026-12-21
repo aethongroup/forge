@@ -13,14 +13,27 @@
 #   * a web tree whose build id is not the manifest's - the payload would deploy bytes it does not describe
 #   * a tree that asks for a file it does not carry  - the site would serve a page with a hole in it
 #
+# THE FAMILY CHANGED ON 2026-12-21, AND IT IS NOT A FALLBACK. This script used to resolve
+# `forge-payload-v<version>`, and nothing in either repository creates that family: the newest one was cut by
+# hand, with no producer in the tree. `forge-web-v<build>` is cut by a workflow that runs
+# (aethon-desktop/.github/workflows/forge-web-release.yml), and it publishes a descriptor naming the source
+# commit and the build, a tarball of the tree, and SHA256SUMS.txt over every asset. The site deploys from that
+# family now, and the checks below are the same checks: version, build id in three places, no file the tree
+# asks for and does not carry, and the id re-derived from the commit the descriptor names.
+#
+# The three things this refuses by name rather than working around: a release with no descriptor, a release
+# with no SHA256SUMS.txt, and a tarball whose digest is not the one the sums file states. There is no fallback
+# to the old family - a deploy that quietly falls back is how a page serves last week's bytes under this
+# week's number.
+#
 # Usage:
-#   scripts/deploy-from-payload.sh --tag forge-payload-v1.0.29 [--dry-run] [--repo aethongroup/aethon-desktop]
+#   scripts/deploy-from-payload.sh --tag forge-web-vfd7cc80 [--dry-run] [--repo aethongroup/aethon-desktop]
 #
 # --dry-run resolves, downloads, and runs every check, then stops before the upload and prints what would
 # have been deployed. That is the mode the checks are proved in; it never talks to Cloudflare.
 set -uo pipefail
 
-TAG=""; DRY=0; CHECKLIVE=0; REPO="aethongroup/aethon-desktop"; MANIFEST_NAME="forge-payload-manifest.json"; FIXTURE=""
+TAG=""; DRY=0; CHECKLIVE=0; REPO="aethongroup/aethon-desktop"; MANIFEST_NAME=""; FIXTURE=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --tag) TAG="${2:-}"; shift 2 ;;
@@ -36,7 +49,11 @@ while [ $# -gt 0 ]; do
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
-[ -n "$TAG" ] || { echo "USAGE: deploy-from-payload.sh --tag <payload tag> [--dry-run]" >&2; exit 2; }
+[ -n "$TAG" ] || { echo "USAGE: deploy-from-payload.sh --tag <forge-web tag> [--dry-run]" >&2; exit 2; }
+# The descriptor asset is named after the tag it describes: forge-web-vfd7cc80.json. A caller may still name a
+# different one with --manifest; the default is the release's own name rather than a fixed filename, because a
+# fixed name is the second place a family's shape has to be kept in step.
+[ -n "$MANIFEST_NAME" ] || MANIFEST_NAME="$TAG.json"
 
 API="https://api.github.com/repos/$REPO"
 API_REPO="https://api.github.com/repos/aethongroup/forge"
@@ -66,24 +83,36 @@ if [ "$CODE" != "200" ]; then
   echo "REFUSED: $API/releases/tags/$TAG answered HTTP $CODE, so there is no payload to deploy"
   head -c 300 "$WORK/release.json"; echo; exit 1
 fi
-WEB_URL=$(jq -r --arg n "$MANIFEST_NAME" '.assets[] | select(.name | endswith("-web.tar.gz")) | .browser_download_url' "$WORK/release.json" | head -1)
+WEB_URL=$(jq -r '.assets[] | select(.name | endswith(".tar.gz")) | .browser_download_url' "$WORK/release.json" | head -1)
 MAN_URL=$(jq -r --arg n "$MANIFEST_NAME" '.assets[] | select(.name == $n) | .browser_download_url' "$WORK/release.json" | head -1)
-[ -n "$WEB_URL" ] || { echo "REFUSED: $TAG carries no -web.tar.gz asset"; exit 1; }
-[ -n "$MAN_URL" ] || { echo "REFUSED: $TAG carries no $MANIFEST_NAME"; exit 1; }
-for u in "$WEB_URL" "$MAN_URL"; do
+SUMS_URL=$(jq -r '.assets[] | select(.name == "SHA256SUMS.txt") | .browser_download_url' "$WORK/release.json" | head -1)
+[ -n "$WEB_URL" ] || { echo "REFUSED: $TAG carries no .tar.gz asset, so there is no tree to deploy"; exit 1; }
+[ -n "$MAN_URL" ] || { echo "REFUSED: $TAG carries no $MANIFEST_NAME descriptor, so which commit and build it is cannot be read"; exit 1; }
+[ -n "$SUMS_URL" ] || { echo "REFUSED: $TAG carries no SHA256SUMS.txt, so the tarball's digest could not be checked against anything. Nothing was uploaded."; exit 1; }
+for u in "$WEB_URL" "$MAN_URL" "$SUMS_URL"; do
   c=$(curl -sL -m 120 -o "$WORK/$(basename "$u")" -w '%{http_code}' -H "Authorization: Bearer $TOKEN" "$u")
   [ "$c" = "200" ] || { echo "REFUSED: downloading $(basename "$u") answered HTTP $c"; exit 1; }
 done
+# The digest the sums file states for this exact tarball, and nothing else.
+TARBALL=$(basename "$WEB_URL")
+WANT_SUM=$(awk -v n="$TARBALL" '$2 == n || $2 == "*" n {print $1; exit}' "$WORK/SHA256SUMS.txt")
+[ -n "$WANT_SUM" ] || { echo "REFUSED: SHA256SUMS.txt in $TAG names no entry for $TARBALL, so its digest is not stated. Nothing was uploaded."; exit 1; }
+GOT_SUM=$(sha256sum "$WORK/$TARBALL" | cut -d' ' -f1)
+if [ "$GOT_SUM" != "$WANT_SUM" ]; then
+  echo "REFUSED: $TARBALL hashes to $GOT_SUM and SHA256SUMS.txt states $WANT_SUM, so the bytes are not the ones the release describes. Nothing was uploaded."
+  exit 1
+fi
+echo "digest: $TARBALL matches SHA256SUMS.txt ($GOT_SUM)"
 
 STAGE="$WORK/site"
 mkdir -p "$STAGE"
-tar xzf "$WORK"/*-web.tar.gz -C "$STAGE" || { echo "REFUSED: the web tarball did not extract"; exit 1; }
+tar xzf "$WORK"/*.tar.gz -C "$STAGE" || { echo "REFUSED: the web tarball did not extract"; exit 1; }
 fi
 
 MAN_VERSION=$(jq -r '.version // empty' "$WORK/$MANIFEST_NAME")
-MAN_BUILD=$(jq -r '.web_build // empty' "$WORK/$MANIFEST_NAME")
+MAN_BUILD=$(jq -r '.build // empty' "$WORK/$MANIFEST_NAME")
 [ -n "$MAN_VERSION" ] || { echo "REFUSED: $TAG's manifest carries no version, so the deploy cannot say what it ships"; exit 1; }
-[ -n "$MAN_BUILD" ] || { echo "REFUSED: $TAG's manifest carries no web_build"; exit 1; }
+[ -n "$MAN_BUILD" ] || { echo "REFUSED: $TAG's descriptor carries no build, so which build this deploys could not be read. Nothing was uploaded."; exit 1; }
 
 # 2. The tree's own version. Absent is a refusal, not a zero: a payload cut before the version was written
 #    into version.json would deploy a page that cannot answer the question this whole order exists for.
@@ -175,9 +204,9 @@ mkdir -p "$DEPLOY"
 cp -a "$STAGE" "$DEPLOY/public" || { echo "REFUSED: could not stage the payload's tree"; exit 1; }
 cp -a "$ROOT/functions" "$ROOT/wrangler.toml" "$DEPLOY/" || { echo "REFUSED: this repo has no functions/ or wrangler.toml to deploy with the payload"; exit 1; }
 
-PAGE_COMMIT=$(jq -r '.page_commit // empty' "$WORK/$MANIFEST_NAME")
+PAGE_COMMIT=$(jq -r '.source_commit // empty' "$WORK/$MANIFEST_NAME")
 if [ -z "$PAGE_COMMIT" ]; then
-  echo "REFUSED: $TAG's manifest names no page_commit, so the id it records cannot be re-derived from the tree it was packed from. Nothing was uploaded."
+  echo "REFUSED: $TAG's descriptor names no source_commit, so the id it records cannot be re-derived from the tree it was packed from. Nothing was uploaded."
   exit 1
 fi
 SRC="$WORK/src"
