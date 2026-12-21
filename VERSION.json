@@ -1,5 +1,5 @@
 {
-  "version": "1.0.49",
-  "versionCode": 10049,
+  "version": "1.0.50",
+  "versionCode": 10050,
   "note": "The version FORGE is, stated once, in the repository that owns the product. VERSION holds the same string for the web deploy and for anything that reads a plain file; this file exists because Android compares an integer, and a versionCode that lives only in whoever dispatches the APK cut is a number nobody can review. aethon-desktop forge-android-src/AndroidManifest.xml must carry the same versionName and versionCode, and its cut fails when they disagree with this file. Bump both in the same commit as VERSION."
 }
