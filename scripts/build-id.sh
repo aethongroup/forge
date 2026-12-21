@@ -18,7 +18,13 @@ set -uo pipefail
 # 2026-12-15: moved from c0e0e951 to 9821065. The old pin ran ID_DEF 2, two definitions behind the tool's own
 # (definition 3 hashes the product version in, definition 4 covers every git-tracked byte instead of a
 # hand-maintained skip list), and its server and deploy numbers were derived under that older recipe.
-PIN=9821065
+# 2026-12-21: moved from 9821065 to 3c2b9674. That pin predates the change that makes the version come from the
+# tree being hashed rather than from a package.json beside it, and the two derive DIFFERENT ids for the same
+# bytes: on a worktree of aethongroup/forge 5f21710, the old pin printed vdba2ff6 and the current tool printed
+# vfd7cc80, both claiming definition 4. The site's packer uses the current tool, so a deploy that re-derives
+# with the old pin refuses every correct payload - which is what it did on 2026-12-21, in the middle of a
+# deploy that had already passed the digest and the three in-tree id checks.
+PIN=3c2b9674
 TOKEN=${GITHUB_TOKEN:-$(cat /home/sandbox/.vault/github-pat-aethon-ci-agent-b4ca71/password 2>/dev/null)}
 DIR=/tmp/forge-build-id-$PIN
 OUT=$DIR/build-id.py

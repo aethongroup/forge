@@ -210,11 +210,16 @@ if [ -z "$PAGE_COMMIT" ]; then
   exit 1
 fi
 SRC="$WORK/src"
-mkdir -p "$SRC"
-if ! git -C "$ROOT" archive "$PAGE_COMMIT" | tar -x -C "$SRC"; then
-  echo "REFUSED: could not export $PAGE_COMMIT from this repository, so the manifest's build id could not be re-derived. Nothing was uploaded."
+# A WORK TREE, NOT AN ARCHIVE. build-id.py refuses a tree that is not in a git work tree, because an id derived
+# from the disk alone is a fact about the machine rather than the commit - so an archive export has no id at
+# all, which is what this step answered on 2026-12-21: "forge's tree at .../src/public is not in a git work
+# tree". A detached worktree at the commit is the same bytes with the repository behind them.
+if ! git -C "$ROOT" worktree add --detach "$SRC" "$PAGE_COMMIT" >/dev/null 2>&1; then
+  echo "REFUSED: could not check out $PAGE_COMMIT as a work tree from this repository, so the descriptor's build id could not be re-derived. Nothing was uploaded."
   exit 1
 fi
+cleanup_worktree() { git -C "$ROOT" worktree remove --force "$SRC" >/dev/null 2>&1 || true; }
+trap 'cleanup_worktree; rm -rf "$WORK"' EXIT
 IDS=$(bash "$ROOT/scripts/build-id.sh" "$SRC") || { echo "REFUSED: the pinned build-id.py could not derive an id for $PAGE_COMMIT"; exit 1; }
 DERIVED=$(printf '%s\n' "$IDS" | awk '/^build /{print $2}')
 if [ -z "$DERIVED" ]; then
