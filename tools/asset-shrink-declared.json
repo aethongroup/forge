@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "path": "public/icons/forge-256.png",
+    "reason": "The owner replaced the isometric cube with the sawtooth F and picked it for every web size (24d0592). A flat two-colour mark is 1.9 KB where the previous three-gradient cube was 27.7 KB. The shrink is the replacement, not a loss.",
+    "date": "2026-12-22"
+  }
+]
