@@ -27,6 +27,18 @@ permissions:
   contents: read
 
 jobs:
+  # THE ARTWORK GUARD, CALLED RATHER THAN DEFINED HERE. This repository refuses every workflow added to it: a
+  # one-step canary that echoes a line failed with zero steps in two seconds, and so did the guard's own
+  # workflow on every push. So the check lives once, in aethongroup/.github, and this job calls it - a job
+  # inside a workflow that does run is not a new workflow, and it gets the check enforced today.
+  artwork:
+    uses: aethongroup/.github/.github/workflows/asset-shrink.yml@main
+    with:
+      root: '.'
+      declared: 'tools/asset-shrink-declared.json'
+      fixtures: true
+    permissions:
+      contents: read
   ship:
     runs-on: ubuntu-latest
     timeout-minutes: 90
