@@ -17,7 +17,11 @@ concurrency:
 
 jobs:
   shrink:
-    runs-on: ubuntu-24.04
+    # ubuntu-latest, not ubuntu-24.04: the job failed in two seconds with ZERO steps on every push, which is
+    # the shape of "no runner matches these labels" rather than a check that failed - and this repo's only
+    # workflow that actually runs (forge-ship.yml) is on ubuntu-latest. The guard's own fixtures were never
+    # reached, so the failure said nothing about the tree.
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
