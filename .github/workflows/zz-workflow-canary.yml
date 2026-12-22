@@ -1,0 +1,12 @@
+name: workflow canary
+# One step, no checkout, nothing to read. It exists to answer one question: does a job start in this
+# repository at all? On 2026-12-22 asset-shrink.yml failed every push in two seconds with ZERO steps and no
+# log - a job that never started, which says nothing about the tree it was meant to check.
+on:
+  workflow_dispatch:
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - name: the job started
+        run: echo "canary: a job starts in this repository"
