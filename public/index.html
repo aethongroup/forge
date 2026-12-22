@@ -9,6 +9,16 @@
      background rather than the browser's white default. Nothing can be painted before this. -->
 <style id="bootbg">html,body{background:#121413;margin:0}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* The shell measures the system bars and writes them here as --native-*; in a browser this never
+   fires and the CSS falls back to env(safe-area-inset-*). The page takes the larger of the two (see the
+   safe-area block below), so a push that is dropped - or one that arrives before this document exists -
+   leaves the env() value in place instead of zero. Same hook and same shape as LUCID's. */
+window.__aethonInsets=function(i){try{if(!i)return;var r=document.documentElement.style;
+if(i.top!=null)r.setProperty('--native-sat',i.top+'px');
+if(i.bottom!=null)r.setProperty('--native-sab',i.bottom+'px');
+if(i.left!=null)r.setProperty('--native-sal',i.left+'px');
+if(i.right!=null)r.setProperty('--native-sar',i.right+'px')}catch(e){}};
+</script>
 <script id="preboot">(function(){var d=document.documentElement;try{
 var u=JSON.parse(localStorage.getItem('forge-ui')||'{}')||{};
 var th=(u.th==='light')?'light':'dark';
@@ -237,8 +247,15 @@ h1::before,h2::before{content:"## ";color:var(--acc)}
    clipped by the navigation or gesture bar at the bottom. Insets come from the device; the vars give
    one place to override them, which is also how the test simulates a notched phone. Selectors are
    doubled so this block wins over later rules that set the same padding with one id or class. */
-:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
-      --sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+/* THE PAGE TAKES THE LARGER OF THE TWO MEASUREMENTS, the way LUCID and PRISM do. A WebView can answer 0
+   for env(safe-area-inset-*), and then the top row sits under the status bar. The shell measures the real
+   bars and writes them as --native-sat/--native-sab/--native-sal/--native-sar (see the __aethonInsets hook
+   in the head); this takes max(env(), that), so a dropped push, or one that arrives before this document
+   exists, leaves env() in place instead of zero. One pattern across the fleet, not a third one. */
+:root{--sat:max(env(safe-area-inset-top,0px),var(--native-sat,0px));
+      --sab:max(env(safe-area-inset-bottom,0px),var(--native-sab,0px));
+      --sal:max(env(safe-area-inset-left,0px),var(--native-sal,0px));
+      --sar:max(env(safe-area-inset-right,0px),var(--native-sar,0px))}
 body>div.w{padding-top:var(--sat);padding-bottom:var(--sab);padding-left:var(--sal);padding-right:var(--sar)}
 #cx#cx{padding-top:var(--sat);padding-bottom:var(--sab);padding-left:var(--sal);padding-right:var(--sar);box-sizing:border-box}
 /* the app is the whole screen at every stage: pinned to the viewport so its height is the viewport,
