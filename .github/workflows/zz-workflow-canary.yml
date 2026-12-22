@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: the job started
-        run: echo "canary: a job starts in this repository"
+        run: echo canary-ok
