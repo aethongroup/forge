@@ -15,13 +15,90 @@ cd "$ROOT" || exit 1
 # --gates - would have run the gates and then deployed, which is the same shape as the --gates defect
 # itself: a documented flag with no branch. Only a known flag, or no argument at all, gets past here.
 case "${1:-}" in
-  ""|--gates|--gates-a|--gates-b) ;;
+  ""|--gates|--gates-a|--gates-b|--restamp) ;;
   *) echo "SHIP BLOCKED: unrecognised argument '$1'." >&2
      echo "              Known: --gates (both halves, nothing staged or deployed), --gates-a, --gates-b," >&2
+     echo "              --restamp (write the three id carriers from the derivation, then stop - no staging, no deploy)," >&2
      echo "              or no argument for the full ship. A flag this script does not know is not the" >&2
      echo "              default path, so nothing was staged and nothing was deployed." >&2
      exit 2;;
 esac
+# ONE WRITER FOR THE THREE CARRIERS. The deploy path and --restamp both call this, so a restamp and a ship
+# write the same three files the same way - sw.js's cache name, index.html's build meta, and version.json's
+# record - from one derivation. The gate that compares them (check-id-stamp.sh) refused a tree on 22 Dec that
+# named v82ad551 while deriving v518d537, and the only path that could write the right id was the deploy path,
+# which the gate blocks first: so there was no way out of the state. --restamp is that way out, and it is the
+# same writer rather than a second one.
+# Caller sets NEW, DEPLOY and VER.
+write_carriers() {
+  # The carrier's current id, read the same way sw_id() reads it: one reader for the file, so a bare
+  # (pre-restamp) id and a prefixed one are the same id here too.
+  CUR_RAW=$(sed -n 's/^const C="\([^"]*\)".*/\1/p' public/sw.js 2>/dev/null | head -1)
+  CUR=""; [ -n "$CUR_RAW" ] && CUR="forge-${CUR_RAW#forge-}"
+  if [ "$CUR" != "$NEW" ]; then
+    sed -i "s/$CUR/$NEW/" public/sw.js || { echo "could not stamp $NEW"; exit 1; }
+  fi
+  # the build stamp is written from the build id, never typed: one source, the same one the cache name uses
+  sed -i "s|<meta name=\"build\" content=\"[^\"]*\">|<meta name=\"build\" content=\"$NEW\">|" public/index.html || { echo "could not write the build stamp"; exit 1; }
+  grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build stamp not written"; exit 1; }
+  # /version.json is the build id in the one shape a drift job can read: the page carries it in a meta tag, and
+  # asking another product's job to scrape HTML is how the Android package fell 17 builds behind unnoticed.
+  # Written from the same $NEW as the cache name and the stamp, so there is still one source.
+  # One writer, two callers. The record's shape belongs to the payload path (product, version, source_commit,
+  # server, id_def); the build id belongs to the ship. This used to write its own three-field version.json here,
+  # which replaced a six-field record and dropped the provenance the record exists for - caught by the hash
+  # guard below, and only by it. A field this record does not carry is not added: adding one moves the hash the
+  # guard compares, and a guard quietened to let a deploy through cannot refuse the next one.
+  # source_commit is the commit this build was made from, read here rather than remembered: the record's own
+  # writer will not invent it, and leaving it stale published a record that named c63d50ff for a build made from
+  # 3ca23bc3. It is the commit the tree is at now, before the counter bump below - the bump is this ship's own
+  # bookkeeping on top, so it cannot name itself.
+  # The version is the site's own number and it has to be in this file, because two things read it: the app itself
+  # (paintBuild fetches version.json and shows j.version, so a null field is a footer with no version on it) and the
+  # payload comparison, which refuses to compare when the site carries no version. One source, the VERSION file, so
+  # the number the site claims and the number the ship writes cannot drift apart.
+  VER=$(head -1 VERSION 2>/dev/null | tr -d '[:space:]')
+  [ -n "$VER" ] || { echo "SHIP BLOCKED: no VERSION file at the repo root, so the record would carry no version"; exit 1; }
+  case "$VER" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "SHIP BLOCKED: VERSION reads '$VER', which is not a version"; exit 1;; esac
+  bash "$(dirname "$0")/version-record.sh" public/version.json --build "$NEW" --deploy "$DEPLOY" \
+    --source-commit "$(git rev-parse HEAD)" --version "$VER" || { echo "SHIP BLOCKED: the version record was not written"; exit 1; }
+  python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
+  grep -q "$NEW" public/sw.js || { echo "sw stamp not applied"; exit 1; }
+}
+
+
+# --restamp: write the id carriers from the derivation and stop. No gates, no staging, no deploy. It exists
+# because a tree whose carriers are stale cannot pass check-id-stamp.sh, and the only other writer of those
+# carriers is the deploy path that the same gate blocks - so without this there is no way to repair the tree.
+if [ "${1:-}" = "--restamp" ]; then
+  IDS=$(bash "$(dirname "$0")/build-id.sh" "$(pwd)") || { echo "RESTAMP BLOCKED: the derivation failed"; exit 1; }
+  NEW="forge-v$(printf '%s\n' "$IDS" | awk '/^build /{print substr($2,2)}')"
+  DEPLOY=$(printf '%s\n' "$IDS" | awk '/^deploy /{print $2}')
+  VER=$(head -1 VERSION 2>/dev/null | tr -d '[:space:]')
+  [ -n "$NEW" ] && [ "$NEW" != "forge-v" ] || { echo "RESTAMP BLOCKED: the derivation printed no build id"; exit 1; }
+  [ -n "$DEPLOY" ] || { echo "RESTAMP BLOCKED: the derivation printed no deploy id"; exit 1; }
+  [ -n "$VER" ] || { echo "RESTAMP BLOCKED: no VERSION file at the repo root"; exit 1; }
+  echo "restamping to $NEW (deploy $DEPLOY, version $VER)"
+  # The derivation reads version.json, and version.json is one of the carriers - so the first write moves the
+  # derivation it was written from. Measured 22 Dec: a tree at v82ad551 derived v518d537, writing that derived
+  # v9f397b3, and the third pass was stable. So it iterates to a fixed point and says how many passes it took;
+  # a restamp that leaves the gate red on its first run is a trap, not a repair.
+  pass=1
+  while :; do
+    write_carriers || exit 1
+    if bash "$(dirname "$0")/check-id-stamp.sh" >/tmp/restamp-gate.log 2>&1; then
+      echo "restamped: the three carriers name $NEW and the stamp gate agrees (pass $pass)"
+      exit 0
+    fi
+    [ "$pass" -lt 4 ] || { echo "RESTAMP BLOCKED: four passes and the gate still disagrees; nothing was committed"; tail -4 /tmp/restamp-gate.log; exit 1; }
+    NEW="forge-v$(bash "$(dirname "$0")/build-id.sh" "$(pwd)" | awk '/^build /{print substr($2,2)}')"
+    pass=$((pass+1))
+    echo "  the write moved the derivation to $NEW; pass $pass"
+  done
+  echo "restamped: the three carriers now name $NEW and the stamp gate agrees"
+  exit 0
+fi
+
 export PPT=${PPT:-/tmp/forge/t/node_modules/puppeteer-core}
 FAILED=0
 SKIP_GATES=${SKIP_GATES:-0}
@@ -319,35 +396,8 @@ if [ "$NEW" = "$LIVE_ID" ]; then
   fi
 fi
 echo "build id: derived $NEW from the tree (live is ${LIVE_ID:-unknown})"
-if [ "$CUR" != "$NEW" ]; then
-  sed -i "s/$CUR/$NEW/" public/sw.js || { echo "could not stamp $NEW"; exit 1; }
-fi
-# the build stamp is written from the build id, never typed: one source, the same one the cache name uses
-sed -i "s|<meta name=\"build\" content=\"[^\"]*\">|<meta name=\"build\" content=\"$NEW\">|" public/index.html || { echo "could not write the build stamp"; exit 1; }
-grep -q "name=\"build\" content=\"$NEW\"" public/index.html || { echo "build stamp not written"; exit 1; }
-# /version.json is the build id in the one shape a drift job can read: the page carries it in a meta tag, and
-# asking another product's job to scrape HTML is how the Android package fell 17 builds behind unnoticed.
-# Written from the same $NEW as the cache name and the stamp, so there is still one source.
-# One writer, two callers. The record's shape belongs to the payload path (product, version, source_commit,
-# server, id_def); the build id belongs to the ship. This used to write its own three-field version.json here,
-# which replaced a six-field record and dropped the provenance the record exists for - caught by the hash
-# guard below, and only by it. A field this record does not carry is not added: adding one moves the hash the
-# guard compares, and a guard quietened to let a deploy through cannot refuse the next one.
-# source_commit is the commit this build was made from, read here rather than remembered: the record's own
-# writer will not invent it, and leaving it stale published a record that named c63d50ff for a build made from
-# 3ca23bc3. It is the commit the tree is at now, before the counter bump below - the bump is this ship's own
-# bookkeeping on top, so it cannot name itself.
-# The version is the site's own number and it has to be in this file, because two things read it: the app itself
-# (paintBuild fetches version.json and shows j.version, so a null field is a footer with no version on it) and the
-# payload comparison, which refuses to compare when the site carries no version. One source, the VERSION file, so
-# the number the site claims and the number the ship writes cannot drift apart.
-VER=$(head -1 VERSION 2>/dev/null | tr -d '[:space:]')
-[ -n "$VER" ] || { echo "SHIP BLOCKED: no VERSION file at the repo root, so the record would carry no version"; exit 1; }
-case "$VER" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "SHIP BLOCKED: VERSION reads '$VER', which is not a version"; exit 1;; esac
-bash "$(dirname "$0")/version-record.sh" public/version.json --build "$NEW" --deploy "$DEPLOY" \
-  --source-commit "$(git rev-parse HEAD)" --version "$VER" || { echo "SHIP BLOCKED: the version record was not written"; exit 1; }
-python3 -c "import json,sys;d=json.load(open('public/version.json'));sys.exit(0 if d.get('build')=='$NEW' else 1)" || { echo "version.json does not carry the build id"; exit 1; }
-grep -q "$NEW" public/sw.js || { echo "sw stamp not applied"; exit 1; }
+write_carriers || exit 1
+
 # The id must not depend on itself: hashing the stamped tree has to give the same id it was stamped with.
 AGAIN=$(tree_hash)
 [ "$AGAIN" = "$TREE_BEFORE" ] || { echo "SHIP BLOCKED: stamping the id changed the tree hash ($TREE_BEFORE -> $AGAIN), so the id would describe bytes it no longer has."; exit 1; }
