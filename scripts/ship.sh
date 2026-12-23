@@ -191,7 +191,7 @@ if [ "${1:-}" = "--gates-a" ]; then
   # still sees English. Measured 2026-12-18: 339 such cells. The declared list may only shrink.
   run node tests/check-app-names-translated.js
   run node tests/check-rename.js; run node tests/check-dicts.js; run node tests/check-app-keyword-collisions.js; run node tests/check-brand-names.js; run node tests/check-langs.js; run node tests/check-lang-coverage.js; run node tests/check-pack-completeness.js; run node tests/check-seo.js; run node tests/check-orders.js; run node tests/check-counter.js; run node tests/check-counter-only.js; run node tests/check-worker-routing.js; run node tests/check-ar-pack-keys.js; run node tests/check-first-paint-ar.js; run node tests/check-ar-rendered.js; run node tests/check-studio-labels.js;  run node tests/check-overflow-390.js; run node tests/check-i18n-ui.js; run node tests/check-en-leak.js; run node tests/check-half-strings.js; run node tests/check-lang-detect.js
-  run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-arabic-tracking.js; run node tests/check-no-ai-site.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js; run bash tests/check-deploy-guard.sh; run node tests/check-oauth-pin.js; run node tests/check-hidden.js; run node tests/check-open-mark.js
+  run node tests/check-form-handoff.mjs; run node tests/check-flow.js; run node tests/check-tabfade.js; run node tests/check-open-mark.js; run node tests/check-open-timing.js; run node tests/check-open-dispatch.js; run node tests/check-safe-area.js; run node tests/check-legal-links.js; run node tests/check-glass.js; run node tests/check-perms.js; run node tests/check-perms-real.js; run node tests/check-orphan.js; run node tests/check-bidi.js; run node tests/check-arabic-tracking.js; run node tests/check-no-ai-site.js; run node tests/check-overlay-hit.js; run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js; run bash tests/check-deploy-guard.sh; run node scripts/handoff-guard.mjs --self-test; run node tests/check-oauth-pin.js; run node tests/check-hidden.js; run node tests/check-open-mark.js
   if [ "$FAILED" != "0" ]; then echo "SHIP BLOCKED: a gate failed."; exit 1; fi
   tree_hash > "$STAMP_A"; echo "half A passed and stamped: $(cat "$STAMP_A")"
   if [ -n "${RED_NOTE:-}" ]; then printf '%s %s\n' "$(cat "$STAMP_A")" "$RED_NOTE" > "$STAMP_RED"; echo "ALLOWED RED recorded for this stamp: $RED_NOTE"; else rm -f "$STAMP_RED"; fi
@@ -269,7 +269,7 @@ if [ "$SKIP_GATES" != "1" ]; then
   run node tests/check-orphan.js
   run node tests/check-bidi.js
   run node tests/check-overlay-hit.js
-  run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js; run bash tests/check-deploy-guard.sh
+  run node tests/check-publish.js; run node tests/check-unmet.js; run node tests/check-placeholders.js; run node tests/check-theme-contrast.js; run node tests/check-wa-number.js; run node tests/check-complete-site.js; run node tests/check-hostile-zip.js; run bash tests/check-deploy-guard.sh; run node scripts/handoff-guard.mjs --self-test
   (cd public && python3 -m http.server 8099 --bind 127.0.0.1 >/tmp/ship-srv.log 2>&1 & echo $! > /tmp/ship-srv.pid)
   sleep 1
   run env BASE=http://127.0.0.1:8099/ node tests/check-theme-flash.js
@@ -422,6 +422,14 @@ if [ "$STAGED_HASH" != "$NOW_HASH" ]; then
 fi
 echo "staged tree matches the gated tree: $STAGED_HASH"
 echo "cache version: $NEW (staged)"
+# THE BYTES AT THE DOOR ARE THE BYTES THE GATES READ. The stage is a copy, and the hash above is a hash of the
+# whole tree: it cannot see a name nobody chose when the stray file was in public/ before the gates ran. The
+# failure this guard was written for is a page at the upload path called "index (3).html" - a browser-download
+# rename that ships beside the real page and is what a link ends up pointing at. It reads the tree's page and the
+# staged page, and refuses on a name that is not a plain *.html, on a missing file at either end, and on any
+# difference between the two. Exit 0 pass, 1 refuse, and it prints the reason it refused.
+node "$ROOT/scripts/handoff-guard.mjs" "$ROOT/public/index.html" "$STAGE/public/index.html" \
+  || { echo "SHIP BLOCKED: the handoff guard refused, so nothing was uploaded."; exit 1; }
 deploy_guard(){ # The deployment has to name the commit whose bytes it serves. v151 and v156 both went out from a tree Pages
 # recorded no commit for, and the result is the same both times: the page is on the host and the source it
 # came from is not named by the deployment, so nobody can rebuild it from the record. So the counter is
