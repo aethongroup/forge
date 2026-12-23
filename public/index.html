@@ -296,7 +296,7 @@ publish:"<svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 16.
 .ov .sub.can-scroll.at-end,#cxtools.can-scroll.at-end{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 34px);mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 34px)}
 [dir=rtl] .ov .sub.can-scroll:not(.at-end):not(.scrolled),[dir=rtl] #cxtools.can-scroll:not(.at-end):not(.scrolled){-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 34px),rgba(0,0,0,0));mask-image:linear-gradient(to left,#000 calc(100% - 34px),rgba(0,0,0,0))}
 [dir=rtl] .ov .sub.can-scroll.scrolled:not(.at-end),[dir=rtl] #cxtools.can-scroll.scrolled:not(.at-end){-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,0),#000 34px,#000 calc(100% - 34px),rgba(0,0,0,0));mask-image:linear-gradient(to left,rgba(0,0,0,0),#000 34px,#000 calc(100% - 34px),rgba(0,0,0,0))}
-[dir=rtl] .ov .sub.can-scroll.at-end,[dir=rtl] #cxtools.can-scroll.at-end{-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,0),#000 34px);mask-image:linear-gradient(to left,rgba(0,0,0,0),#000 34px)}</style><script src="forge-open.js"></script><script id="swboot">/* The service worker is what makes the app work offline, so its registration must not sit at the end of
+[dir=rtl] .ov .sub.can-scroll.at-end,[dir=rtl] #cxtools.can-scroll.at-end{-webkit-mask-image:linear-gradient(to left,rgba(0,0,0,0),#000 34px);mask-image:linear-gradient(to left,rgba(0,0,0,0),#000 34px)}</style><script src="forge-open.js"></script><script src="look-picker.js"></script><script id="swboot">/* The service worker is what makes the app work offline, so its registration must not sit at the end of
    a promise chain where a rejection skips it. It is idempotent, so an early unconditional call is safe. */
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").then(function(r){window.__swReg=(r&&r.scope)||"pending"}).catch(function(e){window.__swErr=String(e&&e.message||e)});</script>
 <style id="fitrow">
@@ -498,7 +498,7 @@ html :is(#gen,#chatsend,#cxbar #cxsend):is(:disabled,[aria-disabled="true"]){
   try{new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-th']});}catch(e){}
 })();
 </script>
-</head>
+<link rel="stylesheet" href="looks.css"></head>
 <body>
 <div class="w">
 <header>
@@ -1187,6 +1187,12 @@ function css2(s){
  ".xo{background:"+t.card+";border:"+bd+";border-radius:"+R+";padding:26px;max-width:620px}.xf{display:grid;gap:10px;margin:16px 0}.xf input,.xf textarea{font:inherit;color:"+t.fg+";background:transparent;border:1px solid "+t.line+";border-radius:12px;padding:12px;width:100%}.xe{display:none;color:"+(t.dark?"#ff9b9b":"#b42318")+";font-size:14px;margin-top:10px}"+
  ".xvd{position:relative;padding-top:56.25%;border-radius:"+R+";overflow:hidden;background:"+t.card+"}.xvd iframe,.xvd video{position:absolute;inset:0;width:100%;height:100%;border:0}.xph{border:1px dashed "+t.line+";border-radius:"+R+";padding:26px;color:"+t.mut+"}"+
  "@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.blob,.artwrap{animation:none}html{scroll-behavior:auto}}";
+ /* forge-button-07: the button he picked, as the site's own material */
+ o+=".btn{background:radial-gradient(120% 100% at 50% 0%,"+A+" 0%,"+B+" 100%);color:"+onA+";border:0;border-radius:14px;box-shadow:0 2px 0 "+B+",0 10px 20px -8px "+A+"88,inset 0 -3px 6px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.28);transition:transform .12s ease,box-shadow .12s ease}"+
+   ".btn:hover{transform:translateY(-1px)}"+
+   ".btn:active{transform:translateY(1px);box-shadow:inset 0 4px 8px rgba(0,0,0,.55)}"+
+   ".btn.gh{background:radial-gradient(120% 100% at 50% 0%,rgba(255,255,255,.12),rgba(255,255,255,.02));color:"+t.fg+";border:1px solid "+(t.dark?"rgba(255,255,255,.35)":t.line)+";box-shadow:0 2px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2)}";
+
  return o}
 var ARTRACK=(function(){var e=document.getElementById("artrack");return e?"<script>"+e.textContent+"<\/script>":""})();
 /* One handler for every order form on the page: it reads the three fields and opens WhatsApp (or mail)
