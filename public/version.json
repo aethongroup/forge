@@ -1,8 +1,8 @@
 {
   "product": "forge",
-  "build": "forge-vc1c5ea3",
-  "version": "1.0.58",
-  "source_commit": "ffd36fc52ad7d473cf70522e9e3eb798c2322174",
+  "build": "forge-v5f7fd95",
+  "version": "1.0.59",
+  "source_commit": "473720330923f1a2b088d10afe7f264eb2b18537",
   "server": "vca2a07f",
   "id_def": 4
 }
