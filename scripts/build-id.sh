@@ -24,7 +24,7 @@ set -uo pipefail
 # vfd7cc80, both claiming definition 4. The site's packer uses the current tool, so a deploy that re-derives
 # with the old pin refuses every correct payload - which is what it did on 2026-12-21, in the middle of a
 # deploy that had already passed the digest and the three in-tree id checks.
-PIN=f59642cff5ba4f3924c64585ca167fd9dd5871c2
+PIN=a6c7e31af4f0a0ca4229f00e3840b5b0e5281d91
 TOKEN=${GITHUB_TOKEN:-$(cat /home/sandbox/.vault/github-pat-aethon-ci-agent-b4ca71/password 2>/dev/null)}
 DIR=/tmp/forge-build-id-$PIN
 OUT=$DIR/build-id.py
