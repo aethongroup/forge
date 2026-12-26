@@ -1,4 +1,4 @@
-const C="forge-v5f7fd95";
+const C="forge-vff1a4ca";
 /* The device is not read (his rule, 2026-12-25): FORGE opens in its fixed default, English, so English is the
    only pack precached at install. A reader who chooses another language fetches that pack through the handler
    below on first use, and it is cached from then on. */
