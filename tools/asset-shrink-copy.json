@@ -1,0 +1,6 @@
+{
+ "why": "The artwork guard is inlined in this repository. This record names the digest of tools/check-asset-shrink.mjs so a silent edit is red, and where the copy came from so the next person can compare it with the original.",
+ "from": "aethongroup/.github asset-shrink workflow at 6fd15b2faada6c0eb3e79263f2d972639cca551e, inlined 2026-12-26 because writing to that repository is refused and the shared job could not be fixed from here",
+ "sha256": "e1125da2e0ee1c6a9b9bf652ed887d9ab91a0d4218f47fc324e2f015ae233707",
+ "recorded_at": "2026-12-26T08:35:06.352Z"
+}
