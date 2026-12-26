@@ -32,7 +32,7 @@ jobs:
   # workflow on every push. So the check lives once, in aethongroup/.github, and this job calls it - a job
   # inside a workflow that does run is not a new workflow, and it gets the check enforced today.
   artwork:
-    uses: aethongroup/.github/.github/workflows/asset-shrink.yml@main
+    uses: aethongroup/.github/.github/workflows/asset-shrink.yml@6fd15b2faada6c0eb3e79263f2d972639cca551e
     with:
       root: '.'
       declared: 'tools/asset-shrink-declared.json'
@@ -46,9 +46,9 @@ jobs:
       PPT: ${{ github.workspace }}/node_modules/puppeteer-core
       JSQR: ${{ github.workspace }}/node_modules/jsqr
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '20'
 
@@ -141,7 +141,7 @@ jobs:
       - name: Ship log
         id: shiplog
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         # the org's artifact storage is full; a log upload that fails must not paint a green gate run red,
         # or the next person cannot tell a storage quota apart from a broken gate
         continue-on-error: true

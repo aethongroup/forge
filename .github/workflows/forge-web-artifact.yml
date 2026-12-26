@@ -54,7 +54,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ inputs.ref || github.sha }}
           fetch-depth: 0
@@ -103,7 +103,7 @@ jobs:
           sha256sum "forge-web-v$BUILD_ID.tar.gz"
 
       - name: Publish it under the id it derives
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: forge-web-v${{ env.BUILD_ID }}
           path: forge-web-v${{ env.BUILD_ID }}.tar.gz
