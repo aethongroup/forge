@@ -595,6 +595,10 @@ html :is(#gen,#chatsend,#cxbar #cxsend):is(:disabled,[aria-disabled="true"]){
    not carry is not drawn, so the row cannot link to a file that does not exist. */
 (function(){
   var PL=[['windows','Windows'],['mac','macOS (Apple silicon)'],['mac-intel','macOS (Intel)'],['linux','Linux (AppImage)'],['linux-deb','Linux (.deb)'],['android','Android']];
+  /* THE OTHER PLATFORM'S NAME, SO THE NOTE CAN SAY WHICH ONE IS NEWER RATHER THAN "BEHIND WHAT".
+     A key like mac-intel is not a word a person reads; the row already carries the label, so the note uses
+     the same one. */
+  var LBL={};PL.forEach(function(x){LBL[x[0]]=x[1]});
   var row=document.getElementById('getforge-row'), note=document.getElementById('getforge-note');
   if(!row)return;
   function say(en,ar){if(note)note.innerHTML='<span class="lonly-en">'+en+'</span><span class="lonly-ar">'+ar+'</span>';}
@@ -609,7 +613,21 @@ html :is(#gen,#chatsend,#cxbar #cxsend):is(:disabled,[aria-disabled="true"]){
       a.style.cssText='display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid currentColor;border-radius:10px;text-decoration:none;color:inherit;font-size:13px';
       var nm=document.createElement('b');nm.textContent=x[1];
       var vr=document.createElement('span');vr.style.opacity='.7';vr.setAttribute('translate','no');vr.textContent=b.version;
-      a.appendChild(nm);a.appendChild(vr);row.appendChild(a);drew++;
+      a.appendChild(nm);a.appendChild(vr);
+      /* WHEN THIS PLATFORM'S FILE IS NOT THE NEWEST BUILD OF THE PRODUCT, THE ROW SAYS SO WITH BOTH NUMBERS.
+         Measured 2026-12-27: the feed already carried behindProduct on four products' mac rows - forge's mac
+         at 1.0.56 against 1.0.59, cortex's 5.162.21 against 5.162.26, prism's 1.0.155 against 1.0.156,
+         alhayat-room's 1.5.278 against 1.5.281 - and no page said it. The file is real and it works; it is
+         simply not the newest, and a reader comparing two rows deserves to know that without opening the
+         release list. It names both numbers because "behind" alone sends the reader to go and find out what
+         behind, and most will not. It is written as information, not as an apology: the mac channel is not
+         late out of carelessness, and a page that editorialises about it is telling a story it cannot know. */
+      if(b.behindProduct&&b.behindProduct.newest){
+        var gp=document.createElement('span');gp.style.opacity='.55';gp.setAttribute('translate','no');
+        gp.textContent=' \u00b7 '+(LBL[b.behindProduct.newestPlatform]||b.behindProduct.newestPlatform||'')+' '+b.behindProduct.newest;
+        a.appendChild(gp);
+      }
+      row.appendChild(a);drew++;
     });
     if(!drew)say('No build is published on the download route right now.','مفيش نسخة منشورة على مسار التحميل دلوقتي.');
   }).catch(function(){say('The download list could not be read just now. The route itself is datum-dl.pages.dev.','مش قادرين نقرا قائمة التحميل دلوقتي. المسار نفسه على datum-dl.pages.dev.');});
