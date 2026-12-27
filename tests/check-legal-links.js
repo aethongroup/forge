@@ -14,10 +14,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 (async () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  /* floor: the footer carries both links, in the markup, not only in the script that builds Settings */
+  /* floor: his 2026-12-12 rule - no product carries a privacy or terms line inside it. The pages stay
+     live for stores and legal; the rows and their links do not ship. */
   const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>') + 9);
-  ok(footer.indexOf(PRIVACY) >= 0, 'footer links the privacy policy');
-  ok(footer.indexOf(TERMS) >= 0, 'footer links the terms');
+  ok(footer.indexOf(PRIVACY) < 0 && footer.indexOf(TERMS) < 0, 'the footer carries no privacy or terms link');
+  ok(html.indexOf('datum-legal.pages.dev') < 0, 'the app carries no legal-host link at all, in the markup or in a script that builds a row');
   /* hosts: a disclosure that names the wrong address is a trust bug, so the rule is stated once here */
   const STALE = 'aethongroup.pages.dev';
   const HOST = 'datumhq.pages.dev';
@@ -29,7 +30,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   /* the Settings sheet, where the phone user finds it */
   const nT = html.split(TERMS).length - 1, nP = html.split(PRIVACY).length - 1;
-  ok(nT >= 2 && nP >= 2, 'both links exist on both surfaces (terms ' + nT + ', privacy ' + nP + ')');
+  ok(nT === 0 && nP === 0, 'no privacy or terms link anywhere in the page (terms ' + nT + ', privacy ' + nP + ')');
 
   /* the two pages the links point at must actually answer, in both languages */
   for (const [name, url] of [['privacy', PRIVACY], ['terms', TERMS], ['terms ar', TERMS + '?lang=ar']]) {
@@ -66,24 +67,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     return document.getElementById('ovst').classList.contains('on');
   });
   await wait(400);
-  const links = await pg.evaluate(() => {
-    const open = document.getElementById('stg') || document.getElementById('ovst');
-    return {
-      fglegal: !!document.getElementById('fglegal'), fgterms: !!document.getElementById('fgterms'),
-      termsHref: (document.getElementById('fgterms') || {}).href || '',
-      termsText: (document.getElementById('fgterms') || {}).textContent || '',
-      termsBox: (() => { const e = document.getElementById('fgterms'); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })(),
-      privacyBox: (() => { const e = document.getElementById('fglegal'); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })(),
-      hasSheet: !!open
-    };
-  });
+  const row = await pg.evaluate(() => ({
+    fglegal: !!document.getElementById('fglegal'), fgterms: !!document.getElementById('fgterms'),
+    legalLinks: [...document.querySelectorAll('a[href*="datum-legal"],a[href*="privacy"],a[href*="terms"]')].map(a => a.getAttribute('href'))
+  }));
   await pg.close();
   ok(opened, 'the Settings sheet opens from its own button');
-  ok(links.fglegal && links.fgterms, 'Settings shows both legal links (privacy ' + links.fglegal + ', terms ' + links.fgterms + ')');
-  ok(links.termsHref === TERMS, 'the terms link points at the terms page (' + (links.termsHref || 'none') + ')');
-  ok(/Terms/.test(links.termsText) && /[\u0600-\u06ff]/.test(links.termsText), 'the label carries both languages (' + links.termsText.trim() + ')');
-  ok(!!links.termsBox && links.termsBox[1] >= 40, 'the terms link is big enough to tap (' + JSON.stringify(links.termsBox) + ')');
-  ok(!!links.privacyBox && links.privacyBox[1] >= 40, 'the privacy link is still there and tappable (' + JSON.stringify(links.privacyBox) + ')');
+  ok(!row.fglegal && !row.fgterms, 'Settings carries no privacy or terms row');
+  ok(row.legalLinks.length === 0, 'no legal link is drawn in the open sheet (' + row.legalLinks.join(', ') + ')');
 
   /* the terms page in Arabic: the ?lang=ar switch must actually change what is rendered */
   const ar = await b.newPage();

@@ -4,7 +4,6 @@
 + name="google" content="notranslate"
 + window.__lang0
 + datumhq.pages.dev
-+ https://datum-legal.pages.dev/forge/terms
 + S.th==="dark"?"light":"dark"
 + id='forgeglass'
 - aethongroup.pages.dev
