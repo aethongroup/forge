@@ -1,5 +1,19 @@
 name: FORGE daily sweep
 
+# RE-ENABLED 2026-12-29: the wall that switched this off has lifted. The disable note below was written when
+# aethongroup/forge was private and its Actions minutes were billed; the repository is PUBLIC now, so its
+# standard-runner minutes are not billed and jobs start. Measured before re-enabling: this repository's own
+# "asset shrink" workflow has completed successfully ten times running, the newest at 2026-12-29T06:11:10Z
+# (run 52462259679), and GET /repos/aethongroup/forge reports visibility "public".
+#
+# The rule it was switched off under has also changed: a red check is never disabled. Either the cause is
+# fixed, or the finding is recorded as named debt with an owner and a date, and the check keeps running and
+# keeps saying the same true thing. Turning a check off is the one action that makes a fault invisible while
+# making the dashboard look better.
+#
+# The history stays, because it is what stops the next person reading a disable as arbitrary.
+
+# THE ORIGINAL DISABLE NOTE, KEPT VERBATIM:
 # DISABLED 2026-12-12: this job cannot start in this repository. Every run since 2026-12-10 has failed at
 # job setup with zero steps and one annotation: "The job was not started because recent account payments have
 # failed or your spending limit needs to be increased." aethongroup/forge is private, so its Actions minutes
