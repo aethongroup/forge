@@ -29,7 +29,7 @@ TOKEN=${GITHUB_TOKEN:-$(cat /home/sandbox/.vault/github-pat-aethon-ci-agent-b4ca
 DIR=/tmp/forge-build-id-$PIN
 OUT=$DIR/build-id.py
 mkdir -p "$DIR"
-if [ ! -s "$OUT" ] || [ ! -s "$DIR/products.json" ]; then
+if [ ! -s "$OUT" ] || [ ! -s "$DIR/products.json" ] || [ ! -s "$DIR/content-id.json" ]; then
   [ -n "$TOKEN" ] || { echo "FAIL: no token to read the pinned tool at $PIN, so the id cannot be derived"; exit 1; }
   curl -fsSL -H "authorization: token $TOKEN" -H 'accept: application/vnd.github.raw' \
     "https://api.github.com/repos/aethongroup/aethon-desktop/contents/tools/release/build-id.py?ref=$PIN" -o "$OUT" \
@@ -39,6 +39,12 @@ if [ ! -s "$OUT" ] || [ ! -s "$DIR/products.json" ]; then
   curl -fsSL -H "authorization: token $TOKEN" -H 'accept: application/vnd.github.raw' \
     "https://api.github.com/repos/aethongroup/aethon-desktop/contents/tools/release/products.json?ref=$PIN" -o "$DIR/products.json" \
     || { echo "FAIL: could not fetch products.json at $PIN"; exit 1; }
+  # content-id.json travels with it too: the tool reads the id's declared width from the file beside itself
+  # (forge is declared 7 hex, every other product 12) and refuses to derive anything without it. Measured
+  # 2026-12-29: this fetch list was short by exactly this file.
+  curl -fsSL -H "authorization: token $TOKEN" -H 'accept: application/vnd.github.raw' \
+    "https://api.github.com/repos/aethongroup/aethon-desktop/contents/tools/release/content-id.json?ref=$PIN" -o "$DIR/content-id.json" \
+    || { echo "FAIL: could not fetch content-id.json at $PIN, so the id's width cannot be read"; exit 1; }
   python3 -c "import ast,sys;ast.parse(open('$OUT').read())" || { echo "FAIL: the fetched build-id.py does not parse"; exit 1; }
   grep -q "from-roots" "$OUT" || { echo "FAIL: the pinned build-id.py has no --from-roots, so it predates the roles split"; exit 1; }
 fi
